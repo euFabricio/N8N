@@ -136,6 +136,12 @@ export const test = base.extend<
 		await setupDefaultInterceptors(context);
 		const page = await context.newPage();
 
+		// Set debounce multiplier to 0 for immediate execution in E2E tests
+		// This eliminates timing-based flakiness and speeds up test execution
+		await page.addInitScript(() => {
+			sessionStorage.setItem('N8N_DEBOUNCE_MULTIPLIER', '0');
+		});
+
 		const useSeparateApiContext = backendUrl !== frontendUrl;
 
 		if (useSeparateApiContext) {
