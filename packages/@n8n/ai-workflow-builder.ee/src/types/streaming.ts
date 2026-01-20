@@ -27,6 +27,11 @@ export interface WorkflowUpdateChunk {
 	codeSnippet: string;
 	/** Optional source code that generated the workflow (e.g., TypeScript SDK code) */
 	sourceCode?: string;
+	/** Token usage statistics from the generation */
+	tokenUsage?: {
+		inputTokens: number;
+		outputTokens: number;
+	};
 }
 
 /**

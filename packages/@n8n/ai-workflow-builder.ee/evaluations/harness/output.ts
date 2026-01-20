@@ -152,6 +152,7 @@ function formatFeedbackForExport(result: ExampleResult): object {
 		status: result.status,
 		durationMs: result.durationMs,
 		score: result.score,
+		...(result.tokenUsage ? { tokenUsage: result.tokenUsage } : {}),
 		evaluators: Object.entries(byEvaluator).map(([name, items]) => ({
 			name,
 			feedback: items.map((f) => ({
@@ -197,6 +198,18 @@ function formatSummaryForExport(summary: RunSummary, results: ExampleResult[]): 
 		evaluatorAverages[name] = stats.scores.reduce((a, b) => a + b, 0) / stats.scores.length;
 	}
 
+	// Aggregate token usage across all results
+	const totalTokenUsage = resultsSorted.reduce(
+		(acc, r) => {
+			if (r.tokenUsage) {
+				acc.inputTokens += r.tokenUsage.inputTokens;
+				acc.outputTokens += r.tokenUsage.outputTokens;
+			}
+			return acc;
+		},
+		{ inputTokens: 0, outputTokens: 0 },
+	);
+
 	return {
 		timestamp: new Date().toISOString(),
 		totalExamples: summary.totalExamples,
@@ -206,6 +219,7 @@ function formatSummaryForExport(summary: RunSummary, results: ExampleResult[]): 
 		passRate: summary.totalExamples > 0 ? summary.passed / summary.totalExamples : 0,
 		averageScore: summary.averageScore,
 		totalDurationMs: summary.totalDurationMs,
+		...(totalTokenUsage.inputTokens > 0 ? { totalTokenUsage } : {}),
 		evaluatorAverages,
 		results: resultsSorted.map((r) => ({
 			index: r.index,
@@ -213,6 +227,7 @@ function formatSummaryForExport(summary: RunSummary, results: ExampleResult[]): 
 			status: r.status,
 			score: r.score,
 			durationMs: r.durationMs,
+			...(r.tokenUsage ? { tokenUsage: r.tokenUsage } : {}),
 			...(r.error ? { error: r.error } : {}),
 		})),
 	};

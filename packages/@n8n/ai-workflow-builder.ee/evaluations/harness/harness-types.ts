@@ -7,6 +7,14 @@ import type { SimpleWorkflow } from '../../src/types/workflow.js';
 export type LlmCallLimiter = ReturnType<typeof pLimit>;
 
 /**
+ * Token usage statistics from workflow generation.
+ */
+export interface TokenUsage {
+	inputTokens: number;
+	outputTokens: number;
+}
+
+/**
  * Shared context passed to all evaluators.
  *
  * Keep this as the single "base" context so callers (CLI/runner) never need casts.
@@ -181,6 +189,8 @@ export interface ExampleResult {
 	workflow?: SimpleWorkflow;
 	/** Generated source code (e.g., TypeScript SDK code from one-shot agent) */
 	generatedCode?: string;
+	/** Token usage statistics from the generation */
+	tokenUsage?: TokenUsage;
 	error?: string;
 }
 
@@ -192,6 +202,8 @@ export interface GenerationResult {
 	workflow: SimpleWorkflow;
 	/** Source code that generated the workflow (e.g., TypeScript SDK code) */
 	generatedCode?: string;
+	/** Token usage statistics from the generation */
+	tokenUsage?: TokenUsage;
 }
 
 /**
@@ -219,6 +231,8 @@ export interface RunSummary {
 	averageScore: number;
 	totalDurationMs: number;
 	evaluatorAverages?: Record<string, number>;
+	/** Aggregated token usage across all examples */
+	totalTokenUsage?: TokenUsage;
 }
 
 /**

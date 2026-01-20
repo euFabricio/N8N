@@ -24,6 +24,7 @@ import {
 	type LangsmithExampleFilters,
 	type LlmCallLimiter,
 	type GenerationResult,
+	type TokenUsage,
 } from './harness-types.js';
 import type { EvalLogger } from './logger';
 import { createArtifactSaver, type ArtifactSaver } from './output';
@@ -386,9 +387,10 @@ async function runLocalExample(args: {
 		}, globalContext?.llmCallLimiter);
 		const genDurationMs = Date.now() - genStartTime;
 
-		// Extract workflow and optional generated code
+		// Extract workflow, optional generated code, and token usage
 		const workflow = isGenerationResult(genResult) ? genResult.workflow : genResult;
 		const generatedCode = isGenerationResult(genResult) ? genResult.generatedCode : undefined;
+		const tokenUsage = isGenerationResult(genResult) ? genResult.tokenUsage : undefined;
 
 		lifecycle?.onWorkflowGenerated?.(workflow, genDurationMs);
 
@@ -423,6 +425,7 @@ async function runLocalExample(args: {
 			evaluationDurationMs: evalDurationMs,
 			workflow,
 			generatedCode,
+			tokenUsage,
 		};
 
 		artifactSaver?.saveExample(result);
@@ -518,6 +521,18 @@ function buildRunSummary(results: ExampleResult[]): RunSummary {
 		results.length > 0 ? results.reduce((sum, r) => sum + r.score, 0) / results.length : 0;
 	const totalDurationMs = results.reduce((sum, r) => sum + r.durationMs, 0);
 
+	// Aggregate token usage across all examples
+	const totalTokenUsage = results.reduce<TokenUsage>(
+		(acc, r) => {
+			if (r.tokenUsage) {
+				acc.inputTokens += r.tokenUsage.inputTokens;
+				acc.outputTokens += r.tokenUsage.outputTokens;
+			}
+			return acc;
+		},
+		{ inputTokens: 0, outputTokens: 0 },
+	);
+
 	return {
 		totalExamples: results.length,
 		passed,
@@ -525,6 +540,7 @@ function buildRunSummary(results: ExampleResult[]): RunSummary {
 		errors,
 		averageScore,
 		totalDurationMs,
+		...(totalTokenUsage.inputTokens > 0 ? { totalTokenUsage } : {}),
 	};
 }
 
@@ -847,9 +863,10 @@ async function runLangsmith(config: LangsmithRunConfig): Promise<RunSummary> {
 			});
 			const genDurationMs = Date.now() - genStart;
 
-			// Extract workflow and optional generated code
+			// Extract workflow, optional generated code, and token usage
 			const workflow = isGenerationResult(genResult) ? genResult.workflow : genResult;
 			const generatedCode = isGenerationResult(genResult) ? genResult.generatedCode : undefined;
+			const tokenUsage = isGenerationResult(genResult) ? genResult.tokenUsage : undefined;
 
 			lifecycle?.onWorkflowGenerated?.(workflow, genDurationMs);
 
@@ -899,6 +916,7 @@ async function runLangsmith(config: LangsmithRunConfig): Promise<RunSummary> {
 				evaluationDurationMs: evalDurationMs,
 				workflow,
 				generatedCode,
+				tokenUsage,
 			};
 
 			artifactSaver?.saveExample(result);

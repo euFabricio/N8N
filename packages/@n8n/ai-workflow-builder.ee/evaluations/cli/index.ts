@@ -12,6 +12,7 @@ import pLimit from 'p-limit';
 import { OneShotWorkflowCodeAgent } from '@/one-shot-workflow-code-agent';
 import type { SimpleWorkflow } from '@/types/workflow';
 import type { StreamChunk, WorkflowUpdateChunk } from '@/types/streaming';
+import type { TokenUsage } from '../harness/harness-types.js';
 import type { BuilderFeatureFlags } from '@/workflow-builder-agent';
 
 import {
@@ -132,12 +133,19 @@ function createOneShotWorkflowGenerator(
 
 		let workflow: SimpleWorkflow | null = null;
 		let generatedCode: string | undefined;
+		let tokenUsage: TokenUsage | undefined;
 
 		for await (const output of agent.chat(payload, EVAL_USERS.LANGSMITH)) {
 			for (const message of output.messages) {
 				if (isWorkflowUpdateChunk(message)) {
 					workflow = JSON.parse(message.codeSnippet) as SimpleWorkflow;
 					generatedCode = message.sourceCode;
+					if (message.tokenUsage) {
+						tokenUsage = {
+							inputTokens: message.tokenUsage.inputTokens,
+							outputTokens: message.tokenUsage.outputTokens,
+						};
+					}
 				}
 			}
 		}
@@ -146,7 +154,7 @@ function createOneShotWorkflowGenerator(
 			throw new Error('One-shot agent did not produce a workflow');
 		}
 
-		return { workflow, generatedCode };
+		return { workflow, generatedCode, tokenUsage };
 	};
 }
 
