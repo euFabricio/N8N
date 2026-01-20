@@ -105,7 +105,7 @@ Data from LangSmith (142 runs per agent, 2 repetitions per example).
 | **Min** | 34.0s | 42.4s | 1.2x |
 | **Max** | 1210.4s | 354.8s | 0.3x |
 
-**Key Insight:** While multi-agent is consistently slower at median (1.9x), code-based has extreme outliers (max 1210s vs 355s). Multi-agent is more predictable.
+**Key Insight:** While multi-agent is consistently slower at median (1.9x), code-based has extreme outliers (max 1210s vs 355s) (there's some bug that the POC did not address leading to timeouts and these extremes). Multi-agent is more predictable.
 
 ### Cost (USD)
 
@@ -115,7 +115,7 @@ Data from LangSmith (142 runs per agent, 2 repetitions per example).
 | **P99** | $3.10 | $1.01 | 0.3x |
 | **Mean** | $0.48 | $0.44 | 0.9x |
 
-**Key Insight:** One-shot has lower median cost but extreme variance. At P99, code-based costs 3x more than multi-agent. Mean costs are nearly identical ($0.48 vs $0.44).
+**Key Insight:** One-shot has lower median cost but extreme variance. At P99, code-based costs 3x more than multi-agent. Mean costs are nearly identical ($0.48 vs $0.44). (Again there's some bug that the POC did not address leading to timeouts and these extremes)
 
 ### Token Usage
 
@@ -144,11 +144,13 @@ Data from LangSmith (142 runs per agent, 2 repetitions per example).
    - Duration: 1210s (20 min timeout)
    - Prompt: "Design a production‑ready n8n workflow implementing the TUKE Helpdesk F1‑Chat process using: HTTP Webhook, Supabase (pgvector), Azure OpenAI, Guardrails, chat_sessions..."
    - Issue: Extremely complex multi-system integration with RAG
+	 - Result: Empty workflow with an error.
 
 2. **example-138** ([`one-shot-pairwise-eval-results/example-138-039d8610/`](../one-shot-pairwise-eval-results/example-138-039d8610/workflow.json))
    - Duration: 1207s (20 min timeout)
    - Prompt: "Build an automation where I provide a list of companies... AI agent scrapes them... prepare emails... rag system with pinecone..."
    - Issue: Multi-step workflow with scraping, RAG, and email drafting
+	 - Result: Empty workflow with an error.
 
 **Most Expensive (from LangSmith):**
 
@@ -230,9 +232,10 @@ Even multi-agent shows 50% fail rate, indicating shared challenges:
 
 1. **Add configuration validation** before finalizing workflows
 2. **Enhance node selection logic** with better disambiguation.
-	-> right now we split the node types by version. We can also split them by resource/operation.
-	-> search_nodes would search by node, that would return resource/operations.
-	-> get_nodes would return types just for that resource operation
+
+	- right now we split the node types by version. We can also split them by resource/operation.
+	- search_nodes would search by node, that would return resource/operations.
+	- get_nodes would return types just for that resource operation
 3. **Include mode/option defaults** based on common patterns
 4. Experiment with adding common node-used types to initial prompt for caching.
 5. Fix bug leading to timeout.
