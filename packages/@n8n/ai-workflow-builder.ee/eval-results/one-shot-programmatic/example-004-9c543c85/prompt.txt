@@ -1,1 +1,0 @@
-Build an invoice processing workflow that extracts data from PDF/image invoices, validates the information, and generates weekly reports.

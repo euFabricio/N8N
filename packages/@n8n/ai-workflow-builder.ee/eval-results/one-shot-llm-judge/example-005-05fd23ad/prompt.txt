@@ -1,1 +1,0 @@
-Create a workflow that receives web form submissions, uses AI to qualify leads, and schedules calendar appointments for qualified prospects.

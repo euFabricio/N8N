@@ -1,1 +1,0 @@
-Build a workflow that reviews user-submitted content for moderation, flags inappropriate items, and notifies moderators.

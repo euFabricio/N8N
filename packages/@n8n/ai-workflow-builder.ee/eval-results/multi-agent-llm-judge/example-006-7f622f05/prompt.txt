@@ -1,1 +1,0 @@
-Build a workflow that monitors a database for new entries and sends Slack notifications with formatted summaries.
