@@ -1,0 +1,276 @@
+{
+  "index": 118,
+  "status": "fail",
+  "durationMs": 139563,
+  "score": 0.43749999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.6,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 8,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 5,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow lacks a Set node to organize information specifically for the email node. The 'Send Outreach Email' node (id: b99f8b56-fff5-4be0-a238-33c856fa99c6) references {{ $json.recipientEmail }}, {{ $json.emailSubject }}, and {{ $json.emailBody }}, but these fields are never created or organized by any Set node in the workflow. The only Set node 'Format for Google Sheets' (id: 74dda9f7-b6c1-4561-9bf9-c63ba3158213) organizes data exclusively for Google Sheets with different field names (Email, not recipientEmail). The email node receives data from the 'Has Valid Email?' IF node without proper field organization."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] There is no Set node between the scraping/parsing nodes and the 'Send Outreach Email' (Gmail) node. The workflow flows from 'Save to Google Sheets' → 'Has Valid Email?' (IF node) → 'Send Outreach Email'. The Gmail node receives data directly from the IF node without a Set node to organize the email-specific fields (recipientEmail, emailSubject, emailBody). While 'Mark as No Email' is a Set node, it only handles the false branch and doesn't organize data for the email node.; [Use code node to organize the information for google sheets or email node.] Node 'Parse & Enrich Lead Data' (id: f27640cf-25ce-4bff-9589-117c74ddd81f) is of type 'n8n-nodes-base.code' and is positioned in the data flow before the Google Sheets node. While it's primarily parsing scraped data, it is organizing and structuring the information (extracting fields like firstName, lastName, email, company, etc.) that will ultimately be sent to Google Sheets. This violates the anti-pattern of using a code node to organize information for the Google Sheets node."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] There is no Set node between the scraped leads and the 'Send Outreach Email' Gmail node. The workflow flows from 'Save to Google Sheets' → 'Has Valid Email?' (IF node) → 'Send Outreach Email'. The Gmail node receives data directly from the IF node without a Set node to organize the email-specific information (recipientEmail, emailSubject, emailBody). While 'Mark as No Email' is a Set node, it only handles the false branch and doesn't organize information for the email node.; [Use code node to organize the information for google sheets or email node.] Node 'Parse & Enrich Lead Data' (id: f27640cf-25ce-4bff-9589-117c74ddd81f) is a Code node (type: n8n-nodes-base.code) that structures and organizes lead data including fields like firstName, lastName, email, company, etc. This organized data flows to 'Format for Google Sheets' and subsequently to both the Google Sheets node and the email workflow path, violating the requirement not to use code nodes for organizing information for these destinations."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.8749999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 0.5,
+          "kind": "metric",
+          "comment": "[critical] Node Sticky Note ca457c8e (n8n-nodes-base.stickyNote) received unsupported connection type main"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.8749999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.6,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 8,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 5,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow lacks a Set node to organize information specifically for the email node. The 'Send Outreach Email' node (id: b99f8b56-fff5-4be0-a238-33c856fa99c6) references {{ $json.recipientEmail }}, {{ $json.emailSubject }}, and {{ $json.emailBody }}, but these fields are never created or organized by any Set node in the workflow. The only Set node 'Format for Google Sheets' (id: 74dda9f7-b6c1-4561-9bf9-c63ba3158213) organizes data exclusively for Google Sheets with different field names (Email, not recipientEmail). The email node receives data from the 'Has Valid Email?' IF node without proper field organization.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow lacks a Set node to organize information specifically for the email node. The 'Send Outreach Email' node (id: b99f8b56-fff5-4be0-a238-33c856fa99c6) references {{ $json.recipientEmail }}, {{ $json.emailSubject }}, and {{ $json.emailBody }}, but these fields are never created or organized by any Set node in the workflow. The only Set node 'Format for Google Sheets' (id: 74dda9f7-b6c1-4561-9bf9-c63ba3158213) organizes data exclusively for Google Sheets with different field names (Email, not recipientEmail). The email node receives data from the 'Has Valid Email?' IF node without proper field organization.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] There is no Set node between the scraping/parsing nodes and the 'Send Outreach Email' (Gmail) node. The workflow flows from 'Save to Google Sheets' → 'Has Valid Email?' (IF node) → 'Send Outreach Email'. The Gmail node receives data directly from the IF node without a Set node to organize the email-specific fields (recipientEmail, emailSubject, emailBody). While 'Mark as No Email' is a Set node, it only handles the false branch and doesn't organize data for the email node.; [Use code node to organize the information for google sheets or email node.] Node 'Parse & Enrich Lead Data' (id: f27640cf-25ce-4bff-9589-117c74ddd81f) is of type 'n8n-nodes-base.code' and is positioned in the data flow before the Google Sheets node. While it's primarily parsing scraped data, it is organizing and structuring the information (extracting fields like firstName, lastName, email, company, etc.) that will ultimately be sent to Google Sheets. This violates the anti-pattern of using a code node to organize information for the Google Sheets node.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "There is no Set node between the scraping/parsing nodes and the 'Send Outreach Email' (Gmail) node. The workflow flows from 'Save to Google Sheets' → 'Has Valid Email?' (IF node) → 'Send Outreach Email'. The Gmail node receives data directly from the IF node without a Set node to organize the email-specific fields (recipientEmail, emailSubject, emailBody). While 'Mark as No Email' is a Set node, it only handles the false branch and doesn't organize data for the email node.",
+            "color": "red"
+          },
+          {
+            "text": "[Use code node to organize the information for google sheets or email node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Parse & Enrich Lead Data' (id: f27640cf-25ce-4bff-9589-117c74ddd81f) is of type 'n8n-nodes-base.code' and is positioned in the data flow before the Google Sheets node. While it's primarily parsing scraped data, it is organizing and structuring the information (extracting fields like firstName, lastName, email, company, etc.) that will ultimately be sent to Google Sheets. This violates the anti-pattern of using a code node to organize information for the Google Sheets node.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] There is no Set node between the scraped leads and the 'Send Outreach Email' Gmail node. The workflow flows from 'Save to Google Sheets' → 'Has Valid Email?' (IF node) → 'Send Outreach Email'. The Gmail node receives data directly from the IF node without a Set node to organize the email-specific information (recipientEmail, emailSubject, emailBody). While 'Mark as No Email' is a Set node, it only handles the false branch and doesn't organize information for the email node.; [Use code node to organize the information for google sheets or email node.] Node 'Parse & Enrich Lead Data' (id: f27640cf-25ce-4bff-9589-117c74ddd81f) is a Code node (type: n8n-nodes-base.code) that structures and organizes lead data including fields like firstName, lastName, email, company, etc. This organized data flows to 'Format for Google Sheets' and subsequently to both the Google Sheets node and the email workflow path, violating the requirement not to use code nodes for organizing information for these destinations.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "There is no Set node between the scraped leads and the 'Send Outreach Email' Gmail node. The workflow flows from 'Save to Google Sheets' → 'Has Valid Email?' (IF node) → 'Send Outreach Email'. The Gmail node receives data directly from the IF node without a Set node to organize the email-specific information (recipientEmail, emailSubject, emailBody). While 'Mark as No Email' is a Set node, it only handles the false branch and doesn't organize information for the email node.",
+            "color": "red"
+          },
+          {
+            "text": "[Use code node to organize the information for google sheets or email node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Parse & Enrich Lead Data' (id: f27640cf-25ce-4bff-9589-117c74ddd81f) is a Code node (type: n8n-nodes-base.code) that structures and organizes lead data including fields like firstName, lastName, email, company, etc. This organized data flows to 'Format for Google Sheets' and subsequently to both the Google Sheets node and the email workflow path, violating the requirement not to use code nodes for organizing information for these destinations.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.8749999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 0.5,
+      "kind": "metric",
+      "comment": "[critical] Node Sticky Note ca457c8e (n8n-nodes-base.stickyNote) received unsupported connection type main"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

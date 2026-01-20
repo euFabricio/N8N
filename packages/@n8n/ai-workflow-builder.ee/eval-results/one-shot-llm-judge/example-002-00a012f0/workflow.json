@@ -1,0 +1,336 @@
+{
+  "name": "Nightly News Digest with AI Summaries and Images",
+  "nodes": [
+    {
+      "id": "6aa19581-f643-423a-9d68-53ac9fd22d8b",
+      "name": "Every Night at 8 PM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 20,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "28965303-9f38-4d8f-ab54-2f233f44d9b0",
+      "name": "Fetch Top News from NewsAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "url": "https://newsapi.org/v2/top-headlines",
+        "sendQuery": true,
+        "specifyQuery": "keypair",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "country",
+              "value": "us"
+            },
+            {
+              "name": "pageSize",
+              "value": "10"
+            },
+            {
+              "name": "apiKey",
+              "value": "<__PLACEHOLDER_VALUE__Your NewsAPI key from https://newsapi.org__>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "82ff83d8-546a-42dd-a409-4d9281b35bdb",
+      "name": "Extract and Filter Top 5 Articles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Extract articles from NewsAPI response\nconst articles = $input.first().articles || [];\n\n// Filter out articles without images or descriptions\nconst validArticles = articles\n  .filter(article => \n    article.title && \n    article.description && \n    article.urlToImage\n  )\n  .slice(0, 5); // Take top 5\n\n// Return formatted articles\nreturn validArticles.map(article => ({\n  json: {\n    title: article.title,\n    description: article.description,\n    url: article.url,\n    imageUrl: article.urlToImage,\n    source: article.source?.name || 'Unknown',\n    publishedAt: article.publishedAt\n  }\n}));"
+      }
+    },
+    {
+      "id": "e00ac381-1aea-4190-b293-dc9354e85cb9",
+      "name": "Process Each Article",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "batchSize": 1
+      }
+    },
+    {
+      "id": "e0bee5af-7462-4cfb-824f-da9ca80f9cb0",
+      "name": "Format Final Digest",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "digestTitle",
+              "value": "={{ \"Daily News Digest - \" + $now.toFormat(\"MMMM dd, yyyy\") }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "totalArticles",
+              "value": "={{ $json.length }}",
+              "type": "number"
+            },
+            {
+              "id": "3",
+              "name": "generatedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "articles",
+              "value": "={{ $json }}",
+              "type": "array"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dc98f70b-f5de-415e-b4d2-eb976b4ba04d",
+      "name": "Summarize Article with GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        400
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "responses": {
+          "values": [
+            {
+              "type": "text",
+              "role": "system",
+              "content": "You are a professional news summarizer. Create concise, engaging summaries of news articles in 2-3 sentences."
+            },
+            {
+              "type": "text",
+              "role": "user",
+              "content": "={{ \"Summarize this article:\n\nTitle: \" + $json.title + \"\n\nDescription: \" + $json.description }}"
+            }
+          ]
+        },
+        "simplify": true
+      },
+      "credentials": {}
+    },
+    {
+      "id": "4da01fb8-3705-4996-a634-6310ef0729f1",
+      "name": "Generate Image with DALL-E",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1740,
+        400
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "generate",
+        "model": "dall-e-3",
+        "prompt": "={{ \"Create a professional news illustration for this headline: \" + $json.title + \". Style: modern, clean, journalistic.\" }}",
+        "options": {
+          "size": "1024x1024",
+          "quality": "standard"
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "05bff6b1-885d-4fbf-9a8a-7a6dd6b96c94",
+      "name": "Combine Article Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2040,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "summary",
+              "value": "={{ $json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "originalDescription",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "publishedAt",
+              "value": "={{ $json.publishedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "originalImageUrl",
+              "value": "={{ $json.imageUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "generatedImageUrl",
+              "value": "={{ $json.data?.[0]?.url }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Night at 8 PM": {
+      "main": [
+        [
+          {
+            "node": "Fetch Top News from NewsAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Top News from NewsAPI": {
+      "main": [
+        [
+          {
+            "node": "Extract and Filter Top 5 Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Filter Top 5 Articles": {
+      "main": [
+        [
+          {
+            "node": "Process Each Article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each Article": {
+      "main": [
+        [
+          {
+            "node": "Format Final Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Summarize Article with GPT-4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Article with GPT-4": {
+      "main": [
+        [
+          {
+            "node": "Generate Image with DALL-E",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image with DALL-E": {
+      "main": [
+        [
+          {
+            "node": "Combine Article Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Article Data": {
+      "main": [
+        [
+          {
+            "node": "Process Each Article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

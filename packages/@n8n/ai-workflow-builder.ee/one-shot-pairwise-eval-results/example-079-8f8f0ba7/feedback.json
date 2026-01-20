@@ -1,0 +1,292 @@
+{
+  "index": 79,
+  "status": "fail",
+  "durationMs": 104845,
+  "score": 0.43749999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.3611111111111111,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 4,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 7,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] PASS: The workflow contains a code node 'Prepare Request Headers' (id: '910b3fed-9051-4035-a3af-ef40dcdb4b83') with mode 'runOnceForEachItem' that correctly returns a single object using 'return { json: {...} }'. Another code node 'Parse Business Data' (id: '5a5d6816-8e5f-4b3b-a614-081279087b9d') also uses 'runOnceForEachItem' and returns a single object. Both are properly structured to return objects, not arrays, which is the correct behavior for this mode.; [Use a webscrapping API (@apify/n8n-nodes-apify.apify or @tavily/n8n-nodes-tavily.tavily), instead of http node. As http node node does not load js and won't be able to get results from page.] VIOLATION: The workflow uses an HTTP Request node (id: 'd7858398-0759-449d-809d-4da39f534844', name: 'Fetch Google Maps Data', type: 'n8n-nodes-base.httpRequest') to fetch Google Maps data instead of using a web scraping API like Apify or Tavily. The HTTP node is configured to make GET requests to Google Maps URLs, which will not properly load JavaScript content needed to scrape the page data.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The Loop node 'Process One URL at a Time' (id: 'cf462570-4d1d-455f-80e2-0bf259cbfc8e', type: 'n8n-nodes-base.splitInBatches') connects to 'Prepare Request Headers' (code node), which flows through 'Fetch Google Maps Data' and 'Parse Business Data' (another code node), then to 'Delay Between Requests' (id: 'c1bb728f-4f44-49f4-8641-b96de4c19ebc', type: 'n8n-nodes-base.wait'), which loops back to 'Process One URL at a Time'. This matches the anti-pattern: splitInBatches -> code node -> wait -> back to splitInBatches."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] PASS: The workflow contains a code node 'Prepare Request Headers' (id: 910b3fed-9051-4035-a3af-ef40dcdb4b83) configured with mode 'runOnceForEachItem' that correctly returns a single object using 'return { json: {...} }' structure. Another code node 'Parse Business Data' (id: 5a5d6816-8e5f-4b3b-a614-081279087b9d) also uses 'runOnceForEachItem' and returns a single object. Both are correctly structured for their execution mode.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow implements the forbidden structure. The 'Process One URL at a Time' loop node (n8n-nodes-base.splitInBatches, id: cf462570-4d1d-455f-80e2-0bf259cbfc8e) connects to 'Prepare Request Headers' code node (id: 910b3fed-9051-4035-a3af-ef40dcdb4b83), which flows through to 'Parse Business Data' code node (id: 5a5d6816-8e5f-4b3b-a614-081279087b9d), then to 'Delay Between Requests' wait node (id: c1bb728f-4f44-49f4-8641-b96de4c19ebc), which loops back to 'Process One URL at a Time'. This matches the anti-pattern: Loop → Code → Wait → Loop."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use a webscrapping API (@apify/n8n-nodes-apify.apify or @tavily/n8n-nodes-tavily.tavily), instead of http node. As http node node does not load js and won't be able to get results from page.] The workflow uses an HTTP Request node 'Fetch Google Maps Data' (id: d7858398-0759-449d-809d-4da39f534844, type: n8n-nodes-base.httpRequest) to fetch data from Google Maps URLs. No Apify (@apify/n8n-nodes-apify.apify) or Tavily (@tavily/n8n-nodes-tavily.tavily) web scraping API nodes are present in the workflow. This violates the requirement to use proper web scraping APIs instead of HTTP nodes for scraping dynamic web pages.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] The workflow contains the forbidden structure: 'Process One URL at a Time' (Loop/splitInBatches node, id: cf462570-4d1d-455f-80e2-0bf259cbfc8e) connects to 'Prepare Request Headers' (Code node, id: 910b3fed-9051-4035-a3af-ef40dcdb4b83), which flows through 'Fetch Google Maps Data' and 'Parse Business Data' to 'Delay Between Requests' (Wait node, id: c1bb728f-4f44-49f4-8641-b96de4c19ebc), which then loops back to 'Process One URL at a Time'. This matches the anti-pattern: splitInBatches -> Code node -> Wait node -> back to splitInBatches loop."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.8749999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 0.5,
+          "kind": "metric",
+          "comment": "[critical] Node Sticky Note cc9257d1 (n8n-nodes-base.stickyNote) received unsupported connection type main"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.8749999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.3611111111111111,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 4,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 7,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] PASS: The workflow contains a code node 'Prepare Request Headers' (id: '910b3fed-9051-4035-a3af-ef40dcdb4b83') with mode 'runOnceForEachItem' that correctly returns a single object using 'return { json: {...} }'. Another code node 'Parse Business Data' (id: '5a5d6816-8e5f-4b3b-a614-081279087b9d') also uses 'runOnceForEachItem' and returns a single object. Both are properly structured to return objects, not arrays, which is the correct behavior for this mode.; [Use a webscrapping API (@apify/n8n-nodes-apify.apify or @tavily/n8n-nodes-tavily.tavily), instead of http node. As http node node does not load js and won't be able to get results from page.] VIOLATION: The workflow uses an HTTP Request node (id: 'd7858398-0759-449d-809d-4da39f534844', name: 'Fetch Google Maps Data', type: 'n8n-nodes-base.httpRequest') to fetch Google Maps data instead of using a web scraping API like Apify or Tavily. The HTTP node is configured to make GET requests to Google Maps URLs, which will not properly load JavaScript content needed to scrape the page data.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The Loop node 'Process One URL at a Time' (id: 'cf462570-4d1d-455f-80e2-0bf259cbfc8e', type: 'n8n-nodes-base.splitInBatches') connects to 'Prepare Request Headers' (code node), which flows through 'Fetch Google Maps Data' and 'Parse Business Data' (another code node), then to 'Delay Between Requests' (id: 'c1bb728f-4f44-49f4-8641-b96de4c19ebc', type: 'n8n-nodes-base.wait'), which loops back to 'Process One URL at a Time'. This matches the anti-pattern: splitInBatches -> code node -> wait -> back to splitInBatches.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "PASS: The workflow contains a code node 'Prepare Request Headers' (id: '910b3fed-9051-4035-a3af-ef40dcdb4b83') with mode 'runOnceForEachItem' that correctly returns a single object using 'return { json: {...} }'. Another code node 'Parse Business Data' (id: '5a5d6816-8e5f-4b3b-a614-081279087b9d') also uses 'runOnceForEachItem' and returns a single object. Both are properly structured to return objects, not arrays, which is the correct behavior for this mode.",
+            "color": "red"
+          },
+          {
+            "text": "[Use a webscrapping API (@apify/n8n-nodes-apify.apify or @tavily/n8n-nodes-tavily.tavily), instead of http node. As http node node does not load js and won't be able to get results from page.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow uses an HTTP Request node (id: 'd7858398-0759-449d-809d-4da39f534844', name: 'Fetch Google Maps Data', type: 'n8n-nodes-base.httpRequest') to fetch Google Maps data instead of using a web scraping API like Apify or Tavily. The HTTP node is configured to make GET requests to Google Maps URLs, which will not properly load JavaScript content needed to scrape the page data.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains the forbidden structure. The Loop node 'Process One URL at a Time' (id: 'cf462570-4d1d-455f-80e2-0bf259cbfc8e', type: 'n8n-nodes-base.splitInBatches') connects to 'Prepare Request Headers' (code node), which flows through 'Fetch Google Maps Data' and 'Parse Business Data' (another code node), then to 'Delay Between Requests' (id: 'c1bb728f-4f44-49f4-8641-b96de4c19ebc', type: 'n8n-nodes-base.wait'), which loops back to 'Process One URL at a Time'. This matches the anti-pattern: splitInBatches -> code node -> wait -> back to splitInBatches.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] PASS: The workflow contains a code node 'Prepare Request Headers' (id: 910b3fed-9051-4035-a3af-ef40dcdb4b83) configured with mode 'runOnceForEachItem' that correctly returns a single object using 'return { json: {...} }' structure. Another code node 'Parse Business Data' (id: 5a5d6816-8e5f-4b3b-a614-081279087b9d) also uses 'runOnceForEachItem' and returns a single object. Both are correctly structured for their execution mode.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow implements the forbidden structure. The 'Process One URL at a Time' loop node (n8n-nodes-base.splitInBatches, id: cf462570-4d1d-455f-80e2-0bf259cbfc8e) connects to 'Prepare Request Headers' code node (id: 910b3fed-9051-4035-a3af-ef40dcdb4b83), which flows through to 'Parse Business Data' code node (id: 5a5d6816-8e5f-4b3b-a614-081279087b9d), then to 'Delay Between Requests' wait node (id: c1bb728f-4f44-49f4-8641-b96de4c19ebc), which loops back to 'Process One URL at a Time'. This matches the anti-pattern: Loop → Code → Wait → Loop.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "PASS: The workflow contains a code node 'Prepare Request Headers' (id: 910b3fed-9051-4035-a3af-ef40dcdb4b83) configured with mode 'runOnceForEachItem' that correctly returns a single object using 'return { json: {...} }' structure. Another code node 'Parse Business Data' (id: 5a5d6816-8e5f-4b3b-a614-081279087b9d) also uses 'runOnceForEachItem' and returns a single object. Both are correctly structured for their execution mode.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow implements the forbidden structure. The 'Process One URL at a Time' loop node (n8n-nodes-base.splitInBatches, id: cf462570-4d1d-455f-80e2-0bf259cbfc8e) connects to 'Prepare Request Headers' code node (id: 910b3fed-9051-4035-a3af-ef40dcdb4b83), which flows through to 'Parse Business Data' code node (id: 5a5d6816-8e5f-4b3b-a614-081279087b9d), then to 'Delay Between Requests' wait node (id: c1bb728f-4f44-49f4-8641-b96de4c19ebc), which loops back to 'Process One URL at a Time'. This matches the anti-pattern: Loop → Code → Wait → Loop.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use a webscrapping API (@apify/n8n-nodes-apify.apify or @tavily/n8n-nodes-tavily.tavily), instead of http node. As http node node does not load js and won't be able to get results from page.] The workflow uses an HTTP Request node 'Fetch Google Maps Data' (id: d7858398-0759-449d-809d-4da39f534844, type: n8n-nodes-base.httpRequest) to fetch data from Google Maps URLs. No Apify (@apify/n8n-nodes-apify.apify) or Tavily (@tavily/n8n-nodes-tavily.tavily) web scraping API nodes are present in the workflow. This violates the requirement to use proper web scraping APIs instead of HTTP nodes for scraping dynamic web pages.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] The workflow contains the forbidden structure: 'Process One URL at a Time' (Loop/splitInBatches node, id: cf462570-4d1d-455f-80e2-0bf259cbfc8e) connects to 'Prepare Request Headers' (Code node, id: 910b3fed-9051-4035-a3af-ef40dcdb4b83), which flows through 'Fetch Google Maps Data' and 'Parse Business Data' to 'Delay Between Requests' (Wait node, id: c1bb728f-4f44-49f4-8641-b96de4c19ebc), which then loops back to 'Process One URL at a Time'. This matches the anti-pattern: splitInBatches -> Code node -> Wait node -> back to splitInBatches loop.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use a webscrapping API (@apify/n8n-nodes-apify.apify or @tavily/n8n-nodes-tavily.tavily), instead of http node. As http node node does not load js and won't be able to get results from page.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses an HTTP Request node 'Fetch Google Maps Data' (id: d7858398-0759-449d-809d-4da39f534844, type: n8n-nodes-base.httpRequest) to fetch data from Google Maps URLs. No Apify (@apify/n8n-nodes-apify.apify) or Tavily (@tavily/n8n-nodes-tavily.tavily) web scraping API nodes are present in the workflow. This violates the requirement to use proper web scraping APIs instead of HTTP nodes for scraping dynamic web pages.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains the forbidden structure: 'Process One URL at a Time' (Loop/splitInBatches node, id: cf462570-4d1d-455f-80e2-0bf259cbfc8e) connects to 'Prepare Request Headers' (Code node, id: 910b3fed-9051-4035-a3af-ef40dcdb4b83), which flows through 'Fetch Google Maps Data' and 'Parse Business Data' to 'Delay Between Requests' (Wait node, id: c1bb728f-4f44-49f4-8641-b96de4c19ebc), which then loops back to 'Process One URL at a Time'. This matches the anti-pattern: splitInBatches -> Code node -> Wait node -> back to splitInBatches loop.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.8749999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 0.5,
+      "kind": "metric",
+      "comment": "[critical] Node Sticky Note cc9257d1 (n8n-nodes-base.stickyNote) received unsupported connection type main"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "name": "Find Matching Rows in Google Sheets",
+  "nodes": [
+    {
+      "id": "8a458a96-e8f0-4359-810a-0d6b1dacddcd",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "id": "5648efd5-3fe7-4af2-9679-83a9a7b664e9",
+      "name": "Read Sheet 1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<__PLACEHOLDER_VALUE__Select or enter the first Google Sheet ID__>"
+        },
+        "sheetName": "<__PLACEHOLDER_VALUE__Enter the sheet name for Sheet 1__>",
+        "options": {}
+      },
+      "credentials": {}
+    },
+    {
+      "id": "8ad26b04-0d93-4fa5-abbb-9f9d826c6921",
+      "name": "Read Sheet 2",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<__PLACEHOLDER_VALUE__Select or enter the second Google Sheet ID__>"
+        },
+        "sheetName": "<__PLACEHOLDER_VALUE__Enter the sheet name for Sheet 2__>",
+        "options": {}
+      },
+      "credentials": {}
+    },
+    {
+      "id": "db1c0833-6922-4d5e-a400-8696523dfa8b",
+      "name": "Find Matching IDs",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByFields",
+        "advanced": false,
+        "fieldsToMatchString": "id",
+        "joinMode": "keepMatches",
+        "outputDataFrom": "both"
+      }
+    },
+    {
+      "id": "add7feda-c9df-4065-b111-43ea8fd1fe69",
+      "name": "Format Matched Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Get all matched items\nconst matchedItems = $input.all();\n\n// Format the output to show matched rows clearly\nconst results = matchedItems.map(item => {\n  return {\n    json: {\n      id: item.id,\n      matchedRow: item,\n      totalMatches: matchedItems.length\n    }\n  };\n});\n\nreturn results;"
+      }
+    },
+    {
+      "id": "0589edbd-7926-4186-9f3d-a99f2b4ef50b",
+      "name": "Sticky Note 0589edbd",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        80
+      ],
+      "parameters": {
+        "content": "## Find Matching Rows\n\nThis workflow reads two Google Sheets and finds rows that appear in both sheets by matching on the **id** column.\n\n**Steps:**\n1. Read data from Sheet 1\n2. Read data from Sheet 2\n3. Merge and match rows where id values are equal\n4. Format the matched results\n\n**Setup Required:**\n- Configure Google Sheets credentials\n- Enter the Sheet IDs for both sheets\n- Enter the sheet names (e.g., \"Sheet1\")\n- Ensure both sheets have an \"id\" column",
+        "color": 5,
+        "width": 400,
+        "height": 380
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Read Sheet 1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Sheet 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Sheet 1": {
+      "main": [
+        [
+          {
+            "node": "Find Matching IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Sheet 2": {
+      "main": [
+        [
+          {
+            "node": "Find Matching IDs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Find Matching IDs": {
+      "main": [
+        [
+          {
+            "node": "Format Matched Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

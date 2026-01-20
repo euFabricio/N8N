@@ -1,0 +1,8 @@
+I have an online gaming community focused on a game called Eco. Players mostly interact using Discord. I have some community rulesets stored in 2-4 Google Docs. I would like a specific channel in Discord to be a 'chatbot' where players can ask questions about the rules (for example, whether a player is legally allowed to sue another player through the judiciary courts over a situation). This should help players understand the rules and better explain how our community functions.
+
+For the workflow implementation:
+- Use the Google Docs node to retrieve documents with the Get operation to add information into the Vector Store
+- Configure the Discord node to read messages using the Message resource and Get operation
+- Set up an AI Agent node with a Structured Output Parser since it will send its output to the Discord node for responses
+- Include a system prompt in the AI Agent node that explains how to use its tools and how to respond to user messages
+- When transforming data, ensure the Set or Edit Fields node has fields properly mapped using assignments in its parameters

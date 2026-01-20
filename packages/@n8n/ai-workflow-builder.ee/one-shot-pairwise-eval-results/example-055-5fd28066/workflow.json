@@ -1,0 +1,88 @@
+{
+  "name": "Scheduled HTTP Data Extraction",
+  "nodes": [
+    {
+      "id": "edb02a20-9bc8-4f61-8077-1ff9f182a223",
+      "name": "Every Hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5e559844-367d-474b-8e1b-1a31f4c2b00c",
+      "name": "Extract Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "<__PLACEHOLDER_VALUE__Enter the API endpoint URL to extract data from__>"
+      }
+    },
+    {
+      "id": "bb08f6e2-cb12-4888-9819-5111033e0401",
+      "name": "Format Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "fields": {
+          "values": [
+            {
+              "name": "extractedData",
+              "stringValue": "={{ $json }}"
+            },
+            {
+              "name": "timestamp",
+              "stringValue": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Hour": {
+      "main": [
+        [
+          {
+            "node": "Extract Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Data": {
+      "main": [
+        [
+          {
+            "node": "Format Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

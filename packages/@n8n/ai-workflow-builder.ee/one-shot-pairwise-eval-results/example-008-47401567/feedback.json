@@ -1,0 +1,282 @@
+{
+  "index": 8,
+  "status": "fail",
+  "durationMs": 79213,
+  "score": 0.49999999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.3333333333333333,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: 'n8n-nodes-base.splitInBatches', id: '2073b7a9-7fb2-41fe-88ae-fafc7daad91d') connects to 'Rate Limit Delay' (type: 'n8n-nodes-base.wait', id: 'a1b2fd15-7b48-484b-b505-5e664dfcf7d2'), which then connects through 'Fetch Business Data' and 'Parse Business Results' (type: 'n8n-nodes-base.code') back to the 'Process One Request at a Time' loop node. This creates the anti-pattern: splitInBatches -> wait -> [processing nodes] -> back to splitInBatches."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: n8n-nodes-base.splitInBatches, id: 2073b7a9-7fb2-41fe-88ae-fafc7daad91d) connects to 'Rate Limit Delay' (type: n8n-nodes-base.wait, id: a1b2fd15-7b48-484b-b505-5e664dfcf7d2), which then connects through 'Fetch Business Data' and 'Parse Business Results' back to the 'Process One Request at a Time' loop node. This creates the exact anti-pattern: Loop node -> Wait node -> Loop node. The connections show: Process One Request at a Time -> Rate Limit Delay -> Fetch Business Data -> Parse Business Results -> Process One Request at a Time (loop back)."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: 'n8n-nodes-base.splitInBatches', id: '2073b7a9-7fb2-41fe-88ae-fafc7daad91d') connects to 'Rate Limit Delay' (type: 'n8n-nodes-base.wait', id: 'a1b2fd15-7b48-484b-b505-5e664dfcf7d2'), which then connects through 'Fetch Business Data' and 'Parse Business Results' (type: 'n8n-nodes-base.code') back to the 'Process One Request at a Time' loop node. This creates the exact anti-pattern: Loop node -> wait node -> [other nodes] -> Loop node."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9999999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9999999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.3333333333333333,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: 'n8n-nodes-base.splitInBatches', id: '2073b7a9-7fb2-41fe-88ae-fafc7daad91d') connects to 'Rate Limit Delay' (type: 'n8n-nodes-base.wait', id: 'a1b2fd15-7b48-484b-b505-5e664dfcf7d2'), which then connects through 'Fetch Business Data' and 'Parse Business Results' (type: 'n8n-nodes-base.code') back to the 'Process One Request at a Time' loop node. This creates the anti-pattern: splitInBatches -> wait -> [processing nodes] -> back to splitInBatches.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: 'n8n-nodes-base.splitInBatches', id: '2073b7a9-7fb2-41fe-88ae-fafc7daad91d') connects to 'Rate Limit Delay' (type: 'n8n-nodes-base.wait', id: 'a1b2fd15-7b48-484b-b505-5e664dfcf7d2'), which then connects through 'Fetch Business Data' and 'Parse Business Results' (type: 'n8n-nodes-base.code') back to the 'Process One Request at a Time' loop node. This creates the anti-pattern: splitInBatches -> wait -> [processing nodes] -> back to splitInBatches.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: n8n-nodes-base.splitInBatches, id: 2073b7a9-7fb2-41fe-88ae-fafc7daad91d) connects to 'Rate Limit Delay' (type: n8n-nodes-base.wait, id: a1b2fd15-7b48-484b-b505-5e664dfcf7d2), which then connects through 'Fetch Business Data' and 'Parse Business Results' back to the 'Process One Request at a Time' loop node. This creates the exact anti-pattern: Loop node -> Wait node -> Loop node. The connections show: Process One Request at a Time -> Rate Limit Delay -> Fetch Business Data -> Parse Business Results -> Process One Request at a Time (loop back).",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: n8n-nodes-base.splitInBatches, id: 2073b7a9-7fb2-41fe-88ae-fafc7daad91d) connects to 'Rate Limit Delay' (type: n8n-nodes-base.wait, id: a1b2fd15-7b48-484b-b505-5e664dfcf7d2), which then connects through 'Fetch Business Data' and 'Parse Business Results' back to the 'Process One Request at a Time' loop node. This creates the exact anti-pattern: Loop node -> Wait node -> Loop node. The connections show: Process One Request at a Time -> Rate Limit Delay -> Fetch Business Data -> Parse Business Results -> Process One Request at a Time (loop back).",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.] NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.; [Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.] VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: 'n8n-nodes-base.splitInBatches', id: '2073b7a9-7fb2-41fe-88ae-fafc7daad91d') connects to 'Rate Limit Delay' (type: 'n8n-nodes-base.wait', id: 'a1b2fd15-7b48-484b-b505-5e664dfcf7d2'), which then connects through 'Fetch Business Data' and 'Parse Business Results' (type: 'n8n-nodes-base.code') back to the 'Process One Request at a Time' loop node. This creates the exact anti-pattern: Loop node -> wait node -> [other nodes] -> Loop node.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If using code node (n8n-nodes-base.code) with Run once for each item, it will return an object json, not an array, so reference it accordingly from subsequent nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "NOT APPLICABLE: The workflow contains two code nodes ('Generate Search URLs' and 'Parse Business Results'), but both are configured with mode: 'runOnceForAllItems', not 'Run once for each item'. Therefore, this criterion does not apply to this workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use this structure: Loop node (n8n-nodes-base.splitInBatches) - - > Set fields (n8n-nodes-base.set) or Code node (n8n-nodes-base.code) - - > wait node (n8n-nodes-base.wait) - - > Loop node, because these nodes do not need rate limiting.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains the forbidden structure. The 'Process One Request at a Time' node (type: 'n8n-nodes-base.splitInBatches', id: '2073b7a9-7fb2-41fe-88ae-fafc7daad91d') connects to 'Rate Limit Delay' (type: 'n8n-nodes-base.wait', id: 'a1b2fd15-7b48-484b-b505-5e664dfcf7d2'), which then connects through 'Fetch Business Data' and 'Parse Business Results' (type: 'n8n-nodes-base.code') back to the 'Process One Request at a Time' loop node. This creates the exact anti-pattern: Loop node -> wait node -> [other nodes] -> Loop node.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9999999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

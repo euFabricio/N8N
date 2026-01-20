@@ -52,23 +52,33 @@ function isWorkflowUpdateChunk(chunk: StreamChunk): chunk is WorkflowUpdateChunk
 }
 
 /**
- * Create a workflow generator function.
+ * Create a workflow generator function for the multi-agent system.
  * LangSmith tracing is handled via traceable() in the runner.
  * Callbacks are passed explicitly from the runner to ensure correct trace context
  * under high concurrency (avoids AsyncLocalStorage race conditions).
+ *
+ * IMPORTANT: This generator explicitly sets oneShotAgent: false to ensure the
+ * multi-agent system is used. The WorkflowBuilderAgent.chat() method defaults
+ * to oneShotAgent: true, so we must override it here.
  */
 function createWorkflowGenerator(
 	parsedNodeTypes: INodeTypeDescription[],
 	llms: ResolvedStageLLMs,
 	featureFlags?: BuilderFeatureFlags,
 ): (prompt: string, callbacks?: Callbacks) => Promise<SimpleWorkflow> {
+	// Ensure oneShotAgent is explicitly set to false for multi-agent evaluation
+	const multiAgentFeatureFlags: BuilderFeatureFlags = {
+		...featureFlags,
+		oneShotAgent: false,
+	};
+
 	return async (prompt: string, callbacks?: Callbacks): Promise<SimpleWorkflow> => {
 		const runId = generateRunId();
 
 		const agent = createAgent({
 			parsedNodeTypes,
 			llms,
-			featureFlags,
+			featureFlags: multiAgentFeatureFlags,
 		});
 
 		await consumeGenerator(
@@ -77,7 +87,7 @@ function createWorkflowGenerator(
 					evalType: EVAL_TYPES.LANGSMITH,
 					message: prompt,
 					workflowId: runId,
-					featureFlags,
+					featureFlags: multiAgentFeatureFlags,
 				}),
 				EVAL_USERS.LANGSMITH,
 				undefined, // abortSignal

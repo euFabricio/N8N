@@ -1,0 +1,310 @@
+{
+  "index": 67,
+  "status": "fail",
+  "durationMs": 178080,
+  "score": 0.335,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.25,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 9,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (type: n8n-nodes-base.wait) at position [3540, 400] with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.; [The scrapping output per company from AI Agent should include an email address.] The 'Company Research Agent' node (type: @n8n/n8n-nodes-langchain.agent) at position [1140, 400] has a prompt that requests extraction of 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly request an email address. The 'Format Research Results' node that processes the agent output only captures 'company', 'companyResearch', and 'researchedAt' fields, with no email address field. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for recipient email addresses rather than using scraped email data.; [Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.] The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (operation: create), 'Write Email Drafts to Sheet' (operation: append with documentId mode: id), and 'Read Approved Emails' (operation: read with documentId mode: id). None of these nodes use mode: list for document selection. The 'Write Email Drafts to Sheet' and 'Read Approved Emails' nodes both use mode: 'id' with dynamic values from expressions, not mode: 'list'."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (type: n8n-nodes-base.wait) at position [3540, 400] with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.; [The scrapping output per company from AI Agent should include an email address.] The 'Company Research Agent' node (type: @n8n/n8n-nodes-langchain.agent) at position [1140, 400] has a prompt that requests extraction of 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly request an email address. The 'Format Research Results' node that processes the agent output only captures 'company', 'companyResearch', and 'researchedAt' fields, with no email address field. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for email addresses: 'toEmail: placeholder('Recipient email address for ' + (email.json.company || email.json.Company))', indicating that email addresses are not actually extracted from the scraping output.; [Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.] The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (operation: create), 'Write Email Drafts to Sheet' (operation: append with documentId mode: id), and 'Read Approved Emails' (operation: read with documentId mode: id). None of these nodes use mode: list for document selection. The 'Write Email Drafts to Sheet' and 'Read Approved Emails' nodes both use mode: 'id' with dynamic values from expressions, not mode: 'list'."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: b2ad4e32-c5c9-43be-a924-c7a8b3b3b354, type: n8n-nodes-base.wait) with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.; [The scrapping output per company from AI Agent should include an email address.] The 'Company Research Agent' node (id: 9adc21c8-7833-4419-92ce-9ad6df972fc0) is configured to extract 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly mention extracting an email address. The 'Format Research Results' node (id: e6cf3d91-f7c5-491f-8b80-783d292bad97) only sets fields for 'company', 'companyResearch', and 'researchedAt' - no email address field is included. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for email addresses ('toEmail: placeholder(...)'), indicating that email addresses are not being scraped by the AI Agent.; [Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.] The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (id: 8db48618-121f-4ee3-8f03-9e39b42e612d) uses operation 'create' with no documentId mode specified. 'Write Email Drafts to Sheet' (id: 5937d70d-24b0-4fbb-b1ad-ac15d3f7acbf) and 'Read Approved Emails' (id: d80a61cc-350b-4c0f-b5dc-1b9fa71806d3) both use documentId with mode: 'id' (not 'list'). None of the Google Sheets nodes are configured with mode: 'list' for document selection."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.67,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 0,
+          "kind": "metric",
+          "comment": "[critical] Node Store Company Data in Pinecone (@n8n/n8n-nodes-langchain.vectorStorePinecone) received unsupported connection type ai_textSplitter; [critical] Node Load Company Data (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter; [critical] Node Retrieve Our Company Info (@n8n/n8n-nodes-langchain.vectorStorePinecone) is missing required input of type ai_embedding"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.6,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Company Research Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Email Drafting Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.67
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.25,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 9,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (type: n8n-nodes-base.wait) at position [3540, 400] with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.; [The scrapping output per company from AI Agent should include an email address.] The 'Company Research Agent' node (type: @n8n/n8n-nodes-langchain.agent) at position [1140, 400] has a prompt that requests extraction of 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly request an email address. The 'Format Research Results' node that processes the agent output only captures 'company', 'companyResearch', and 'researchedAt' fields, with no email address field. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for recipient email addresses rather than using scraped email data.; [Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.] The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (operation: create), 'Write Email Drafts to Sheet' (operation: append with documentId mode: id), and 'Read Approved Emails' (operation: read with documentId mode: id). None of these nodes use mode: list for document selection. The 'Write Email Drafts to Sheet' and 'Read Approved Emails' nodes both use mode: 'id' with dynamic values from expressions, not mode: 'list'.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses a 'Wait for Approval' node (type: n8n-nodes-base.wait) at position [3540, 400] with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.",
+            "color": "red"
+          },
+          {
+            "text": "[The scrapping output per company from AI Agent should include an email address.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Company Research Agent' node (type: @n8n/n8n-nodes-langchain.agent) at position [1140, 400] has a prompt that requests extraction of 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly request an email address. The 'Format Research Results' node that processes the agent output only captures 'company', 'companyResearch', and 'researchedAt' fields, with no email address field. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for recipient email addresses rather than using scraped email data.",
+            "color": "red"
+          },
+          {
+            "text": "[Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (operation: create), 'Write Email Drafts to Sheet' (operation: append with documentId mode: id), and 'Read Approved Emails' (operation: read with documentId mode: id). None of these nodes use mode: list for document selection. The 'Write Email Drafts to Sheet' and 'Read Approved Emails' nodes both use mode: 'id' with dynamic values from expressions, not mode: 'list'.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (type: n8n-nodes-base.wait) at position [3540, 400] with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.; [The scrapping output per company from AI Agent should include an email address.] The 'Company Research Agent' node (type: @n8n/n8n-nodes-langchain.agent) at position [1140, 400] has a prompt that requests extraction of 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly request an email address. The 'Format Research Results' node that processes the agent output only captures 'company', 'companyResearch', and 'researchedAt' fields, with no email address field. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for email addresses: 'toEmail: placeholder('Recipient email address for ' + (email.json.company || email.json.Company))', indicating that email addresses are not actually extracted from the scraping output.; [Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.] The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (operation: create), 'Write Email Drafts to Sheet' (operation: append with documentId mode: id), and 'Read Approved Emails' (operation: read with documentId mode: id). None of these nodes use mode: list for document selection. The 'Write Email Drafts to Sheet' and 'Read Approved Emails' nodes both use mode: 'id' with dynamic values from expressions, not mode: 'list'.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses a 'Wait for Approval' node (type: n8n-nodes-base.wait) at position [3540, 400] with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.",
+            "color": "red"
+          },
+          {
+            "text": "[The scrapping output per company from AI Agent should include an email address.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Company Research Agent' node (type: @n8n/n8n-nodes-langchain.agent) at position [1140, 400] has a prompt that requests extraction of 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly request an email address. The 'Format Research Results' node that processes the agent output only captures 'company', 'companyResearch', and 'researchedAt' fields, with no email address field. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for email addresses: 'toEmail: placeholder('Recipient email address for ' + (email.json.company || email.json.Company))', indicating that email addresses are not actually extracted from the scraping output.",
+            "color": "red"
+          },
+          {
+            "text": "[Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (operation: create), 'Write Email Drafts to Sheet' (operation: append with documentId mode: id), and 'Read Approved Emails' (operation: read with documentId mode: id). None of these nodes use mode: list for document selection. The 'Write Email Drafts to Sheet' and 'Read Approved Emails' nodes both use mode: 'id' with dynamic values from expressions, not mode: 'list'.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: b2ad4e32-c5c9-43be-a924-c7a8b3b3b354, type: n8n-nodes-base.wait) with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.; [The scrapping output per company from AI Agent should include an email address.] The 'Company Research Agent' node (id: 9adc21c8-7833-4419-92ce-9ad6df972fc0) is configured to extract 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly mention extracting an email address. The 'Format Research Results' node (id: e6cf3d91-f7c5-491f-8b80-783d292bad97) only sets fields for 'company', 'companyResearch', and 'researchedAt' - no email address field is included. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for email addresses ('toEmail: placeholder(...)'), indicating that email addresses are not being scraped by the AI Agent.; [Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.] The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (id: 8db48618-121f-4ee3-8f03-9e39b42e612d) uses operation 'create' with no documentId mode specified. 'Write Email Drafts to Sheet' (id: 5937d70d-24b0-4fbb-b1ad-ac15d3f7acbf) and 'Read Approved Emails' (id: d80a61cc-350b-4c0f-b5dc-1b9fa71806d3) both use documentId with mode: 'id' (not 'list'). None of the Google Sheets nodes are configured with mode: 'list' for document selection.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses a 'Wait for Approval' node (id: b2ad4e32-c5c9-43be-a924-c7a8b3b3b354, type: n8n-nodes-base.wait) with resume mode set to 'form'. This is NOT a 'send and wait for response' operation using Slack, Gmail, or Outlook with sendAndWait operation. The wait node uses a form-based approval mechanism instead of sending a message through a communication platform and waiting for a response.",
+            "color": "red"
+          },
+          {
+            "text": "[The scrapping output per company from AI Agent should include an email address.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Company Research Agent' node (id: 9adc21c8-7833-4419-92ce-9ad6df972fc0) is configured to extract 'company description, industry, products/services, key personnel, recent news' but does NOT explicitly mention extracting an email address. The 'Format Research Results' node (id: e6cf3d91-f7c5-491f-8b80-783d292bad97) only sets fields for 'company', 'companyResearch', and 'researchedAt' - no email address field is included. Later in the workflow, the 'Filter Approved Emails' node uses a placeholder function for email addresses ('toEmail: placeholder(...)'), indicating that email addresses are not being scraped by the AI Agent.",
+            "color": "red"
+          },
+          {
+            "text": "[Set the google sheets (n8n-nodes-base.googleSheets) to mode: list, so its easier for user to choose their document.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains three Google Sheets nodes: 'Create Email Draft Sheet' (id: 8db48618-121f-4ee3-8f03-9e39b42e612d) uses operation 'create' with no documentId mode specified. 'Write Email Drafts to Sheet' (id: 5937d70d-24b0-4fbb-b1ad-ac15d3f7acbf) and 'Read Approved Emails' (id: d80a61cc-350b-4c0f-b5dc-1b9fa71806d3) both use documentId with mode: 'id' (not 'list'). None of the Google Sheets nodes are configured with mode: 'list' for document selection.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.67,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 0,
+      "kind": "metric",
+      "comment": "[critical] Node Store Company Data in Pinecone (@n8n/n8n-nodes-langchain.vectorStorePinecone) received unsupported connection type ai_textSplitter; [critical] Node Load Company Data (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter; [critical] Node Retrieve Our Company Info (@n8n/n8n-nodes-langchain.vectorStorePinecone) is missing required input of type ai_embedding"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.6,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Company Research Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Email Drafting Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

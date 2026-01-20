@@ -1,0 +1,284 @@
+{
+  "index": 141,
+  "status": "fail",
+  "durationMs": 73330,
+  "score": 0.48000000000000004,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.6,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 9,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.] VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.] VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.] VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Ebook Creation Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.6,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 9,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.] VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.] VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.] VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Attach a structured output parser (n8n-nodes-langchain.outputParserStructured) to the AI agent (n8n-nodes-langchain.agent) to structure the output of AI.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow contains an AI Agent node 'Ebook Creation Agent' (id: 5723ce9c-894a-4061-a321-3d7d2ee172d9, type: @n8n/n8n-nodes-langchain.agent), but there is no structured output parser node (n8n-nodes-langchain.outputParserStructured) present in the workflow. The connections object shows no outputParser connection to the AI Agent node.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The OpenAI chat model node 'OpenAI GPT-4' (id: d298831e-a720-43cf-8d2f-e5348108d86f, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) has its model parameter set to 'gpt-4o', not 'gpt-5-mini' as required.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Ebook Creation Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

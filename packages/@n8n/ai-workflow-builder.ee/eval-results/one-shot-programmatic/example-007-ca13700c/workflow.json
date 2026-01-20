@@ -1,0 +1,172 @@
+{
+  "name": "AI GitHub Issue Classifier",
+  "nodes": [
+    {
+      "id": "b1fc4cb1-079d-4f8a-8fdd-46fb036400e1",
+      "name": "New GitHub Issue",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<__PLACEHOLDER_VALUE__Repository owner/organization__>"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<__PLACEHOLDER_VALUE__Repository name__>"
+        },
+        "events": [
+          "issues"
+        ]
+      },
+      "credentials": {}
+    },
+    {
+      "id": "6c4015be-5f17-4c81-9525-f7e37da69023",
+      "name": "Classify Issue",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "text": "Analyze this GitHub issue and classify it:\n\nTitle: {{ $json.issue.title }}\nBody: {{ $json.issue.body }}\n\nProvide your response in the following JSON format:\n{\n  \"category\": \"bug|feature|documentation|question|enhancement\",\n  \"priority\": \"low|medium|high|critical\",\n  \"labels\": [\"label1\", \"label2\"],\n  \"suggestedAssignee\": \"username or null\",\n  \"reasoning\": \"brief explanation\"\n}",
+        "options": {
+          "systemMessage": "You are a GitHub issue classifier. Analyze issues and categorize them accurately. Always respond with valid JSON only, no additional text."
+        }
+      }
+    },
+    {
+      "id": "dc83e9a3-a9f3-480a-a7cb-d281299ccd3d",
+      "name": "OpenAI GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "3bda168e-4e46-48f3-871b-3fbeeb8a6a7f",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Extract the AI response and parse JSON\nconst aiResponse = $input.first().output;\n\n// Try to extract JSON from the response\nlet classification;\ntry {\n  // If response is already an object\n  if (typeof aiResponse === 'object') {\n    classification = aiResponse;\n  } else {\n    // Try to parse as JSON string\n    const jsonMatch = aiResponse.match(/{[\\s\\S]*\\}/);\n    if (jsonMatch) {\n      classification = JSON.parse(jsonMatch[0]);\n    } else {\n      throw new Error('No JSON found in response');\n    }\n  }\n} catch (error) {\n  // Fallback classification\n  classification = {\n    category: 'question',\n    priority: 'medium',\n    labels: ['needs-triage'],\n    suggestedAssignee: null,\n    reasoning: 'Failed to parse AI response'\n  };\n}\n\n// Get the original issue data\nconst issue = $('New GitHub Issue').first().json.issue;\n\nreturn [{\n  json: {\n    issueNumber: issue.number,\n    classification: classification,\n    labels: classification.labels || [],\n    assignee: classification.suggestedAssignee\n  }\n}];"
+      }
+    },
+    {
+      "id": "12270676-68c9-489c-a7b5-2d397a9bb931",
+      "name": "Update Issue Labels",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "resource": "issue",
+        "operation": "edit",
+        "issueNumber": "={{ $json.issueNumber }}",
+        "editFields": {
+          "labels": "={{ $json.labels }}",
+          "assignees": "={{ $json.assignee ? [$json.assignee] : [] }}"
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "5734218a-2e07-4a70-b7fd-1a90dc72c2c8",
+      "name": "Add Classification Comment",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "resource": "issue",
+        "operation": "createComment",
+        "issueNumber": "={{ $json.issueNumber }}",
+        "body": "🤖 **AI Classification**\n\n**Category:** {{ $('Parse AI Response').first().json.classification.category }}\n**Priority:** {{ $('Parse AI Response').first().json.classification.priority }}\n**Labels:** {{ $('Parse AI Response').first().json.classification.labels.join(', ') }}\n\n**Reasoning:** {{ $('Parse AI Response').first().json.classification.reasoning }}"
+      },
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "New GitHub Issue": {
+      "main": [
+        [
+          {
+            "node": "Classify Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Issue": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify Issue",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Update Issue Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Issue Labels": {
+      "main": [
+        [
+          {
+            "node": "Add Classification Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

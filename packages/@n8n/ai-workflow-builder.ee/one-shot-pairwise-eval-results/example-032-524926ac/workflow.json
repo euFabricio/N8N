@@ -1,0 +1,292 @@
+{
+  "name": "Reply Triage",
+  "nodes": [
+    {
+      "id": "21467b61-ed44-448a-8963-115b82c88137",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "event": "messageReceived",
+        "simple": true
+      },
+      "credentials": {}
+    },
+    {
+      "id": "71b72e61-86a0-4c28-89b6-d2cb04ab8b76",
+      "name": "Find Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "search",
+        "returnAll": false,
+        "limit": 1,
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "email",
+                    "operator": "EQ",
+                    "value": "={{ $json.from }}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "d475e2d0-114b-4824-940b-930c94eb62e7",
+      "name": "Classify Email Intent",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "responses": {
+          "values": [
+            {
+              "type": "text",
+              "role": "system",
+              "content": "You are an email classification assistant. Analyze the email content and classify the sender's intent as exactly one of these three categories: INTERESTED, NOT_INTERESTED, or QUESTION. Respond with ONLY the category name, nothing else."
+            },
+            {
+              "type": "text",
+              "role": "user",
+              "content": "={{ $json.snippet || $json.textPlain || $json.textHtml }}"
+            }
+          ]
+        },
+        "simplify": true
+      },
+      "credentials": {}
+    },
+    {
+      "id": "5f16c710-4372-4622-8a43-6fab0f2f2e61",
+      "name": "Create Sales Task",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        1240,
+        100
+      ],
+      "parameters": {
+        "resource": "engagement",
+        "operation": "create",
+        "type": "task",
+        "metadata": {
+          "body": "={{ \"Follow up with interested lead from email: \" + $node[\"Gmail Trigger\"].json.subject }}",
+          "subject": "={{ \"Follow up: \" + $node[\"Gmail Trigger\"].json.subject }}",
+          "status": "NOT_STARTED",
+          "forObjectType": "CONTACT"
+        },
+        "additionalFields": {
+          "associations": {
+            "associatedContactIds": [
+              "={{ $node[\"Find Contact\"].json.id }}"
+            ]
+          }
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "d8f04a24-fa3d-470c-a1ef-f7389dc2e8f9",
+      "name": "Update Contact Status",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        1240,
+        300
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "update",
+        "contactId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $node[\"Find Contact\"].json.id }}"
+        },
+        "updateFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "hs_lead_status",
+                "value": "UNQUALIFIED"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "488a7aef-64ee-43f2-9244-d8b4e66bc3e4",
+      "name": "Send to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1240,
+        500
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<__PLACEHOLDER_VALUE__Slack channel ID for questions__>"
+        },
+        "messageType": "text",
+        "text": "={{ \"📧 *Question from:* \" + $node[\"Gmail Trigger\"].json.from + \"\\n*Subject:* \" + $node[\"Gmail Trigger\"].json.subject + \"\\n*Email:* \" + ($node[\"Gmail Trigger\"].json.snippet || $node[\"Gmail Trigger\"].json.textPlain) }}"
+      },
+      "credentials": {}
+    },
+    {
+      "id": "0f29085d-c732-4dc8-b759-09a2bd3dc7a7",
+      "name": "Route by Intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.content.toUpperCase().trim() }}",
+                    "rightValue": "INTERESTED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "outputIndex": 0
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.content.toUpperCase().trim() }}",
+                    "rightValue": "NOT_INTERESTED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "outputIndex": 1
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.content.toUpperCase().trim() }}",
+                    "rightValue": "QUESTION",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "outputIndex": 2
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Contact": {
+      "main": [
+        [
+          {
+            "node": "Classify Email Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Email Intent": {
+      "main": [
+        [
+          {
+            "node": "Route by Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Intent": {
+      "main": [
+        [
+          {
+            "node": "Create Sales Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Contact Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

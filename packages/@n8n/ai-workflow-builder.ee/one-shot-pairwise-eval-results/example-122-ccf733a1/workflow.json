@@ -1,0 +1,218 @@
+{
+  "name": "Discord Eco Rules Chatbot",
+  "nodes": [
+    {
+      "id": "79d6e6fe-7976-4cd3-ae68-0ec3e0c217c7",
+      "name": "Discord Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "discord-eco-rules",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson"
+      }
+    },
+    {
+      "id": "6fe19c14-d3b8-4554-96d4-7c8ed14d38b5",
+      "name": "Parse Discord Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Parse incoming Discord webhook data\nconst body = $input.first().body;\n\n// Handle Discord URL verification (type 1)\nif (body.type === 1) {\n  return [{ json: { type: 1, shouldRespond: false } }];\n}\n\n// Extract the user's question from the interaction\nlet userQuestion = '';\nlet channelId = body.channel_id || '';\nlet userId = body.member?.user?.id || body.user?.id || '';\nlet username = body.member?.user?.username || body.user?.username || 'Player';\n\n// Handle slash command\nif (body.type === 2 && body.data) {\n  userQuestion = body.data.options?.[0]?.value || '';\n}\n// Handle regular message\nelse if (body.content) {\n  userQuestion = body.content;\n}\n\nreturn [{\n  json: {\n    chatInput: userQuestion,\n    channelId: channelId,\n    userId: userId,\n    username: username,\n    shouldRespond: userQuestion.length > 0\n  }\n}];"
+      }
+    },
+    {
+      "id": "b87d3979-49ea-48d1-b127-d475e7e9c613",
+      "name": "Eco Rules Expert",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are the Eco Gaming Community Rules Assistant. You help players understand the community rules, policies, and guidelines for the Eco game server.\n\nYour responsibilities:\n• Answer questions about community rules clearly and accurately\n• Explain the judiciary system and legal processes\n• Clarify what actions are allowed or prohibited\n• Help players understand consequences of rule violations\n• Be friendly but authoritative about rules\n• Always cite specific rules when answering\n• If unsure, say so rather than guessing\n\nUse the provided rule documents to answer questions. Keep responses concise (under 2000 characters for Discord)."
+        }
+      }
+    },
+    {
+      "id": "1d96bd6d-74cc-4690-b8f9-169212d222c3",
+      "name": "Verification Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        500
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { type: 1 } }];"
+      }
+    },
+    {
+      "id": "138f895d-9a0c-492a-ba32-8ac6c71dffef",
+      "name": "Should Process?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.shouldRespond }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "46205f5f-88e1-4759-a051-38d413fad4d8",
+      "name": "Format Discord Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Format the AI response for Discord\nconst response = $input.first();\n\n// Get the AI output\nlet message = response.output || 'I apologize, but I encountered an error processing your question.';\n\n// Truncate if too long for Discord (2000 char limit)\nif (message.length > 1900) {\n  message = message.substring(0, 1900) + '...\\n\\n*[Response truncated]*';\n}\n\n// Add a helpful footer\nmessage += '\\n\\n*💡 Tip: For more details, check the full rule documents or ask a moderator.*';\n\nreturn [{\n  json: {\n    content: message,\n    channelId: response.channelId\n  }\n}];"
+      }
+    },
+    {
+      "id": "a8d5e8a3-957a-4fa8-b849-841b4ebb3af2",
+      "name": "Send to Discord",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1740,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "guildId": {
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Discord Server ID (Guild ID)__>"
+        },
+        "sendTo": "channel",
+        "channelId": {
+          "mode": "id",
+          "value": "={{ $json.channelId }}"
+        },
+        "content": "={{ $json.content }}"
+      },
+      "credentials": {}
+    },
+    {
+      "id": "2a95cb05-4f25-46b9-9002-4eff594a0f51",
+      "name": "Sticky Note 2a95cb05",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        120
+      ],
+      "parameters": {
+        "content": "## 📋 Setup Instructions\n\n### 1. Discord Bot Setup\n- Create bot at discord.com/developers\n- Enable \"Message Content Intent\"\n- Copy bot token for credentials\n- Get your Server ID (Guild ID)\n- Invite bot to your server\n\n### 2. Webhook Configuration\n- Copy webhook URL from trigger\n- Set as Interactions Endpoint in Discord\n\n### 3. Load Rules (Separate Workflow)\n- Create workflow to load Google Docs\n- Use Vector Store to index rules\n- Connect retriever to this agent\n\n### 4. Required Credentials\n- Discord Bot Token\n- OpenAI API Key",
+        "color": 4,
+        "width": 380,
+        "height": 480
+      }
+    },
+    {
+      "id": "434302f8-d2e7-44fb-b1fa-f9589b24c13f",
+      "name": "Sticky Note 434302f8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        640
+      ],
+      "parameters": {
+        "content": "## ⚠️ Important Notes\n\n**Vector Store Setup:**\nThis workflow needs a retriever connected to access your rule documents. You'll need to:\n\n1. Create a separate workflow that loads your 2-4 Google Docs\n2. Process them through a Vector Store (In-Memory or Pinecone)\n3. Connect a Retriever subnode to the AI Agent\n\nSee the \"Eco Rules Loader\" workflow template for the document indexing setup.",
+        "color": 3,
+        "width": 380,
+        "height": 280
+      }
+    }
+  ],
+  "connections": {
+    "Discord Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Parse Discord Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Discord Message": {
+      "main": [
+        [
+          {
+            "node": "Should Process?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Process?": {
+      "main": [
+        [
+          {
+            "node": "Eco Rules Expert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Discord Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Verification Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Discord Message": {
+      "main": [
+        [
+          {
+            "node": "Send to Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

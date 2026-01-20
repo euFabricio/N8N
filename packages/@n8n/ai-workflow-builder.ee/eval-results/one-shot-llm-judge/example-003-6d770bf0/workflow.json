@@ -1,0 +1,115 @@
+{
+  "name": "Morning Weather Report Email",
+  "nodes": [
+    {
+      "id": "ff6ab8e3-b969-4234-b338-ee151a8f5cc9",
+      "name": "Every Morning at 7 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c4dc586b-7c2d-44fb-a99f-a1103999e29a",
+      "name": "Fetch Weather Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "url": "<__PLACEHOLDER_VALUE__OpenWeather API URL (e.g., https://api.openweathermap.org/data/2.5/weather?q=London&appid=YOUR_API_KEY&units=metric)__>",
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": false
+      }
+    },
+    {
+      "id": "8e6953ae-1246-4cf4-b93d-5343bc610f00",
+      "name": "Format Weather Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Extract weather data from API response\nconst weatherData = $input.first();\nconst temp = weatherData.main.temp;\nconst feelsLike = weatherData.main.feels_like;\nconst description = weatherData.weather[0].description;\nconst humidity = weatherData.main.humidity;\nconst windSpeed = weatherData.wind.speed;\nconst cityName = weatherData.name;\n\n// Get current date\nconst today = new Date();\nconst dateStr = today.toLocaleDateString('en-US', { \n  weekday: 'long', \n  year: 'numeric', \n  month: 'long', \n  day: 'numeric' \n});\n\n// Create personalized email content\nconst emailSubject = `🌤️ Good Morning! Weather Report for ${cityName} - ${dateStr}`;\n\nconst emailBody = `\n<html>\n  <body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333;\">\n    <div style=\"max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f4f4f4;\">\n      <h1 style=\"color: #2c3e50; text-align: center;\">☀️ Good Morning!</h1>\n      <h2 style=\"color: #3498db; text-align: center;\">Weather Report for ${cityName}</h2>\n      <p style=\"text-align: center; color: #7f8c8d;\">${dateStr}</p>\n      \n      <div style=\"background-color: white; padding: 20px; border-radius: 10px; margin-top: 20px;\">\n        <h3 style=\"color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;\">Current Conditions</h3>\n        \n        <div style=\"margin: 15px 0;\">\n          <p style=\"font-size: 18px; margin: 10px 0;\">\n            <strong>🌡️ Temperature:</strong> ${temp.toFixed(1)}°C\n          </p>\n          <p style=\"font-size: 16px; margin: 10px 0; color: #7f8c8d;\">\n            Feels like: ${feelsLike.toFixed(1)}°C\n          </p>\n        </div>\n        \n        <div style=\"margin: 15px 0;\">\n          <p style=\"font-size: 18px; margin: 10px 0;\">\n            <strong>☁️ Conditions:</strong> ${description.charAt(0).toUpperCase() + description.slice(1)}\n          </p>\n        </div>\n        \n        <div style=\"margin: 15px 0;\">\n          <p style=\"font-size: 16px; margin: 10px 0;\">\n            <strong>💧 Humidity:</strong> ${humidity}%\n          </p>\n        </div>\n        \n        <div style=\"margin: 15px 0;\">\n          <p style=\"font-size: 16px; margin: 10px 0;\">\n            <strong>💨 Wind Speed:</strong> ${windSpeed} m/s\n          </p>\n        </div>\n      </div>\n      \n      <div style=\"margin-top: 20px; padding: 15px; background-color: #ecf0f1; border-radius: 5px;\">\n        <p style=\"margin: 0; font-style: italic; color: #7f8c8d; text-align: center;\">\n          Have a wonderful day! 🌟\n        </p>\n      </div>\n    </div>\n  </body>\n</html>\n`;\n\n// Return formatted data for email node\nreturn [{\n  json: {\n    subject: emailSubject,\n    body: emailBody,\n    cityName: cityName,\n    temperature: temp,\n    description: description\n  }\n}];"
+      }
+    },
+    {
+      "id": "8a892148-c641-415f-9d30-292765a481b7",
+      "name": "Send Weather Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "fromEmail": "<__PLACEHOLDER_VALUE__Your email address (e.g., weather@example.com)__>",
+        "toEmail": "<__PLACEHOLDER_VALUE__Recipient email address (e.g., user@example.com)__>",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.body }}"
+      },
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "Every Morning at 7 AM": {
+      "main": [
+        [
+          {
+            "node": "Fetch Weather Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Weather Data": {
+      "main": [
+        [
+          {
+            "node": "Format Weather Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Weather Email": {
+      "main": [
+        [
+          {
+            "node": "Send Weather Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

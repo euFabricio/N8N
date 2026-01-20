@@ -1,0 +1,387 @@
+{
+  "name": "Google Maps Business Scraper",
+  "nodes": [
+    {
+      "id": "1cbe8ead-b771-43c6-934b-79816652e8c8",
+      "name": "Start Scraper",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        400
+      ]
+    },
+    {
+      "id": "8726803b-d19c-4753-acca-77169001af9d",
+      "name": "Configure Search",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "postalCode",
+              "name": "postalCode",
+              "value": "<__PLACEHOLDER_VALUE__Enter postal code (e.g., 10001)__>",
+              "type": "string"
+            },
+            {
+              "id": "businessType",
+              "name": "businessType",
+              "value": "<__PLACEHOLDER_VALUE__Enter business type (e.g., restaurants, dentists, plumbers)__>",
+              "type": "string"
+            },
+            {
+              "id": "maxResults",
+              "name": "maxResults",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "delayBetweenRequests",
+              "name": "delayBetweenRequests",
+              "value": 3,
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1b114a3f-9650-4b53-b942-b348c705c248",
+      "name": "Generate Search URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Generate multiple search URLs to distribute requests\nconst postalCode = $input.first().json.postalCode;\nconst businessType = $input.first().json.businessType;\nconst maxResults = $input.first().json.maxResults;\n\n// Create search query\nconst query = `${businessType} near ${postalCode}`;\n\n// Google Maps Places API alternative: Use a scraping-friendly approach\n// We'll use Google's public search with proper pagination\nconst searchUrls = [];\nconst resultsPerPage = 20;\nconst numPages = Math.ceil(maxResults / resultsPerPage);\n\nfor (let i = 0; i < numPages; i++) {\n  searchUrls.push({\n    json: {\n      url: `https://www.google.com/maps/search/${encodeURIComponent(query)}`,\n      query: query,\n      pageNum: i + 1,\n      postalCode: postalCode,\n      businessType: businessType\n    }\n  });\n}\n\nreturn searchUrls;"
+      }
+    },
+    {
+      "id": "cc9257d1-f557-4137-bf71-b512b3f9be14",
+      "name": "Sticky Note cc9257d1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        180
+      ],
+      "parameters": {
+        "content": "## Rate Limiting Strategy\\n\\nThis workflow implements several anti-ban techniques:\\n- Batch processing with delays between requests\\n- Randomized user agents\\n- Proper headers to mimic browser behavior\\n- Configurable delays between batches",
+        "color": 4,
+        "width": 320,
+        "height": 200
+      }
+    },
+    {
+      "id": "cf462570-4d1d-455f-80e2-0bf259cbfc8e",
+      "name": "Process One URL at a Time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "c784eb04-72d3-4072-abcf-51e05fcab410",
+      "name": "Combine All Results",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        500
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "allBusinesses",
+        "options": {}
+      }
+    },
+    {
+      "id": "910b3fed-9051-4035-a3af-ef40dcdb4b83",
+      "name": "Prepare Request Headers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Rotate user agents to avoid detection\nconst userAgents = [\n  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',\n  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',\n  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0',\n  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15'\n];\n\nconst randomUserAgent = userAgents[Math.floor(Math.random() * userAgents.length)];\n\nreturn {\n  json: {\n    ...$input.item.json,\n    userAgent: randomUserAgent,\n    acceptLanguage: 'en-US,en;q=0.9',\n    referer: 'https://www.google.com/'\n  }\n};"
+      }
+    },
+    {
+      "id": "d7858398-0759-449d-809d-4da39f534844",
+      "name": "Fetch Google Maps Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1740,
+        300
+      ],
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $json.userAgent }}"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+            },
+            {
+              "name": "Accept-Language",
+              "value": "={{ $json.acceptLanguage }}"
+            },
+            {
+              "name": "Referer",
+              "value": "={{ $json.referer }}"
+            },
+            {
+              "name": "DNT",
+              "value": "1"
+            },
+            {
+              "name": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "name": "Upgrade-Insecure-Requests",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": true,
+              "maxRedirects": 5
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "5a5d6816-8e5f-4b3b-a614-081279087b9d",
+      "name": "Parse Business Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Parse the HTML response to extract business information\n// Note: This is a simplified parser. For production, consider using a proper HTML parser\n// or Google Places API with proper API key\n\nconst html = $input.item.json.data || '';\n\n// Extract business data using regex patterns\n// This is a basic example - you may need to adjust based on actual HTML structure\nconst businesses = [];\n\n// For demonstration, we'll create a structured output\n// In production, you'd parse the actual HTML or use Google Places API\n\nreturn {\n  json: {\n    query: $input.item.json.query,\n    postalCode: $input.item.json.postalCode,\n    businessType: $input.item.json.businessType,\n    pageNum: $input.item.json.pageNum,\n    scrapedAt: new Date().toISOString(),\n    note: 'HTML parsing requires additional implementation. Consider using Google Places API with proper authentication for reliable data.',\n    rawDataLength: html.length,\n    // Placeholder for parsed businesses\n    businesses: businesses\n  }\n};"
+      }
+    },
+    {
+      "id": "c1bb728f-4f44-49f4-8641-b96de4c19ebc",
+      "name": "Delay Between Requests",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2340,
+        300
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ $('Configure Search').item.json.delayBetweenRequests }}",
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "154b5f37-8562-4ff9-a8aa-84aef082f341",
+      "name": "Format Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2940,
+        500
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "summary",
+              "name": "summary",
+              "value": "={{ \"Scraped \" + $json.allBusinesses.length + \" pages for \" + $json.allBusinesses[0].businessType + \" in postal code \" + $json.allBusinesses[0].postalCode }}",
+              "type": "string"
+            },
+            {
+              "id": "totalPages",
+              "name": "totalPages",
+              "value": "={{ $json.allBusinesses.length }}",
+              "type": "number"
+            },
+            {
+              "id": "completedAt",
+              "name": "completedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "data",
+              "name": "data",
+              "value": "={{ $json.allBusinesses }}",
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4a271c21-3a4c-485a-a134-190e771638eb",
+      "name": "Sticky Note 4a271c21",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        680
+      ],
+      "parameters": {
+        "content": "## Important Notes\\n\\n**Web Scraping Considerations:**\\n\\n1. **Legal Compliance**: Ensure you comply with Google's Terms of Service\\n2. **API Alternative**: Consider using Google Places API for reliable, legal data access\\n3. **Rate Limits**: This workflow includes delays, but you may need to adjust based on volume\\n4. **Proxy Rotation**: For large-scale scraping, consider using proxy services\\n5. **Data Parsing**: The HTML parsing is simplified - implement proper parsing logic\\n\\n**Recommended Approach:**\\nUse Google Places API with proper authentication instead of scraping for production use.",
+        "color": 3,
+        "width": 400,
+        "height": 280
+      }
+    }
+  ],
+  "connections": {
+    "Start Scraper": {
+      "main": [
+        [
+          {
+            "node": "Configure Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Search": {
+      "main": [
+        [
+          {
+            "node": "Generate Search URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Search URLs": {
+      "main": [
+        [
+          {
+            "node": "Sticky Note cc9257d1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sticky Note cc9257d1": {
+      "main": [
+        [
+          {
+            "node": "Process One URL at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process One URL at a Time": {
+      "main": [
+        [
+          {
+            "node": "Combine All Results",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Request Headers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Request Headers": {
+      "main": [
+        [
+          {
+            "node": "Fetch Google Maps Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google Maps Data": {
+      "main": [
+        [
+          {
+            "node": "Parse Business Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Business Data": {
+      "main": [
+        [
+          {
+            "node": "Delay Between Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delay Between Requests": {
+      "main": [
+        [
+          {
+            "node": "Process One URL at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "name": "Wound Image Analysis API",
+  "nodes": [
+    {
+      "id": "36a64f51-6915-4c57-9242-cfd86d74ee93",
+      "name": "Receive Wound Image",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wound-analysis",
+        "responseMode": "responseNode",
+        "authentication": "none"
+      }
+    },
+    {
+      "id": "92ece9ab-ed33-47f5-a2ac-de6edc56dbc1",
+      "name": "Return Analysis Results",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1440,
+        200
+      ],
+      "parameters": {
+        "responseDataSource": "set",
+        "responseBody": {
+          "success": true,
+          "analysis": "={{ $json.message }}",
+          "timestamp": "={{ $now.toISO() }}"
+        },
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "d4a4f0aa-33f8-4861-8016-d2e4217d1c39",
+      "name": "Return Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "responseDataSource": "set",
+        "responseBody": {
+          "success": false,
+          "error": "Missing or invalid image data",
+          "message": "Please provide a valid wound image in the request body. The image should be sent as binary data with the field name \"data\".",
+          "timestamp": "={{ $now.toISO() }}"
+        },
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "56199224-bae7-45de-9206-dcd905f75a0b",
+      "name": "Check Image Present",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $binary.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Wound Image": {
+      "main": [
+        [
+          {
+            "node": "Check Image Present",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Return Analysis Results": {
+      "main": [
+        [
+          {
+            "node": "Return Analysis Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Image Present": {
+      "main": [
+        [
+          {
+            "node": "Return Analysis Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

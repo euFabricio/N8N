@@ -1,0 +1,260 @@
+{
+  "index": 107,
+  "status": "fail",
+  "durationMs": 93592,
+  "score": 0.455,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.6666666666666666,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.] The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node. There is no aggregate node (n8n-nodes-base.aggregate) present in the workflow before the AI Agent."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.] The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node (type: n8n-nodes-base.code). There is no aggregate node (n8n-nodes-base.aggregate) present in the workflow before the AI Agent."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.] The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node. There is no aggregate node (n8n-nodes-base.aggregate) in the workflow connections before the AI Agent."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.91,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.55,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Select Top 10 Articles with ChatGPT\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Select Top 10 Articles with ChatGPT\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.91
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.6666666666666666,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.] The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node. There is no aggregate node (n8n-nodes-base.aggregate) present in the workflow before the AI Agent.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node. There is no aggregate node (n8n-nodes-base.aggregate) present in the workflow before the AI Agent.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.] The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node (type: n8n-nodes-base.code). There is no aggregate node (n8n-nodes-base.aggregate) present in the workflow before the AI Agent.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node (type: n8n-nodes-base.code). There is no aggregate node (n8n-nodes-base.aggregate) present in the workflow before the AI Agent.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.] The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node. There is no aggregate node (n8n-nodes-base.aggregate) in the workflow connections before the AI Agent.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use aggregate node (n8n-nodes-base.aggregate) before the input to the AI Agent.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The AI Agent node 'Select Top 10 Articles with ChatGPT' (id: b1189cd6-882e-497b-b068-306de39d14ef) receives input directly from the 'Parse RSS Feed' node (id: 027f2500-34b2-460b-9b37-834a3aa484ee) which is a Code node. There is no aggregate node (n8n-nodes-base.aggregate) in the workflow connections before the AI Agent.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.91,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.55,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Select Top 10 Articles with ChatGPT\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Select Top 10 Articles with ChatGPT\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

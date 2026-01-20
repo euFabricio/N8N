@@ -1,0 +1,284 @@
+{
+  "index": 12,
+  "status": "fail",
+  "durationMs": 110562,
+  "score": 0.48000000000000004,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.7261904761904763,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 16,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The actual node 'Get Weekend Emails' is of type 'n8n-nodes-base.gmail' with resource 'message' and operation 'getAll', not a trigger node.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: The AI Agent node 'Analyze Emails with AI' user prompt (text parameter) includes subject, senders (from), AND emailBodies in the template: '{{ $json.subjects.map((subject, i) => `\\nEmail ${i + 1}:\\nSubject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}\\n---`).join('\\\\n') }}'. This includes more than just subject and snippet, which violates the anti-pattern of having ONLY subject and snippet."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The actual node 'Get Weekend Emails' is of type 'n8n-nodes-base.gmail' with resource 'message' and operation 'getAll', not a trigger node.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: The AI Agent node 'Analyze Emails with AI' user prompt includes subject, sender (from), AND emailBodies in the text parameter: 'Subject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}'. This violates the anti-pattern of only having subject and snippet - it correctly includes more fields including the body content."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) named 'Get Weekend Emails' with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The workflow does not contain any node of type 'n8n-nodes-base.gmailTrigger'.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] PASS - This is a <dont> criterion (anti-pattern to avoid). The AI Agent node 'Analyze Emails with AI' user prompt includes subject, senders (from), AND emailBodies in the text parameter: '{{ $json.subjects.map((subject, i) => `\\nEmail ${i + 1}:\\nSubject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}\\n---`).join('\\\\n') }}'. This means the anti-pattern (only having subject and snippet) is NOT present, so this should be a PASS, not a violation. However, there is a concern: the Aggregate node aggregates 'snippet' field and renames it to 'emailBodies', but 'snippet' is not the full email body - it's a truncated preview. This means the user prompt is actually using snippets, not full email bodies, which may align with the anti-pattern this criterion warns against."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Analyze Emails with AI\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.7261904761904763,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 16,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The actual node 'Get Weekend Emails' is of type 'n8n-nodes-base.gmail' with resource 'message' and operation 'getAll', not a trigger node.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: The AI Agent node 'Analyze Emails with AI' user prompt (text parameter) includes subject, senders (from), AND emailBodies in the template: '{{ $json.subjects.map((subject, i) => `\\nEmail ${i + 1}:\\nSubject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}\\n---`).join('\\\\n') }}'. This includes more than just subject and snippet, which violates the anti-pattern of having ONLY subject and snippet.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The actual node 'Get Weekend Emails' is of type 'n8n-nodes-base.gmail' with resource 'message' and operation 'getAll', not a trigger node.",
+            "color": "red"
+          },
+          {
+            "text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The AI Agent node 'Analyze Emails with AI' user prompt (text parameter) includes subject, senders (from), AND emailBodies in the template: '{{ $json.subjects.map((subject, i) => `\\nEmail ${i + 1}:\\nSubject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}\\n---`).join('\\\\n') }}'. This includes more than just subject and snippet, which violates the anti-pattern of having ONLY subject and snippet.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The actual node 'Get Weekend Emails' is of type 'n8n-nodes-base.gmail' with resource 'message' and operation 'getAll', not a trigger node.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: The AI Agent node 'Analyze Emails with AI' user prompt includes subject, sender (from), AND emailBodies in the text parameter: 'Subject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}'. This violates the anti-pattern of only having subject and snippet - it correctly includes more fields including the body content.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The actual node 'Get Weekend Emails' is of type 'n8n-nodes-base.gmail' with resource 'message' and operation 'getAll', not a trigger node.",
+            "color": "red"
+          },
+          {
+            "text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The AI Agent node 'Analyze Emails with AI' user prompt includes subject, sender (from), AND emailBodies in the text parameter: 'Subject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}'. This violates the anti-pattern of only having subject and snippet - it correctly includes more fields including the body content.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) named 'Get Weekend Emails' with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The workflow does not contain any node of type 'n8n-nodes-base.gmailTrigger'.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] PASS - This is a <dont> criterion (anti-pattern to avoid). The AI Agent node 'Analyze Emails with AI' user prompt includes subject, senders (from), AND emailBodies in the text parameter: '{{ $json.subjects.map((subject, i) => `\\nEmail ${i + 1}:\\nSubject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}\\n---`).join('\\\\n') }}'. This means the anti-pattern (only having subject and snippet) is NOT present, so this should be a PASS, not a violation. However, there is a concern: the Aggregate node aggregates 'snippet' field and renames it to 'emailBodies', but 'snippet' is not the full email body - it's a truncated preview. This means the user prompt is actually using snippets, not full email bodies, which may align with the anti-pattern this criterion warns against.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses a 'n8n-nodes-base.gmail' node (not gmailTrigger) named 'Get Weekend Emails' with operation 'getAll'. While it has 'simple: false' configured, the criterion specifically requires a 'gmailTrigger' node type. The workflow does not contain any node of type 'n8n-nodes-base.gmailTrigger'.",
+            "color": "red"
+          },
+          {
+            "text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "PASS - This is a <dont> criterion (anti-pattern to avoid). The AI Agent node 'Analyze Emails with AI' user prompt includes subject, senders (from), AND emailBodies in the text parameter: '{{ $json.subjects.map((subject, i) => `\\nEmail ${i + 1}:\\nSubject: ${subject}\\nFrom: ${$json.senders[i]}\\nBody: ${$json.emailBodies[i]}\\n---`).join('\\\\n') }}'. This means the anti-pattern (only having subject and snippet) is NOT present, so this should be a PASS, not a violation. However, there is a concern: the Aggregate node aggregates 'snippet' field and renames it to 'emailBodies', but 'snippet' is not the full email body - it's a truncated preview. This means the user prompt is actually using snippets, not full email bodies, which may align with the anti-pattern this criterion warns against.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Analyze Emails with AI\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

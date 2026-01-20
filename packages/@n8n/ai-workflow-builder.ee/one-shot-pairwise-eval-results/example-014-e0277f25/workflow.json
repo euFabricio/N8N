@@ -1,0 +1,313 @@
+{
+  "name": "Lead Scraping & Email Outreach Workflow",
+  "nodes": [
+    {
+      "id": "3d8855e0-ae1d-4867-bcb3-88a74ec7dacd",
+      "name": "Start Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        400
+      ]
+    },
+    {
+      "id": "f0f95311-bd6e-4f0a-ada8-545b22ccf827",
+      "name": "Generate Sample Lead Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// This is a sample data generator. Replace this with your actual scraping logic.\n// You can use HTTP Request node to call scraping APIs like:\n// - Apollo.io API\n// - Hunter.io API\n// - LinkedIn Sales Navigator API\n// - Custom web scraping service\n\nconst sampleLeads = [\n  {\n    firstName: 'John',\n    lastName: 'Smith',\n    title: 'Practice Manager',\n    company: 'Bright Smile Dental Clinic',\n    industry: 'Healthcare - Dental',\n    email: 'john.smith@brightsmile.com',\n    mobile: '+1-555-0123',\n    companySize: '10-50 employees',\n    linkedInUrl: 'https://linkedin.com/in/johnsmith',\n    websiteUrl: 'https://www.brightsmile.com',\n    facebookUrl: 'https://facebook.com/brightsmile',\n    twitterUrl: 'https://twitter.com/brightsmile',\n    location: 'California, USA',\n    city: 'Los Angeles'\n  },\n  {\n    firstName: 'Sarah',\n    lastName: 'Johnson',\n    title: 'Dental Director',\n    company: 'Family Dental Care',\n    industry: 'Healthcare - Dental',\n    email: 'sarah.j@familydentalcare.com',\n    mobile: '+1-555-0456',\n    companySize: '50-100 employees',\n    linkedInUrl: 'https://linkedin.com/in/sarahjohnson',\n    websiteUrl: 'https://www.familydentalcare.com',\n    facebookUrl: 'https://facebook.com/familydentalcare',\n    twitterUrl: '',\n    location: 'New York, USA',\n    city: 'New York'\n  },\n  {\n    firstName: 'Michael',\n    lastName: 'Chen',\n    title: 'Chief Operating Officer',\n    company: 'Advanced Dental Solutions',\n    industry: 'Healthcare - Dental',\n    email: 'm.chen@advanceddental.com',\n    mobile: '',\n    companySize: '100-250 employees',\n    linkedInUrl: 'https://linkedin.com/in/michaelchen',\n    websiteUrl: 'https://www.advanceddental.com',\n    facebookUrl: 'https://facebook.com/advanceddental',\n    twitterUrl: 'https://twitter.com/advanceddental',\n    location: 'Texas, USA',\n    city: 'Houston'\n  }\n];\n\nreturn sampleLeads.map(lead => ({ json: lead }));"
+      },
+      "notes": "REPLACE THIS NODE: Use HTTP Request to call your actual lead scraping API (Apollo.io, Hunter.io, etc.) or web scraping service. This generates sample data for demonstration.",
+      "notesInFlow": true
+    },
+    {
+      "id": "174d1165-9aa2-4191-8137-70a69978659a",
+      "name": "Organize Data for Google Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field1",
+              "name": "First Name",
+              "value": "={{ $json.firstName }}",
+              "type": "string"
+            },
+            {
+              "id": "field2",
+              "name": "Last Name",
+              "value": "={{ $json.lastName }}",
+              "type": "string"
+            },
+            {
+              "id": "field3",
+              "name": "Title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "field4",
+              "name": "Company",
+              "value": "={{ $json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "field5",
+              "name": "Industry",
+              "value": "={{ $json.industry }}",
+              "type": "string"
+            },
+            {
+              "id": "field6",
+              "name": "Email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "field7",
+              "name": "Mobile",
+              "value": "={{ $json.mobile || \"N/A\" }}",
+              "type": "string"
+            },
+            {
+              "id": "field8",
+              "name": "Company Size",
+              "value": "={{ $json.companySize }}",
+              "type": "string"
+            },
+            {
+              "id": "field9",
+              "name": "LinkedIn URL",
+              "value": "={{ $json.linkedInUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "field10",
+              "name": "Website URL",
+              "value": "={{ $json.websiteUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "field11",
+              "name": "Facebook URL",
+              "value": "={{ $json.facebookUrl || \"N/A\" }}",
+              "type": "string"
+            },
+            {
+              "id": "field12",
+              "name": "Twitter URL",
+              "value": "={{ $json.twitterUrl || \"N/A\" }}",
+              "type": "string"
+            },
+            {
+              "id": "field13",
+              "name": "Location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "field14",
+              "name": "City",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "field15",
+              "name": "Date Added",
+              "value": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "notes": "Structures all lead data fields for Google Sheets with proper column names and handles missing values (mobile, social media)"
+    },
+    {
+      "id": "983091ca-e8f4-4e56-a662-d318215b055d",
+      "name": "Save Leads to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": ""
+        },
+        "sheetName": "<__PLACEHOLDER_VALUE__Enter your Google Sheet name (e.g., \"Leads\")__>",
+        "options": {
+          "useAppend": true
+        }
+      },
+      "credentials": {},
+      "notes": "Appends each lead as a new row in Google Sheets. Make sure your sheet has headers matching the field names from the previous Set node."
+    },
+    {
+      "id": "f512db85-d0c6-405b-9df5-298a9ec68a5c",
+      "name": "Prepare Data for Email Outreach",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "email1",
+              "name": "recipientEmail",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "email2",
+              "name": "recipientFirstName",
+              "value": "={{ $json[\"First Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "email3",
+              "name": "recipientLastName",
+              "value": "={{ $json[\"Last Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "email4",
+              "name": "recipientTitle",
+              "value": "={{ $json.Title }}",
+              "type": "string"
+            },
+            {
+              "id": "email5",
+              "name": "recipientCompany",
+              "value": "={{ $json.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "email6",
+              "name": "recipientCity",
+              "value": "={{ $json.City }}",
+              "type": "string"
+            },
+            {
+              "id": "email7",
+              "name": "emailSubject",
+              "value": "={{ \"Helping \" + $json.Company + \" grow in \" + $json.City }}",
+              "type": "string"
+            },
+            {
+              "id": "email8",
+              "name": "emailBody",
+              "value": "={{ \"Hi \" + $json[\"First Name\"] + \",\n\nI hope this email finds you well. I noticed that \" + $json.Company + \" is doing great work in the \" + $json.Industry + \" space in \" + $json.City + \".\n\nAs \" + $json.Title + \", I thought you might be interested in learning how we've helped similar practices in your area increase patient acquisition by 40%.\n\nWould you be open to a brief 15-minute call next week to discuss how we can support \" + $json.Company + \"'s growth?\n\nBest regards,\nYour Name\nYour Company\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "notes": "Creates personalized email content using lead data. Customize the emailBody template to match your outreach message."
+    },
+    {
+      "id": "dd52e41b-6778-47eb-b1e3-9725009e44cf",
+      "name": "Send Personalized Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1740,
+        400
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.recipientEmail }}",
+        "subject": "={{ $json.emailSubject }}",
+        "emailType": "text",
+        "message": "={{ $json.emailBody }}",
+        "options": {
+          "ccList": "",
+          "bccList": ""
+        }
+      },
+      "credentials": {},
+      "notes": "Sends personalized email to each lead. Consider adding a delay between emails to avoid rate limits."
+    }
+  ],
+  "connections": {
+    "Start Workflow": {
+      "main": [
+        [
+          {
+            "node": "Generate Sample Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Sample Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Organize Data for Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organize Data for Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Save Leads to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Leads to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Prepare Data for Email Outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Data for Email Outreach": {
+      "main": [
+        [
+          {
+            "node": "Send Personalized Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

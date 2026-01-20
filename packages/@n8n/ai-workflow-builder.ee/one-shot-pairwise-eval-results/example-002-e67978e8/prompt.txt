@@ -1,0 +1,1 @@
+I want to automate a system that receives different news from Telegram channels and checks if the news are about Portugal. If yes, translate the news to Portuguese and send them to my own Telegram channel.

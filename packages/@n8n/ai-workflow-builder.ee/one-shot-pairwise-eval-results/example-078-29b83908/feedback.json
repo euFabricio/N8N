@@ -1,0 +1,284 @@
+{
+  "index": 78,
+  "status": "fail",
+  "durationMs": 113075,
+  "score": 0.48000000000000004,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.1111111111111111,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 1,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses an AI Agent node (id: 'e519939d-4dad-4761-b134-f88ba76c29b1', type: '@n8n/n8n-nodes-langchain.agent') with a Google Search tool (id: 'f192f3bb-d1cd-4e60-a59b-3cddb36c906e', type: '@n8n/n8n-nodes-langchain.toolSerpApi') for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not use any Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (id: '875957c0-fbe6-4451-9d83-9245270e2147', type: 'n8n-nodes-base.code') formats for Twitter, 'Generate Summary Report' (id: 'cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c', type: 'n8n-nodes-base.code') formats for email, and 'Add Post Status' (id: '35870a07-0608-414f-b115-567958d124b1', type: 'n8n-nodes-base.code') adds status. No nodes with type 'n8n-nodes-base.set' are present in the workflow."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] VIOLATION: The workflow does NOT use a Perplexity node for news discovery. Instead, it uses 'Google Search' (node id: f192f3bb-d1cd-4e60-a59b-3cddb36c906e, type: @n8n/n8n-nodes-langchain.toolSerpApi) connected to the 'Drone News Research Agent' (node id: e519939d-4dad-4761-b134-f88ba76c29b1, type: @n8n/n8n-nodes-langchain.agent). No nodes of type n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool are present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] VIOLATION: The workflow does NOT use separate Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (node id: 875957c0-fbe6-4451-9d83-9245270e2147, type: n8n-nodes-base.code) formats Twitter content, and 'Generate Summary Report' (node id: cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c, type: n8n-nodes-base.code) formats email content. No Set nodes are present in the workflow."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses an AI Agent node (id: 'e519939d-4dad-4761-b134-f88ba76c29b1', type: '@n8n/n8n-nodes-langchain.agent') with a Google Search tool (id: 'f192f3bb-d1cd-4e60-a59b-3cddb36c906e', type: '@n8n/n8n-nodes-langchain.toolSerpApi') for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not use any Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (id: '875957c0-fbe6-4451-9d83-9245270e2147', type: 'n8n-nodes-base.code') formats for Twitter, 'Generate Summary Report' (id: 'cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c', type: 'n8n-nodes-base.code') formats for email, and 'Add Post Status' (id: '35870a07-0608-414f-b115-567958d124b1', type: 'n8n-nodes-base.code') adds status. No nodes with type 'n8n-nodes-base.set' are present in the workflow."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Drone News Research Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.1111111111111111,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 1,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses an AI Agent node (id: 'e519939d-4dad-4761-b134-f88ba76c29b1', type: '@n8n/n8n-nodes-langchain.agent') with a Google Search tool (id: 'f192f3bb-d1cd-4e60-a59b-3cddb36c906e', type: '@n8n/n8n-nodes-langchain.toolSerpApi') for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not use any Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (id: '875957c0-fbe6-4451-9d83-9245270e2147', type: 'n8n-nodes-base.code') formats for Twitter, 'Generate Summary Report' (id: 'cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c', type: 'n8n-nodes-base.code') formats for email, and 'Add Post Status' (id: '35870a07-0608-414f-b115-567958d124b1', type: 'n8n-nodes-base.code') adds status. No nodes with type 'n8n-nodes-base.set' are present in the workflow.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain any Perplexity node. Instead, it uses an AI Agent node (id: 'e519939d-4dad-4761-b134-f88ba76c29b1', type: '@n8n/n8n-nodes-langchain.agent') with a Google Search tool (id: 'f192f3bb-d1cd-4e60-a59b-3cddb36c906e', type: '@n8n/n8n-nodes-langchain.toolSerpApi') for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use any Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (id: '875957c0-fbe6-4451-9d83-9245270e2147', type: 'n8n-nodes-base.code') formats for Twitter, 'Generate Summary Report' (id: 'cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c', type: 'n8n-nodes-base.code') formats for email, and 'Add Post Status' (id: '35870a07-0608-414f-b115-567958d124b1', type: 'n8n-nodes-base.code') adds status. No nodes with type 'n8n-nodes-base.set' are present in the workflow.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] VIOLATION: The workflow does NOT use a Perplexity node for news discovery. Instead, it uses 'Google Search' (node id: f192f3bb-d1cd-4e60-a59b-3cddb36c906e, type: @n8n/n8n-nodes-langchain.toolSerpApi) connected to the 'Drone News Research Agent' (node id: e519939d-4dad-4761-b134-f88ba76c29b1, type: @n8n/n8n-nodes-langchain.agent). No nodes of type n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool are present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] VIOLATION: The workflow does NOT use separate Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (node id: 875957c0-fbe6-4451-9d83-9245270e2147, type: n8n-nodes-base.code) formats Twitter content, and 'Generate Summary Report' (node id: cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c, type: n8n-nodes-base.code) formats email content. No Set nodes are present in the workflow.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow does NOT use a Perplexity node for news discovery. Instead, it uses 'Google Search' (node id: f192f3bb-d1cd-4e60-a59b-3cddb36c906e, type: @n8n/n8n-nodes-langchain.toolSerpApi) connected to the 'Drone News Research Agent' (node id: e519939d-4dad-4761-b134-f88ba76c29b1, type: @n8n/n8n-nodes-langchain.agent). No nodes of type n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool are present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The workflow does NOT use separate Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (node id: 875957c0-fbe6-4451-9d83-9245270e2147, type: n8n-nodes-base.code) formats Twitter content, and 'Generate Summary Report' (node id: cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c, type: n8n-nodes-base.code) formats email content. No Set nodes are present in the workflow.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses an AI Agent node (id: 'e519939d-4dad-4761-b134-f88ba76c29b1', type: '@n8n/n8n-nodes-langchain.agent') with a Google Search tool (id: 'f192f3bb-d1cd-4e60-a59b-3cddb36c906e', type: '@n8n/n8n-nodes-langchain.toolSerpApi') for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not use any Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (id: '875957c0-fbe6-4451-9d83-9245270e2147', type: 'n8n-nodes-base.code') formats for Twitter, 'Generate Summary Report' (id: 'cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c', type: 'n8n-nodes-base.code') formats for email, and 'Add Post Status' (id: '35870a07-0608-414f-b115-567958d124b1', type: 'n8n-nodes-base.code') adds status. No nodes with type 'n8n-nodes-base.set' are present in the workflow.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain any Perplexity node. Instead, it uses an AI Agent node (id: 'e519939d-4dad-4761-b134-f88ba76c29b1', type: '@n8n/n8n-nodes-langchain.agent') with a Google Search tool (id: 'f192f3bb-d1cd-4e60-a59b-3cddb36c906e', type: '@n8n/n8n-nodes-langchain.toolSerpApi') for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use any Set nodes (n8n-nodes-base.set) for formatting. Instead, it uses Code nodes for formatting: 'Parse Articles & Format for Twitter' (id: '875957c0-fbe6-4451-9d83-9245270e2147', type: 'n8n-nodes-base.code') formats for Twitter, 'Generate Summary Report' (id: 'cb3abb80-532b-4fe9-9ebe-2e26a1ad9d5c', type: 'n8n-nodes-base.code') formats for email, and 'Add Post Status' (id: '35870a07-0608-414f-b115-567958d124b1', type: 'n8n-nodes-base.code') adds status. No nodes with type 'n8n-nodes-base.set' are present in the workflow.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Drone News Research Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

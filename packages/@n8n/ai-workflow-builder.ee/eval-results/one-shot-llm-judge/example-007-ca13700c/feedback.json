@@ -1,0 +1,314 @@
+{
+  "index": 7,
+  "status": "pass",
+  "durationMs": 52790,
+  "score": 0.9239814814814816,
+  "evaluators": [
+    {
+      "name": "llm-judge",
+      "feedback": [
+        {
+          "key": "llm-judge.functionality",
+          "metric": "functionality",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "llm-judge.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "llm-judge.expressions",
+          "metric": "expressions",
+          "score": 0.85,
+          "kind": "metric",
+          "comment": "[major] In 'Classify Issue' node: Missing '=' prefix for expressions in text parameter. Should be '={{ $json.issue.title }}' instead of '{{ $json.issue.title }}'; [minor] In 'Add Classification Comment' node: Expression '{{ $json.labels.join(\", \") }}' is embedded in a string but the outer quotes suggest it might be treated as static text rather than an expression. Should use '=\"🤖 **AI Classification Complete**\\n\\n**Labels Applied:** {{ $json.labels.join(\", \") }}\\n**Assignee:** {{ $json.assignee === \"none\" ? \"Not assigned\" : \"@\" + $json.assignee }}\"' format; [minor] In 'Update Issue with Labels' node: The 'assignees' field uses a ternary operator that may not handle edge cases well. Consider using '$ifEmpty()' or additional validation for robustness"
+        },
+        {
+          "key": "llm-judge.nodeConfiguration",
+          "metric": "nodeConfiguration",
+          "score": 0.95,
+          "kind": "metric",
+          "comment": "[minor] GitHub trigger and action nodes missing 'owner' and 'repository' parameters required for Update Issue and Add Comment operations - these nodes need repository context to function properly"
+        },
+        {
+          "key": "llm-judge.efficiency",
+          "metric": "efficiency",
+          "score": 0.7233333333333333,
+          "kind": "metric",
+          "comment": "[major] Parse AI Response node performs redundant JSON parsing - JSON.parse($json.output) is called 3 times when it could be parsed once and referenced; [minor] The Set node extracts individual fields (labels, assignee) that are already available in the classification object, creating unnecessary data duplication; [minor] Add Classification Comment node could be optional or conditional - not all workflows need a comment for every classification"
+        },
+        {
+          "key": "llm-judge.efficiency.redundancyScore",
+          "metric": "efficiency.redundancyScore",
+          "score": 0.7,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.efficiency.pathOptimization",
+          "metric": "efficiency.pathOptimization",
+          "score": 0.85,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.efficiency.nodeCountEfficiency",
+          "metric": "efficiency.nodeCountEfficiency",
+          "score": 0.62,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.dataFlow",
+          "metric": "dataFlow",
+          "score": 0.75,
+          "kind": "metric",
+          "comment": "[major] Redundant JSON parsing in Parse AI Response node - JSON.parse($json.output) is called three times (for classification object, labels array, and assignee string) which is inefficient and could cause errors if the output format is unexpected; [major] Missing error handling for JSON parsing - if AI returns malformed JSON or text outside the JSON structure, the workflow will fail at the Parse AI Response node without graceful degradation; [minor] Inefficient data access pattern - assignee field is extracted separately when it's already available in the classification object, creating unnecessary duplication; [minor] Missing repository owner/name data flow - Update Issue and Add Comment nodes don't explicitly reference the repository owner/name from the trigger, relying on implicit credential context which may cause issues"
+        },
+        {
+          "key": "llm-judge.maintainability",
+          "metric": "maintainability",
+          "score": 0.8166666666666668,
+          "kind": "metric",
+          "comment": "[minor] Generic node name 'Parse AI Response' uses default 'Set' node naming pattern - could be more specific like 'Extract Classification Data'; [minor] Auto-generated sticky note name 'Sticky Note 5c444527' includes UUID - should be renamed to something descriptive like 'Workflow Documentation'; [minor] Missing error handling nodes - workflow lacks modularity for handling AI parsing failures or GitHub API errors"
+        },
+        {
+          "key": "llm-judge.maintainability.nodeNamingQuality",
+          "metric": "maintainability.nodeNamingQuality",
+          "score": 0.85,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.maintainability.workflowOrganization",
+          "metric": "maintainability.workflowOrganization",
+          "score": 0.9,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.maintainability.modularity",
+          "metric": "maintainability.modularity",
+          "score": 0.7,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.bestPractices",
+          "metric": "bestPractices",
+          "score": 0.85,
+          "kind": "metric",
+          "comment": "[minor] Missing error handling for AI classification failures. The workflow doesn't handle cases where the AI Agent might return malformed JSON or fail to respond. The 'Parse AI Response' node uses JSON.parse() without try-catch protection, which could cause the workflow to fail if the AI returns unexpected output. Best practice for AI-powered classification recommends implementing error handling for unexpected outputs.; [minor] No fallback path for classification failures. While the triage best practices emphasize 'CRITICAL: Always include a default/fallback path to catch unclassified items. Never allow data to drop silently,' this workflow doesn't have a mechanism to handle cases where AI classification fails or returns invalid data. A Switch node or IF node after parsing could route failed classifications to manual review."
+        },
+        {
+          "key": "llm-judge.overallScore",
+          "metric": "overallScore",
+          "score": 0.8982539682539684,
+          "kind": "score",
+          "comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure, follows best practices."
+        }
+      ],
+      "averageScore": 0.8982539682539684
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Classify Issue\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "llm-judge",
+      "metric": "functionality",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "expressions",
+      "score": 0.85,
+      "kind": "metric",
+      "comment": "[major] In 'Classify Issue' node: Missing '=' prefix for expressions in text parameter. Should be '={{ $json.issue.title }}' instead of '{{ $json.issue.title }}'; [minor] In 'Add Classification Comment' node: Expression '{{ $json.labels.join(\", \") }}' is embedded in a string but the outer quotes suggest it might be treated as static text rather than an expression. Should use '=\"🤖 **AI Classification Complete**\\n\\n**Labels Applied:** {{ $json.labels.join(\", \") }}\\n**Assignee:** {{ $json.assignee === \"none\" ? \"Not assigned\" : \"@\" + $json.assignee }}\"' format; [minor] In 'Update Issue with Labels' node: The 'assignees' field uses a ternary operator that may not handle edge cases well. Consider using '$ifEmpty()' or additional validation for robustness"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "nodeConfiguration",
+      "score": 0.95,
+      "kind": "metric",
+      "comment": "[minor] GitHub trigger and action nodes missing 'owner' and 'repository' parameters required for Update Issue and Add Comment operations - these nodes need repository context to function properly"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency",
+      "score": 0.7233333333333333,
+      "kind": "metric",
+      "comment": "[major] Parse AI Response node performs redundant JSON parsing - JSON.parse($json.output) is called 3 times when it could be parsed once and referenced; [minor] The Set node extracts individual fields (labels, assignee) that are already available in the classification object, creating unnecessary data duplication; [minor] Add Classification Comment node could be optional or conditional - not all workflows need a comment for every classification"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency.redundancyScore",
+      "score": 0.7,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency.pathOptimization",
+      "score": 0.85,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency.nodeCountEfficiency",
+      "score": 0.62,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "dataFlow",
+      "score": 0.75,
+      "kind": "metric",
+      "comment": "[major] Redundant JSON parsing in Parse AI Response node - JSON.parse($json.output) is called three times (for classification object, labels array, and assignee string) which is inefficient and could cause errors if the output format is unexpected; [major] Missing error handling for JSON parsing - if AI returns malformed JSON or text outside the JSON structure, the workflow will fail at the Parse AI Response node without graceful degradation; [minor] Inefficient data access pattern - assignee field is extracted separately when it's already available in the classification object, creating unnecessary duplication; [minor] Missing repository owner/name data flow - Update Issue and Add Comment nodes don't explicitly reference the repository owner/name from the trigger, relying on implicit credential context which may cause issues"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability",
+      "score": 0.8166666666666668,
+      "kind": "metric",
+      "comment": "[minor] Generic node name 'Parse AI Response' uses default 'Set' node naming pattern - could be more specific like 'Extract Classification Data'; [minor] Auto-generated sticky note name 'Sticky Note 5c444527' includes UUID - should be renamed to something descriptive like 'Workflow Documentation'; [minor] Missing error handling nodes - workflow lacks modularity for handling AI parsing failures or GitHub API errors"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability.nodeNamingQuality",
+      "score": 0.85,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability.workflowOrganization",
+      "score": 0.9,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability.modularity",
+      "score": 0.7,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "bestPractices",
+      "score": 0.85,
+      "kind": "metric",
+      "comment": "[minor] Missing error handling for AI classification failures. The workflow doesn't handle cases where the AI Agent might return malformed JSON or fail to respond. The 'Parse AI Response' node uses JSON.parse() without try-catch protection, which could cause the workflow to fail if the AI returns unexpected output. Best practice for AI-powered classification recommends implementing error handling for unexpected outputs.; [minor] No fallback path for classification failures. While the triage best practices emphasize 'CRITICAL: Always include a default/fallback path to catch unclassified items. Never allow data to drop silently,' this workflow doesn't have a mechanism to handle cases where AI classification fails or returns invalid data. A Switch node or IF node after parsing could route failed classifications to manual review."
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "overallScore",
+      "score": 0.8982539682539684,
+      "kind": "score",
+      "comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure, follows best practices."
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Classify Issue\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

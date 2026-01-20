@@ -1,0 +1,282 @@
+{
+  "index": 19,
+  "status": "fail",
+  "durationMs": 33981,
+  "score": 0.49999999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.3333333333333333,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value rather than using mode: list.; [Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.] Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the node parameters, which violates the security principle of this criterion."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value \"<__PLACEHOLDER_VALUE__Sheet name...>\" without a mode property, indicating it's not using mode: list.; [Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.] Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the headerParameters configuration."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value \"<__PLACEHOLDER_VALUE__Sheet name...>\" without a mode property, indicating it's not using mode: list.; [Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.] Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the headerParameters configuration."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9999999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9999999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.3333333333333333,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value rather than using mode: list.; [Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.] Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the node parameters, which violates the security principle of this criterion.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value rather than using mode: list.",
+            "color": "red"
+          },
+          {
+            "text": "[Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the node parameters, which violates the security principle of this criterion.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value \"<__PLACEHOLDER_VALUE__Sheet name...>\" without a mode property, indicating it's not using mode: list.; [Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.] Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the headerParameters configuration.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value \"<__PLACEHOLDER_VALUE__Sheet name...>\" without a mode property, indicating it's not using mode: list.",
+            "color": "red"
+          },
+          {
+            "text": "[Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the headerParameters configuration.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value \"<__PLACEHOLDER_VALUE__Sheet name...>\" without a mode property, indicating it's not using mode: list.; [Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.] Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the headerParameters configuration.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list'. The configuration shows: \"documentId\": {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"}. Additionally, sheetName is configured as a simple string value \"<__PLACEHOLDER_VALUE__Sheet name...>\" without a mode property, indicating it's not using mode: list.",
+            "color": "red"
+          },
+          {
+            "text": "[Set API credentials, authToken, or PAT secret as a string in a set node (n8n-nodes-base.set) or in code node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Fetch Tableau Data' (type: n8n-nodes-base.httpRequest) contains a header parameter 'X-Tableau-Auth' with value '<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>' which is a PAT (Personal Access Token) being set as a string directly in the HTTP Request node configuration. While this is not in a Set node or Code node specifically, the placeholder indicates the intention to hardcode the PAT token as a string in the headerParameters configuration.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9999999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

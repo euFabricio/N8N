@@ -1,0 +1,1 @@
+Create a webhook-triggered workflow that processes e-commerce orders, updates inventory, and sends confirmation emails.

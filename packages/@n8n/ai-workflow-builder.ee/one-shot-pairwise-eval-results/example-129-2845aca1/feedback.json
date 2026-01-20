@@ -1,0 +1,284 @@
+{
+  "index": 129,
+  "status": "fail",
+  "durationMs": 94310,
+  "score": 0.48000000000000004,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.5,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481) of type 'n8n-nodes-base.webhook'. There is no Gmail trigger node (e.g., n8n-nodes-base.gmailTrigger or n8n-nodes-base.emailReadImap) present in the workflow.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] Node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) uses type 'n8n-nodes-base.googleCalendar' (a direct Google Calendar node), not 'n8n-nodes-base.googleCalendarTool' (the LangChain tool wrapper). The criterion specifically requires the googleCalendarTool node type."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481, type: n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) with type 'n8n-nodes-base.googleCalendar', not 'n8n-nodes-base.googleCalendarTool'. The criterion specifically requires the googleCalendarTool node type, which is not present in the workflow."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481) of type 'n8n-nodes-base.webhook'. There is no Gmail trigger node (e.g., n8n-nodes-base.gmailTrigger or n8n-nodes-base.emailReadImap) present in the workflow.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] Node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) uses type 'n8n-nodes-base.googleCalendar' (the standard Google Calendar node), not 'n8n-nodes-base.googleCalendarTool' (the LangChain tool variant). The criterion specifically requires the googleCalendarTool node type."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Analyze Lead & Select Brochure\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.5,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481) of type 'n8n-nodes-base.webhook'. There is no Gmail trigger node (e.g., n8n-nodes-base.gmailTrigger or n8n-nodes-base.emailReadImap) present in the workflow.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] Node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) uses type 'n8n-nodes-base.googleCalendar' (a direct Google Calendar node), not 'n8n-nodes-base.googleCalendarTool' (the LangChain tool wrapper). The criterion specifically requires the googleCalendarTool node type.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481) of type 'n8n-nodes-base.webhook'. There is no Gmail trigger node (e.g., n8n-nodes-base.gmailTrigger or n8n-nodes-base.emailReadImap) present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) uses type 'n8n-nodes-base.googleCalendar' (a direct Google Calendar node), not 'n8n-nodes-base.googleCalendarTool' (the LangChain tool wrapper). The criterion specifically requires the googleCalendarTool node type.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481, type: n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) with type 'n8n-nodes-base.googleCalendar', not 'n8n-nodes-base.googleCalendarTool'. The criterion specifically requires the googleCalendarTool node type, which is not present in the workflow.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481, type: n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow uses node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) with type 'n8n-nodes-base.googleCalendar', not 'n8n-nodes-base.googleCalendarTool'. The criterion specifically requires the googleCalendarTool node type, which is not present in the workflow.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481) of type 'n8n-nodes-base.webhook'. There is no Gmail trigger node (e.g., n8n-nodes-base.gmailTrigger or n8n-nodes-base.emailReadImap) present in the workflow.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] Node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) uses type 'n8n-nodes-base.googleCalendar' (the standard Google Calendar node), not 'n8n-nodes-base.googleCalendarTool' (the LangChain tool variant). The criterion specifically requires the googleCalendarTool node type.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow only has 1 trigger node: 'Receive Lead' (id: a8077fa2-972f-42c4-88e2-2e157769e481) of type 'n8n-nodes-base.webhook'. There is no Gmail trigger node (e.g., n8n-nodes-base.gmailTrigger or n8n-nodes-base.emailReadImap) present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Create Meeting' (id: 14a7b880-646f-4d5d-a051-40af174a7fa6) uses type 'n8n-nodes-base.googleCalendar' (the standard Google Calendar node), not 'n8n-nodes-base.googleCalendarTool' (the LangChain tool variant). The criterion specifically requires the googleCalendarTool node type.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Analyze Lead & Select Brochure\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

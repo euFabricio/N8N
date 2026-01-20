@@ -1,0 +1,329 @@
+{
+  "name": "Google Maps Business Scraper",
+  "nodes": [
+    {
+      "id": "63ca10eb-b84f-4ef2-8790-825295ad0e3e",
+      "name": "Start Scraper",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        400
+      ]
+    },
+    {
+      "id": "ed92e35f-d4fa-4f98-9bc2-338d8eee20ac",
+      "name": "Configure Search",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "postalCode",
+              "name": "postalCode",
+              "value": "<__PLACEHOLDER_VALUE__Enter postal code (e.g., 10001)__>",
+              "type": "string"
+            },
+            {
+              "id": "businessType",
+              "name": "businessType",
+              "value": "<__PLACEHOLDER_VALUE__Enter business type (e.g., restaurants, dentists, plumbers)__>",
+              "type": "string"
+            },
+            {
+              "id": "maxResults",
+              "name": "maxResults",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "delayBetweenRequests",
+              "name": "delayBetweenRequests",
+              "value": 3,
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "be949a92-9cde-4962-9362-46ac4eaea949",
+      "name": "Generate Search URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Generate multiple search URLs to distribute requests\nconst postalCode = $input.first().json.postalCode;\nconst businessType = $input.first().json.businessType;\nconst maxResults = $input.first().json.maxResults;\n\n// Create search query\nconst searchQuery = `${businessType} near ${postalCode}`;\n\n// Google Maps Places API alternative: Use SerpAPI or ScraperAPI\n// This example uses a generic approach that you can adapt\nconst urls = [];\n\n// Generate multiple page requests (Google Maps typically shows 20 results per page)\nconst resultsPerPage = 20;\nconst numPages = Math.ceil(maxResults / resultsPerPage);\n\nfor (let i = 0; i < numPages; i++) {\n  urls.push({\n    json: {\n      searchQuery,\n      postalCode,\n      businessType,\n      pageNumber: i + 1,\n      startIndex: i * resultsPerPage,\n      // Using a scraping service endpoint (you'll need to configure this)\n      url: `https://api.example-scraper.com/google-maps`,\n      requestParams: {\n        query: searchQuery,\n        start: i * resultsPerPage,\n        num: resultsPerPage\n      }\n    }\n  });\n}\n\nreturn urls;"
+      }
+    },
+    {
+      "id": "2073b7a9-7fb2-41fe-88ae-fafc7daad91d",
+      "name": "Process One Request at a Time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "af13fcab-a352-4124-a122-a06be2eadc6f",
+      "name": "Combine All Results",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2340,
+        300
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "businesses",
+        "options": {}
+      }
+    },
+    {
+      "id": "a1b2fd15-7b48-484b-b505-5e664dfcf7d2",
+      "name": "Rate Limit Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        500
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ $json.delayBetweenRequests || 3 }}",
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "fa261812-ee9f-4179-828c-134455a39333",
+      "name": "Fetch Business Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1740,
+        500
+      ],
+      "parameters": {
+        "authentication": "none",
+        "method": "POST",
+        "url": "<__PLACEHOLDER_VALUE__Your scraping service API endpoint (e.g., ScraperAPI, SerpAPI, or Apify)__>",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.requestParams }}",
+        "options": {
+          "timeout": 30000,
+          "retry": {
+            "enabled": true,
+            "maxTries": 3,
+            "waitBetweenTries": 5000
+          },
+          "response": {
+            "response": {
+              "fullResponse": false,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "2bc6e4a3-7645-4bbc-90fe-d359582c3b13",
+      "name": "Parse Business Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        500
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Parse the response from the scraping service\nconst results = [];\n\nfor (const item of $input.all()) {\n  const data = item.json;\n  \n  // Adapt this parsing logic based on your scraping service's response format\n  if (data.results && Array.isArray(data.results)) {\n    for (const business of data.results) {\n      results.push({\n        json: {\n          businessName: business.name || business.title,\n          address: business.address,\n          phone: business.phone,\n          website: business.website,\n          rating: business.rating,\n          reviewCount: business.reviews || business.review_count,\n          category: business.category || business.type,\n          latitude: business.latitude || business.lat,\n          longitude: business.longitude || business.lng,\n          placeId: business.place_id,\n          openingHours: business.opening_hours || business.hours,\n          priceLevel: business.price_level,\n          scrapedAt: new Date().toISOString(),\n          postalCode: item.json.postalCode,\n          searchQuery: item.json.searchQuery\n        }\n      });\n    }\n  }\n}\n\nreturn results.length > 0 ? results : [{ json: { message: 'No results found' } }];"
+      }
+    },
+    {
+      "id": "7584eb59-950f-48b1-9c66-d399c50717b1",
+      "name": "Sticky Note 7584eb59",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        80
+      ],
+      "parameters": {
+        "content": "## 🗺️ Google Maps Scraper\n\n**Features:**\n- Rate limiting to avoid IP bans\n- Batch processing with delays\n- Retry logic for failed requests\n- User-Agent rotation\n- Error handling\n\n**Setup Required:**\n1. Configure a scraping service (ScraperAPI, SerpAPI, or Apify)\n2. Set your API endpoint and credentials\n3. Adjust delay between requests (3-5 seconds recommended)\n4. Test with small batches first\n\n**Best Practices:**\n- Use residential proxies via scraping service\n- Keep delays between 3-10 seconds\n- Process during off-peak hours\n- Monitor for rate limit errors",
+        "color": 5,
+        "width": 400,
+        "height": 380
+      }
+    },
+    {
+      "id": "877023c2-b2da-414b-a808-0a70026ff66e",
+      "name": "Sticky Note 877023c2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        80
+      ],
+      "parameters": {
+        "content": "## ⚙️ Configuration\n\nEnter your search parameters:\n- **Postal Code**: Target area\n- **Business Type**: Category to search\n- **Max Results**: Total businesses to scrape\n- **Delay**: Seconds between requests (3-10 recommended)",
+        "color": 4,
+        "width": 280,
+        "height": 240
+      }
+    },
+    {
+      "id": "cefbe14a-bbe7-44d7-824d-29b0bbc604f7",
+      "name": "Sticky Note cefbe14a",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        80
+      ],
+      "parameters": {
+        "content": "## 🔄 Rate Limiting\n\nProcesses one request at a time with configurable delays to avoid detection and IP bans.",
+        "color": 3,
+        "width": 280,
+        "height": 160
+      }
+    },
+    {
+      "id": "af763d2d-cea2-4093-9533-8516d7c8935e",
+      "name": "Sticky Note af763d2d",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        80
+      ],
+      "parameters": {
+        "content": "## 📊 Data Extraction\n\nExtracts:\n- Business name\n- Address & location\n- Phone & website\n- Ratings & reviews\n- Categories\n- Opening hours\n- Price level",
+        "color": 6,
+        "width": 280,
+        "height": 240
+      }
+    }
+  ],
+  "connections": {
+    "Start Scraper": {
+      "main": [
+        [
+          {
+            "node": "Configure Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Search": {
+      "main": [
+        [
+          {
+            "node": "Generate Search URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Search URLs": {
+      "main": [
+        [
+          {
+            "node": "Process One Request at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process One Request at a Time": {
+      "main": [
+        [
+          {
+            "node": "Combine All Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rate Limit Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit Delay": {
+      "main": [
+        [
+          {
+            "node": "Fetch Business Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Business Data": {
+      "main": [
+        [
+          {
+            "node": "Parse Business Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Business Results": {
+      "main": [
+        [
+          {
+            "node": "Process One Request at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

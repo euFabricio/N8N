@@ -1,0 +1,258 @@
+{
+  "index": 121,
+  "status": "fail",
+  "durationMs": 49555,
+  "score": 0.49999999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.5,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use code node to find matching rows] Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use code node to find matching rows] Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use code node to find matching rows] Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9999999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9999999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.5,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use code node to find matching rows] Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use code node to find matching rows]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use code node to find matching rows] Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use code node to find matching rows]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use code node to find matching rows] Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use code node to find matching rows]",
+            "color": "yellow"
+          },
+          {
+            "text": "Node 'Format Matching Rows' (id: 65c7bbe3-6bda-4bd8-bc48-853cbc839785) is of type 'n8n-nodes-base.code' and is positioned after the Merge node. While the Merge node performs the actual matching operation, this Code node processes the matching results, which violates the anti-pattern of using a code node in the matching rows workflow. The code iterates through matching items and formats them, which is part of the matching rows functionality.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9999999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

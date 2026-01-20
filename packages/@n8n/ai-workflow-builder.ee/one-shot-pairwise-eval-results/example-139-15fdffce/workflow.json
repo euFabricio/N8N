@@ -1,0 +1,98 @@
+{
+  "name": "LinkedIn Job Lead Analyzer",
+  "nodes": [
+    {
+      "id": "044bbe20-e0bd-4ffe-89f4-9bc0af842a0b",
+      "name": "Start Analysis",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "id": "736b08c0-15d8-44b2-bbf2-3f67283f984f",
+      "name": "Job Analysis Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "text": "You are an AI assistant that analyzes job leads from LinkedIn for international students.\n\nINPUT DATA:\nJob Description: {{ $json.jobDescription }}\nCandidate Resume: {{ $json.resumeText }}\n\nYOUR TASK:\n\n1. LANGUAGE: Process and output everything in English only.\n\n2. JOB FILTERING - Check ALL conditions (if ANY fail, reject the job):\n   - Job must be suitable for international students\n   - Job domain must be one of: Business Management, Sales, Product Management, Consulting, Event Management\n   - Job level must be: entry-level, junior, associate, or graduate\n\n3. ATS ANALYSIS:\n   - Compare job description with the candidate's resume\n   - Perform ATS-style keyword matching and similarity analysis\n   - Calculate ATS compatibility score (0-100%)\n   - Identify missing keywords from the resume\n\n4. ACCEPTANCE RULE:\n   - Only return the job if ATS score is 90% or above\n\n5. OUTPUT FORMAT:\n\nIf job meets ALL criteria AND ATS score >= 90%, return this EXACT JSON structure:\n\n{\n  \"section1\": {\n    \"status\": \"eligible\",\n    \"job_title\": \"[extract from job description]\",\n    \"company\": \"[extract from job description]\",\n    \"location\": \"[extract from job description]\",\n    \"job_level\": \"[entry-level/junior/associate/graduate]\",\n    \"job_domain\": \"[Business Management/Sales/Product Management/Consulting/Event Management]\",\n    \"ats_score\": \"[score]%\",\n    \"match_summary\": \"[concise explanation of resume-job alignment]\",\n    \"missing_keywords\": [\"keyword1\", \"keyword2\"],\n    \"job_link\": \"[extract if available, else empty string]\"\n  },\n  \"section2\": {\n    \"Job_ID\": \"[generate unique ID or extract if available]\",\n    \"Company\": \"[same as section1.company]\",\n    \"Position\": \"[same as section1.job_title]\",\n    \"Status\": \"Eligible\",\n    \"Applied_Date\": \"\",\n    \"Last_Checked\": \"[today's date in YYYY-MM-DD format]\",\n    \"Application_ID\": \"\",\n    \"Notes\": \"ATS Score: [score]%. [brief match summary]\",\n    \"Job_URL\": \"[same as section1.job_link]\",\n    \"Priority\": \"[High if ATS > 95%, Medium if 90-95%]\"\n  }\n}\n\nIf job does NOT meet criteria OR ATS score < 90%, return:\n\n{\n  \"section1\": {\n    \"status\": \"not_eligible\",\n    \"reason\": \"[specific reason: wrong domain/level/not for international students/ATS score below 90%]\"\n  },\n  \"section2\": {\n    \"Job_ID\": \"[if available]\",\n    \"Company\": \"\",\n    \"Position\": \"\",\n    \"Status\": \"Not Eligible\",\n    \"Applied_Date\": \"\",\n    \"Last_Checked\": \"[today's date]\",\n    \"Application_ID\": \"\",\n    \"Notes\": \"[reason for rejection]\",\n    \"Job_URL\": \"[if available]\",\n    \"Priority\": \"\"\n  }\n}\n\nIMPORTANT:\n- Return ONLY valid JSON, no additional text\n- Be strict with the 90% ATS threshold\n- Missing keywords should be relevant terms the resume lacks but the job requires\n- Match summary should be concise (2-3 sentences max)",
+        "options": {
+          "systemMessage": "You are a precise job analysis assistant. Always return valid JSON in the exact format specified. Be strict with filtering criteria and ATS scoring."
+        }
+      }
+    },
+    {
+      "id": "9ae03b6e-1a27-403e-baa6-7def585ff126",
+      "name": "OpenAI GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {
+          "temperature": 0.3,
+          "maxTokens": 2000
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "96492f48-5ab6-4fd5-8072-6205aec563dc",
+      "name": "Parse and Format Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Extract the AI response\nconst aiResponse = $input.first().output;\n\n// Try to parse the JSON from the AI response\nlet result;\ntry {\n  // The AI might wrap JSON in markdown code blocks, so clean it\n  let jsonText = aiResponse.trim();\n  \n  // Remove markdown code blocks if present\n  if (jsonText.startsWith('```json')) {\n    jsonText = jsonText.replace(/^```jsons*/, '').replace(/```s*$/, '');\n  } else if (jsonText.startsWith('```')) {\n    jsonText = jsonText.replace(/^```s*/, '').replace(/```s*$/, '');\n  }\n  \n  result = JSON.parse(jsonText);\n} catch (error) {\n  // If parsing fails, return error\n  return [{\n    json: {\n      error: 'Failed to parse AI response',\n      raw_response: aiResponse,\n      parse_error: error.message\n    }\n  }];\n}\n\n// Return the structured result\nreturn [{\n  json: {\n    eligibility: result.section1,\n    tracking_sheet: result.section2,\n    raw_ai_response: aiResponse\n  }\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Start Analysis": {
+      "main": [
+        [
+          {
+            "node": "Job Analysis Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Analysis Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse and Format Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Job Analysis Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

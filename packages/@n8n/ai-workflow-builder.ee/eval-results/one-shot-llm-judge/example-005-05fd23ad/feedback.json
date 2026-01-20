@@ -1,0 +1,318 @@
+{
+  "index": 5,
+  "status": "pass",
+  "durationMs": 81829,
+  "score": 0.7118518518518518,
+  "evaluators": [
+    {
+      "name": "llm-judge",
+      "feedback": [
+        {
+          "key": "llm-judge.functionality",
+          "metric": "functionality",
+          "score": 0.45,
+          "kind": "metric",
+          "comment": "[critical] Missing core functionality: Calendar appointment scheduling for qualified leads. The user explicitly requested 'schedules calendar appointments for qualified prospects' but the workflow only prepares a response message and does not actually create or schedule any calendar appointments.; [major] Incorrect webhook response implementation. The workflow uses a separate HTTP Request node to send responses instead of using the built-in Respond to Webhook node (n8n-nodes-base.respondToWebhook), and the connections show self-loops that would cause execution errors."
+        },
+        {
+          "key": "llm-judge.connections",
+          "metric": "connections",
+          "score": 0.25,
+          "kind": "metric",
+          "comment": "[critical] Prepare Qualified Response has a self-loop connection (connects to itself), creating an infinite loop and preventing execution from reaching Respond to Webhook node; [critical] Send Info Email has a self-loop connection (connects to itself), creating an infinite loop with no proper termination of the false branch; [major] Missing calendar scheduling functionality - user prompt explicitly requests 'schedules calendar appointments for qualified prospects' but no calendar API node exists in the workflow; [major] False branch (Send Info Email) never connects to Respond to Webhook, but webhook is configured with responseMode 'responseNode' requiring both branches to eventually respond"
+        },
+        {
+          "key": "llm-judge.expressions",
+          "metric": "expressions",
+          "score": 0.65,
+          "kind": "metric",
+          "comment": "[critical] AI Lead Qualifier node uses invalid expression syntax in 'text' parameter - missing '=' prefix for expressions. Should be '=\"Analyze this lead submission...{{ $json.name }}...\"' instead of plain string with {{ }} interpolation; [major] Respond to Webhook node uses $execution.resumeUrl which is valid, but the node is an HTTP Request node instead of the proper 'Respond to Webhook' node type, making this implementation incorrect; [minor] Prepare Qualified Response and Send Info Email nodes have self-referencing connections (connecting to themselves), which suggests a workflow structure issue that could affect expression execution context"
+        },
+        {
+          "key": "llm-judge.nodeConfiguration",
+          "metric": "nodeConfiguration",
+          "score": 0.82,
+          "kind": "metric",
+          "comment": "[major] Send Info Email node (e7bfa463) has placeholder URL '<__PLACEHOLDER_VALUE__Your email service API endpoint (e.g., SendGrid, Mailgun)__>' which would cause runtime failure. While the user didn't specify an email service endpoint, this placeholder format is invalid for HTTP Request execution.; [minor] Prepare Qualified Response node (9d654092) connects to itself in the workflow connections, creating a self-loop that doesn't make logical sense for a response preparation step.; [minor] Send Info Email node (e7bfa463) also connects to itself, creating another illogical self-loop instead of proceeding to the webhook response."
+        },
+        {
+          "key": "llm-judge.efficiency",
+          "metric": "efficiency",
+          "score": 0.5166666666666667,
+          "kind": "metric",
+          "comment": "[critical] Infinite loop detected: 'Prepare Qualified Response' connects to itself, and 'Send Info Email' connects to itself. These self-referencing connections will cause the workflow to loop indefinitely.; [major] Missing calendar scheduling functionality: The workflow is supposed to 'schedule calendar appointments for qualified prospects' but there is no calendar integration node (e.g., Google Calendar, Calendly). The 'Prepare Qualified Response' only references a booking_url that doesn't exist.; [major] Incorrect webhook response pattern: Uses a separate HTTP Request node to respond to webhook instead of using the built-in Respond to Webhook node, which is the standard n8n pattern for webhook responses.; [minor] The 'Extract Form Data' Set node is somewhat redundant - it simply maps body fields to the same field names. This could be simplified or the AI agent could work directly with the webhook data."
+        },
+        {
+          "key": "llm-judge.efficiency.redundancyScore",
+          "metric": "efficiency.redundancyScore",
+          "score": 0.45,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.efficiency.pathOptimization",
+          "metric": "efficiency.pathOptimization",
+          "score": 0.4,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.efficiency.nodeCountEfficiency",
+          "metric": "efficiency.nodeCountEfficiency",
+          "score": 0.7,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.dataFlow",
+          "metric": "dataFlow",
+          "score": 0.55,
+          "kind": "metric",
+          "comment": "[critical] Circular self-reference in 'Prepare Qualified Response' node - connects to itself creating infinite loop that will cause workflow failure; [critical] Circular self-reference in 'Send Info Email' node - connects to itself creating infinite loop for unqualified leads; [major] Missing calendar appointment scheduling functionality for qualified leads - workflow promises to 'schedule calendar appointments' but no calendar API integration exists; [major] Incorrect webhook response pattern - 'Respond to Webhook' uses HTTP Request to resumeUrl instead of proper Respond to Webhook node, and only connects to qualified path; [major] Data loss in unqualified path - 'Send Info Email' doesn't prepare response data, so webhook response will fail for unqualified leads; [minor] Inefficient data handling - Parse AI Response references previous node data using $('Extract Form Data') instead of passing data forward cleanly"
+        },
+        {
+          "key": "llm-judge.maintainability",
+          "metric": "maintainability",
+          "score": 0.7833333333333332,
+          "kind": "metric",
+          "comment": "[minor] Node 'Sticky Note 05e95907' has auto-generated ID in name instead of descriptive label; [minor] Self-referencing connections in 'Prepare Qualified Response' and 'Send Info Email' nodes indicate potential workflow logic issues that could confuse maintainers; [minor] Missing calendar scheduling implementation - workflow has placeholder for qualified leads but no actual calendar booking node; [minor] HTTP Request node 'Respond to Webhook' could be replaced with dedicated 'Respond to Webhook' node for better clarity"
+        },
+        {
+          "key": "llm-judge.maintainability.nodeNamingQuality",
+          "metric": "maintainability.nodeNamingQuality",
+          "score": 0.85,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.maintainability.workflowOrganization",
+          "metric": "maintainability.workflowOrganization",
+          "score": 0.8,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.maintainability.modularity",
+          "metric": "maintainability.modularity",
+          "score": 0.7,
+          "kind": "detail"
+        },
+        {
+          "key": "llm-judge.bestPractices",
+          "metric": "bestPractices",
+          "score": 0.45,
+          "kind": "metric",
+          "comment": "[major] Missing raw form data storage - The workflow does not store the raw form submission data to any persistent storage (Google Sheets, Airtable, Data Tables, or database). The form_input best practices explicitly state: 'ALWAYS store raw form responses to a persistent data storage destination even if the primary purpose of the workflow is to trigger another action.' This is critical for monitoring form responses and administration. Simply using Set nodes is NOT sufficient as they only transform data in memory.; [major] Missing calendar scheduling implementation - The user specifically requested 'schedules calendar appointments for qualified prospects' but there is no calendar scheduling node or API integration present in the workflow. The 'Prepare Qualified Response' node references a booking_url that doesn't exist, and there's no actual calendar booking functionality implemented. This is a core requirement that is completely missing.; [minor] Incorrect webhook response pattern - The workflow uses a separate HTTP Request node to respond to the webhook instead of using the built-in Respond to Webhook node (n8n-nodes-base.respondToWebhook). The webhook is configured with 'responseMode: responseNode' but the response implementation using $execution.resumeUrl is incorrect and won't work properly.; [minor] Self-referencing connections in response nodes - Both 'Prepare Qualified Response' and 'Send Info Email' nodes have connections pointing back to themselves, which creates infinite loops. This is a workflow design error that would cause execution failures."
+        },
+        {
+          "key": "llm-judge.overallScore",
+          "metric": "overallScore",
+          "score": 0.5346031746031746,
+          "kind": "score",
+          "comment": "The workflow demonstrates well-configured nodes. Key areas for improvement include functional gaps, connection issues, deviates from best practices."
+        }
+      ],
+      "averageScore": 0.5346031746031746
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"AI Lead Qualifier\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "llm-judge",
+      "metric": "functionality",
+      "score": 0.45,
+      "kind": "metric",
+      "comment": "[critical] Missing core functionality: Calendar appointment scheduling for qualified leads. The user explicitly requested 'schedules calendar appointments for qualified prospects' but the workflow only prepares a response message and does not actually create or schedule any calendar appointments.; [major] Incorrect webhook response implementation. The workflow uses a separate HTTP Request node to send responses instead of using the built-in Respond to Webhook node (n8n-nodes-base.respondToWebhook), and the connections show self-loops that would cause execution errors."
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "connections",
+      "score": 0.25,
+      "kind": "metric",
+      "comment": "[critical] Prepare Qualified Response has a self-loop connection (connects to itself), creating an infinite loop and preventing execution from reaching Respond to Webhook node; [critical] Send Info Email has a self-loop connection (connects to itself), creating an infinite loop with no proper termination of the false branch; [major] Missing calendar scheduling functionality - user prompt explicitly requests 'schedules calendar appointments for qualified prospects' but no calendar API node exists in the workflow; [major] False branch (Send Info Email) never connects to Respond to Webhook, but webhook is configured with responseMode 'responseNode' requiring both branches to eventually respond"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "expressions",
+      "score": 0.65,
+      "kind": "metric",
+      "comment": "[critical] AI Lead Qualifier node uses invalid expression syntax in 'text' parameter - missing '=' prefix for expressions. Should be '=\"Analyze this lead submission...{{ $json.name }}...\"' instead of plain string with {{ }} interpolation; [major] Respond to Webhook node uses $execution.resumeUrl which is valid, but the node is an HTTP Request node instead of the proper 'Respond to Webhook' node type, making this implementation incorrect; [minor] Prepare Qualified Response and Send Info Email nodes have self-referencing connections (connecting to themselves), which suggests a workflow structure issue that could affect expression execution context"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "nodeConfiguration",
+      "score": 0.82,
+      "kind": "metric",
+      "comment": "[major] Send Info Email node (e7bfa463) has placeholder URL '<__PLACEHOLDER_VALUE__Your email service API endpoint (e.g., SendGrid, Mailgun)__>' which would cause runtime failure. While the user didn't specify an email service endpoint, this placeholder format is invalid for HTTP Request execution.; [minor] Prepare Qualified Response node (9d654092) connects to itself in the workflow connections, creating a self-loop that doesn't make logical sense for a response preparation step.; [minor] Send Info Email node (e7bfa463) also connects to itself, creating another illogical self-loop instead of proceeding to the webhook response."
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency",
+      "score": 0.5166666666666667,
+      "kind": "metric",
+      "comment": "[critical] Infinite loop detected: 'Prepare Qualified Response' connects to itself, and 'Send Info Email' connects to itself. These self-referencing connections will cause the workflow to loop indefinitely.; [major] Missing calendar scheduling functionality: The workflow is supposed to 'schedule calendar appointments for qualified prospects' but there is no calendar integration node (e.g., Google Calendar, Calendly). The 'Prepare Qualified Response' only references a booking_url that doesn't exist.; [major] Incorrect webhook response pattern: Uses a separate HTTP Request node to respond to webhook instead of using the built-in Respond to Webhook node, which is the standard n8n pattern for webhook responses.; [minor] The 'Extract Form Data' Set node is somewhat redundant - it simply maps body fields to the same field names. This could be simplified or the AI agent could work directly with the webhook data."
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency.redundancyScore",
+      "score": 0.45,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency.pathOptimization",
+      "score": 0.4,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "efficiency.nodeCountEfficiency",
+      "score": 0.7,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "dataFlow",
+      "score": 0.55,
+      "kind": "metric",
+      "comment": "[critical] Circular self-reference in 'Prepare Qualified Response' node - connects to itself creating infinite loop that will cause workflow failure; [critical] Circular self-reference in 'Send Info Email' node - connects to itself creating infinite loop for unqualified leads; [major] Missing calendar appointment scheduling functionality for qualified leads - workflow promises to 'schedule calendar appointments' but no calendar API integration exists; [major] Incorrect webhook response pattern - 'Respond to Webhook' uses HTTP Request to resumeUrl instead of proper Respond to Webhook node, and only connects to qualified path; [major] Data loss in unqualified path - 'Send Info Email' doesn't prepare response data, so webhook response will fail for unqualified leads; [minor] Inefficient data handling - Parse AI Response references previous node data using $('Extract Form Data') instead of passing data forward cleanly"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability",
+      "score": 0.7833333333333332,
+      "kind": "metric",
+      "comment": "[minor] Node 'Sticky Note 05e95907' has auto-generated ID in name instead of descriptive label; [minor] Self-referencing connections in 'Prepare Qualified Response' and 'Send Info Email' nodes indicate potential workflow logic issues that could confuse maintainers; [minor] Missing calendar scheduling implementation - workflow has placeholder for qualified leads but no actual calendar booking node; [minor] HTTP Request node 'Respond to Webhook' could be replaced with dedicated 'Respond to Webhook' node for better clarity"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability.nodeNamingQuality",
+      "score": 0.85,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability.workflowOrganization",
+      "score": 0.8,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "maintainability.modularity",
+      "score": 0.7,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "bestPractices",
+      "score": 0.45,
+      "kind": "metric",
+      "comment": "[major] Missing raw form data storage - The workflow does not store the raw form submission data to any persistent storage (Google Sheets, Airtable, Data Tables, or database). The form_input best practices explicitly state: 'ALWAYS store raw form responses to a persistent data storage destination even if the primary purpose of the workflow is to trigger another action.' This is critical for monitoring form responses and administration. Simply using Set nodes is NOT sufficient as they only transform data in memory.; [major] Missing calendar scheduling implementation - The user specifically requested 'schedules calendar appointments for qualified prospects' but there is no calendar scheduling node or API integration present in the workflow. The 'Prepare Qualified Response' node references a booking_url that doesn't exist, and there's no actual calendar booking functionality implemented. This is a core requirement that is completely missing.; [minor] Incorrect webhook response pattern - The workflow uses a separate HTTP Request node to respond to the webhook instead of using the built-in Respond to Webhook node (n8n-nodes-base.respondToWebhook). The webhook is configured with 'responseMode: responseNode' but the response implementation using $execution.resumeUrl is incorrect and won't work properly.; [minor] Self-referencing connections in response nodes - Both 'Prepare Qualified Response' and 'Send Info Email' nodes have connections pointing back to themselves, which creates infinite loops. This is a workflow design error that would cause execution failures."
+    },
+    {
+      "evaluator": "llm-judge",
+      "metric": "overallScore",
+      "score": 0.5346031746031746,
+      "kind": "score",
+      "comment": "The workflow demonstrates well-configured nodes. Key areas for improvement include functional gaps, connection issues, deviates from best practices."
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"AI Lead Qualifier\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+I want a form where a user enter his email. It is matched against a csv file and if present, an url from "QR code" field of the csv is called to check-in. Otherwise, the user is said he is not on the list and asked for first name and last name to self-register. He can also go back to enter another email.

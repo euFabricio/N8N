@@ -1,0 +1,1 @@
+when a new ticket is created in asana, analyse it. if some information is missing in the ticket, find the data in snowflake and add missing data into ticket

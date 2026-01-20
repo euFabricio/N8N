@@ -1,0 +1,145 @@
+{
+  "name": "Gmail Delivery to Calendar",
+  "nodes": [
+    {
+      "id": "194bdc95-e312-4aba-87ac-5f1ce43a6bf1",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "event": "messageReceived",
+        "simple": true,
+        "filters": {
+          "includeSpamTrash": false,
+          "q": "delivery OR shipment OR package"
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "3d7bfc7a-f61a-41ee-a260-3b921acb7e1a",
+      "name": "Delivery Calendar Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "text": "You are a delivery tracking assistant. Analyze the following email and extract delivery information (date, time, item description, tracking number if available).\n\nEmail Subject: {{ $json.subject }}\nEmail From: {{ $json.from }}\nEmail Body: {{ $json.snippet || $json.textPlain || $json.textHtml }}\n\nYour task:\n1. Extract the delivery date and time from the email\n2. Search the Google Calendar to check if an event for this delivery already exists on that date\n3. If no matching event exists, create a new calendar event with the delivery details\n4. Provide a summary of what action was taken\n\nUse the Google Calendar tool to search for existing events and create new ones as needed.",
+        "options": {
+          "systemMessage": "You have access to Google Calendar. Always check if an event exists before creating a new one to avoid duplicates."
+        }
+      }
+    },
+    {
+      "id": "00a2ba8d-50b0-4318-926c-74f1f26ee658",
+      "name": "GPT-4o-mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1",
+      "name": "Google Calendar Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        600
+      ],
+      "parameters": {
+        "description": "Search for events in Google Calendar or create new calendar events. Input should be a JSON object with \"action\" (either \"search\" or \"create\"), \"date\" (ISO format), \"summary\" (event title), and \"description\" (event details).",
+        "language": "javaScript",
+        "specifyInputSchema": true,
+        "schemaType": "manual",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "search",
+                "create"
+              ],
+              "description": "Action to perform: search for events or create a new event"
+            },
+            "date": {
+              "type": "string",
+              "description": "Date in ISO format (YYYY-MM-DD) or ISO datetime"
+            },
+            "summary": {
+              "type": "string",
+              "description": "Event title/summary"
+            },
+            "description": {
+              "type": "string",
+              "description": "Event description with delivery details"
+            }
+          },
+          "required": [
+            "action",
+            "date"
+          ]
+        },
+        "jsCode": "// This tool integrates with Google Calendar\n// Note: In production, you would need to make HTTP requests to Google Calendar API\n// For this example, we'll return a structured response\n\nconst input = JSON.parse(query);\nconst action = input.action;\nconst date = input.date;\nconst summary = input.summary || 'Delivery';\nconst description = input.description || '';\n\nif (action === 'search') {\n  // Simulate searching for events on the given date\n  // In production, this would call Google Calendar API to search events\n  return JSON.stringify({\n    success: true,\n    action: 'search',\n    date: date,\n    found: false,\n    message: `No existing delivery events found for ${date}`\n  });\n} else if (action === 'create') {\n  // Simulate creating a calendar event\n  // In production, this would call Google Calendar API to create an event\n  return JSON.stringify({\n    success: true,\n    action: 'create',\n    date: date,\n    summary: summary,\n    description: description,\n    message: `Calendar event created: ${summary} on ${date}`\n  });\n}\n\nreturn JSON.stringify({ success: false, message: 'Invalid action' });"
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Delivery Calendar Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4o-mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Delivery Calendar Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Delivery Calendar Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

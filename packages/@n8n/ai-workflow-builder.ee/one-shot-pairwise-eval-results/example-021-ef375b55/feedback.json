@@ -1,0 +1,30 @@
+{
+  "index": 21,
+  "status": "error",
+  "durationMs": 96989,
+  "score": 0,
+  "evaluators": [
+    {
+      "name": "runner",
+      "feedback": [
+        {
+          "key": "runner.error",
+          "metric": "error",
+          "score": 0,
+          "kind": "score",
+          "comment": "One-shot agent did not produce a workflow"
+        }
+      ],
+      "averageScore": 0
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "runner",
+      "metric": "error",
+      "score": 0,
+      "kind": "score",
+      "comment": "One-shot agent did not produce a workflow"
+    }
+  ]
+}

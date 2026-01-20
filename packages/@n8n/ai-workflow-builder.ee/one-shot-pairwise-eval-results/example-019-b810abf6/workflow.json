@@ -1,0 +1,94 @@
+{
+  "name": "Transfer Tableau Data to Google Sheets",
+  "nodes": [
+    {
+      "id": "155fcd5c-d7a9-41f0-a4f9-4fd9ce30bfbd",
+      "name": "Start Transfer",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "id": "93d08097-3e9a-486f-b53e-20952e10376a",
+      "name": "Fetch Tableau Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "method": "GET",
+        "url": "<__PLACEHOLDER_VALUE__Your Tableau URL (e.g., https://your-server/api/3.x/sites/site-id/views)__>",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tableau-Auth",
+              "value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "notes": "Authenticates with Tableau using PAT and fetches data from the specified URL. Replace the URL with your actual Tableau API endpoint that includes site ID and view/workbook details."
+    },
+    {
+      "id": "b035ce92-db71-448b-8cc3-9b905983f0c5",
+      "name": "Write to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "<__PLACEHOLDER_VALUE__Your Google Sheets URL (e.g., https://docs.google.com/spreadsheets/d/SPREADSHEET_ID)__>"
+        },
+        "sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+        "options": {
+          "dataMode": "autoMapInputData"
+        }
+      },
+      "credentials": {},
+      "notes": "Appends the Tableau data to your Google Sheet. The data will be automatically mapped from the HTTP Request response."
+    }
+  ],
+  "connections": {
+    "Start Transfer": {
+      "main": [
+        [
+          {
+            "node": "Fetch Tableau Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Tableau Data": {
+      "main": [
+        [
+          {
+            "node": "Write to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

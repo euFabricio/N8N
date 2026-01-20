@@ -1,0 +1,364 @@
+{
+  "name": "AI Lead Qualification & Scheduling",
+  "nodes": [
+    {
+      "id": "005765d2-ba51-407d-bd3e-7ec415300b58",
+      "name": "Form Submission",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-submission",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "d68d5dd7-5f87-4e34-8da9-22da179ebde3",
+      "name": "Extract Form Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "company",
+              "value": "={{ $json.body.company }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "phone",
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "message",
+              "value": "={{ $json.body.message }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "budget",
+              "value": "={{ $json.body.budget }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "timeline",
+              "value": "={{ $json.body.timeline }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d1f5b21f-8702-4500-9392-690932413a00",
+      "name": "AI Lead Qualifier",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "text": "Analyze this lead submission and determine if they are qualified for a sales call.\n\nLead Information:\nName: {{ $json.name }}\nCompany: {{ $json.company }}\nEmail: {{ $json.email }}\nPhone: {{ $json.phone }}\nBudget: {{ $json.budget }}\nTimeline: {{ $json.timeline }}\nMessage: {{ $json.message }}\n\nQualification Criteria:\n1. Budget should be at least $5,000 or indicate serious interest\n2. Timeline should be within 6 months\n3. Message should show clear business need\n4. Company information should be provided\n\nProvide your analysis in this exact JSON format:\n{\n  \"qualified\": true/false,\n  \"score\": 0-100,\n  \"reason\": \"brief explanation\",\n  \"priority\": \"high/medium/low\",\n  \"recommended_action\": \"schedule_call/send_info/follow_up_later\"\n}",
+        "hasOutputParser": false,
+        "options": {
+          "systemMessage": "You are an expert sales lead qualification assistant. Analyze leads objectively based on the criteria provided and return only valid JSON."
+        }
+      }
+    },
+    {
+      "id": "21264ed8-86af-4587-bd82-4ce8eb4723fd",
+      "name": "OpenAI GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "e1c3d631-e29b-4aaf-b45c-69bdc0b2ef35",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extract JSON from AI response\nconst aiOutput = $input.item.json.output;\nlet qualification;\n\ntry {\n  // Try to parse the output directly\n  qualification = typeof aiOutput === 'string' ? JSON.parse(aiOutput) : aiOutput;\n} catch (e) {\n  // If parsing fails, try to extract JSON from markdown code blocks\n  const jsonMatch = aiOutput.match(/\\{[\\s\\S]*\\}/);\n  if (jsonMatch) {\n    qualification = JSON.parse(jsonMatch[0]);\n  } else {\n    // Default fallback\n    qualification = {\n      qualified: false,\n      score: 0,\n      reason: 'Unable to parse AI response',\n      priority: 'low',\n      recommended_action: 'follow_up_later'\n    };\n  }\n}\n\n// Combine original data with qualification\nreturn {\n  json: {\n    ...($('Extract Form Data').item.json),\n    qualification: qualification,\n    qualified: qualification.qualified,\n    score: qualification.score,\n    priority: qualification.priority,\n    reason: qualification.reason,\n    recommended_action: qualification.recommended_action\n  }\n};"
+      }
+    },
+    {
+      "id": "9d654092-1bfe-4aa5-9127-c2ba1abfcac3",
+      "name": "Prepare Qualified Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1940,
+        280
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "message",
+              "value": "Thank you for your interest! You've been qualified for a consultation. Please check your email for calendar booking details.",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "qualified",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "4",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "booking_link",
+              "value": "={{ $json.booking_url || \"Check your email\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e7bfa463-0ba4-4972-ad58-2774820a959f",
+      "name": "Send Info Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1940,
+        520
+      ],
+      "parameters": {
+        "authentication": "none",
+        "method": "POST",
+        "url": "<__PLACEHOLDER_VALUE__Your email service API endpoint (e.g., SendGrid, Mailgun)__>",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": {
+          "to": "={{ $json.email }}",
+          "subject": "Thank you for your interest",
+          "body": "Hi {{ $json.name }},\\n\\nThank you for reaching out. We've received your inquiry and our team will review it.\\n\\nBased on your submission, we'll follow up with you soon with more information about our services.\\n\\nBest regards,\\nThe Team"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8d6242b7-1f24-45aa-b102-befc88b4716f",
+      "name": "Is Qualified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.qualified }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2894540e-a9c8-4d17-9ba4-5a943cbd7836",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2240,
+        400
+      ],
+      "parameters": {
+        "authentication": "none",
+        "method": "POST",
+        "url": "={{ $execution.resumeUrl }}",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": {
+          "status": "={{ $json.status }}",
+          "message": "={{ $json.message }}",
+          "qualified": "={{ $json.qualified }}"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05e95907-2d3e-410c-8529-9a2830175eac",
+      "name": "Sticky Note 05e95907",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        80
+      ],
+      "parameters": {
+        "content": "## 🎯 AI Lead Qualification Workflow\n\n**Process:**\n1. Receive form submission via webhook\n2. Extract and structure form data\n3. AI analyzes lead quality\n4. Route based on qualification\n5. Qualified → Schedule appointment\n6. Not qualified → Send info packet\n\n**Configuration Needed:**\n- OpenAI API credentials\n- Calendar API endpoint\n- Email service API endpoint",
+        "color": 5,
+        "width": 400,
+        "height": 220
+      }
+    }
+  ],
+  "connections": {
+    "Form Submission": {
+      "main": [
+        [
+          {
+            "node": "Extract Form Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Form Data": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Qualifier": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Is Qualified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Qualified Response": {
+      "main": [
+        [
+          {
+            "node": "Prepare Qualified Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Info Email": {
+      "main": [
+        [
+          {
+            "node": "Send Info Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Qualified?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Qualified Response",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Info Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

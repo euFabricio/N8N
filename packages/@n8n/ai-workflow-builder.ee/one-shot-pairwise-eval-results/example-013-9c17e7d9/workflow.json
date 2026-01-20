@@ -1,0 +1,193 @@
+{
+  "name": "Daily Drone News Aggregator",
+  "nodes": [
+    {
+      "id": "86a57c98-a861-4a78-9210-09f7daefdfda",
+      "name": "Daily at 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "74ef5608-396c-48e8-84fb-62abe3f4fb4b",
+      "name": "Search Drone News",
+      "type": "n8n-nodes-base.perplexity",
+      "typeVersion": 1,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "resource": "chat",
+        "operation": "complete",
+        "model": "sonar",
+        "messages": {
+          "message": [
+            {
+              "role": "user",
+              "content": "Find the latest 5 drone news articles from today. For each article, provide: 1) Title, 2) Brief summary (2-3 sentences), 3) Source URL. Format as a numbered list."
+            }
+          ]
+        },
+        "simplify": true
+      },
+      "credentials": {}
+    },
+    {
+      "id": "697d9286-97b4-447f-8fdc-628cd9a5544a",
+      "name": "Parse Articles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Parse the Perplexity response into individual articles\nconst response = $input.first().message?.content || '';\nconst articles = [];\n\n// Split by numbered items (1., 2., etc.)\nconst sections = response.split(/\\d+\\.\\s+/).filter(s => s.trim());\n\nfor (let i = 0; i < Math.min(sections.length, 5); i++) {\n  const section = sections[i];\n  const lines = section.split('\\n').filter(l => l.trim());\n  \n  articles.push({\n    json: {\n      articleNumber: i + 1,\n      title: lines[0] || 'Drone News Article',\n      summary: section.trim(),\n      rawContent: section.trim()\n    }\n  });\n}\n\nreturn articles.length > 0 ? articles : [{ json: { error: 'No articles found' } }];"
+      }
+    },
+    {
+      "id": "90456311-f1db-4a32-894f-24f00b4fad23",
+      "name": "Post to Twitter",
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        200
+      ],
+      "parameters": {
+        "resource": "tweet",
+        "operation": "create",
+        "text": "={{ $json.tweetText }}"
+      },
+      "credentials": {}
+    },
+    {
+      "id": "f61dec4f-9fa4-4397-bdcd-78522626a311",
+      "name": "Send Email Summary",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2040,
+        400
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "<__PLACEHOLDER_VALUE__Admin email address (e.g., admin@company.com)__>",
+        "subject": "={{ \"🚁 Daily Drone News Summary - \" + $json.date }}",
+        "emailType": "html",
+        "message": "={{ $json.emailBody }}"
+      },
+      "credentials": {}
+    },
+    {
+      "id": "d62f48a6-78a6-4f20-95f9-7ac2e3ad2164",
+      "name": "Merge Twitter & Email Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        500,
+        600
+      ]
+    }
+  ],
+  "connections": {
+    "Daily at 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Search Drone News",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Drone News": {
+      "main": [
+        [
+          {
+            "node": "Parse Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Articles": {
+      "main": [
+        [
+          {
+            "node": "Post to Twitter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Twitter": {
+      "main": [
+        [
+          {
+            "node": "Merge Twitter & Email Branches",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post to Twitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email Summary": {
+      "main": [
+        [
+          {
+            "node": "Merge Twitter & Email Branches",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Combine Email Sections",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Email HTML",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

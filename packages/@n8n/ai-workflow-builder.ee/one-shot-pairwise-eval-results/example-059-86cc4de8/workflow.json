@@ -1,0 +1,248 @@
+{
+  "name": "Wound Image Analysis with Gemini AI",
+  "nodes": [
+    {
+      "id": "d55cdeab-8d63-4743-b4c8-0a12c3e128fe",
+      "name": "Receive Wound Image",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wound-analysis",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": false
+        }
+      }
+    },
+    {
+      "id": "66c7f8f5-292f-4039-aa11-d704030b6394",
+      "name": "Validate Image Upload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Check if image data exists in the request\nconst items = $input.all();\n\nif (!items || items.length === 0) {\n  return [{\n    json: {\n      error: true,\n      message: 'No data received in webhook request'\n    }\n  }];\n}\n\nconst data = items[0].json;\nconst binary = items[0].binary;\n\n// Check for image in binary data\nif (binary && binary.data) {\n  return [{\n    json: {\n      error: false,\n      hasImage: true,\n      imageSource: 'binary'\n    },\n    binary: binary\n  }];\n}\n\n// Check for base64 image in JSON body\nif (data.image || data.file || data.woundImage) {\n  const imageData = data.image || data.file || data.woundImage;\n  \n  // Validate it looks like base64 or URL\n  if (typeof imageData === 'string' && imageData.length > 0) {\n    return [{\n      json: {\n        error: false,\n        hasImage: true,\n        imageSource: 'base64',\n        imageData: imageData,\n        additionalInfo: data.notes || data.patientInfo || ''\n      }\n    }];\n  }\n}\n\n// No valid image found\nreturn [{\n  json: {\n    error: true,\n    message: 'No valid image found. Please upload an image in the request body or as binary data.'\n  }\n}];"
+      }
+    },
+    {
+      "id": "edee04ac-b2fe-4981-9b34-f25e058495fe",
+      "name": "Analyze Wound with Gemini",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1140,
+        200
+      ],
+      "parameters": {
+        "text": "You are a medical wound analysis assistant. Analyze the provided wound image carefully and provide:\n\n1. **Wound Type Identification**: Identify the type of wound (e.g., laceration, abrasion, burn, pressure ulcer, surgical wound, diabetic ulcer, etc.)\n\n2. **Wound Characteristics**: Describe:\n   - Size and depth (if visible)\n   - Color and appearance\n   - Signs of infection (redness, swelling, discharge)\n   - Healing stage (acute, healing, chronic)\n\n3. **Wound Care Recommendations**: Provide specific, actionable care instructions:\n   - Cleaning procedures\n   - Appropriate dressing type\n   - Frequency of dressing changes\n   - When to seek professional medical attention\n   - Any red flags to watch for\n\n4. **Important Disclaimer**: Always include that this is AI-assisted analysis and should not replace professional medical evaluation.\n\nFormat your response as a structured JSON object with these exact fields:\n{\n  \"woundType\": \"type of wound\",\n  \"characteristics\": {\n    \"size\": \"description\",\n    \"appearance\": \"description\",\n    \"infectionSigns\": \"description\",\n    \"healingStage\": \"description\"\n  },\n  \"recommendations\": {\n    \"cleaning\": \"instructions\",\n    \"dressing\": \"type and application\",\n    \"changeFrequency\": \"how often\",\n    \"seekCare\": \"when to see a doctor\",\n    \"warnings\": \"red flags\"\n  },\n  \"disclaimer\": \"medical disclaimer text\"\n}\n\nAdditional context from user: {{ $json.additionalInfo || 'None provided' }}",
+        "options": {
+          "systemMessage": "You are a medical AI assistant specializing in wound assessment. Provide accurate, helpful analysis while emphasizing the importance of professional medical care for serious wounds."
+        }
+      }
+    },
+    {
+      "id": "eab85b78-8d14-48c3-8575-0280c5f3a281",
+      "name": "Format Error Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const data = $input.first().json;\n\nreturn [{\n  json: {\n    success: false,\n    error: data.message || 'Invalid request',\n    timestamp: new Date().toISOString()\n  }\n}];"
+      }
+    },
+    {
+      "id": "5a947419-23b6-494b-9edd-da24474be7a4",
+      "name": "Has Valid Image?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.error }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d5a88520-e61c-48ab-be49-1844c2d153d4",
+      "name": "Format Success Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const aiResponse = $input.first().json;\n\n// Extract the AI's response text\nlet analysisText = aiResponse.output || aiResponse.text || JSON.stringify(aiResponse);\n\n// Try to parse if it's JSON\nlet analysis;\ntry {\n  // Remove markdown code blocks if present\n  analysisText = analysisText.replace(/```json\n?/g, '').replace(/```\n?/g, '');\n  analysis = JSON.parse(analysisText);\n} catch (e) {\n  // If not valid JSON, structure it manually\n  analysis = {\n    woundType: 'Analysis completed',\n    rawAnalysis: analysisText,\n    note: 'AI provided unstructured response'\n  };\n}\n\nreturn [{\n  json: {\n    success: true,\n    timestamp: new Date().toISOString(),\n    analysis: analysis\n  }\n}];"
+      }
+    },
+    {
+      "id": "60937e93-ed8e-46b3-8f5f-7e19f0df9d52",
+      "name": "Pass Through Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Error response is already formatted, just pass it through\nreturn $input.all();"
+      }
+    },
+    {
+      "id": "7a1a1be3-ed15-4613-ba4a-91952025df16",
+      "name": "Merge Responses",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        900,
+        450
+      ]
+    },
+    {
+      "id": "20930a94-364c-4645-b61f-d14eb96fb9ec",
+      "name": "Return JSON Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1740,
+        300
+      ],
+      "parameters": {
+        "responseDataSource": "set",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          },
+          "responseCode": "={{ $json.success === false ? 400 : 200 }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Wound Image": {
+      "main": [
+        [
+          {
+            "node": "Validate Image Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Image Upload": {
+      "main": [
+        [
+          {
+            "node": "Has Valid Image?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid Image?": {
+      "main": [
+        [
+          {
+            "node": "Analyze Wound with Gemini",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Success Response",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Pass Through Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Success Response": {
+      "main": [
+        [
+          {
+            "node": "Merge Responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass Through Error": {
+      "main": [
+        [
+          {
+            "node": "Merge Responses",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Responses": {
+      "main": [
+        [
+          {
+            "node": "Return JSON Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

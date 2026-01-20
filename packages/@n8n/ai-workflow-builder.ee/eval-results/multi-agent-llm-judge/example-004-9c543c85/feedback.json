@@ -1,0 +1,30 @@
+{
+  "index": 4,
+  "status": "error",
+  "durationMs": 67951,
+  "score": 0,
+  "evaluators": [
+    {
+      "name": "runner",
+      "feedback": [
+        {
+          "key": "runner.error",
+          "metric": "error",
+          "score": 0,
+          "kind": "score",
+          "comment": "Invalid workflow state: workflow or messages missing"
+        }
+      ],
+      "averageScore": 0
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "runner",
+      "metric": "error",
+      "score": 0,
+      "kind": "score",
+      "comment": "Invalid workflow state: workflow or messages missing"
+    }
+  ]
+}

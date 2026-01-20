@@ -1,0 +1,258 @@
+{
+  "index": 131,
+  "status": "fail",
+  "durationMs": 51666,
+  "score": 0.49999999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.] The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (type: @n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent node that could be connected to tools. Additionally, none of the specified tool nodes (httpRequestTool, toolSerpApi, or perplexityTool) are present in the workflow. The three nodes present are: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). Without an AI Agent node and without any of the specified tools, this requirement cannot be fulfilled."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.] The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (@n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent node that would support tool connections. Additionally, none of the specified tool nodes (httpRequestTool, toolSerpApi, or perplexityTool) are present in the workflow. The workflow consists only of: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). There is no AI Agent node and no tools connected to fetch stock information."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.] The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (@n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent, and there are no tool nodes present (no httpRequestTool, toolSerpApi, or perplexityTool nodes found in the workflow). The three nodes present are: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). None of these are AI Agent nodes or the required tool nodes."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9999999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9999999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.] The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (type: @n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent node that could be connected to tools. Additionally, none of the specified tool nodes (httpRequestTool, toolSerpApi, or perplexityTool) are present in the workflow. The three nodes present are: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). Without an AI Agent node and without any of the specified tools, this requirement cannot be fulfilled.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (type: @n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent node that could be connected to tools. Additionally, none of the specified tool nodes (httpRequestTool, toolSerpApi, or perplexityTool) are present in the workflow. The three nodes present are: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). Without an AI Agent node and without any of the specified tools, this requirement cannot be fulfilled.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.] The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (@n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent node that would support tool connections. Additionally, none of the specified tool nodes (httpRequestTool, toolSerpApi, or perplexityTool) are present in the workflow. The workflow consists only of: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). There is no AI Agent node and no tools connected to fetch stock information.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (@n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent node that would support tool connections. Additionally, none of the specified tool nodes (httpRequestTool, toolSerpApi, or perplexityTool) are present in the workflow. The workflow consists only of: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). There is no AI Agent node and no tools connected to fetch stock information.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.] The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (@n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent, and there are no tool nodes present (no httpRequestTool, toolSerpApi, or perplexityTool nodes found in the workflow). The three nodes present are: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). None of these are AI Agent nodes or the required tool nodes.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Connect a tool like HTTP tool (n8n-nodes-base.httpRequestTool), SERP API (n8n-nodes-langchain.toolSerpApi), or Perplexity (n8n-nodes-base.perplexityTool) with the AI Agent to fetch information about the stock.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain an AI Agent node. The workflow uses a direct Google Gemini node (@n8n/n8n-nodes-langchain.googleGemini) instead of an AI Agent, and there are no tool nodes present (no httpRequestTool, toolSerpApi, or perplexityTool nodes found in the workflow). The three nodes present are: 'Telegram Trigger' (n8n-nodes-base.telegramTrigger), 'Warren Buffett AI Analyst' (@n8n/n8n-nodes-langchain.googleGemini), and 'Send Analysis to Telegram' (n8n-nodes-base.telegram). None of these are AI Agent nodes or the required tool nodes.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9999999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

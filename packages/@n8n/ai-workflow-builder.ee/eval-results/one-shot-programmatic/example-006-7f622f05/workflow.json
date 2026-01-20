@@ -1,0 +1,137 @@
+{
+  "name": "Database Monitor with Slack Notifications",
+  "nodes": [
+    {
+      "id": "3740431e-ee70-42a1-a633-00bf3aef4289",
+      "name": "Every 5 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ada7b8f0-e79c-4d0e-9e85-b1e0d4dedd88",
+      "name": "Query New Entries",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "<__PLACEHOLDER_VALUE__SQL query to fetch new entries (e.g., SELECT * FROM entries WHERE created_at > NOW() - INTERVAL '5 minutes' ORDER BY created_at DESC)__>"
+      },
+      "credentials": {}
+    },
+    {
+      "id": "bf4050b1-a9cb-418a-aa7c-b1505c5f99c2",
+      "name": "Check if New Entries Exist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Check if there are any new entries\nconst items = $input.all();\n\nif (items.length === 0) {\n  // No new entries, return empty to stop workflow\n  return [];\n}\n\n// Pass through all items if there are new entries\nreturn items.map(item => ({ json: item }));"
+      }
+    },
+    {
+      "id": "0b2feb3c-3d5b-4c4d-9138-c1091801d2e5",
+      "name": "Format Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Format all new entries into a readable summary\nconst items = $input.all();\nconst count = items.length;\n\n// Create a formatted message\nlet summary = `🔔 *${count} New Database ${count === 1 ? 'Entry' : 'Entries'}*\\n\\n`;\n\nitems.forEach((item, index) => {\n  summary += `*Entry ${index + 1}:*\\n`;\n  \n  // Format each field from the database row\n  Object.keys(item).forEach(key => {\n    const value = item[key];\n    // Format the value nicely\n    const displayValue = value instanceof Date \n      ? value.toLocaleString() \n      : JSON.stringify(value);\n    summary += `  • ${key}: ${displayValue}\\n`;\n  });\n  \n  summary += `\\n`;\n});\n\nsummary += `_Checked at: ${new Date().toLocaleString()}_`;\n\nreturn [{ json: { summary, count, entries: items } }];"
+      }
+    },
+    {
+      "id": "32d162b0-8056-4f50-b45e-33b09990b2fd",
+      "name": "Send Slack Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<__PLACEHOLDER_VALUE__Select your Slack channel (e.g., #database-alerts)__>"
+        },
+        "messageType": "text",
+        "text": "={{ $json.summary }}"
+      },
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "Every 5 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Query New Entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query New Entries": {
+      "main": [
+        [
+          {
+            "node": "Check if New Entries Exist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if New Entries Exist": {
+      "main": [
+        [
+          {
+            "node": "Format Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

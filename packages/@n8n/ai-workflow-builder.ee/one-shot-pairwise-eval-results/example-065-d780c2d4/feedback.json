@@ -1,0 +1,324 @@
+{
+  "index": 65,
+  "status": "fail",
+  "durationMs": 175945,
+  "score": 0.46,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.5238095238095238,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 12,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 11,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] The 'Chat Interface' node has 'public: true' configured in parameters. However, 'allowFileUploads' is NOT present in the parameters (only 'availableInChat: true' is set), and 'loadPreviousSession' is also NOT present in the parameters. The required options are incomplete.; [connect n8n-nodes-base.hubspotTool to ai agent node.] No node of type 'n8n-nodes-base.hubspotTool' exists in the workflow. The workflow contains a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) with type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node. There are no ai_tool connections from any hubspotTool to any agent nodes.; [Use Wait node (n8n-nodes-base.wait) to wait for user approval.] Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both with type 'n8n-nodes-base.wait' configured with 'resume: form' for user approval. This violates the anti-pattern requirement to NOT use Wait nodes for user approval."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] The 'Conversation Memory' node (id: 9ee5f533-3173-4f67-adb9-5eaa940039b0) is only connected to 'Product Offering Consultant' agent via ai_memory connection. It is NOT connected to the 'Chat Interface' chat trigger node. The connections show memory is only attached to one AI agent, not to both the chat trigger and the agent as required. Additionally, the other two agents ('Customer Research Agent' and 'Email Generation Agent') do not have any memory attached.; [Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] While 'public': true is confirmed in the 'Chat Interface' node parameters, the explicit parameters 'allowFileUploads' and 'loadPreviousSession' are not present in the node's parameters object. The parameters only show 'mode', 'public', 'initialMessages', and 'availableInChat'. The required options 'allowFileUploads' and 'loadPreviousSession' are missing from the configuration.; [connect n8n-nodes-base.hubspotTool to ai agent node.] No HubSpot Tool node (n8n-nodes-base.hubspotTool) is present in the workflow. There is a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) of type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node that can be connected to an AI agent. The connections show no ai_tool connections from any HubSpot Tool to any agent nodes.; [Use Wait node (n8n-nodes-base.wait) to wait for user approval.] Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both of type 'n8n-nodes-base.wait'. Both are configured with 'resume': 'form' for user approval/review. This violates the 'dont' criterion which forbids using Wait nodes for user approval."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] The 'Chat Interface' node has 'public: true' configured in parameters. However, 'allowFileUploads' is not present in the parameters (only 'availableInChat: true' is set), and 'loadPreviousSession' is also not present in the parameters. The required options are incomplete.; [connect n8n-nodes-base.hubspotTool to ai agent node.] No node of type 'n8n-nodes-base.hubspotTool' exists in the workflow. The workflow contains a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) with type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node that can be connected to an AI agent. There are no ai_tool connections from any hubspotTool to any agent nodes.; [Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] While 'Conversation Memory' node is connected to 'Product Offering Consultant' AI agent, it is NOT connected to the 'Chat Interface' chat trigger node. The connections object shows no ai_memory connection from 'Chat Interface' node. A common memory must be attached to BOTH the chat trigger and AI agent nodes to satisfy this criterion.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both with type 'n8n-nodes-base.wait'. The 'Approve Offering' node explicitly uses a form with title 'Review & Approve Product Offering' and includes an approval checkbox field, clearly waiting for user approval. This violates the anti-pattern criterion."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.92,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.6,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Customer Research Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Email Generation Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.92
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.5238095238095238,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 12,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 11,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] The 'Chat Interface' node has 'public: true' configured in parameters. However, 'allowFileUploads' is NOT present in the parameters (only 'availableInChat: true' is set), and 'loadPreviousSession' is also NOT present in the parameters. The required options are incomplete.; [connect n8n-nodes-base.hubspotTool to ai agent node.] No node of type 'n8n-nodes-base.hubspotTool' exists in the workflow. The workflow contains a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) with type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node. There are no ai_tool connections from any hubspotTool to any agent nodes.; [Use Wait node (n8n-nodes-base.wait) to wait for user approval.] Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both with type 'n8n-nodes-base.wait' configured with 'resume: form' for user approval. This violates the anti-pattern requirement to NOT use Wait nodes for user approval.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Chat Interface' node has 'public: true' configured in parameters. However, 'allowFileUploads' is NOT present in the parameters (only 'availableInChat: true' is set), and 'loadPreviousSession' is also NOT present in the parameters. The required options are incomplete.",
+            "color": "red"
+          },
+          {
+            "text": "[connect n8n-nodes-base.hubspotTool to ai agent node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node of type 'n8n-nodes-base.hubspotTool' exists in the workflow. The workflow contains a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) with type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node. There are no ai_tool connections from any hubspotTool to any agent nodes.",
+            "color": "red"
+          },
+          {
+            "text": "[Use Wait node (n8n-nodes-base.wait) to wait for user approval.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both with type 'n8n-nodes-base.wait' configured with 'resume: form' for user approval. This violates the anti-pattern requirement to NOT use Wait nodes for user approval.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] The 'Conversation Memory' node (id: 9ee5f533-3173-4f67-adb9-5eaa940039b0) is only connected to 'Product Offering Consultant' agent via ai_memory connection. It is NOT connected to the 'Chat Interface' chat trigger node. The connections show memory is only attached to one AI agent, not to both the chat trigger and the agent as required. Additionally, the other two agents ('Customer Research Agent' and 'Email Generation Agent') do not have any memory attached.; [Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] While 'public': true is confirmed in the 'Chat Interface' node parameters, the explicit parameters 'allowFileUploads' and 'loadPreviousSession' are not present in the node's parameters object. The parameters only show 'mode', 'public', 'initialMessages', and 'availableInChat'. The required options 'allowFileUploads' and 'loadPreviousSession' are missing from the configuration.; [connect n8n-nodes-base.hubspotTool to ai agent node.] No HubSpot Tool node (n8n-nodes-base.hubspotTool) is present in the workflow. There is a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) of type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node that can be connected to an AI agent. The connections show no ai_tool connections from any HubSpot Tool to any agent nodes.; [Use Wait node (n8n-nodes-base.wait) to wait for user approval.] Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both of type 'n8n-nodes-base.wait'. Both are configured with 'resume': 'form' for user approval/review. This violates the 'dont' criterion which forbids using Wait nodes for user approval.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Conversation Memory' node (id: 9ee5f533-3173-4f67-adb9-5eaa940039b0) is only connected to 'Product Offering Consultant' agent via ai_memory connection. It is NOT connected to the 'Chat Interface' chat trigger node. The connections show memory is only attached to one AI agent, not to both the chat trigger and the agent as required. Additionally, the other two agents ('Customer Research Agent' and 'Email Generation Agent') do not have any memory attached.",
+            "color": "red"
+          },
+          {
+            "text": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.]",
+            "color": "yellow"
+          },
+          {
+            "text": "While 'public': true is confirmed in the 'Chat Interface' node parameters, the explicit parameters 'allowFileUploads' and 'loadPreviousSession' are not present in the node's parameters object. The parameters only show 'mode', 'public', 'initialMessages', and 'availableInChat'. The required options 'allowFileUploads' and 'loadPreviousSession' are missing from the configuration.",
+            "color": "red"
+          },
+          {
+            "text": "[connect n8n-nodes-base.hubspotTool to ai agent node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "No HubSpot Tool node (n8n-nodes-base.hubspotTool) is present in the workflow. There is a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) of type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node that can be connected to an AI agent. The connections show no ai_tool connections from any HubSpot Tool to any agent nodes.",
+            "color": "red"
+          },
+          {
+            "text": "[Use Wait node (n8n-nodes-base.wait) to wait for user approval.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both of type 'n8n-nodes-base.wait'. Both are configured with 'resume': 'form' for user approval/review. This violates the 'dont' criterion which forbids using Wait nodes for user approval.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] The 'Chat Interface' node has 'public: true' configured in parameters. However, 'allowFileUploads' is not present in the parameters (only 'availableInChat: true' is set), and 'loadPreviousSession' is also not present in the parameters. The required options are incomplete.; [connect n8n-nodes-base.hubspotTool to ai agent node.] No node of type 'n8n-nodes-base.hubspotTool' exists in the workflow. The workflow contains a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) with type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node that can be connected to an AI agent. There are no ai_tool connections from any hubspotTool to any agent nodes.; [Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] While 'Conversation Memory' node is connected to 'Product Offering Consultant' AI agent, it is NOT connected to the 'Chat Interface' chat trigger node. The connections object shows no ai_memory connection from 'Chat Interface' node. A common memory must be attached to BOTH the chat trigger and AI agent nodes to satisfy this criterion.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both with type 'n8n-nodes-base.wait'. The 'Approve Offering' node explicitly uses a form with title 'Review & Approve Product Offering' and includes an approval checkbox field, clearly waiting for user approval. This violates the anti-pattern criterion.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Chat Interface' node has 'public: true' configured in parameters. However, 'allowFileUploads' is not present in the parameters (only 'availableInChat: true' is set), and 'loadPreviousSession' is also not present in the parameters. The required options are incomplete.",
+            "color": "red"
+          },
+          {
+            "text": "[connect n8n-nodes-base.hubspotTool to ai agent node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node of type 'n8n-nodes-base.hubspotTool' exists in the workflow. The workflow contains a 'Create Contact in HubSpot' node (id: 7a988d44-7665-4e77-af29-c491539f1aed) with type 'n8n-nodes-base.hubspot', but this is a regular HubSpot action node, not a HubSpot Tool node that can be connected to an AI agent. There are no ai_tool connections from any hubspotTool to any agent nodes.",
+            "color": "red"
+          },
+          {
+            "text": "[Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "While 'Conversation Memory' node is connected to 'Product Offering Consultant' AI agent, it is NOT connected to the 'Chat Interface' chat trigger node. The connections object shows no ai_memory connection from 'Chat Interface' node. A common memory must be attached to BOTH the chat trigger and AI agent nodes to satisfy this criterion.",
+            "color": "red"
+          },
+          {
+            "text": "[Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.]",
+            "color": "yellow"
+          },
+          {
+            "text": "Two Wait nodes are present in the workflow: 'Approve Offering' (id: eb5222cd-1bba-4bea-a15d-1819aad64359) and 'Select Customers to Contact' (id: 7a23530f-8456-40aa-80b0-166b5b08e349), both with type 'n8n-nodes-base.wait'. The 'Approve Offering' node explicitly uses a form with title 'Review & Approve Product Offering' and includes an approval checkbox field, clearly waiting for user approval. This violates the anti-pattern criterion.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.92,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.6,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Customer Research Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Email Generation Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

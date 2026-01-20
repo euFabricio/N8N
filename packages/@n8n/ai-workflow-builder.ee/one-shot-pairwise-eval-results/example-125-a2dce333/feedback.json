@@ -1,0 +1,380 @@
+{
+  "index": 125,
+  "status": "fail",
+  "durationMs": 87703,
+  "score": 0.43749999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.14285714285714285,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 18,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met.; [The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Schedule Trigger ('Every Monday at 9 AM') and a Gmail node ('Get Weekend Emails' with type 'n8n-nodes-base.gmail') that performs a 'getAll' operation. The Gmail node has 'simple: true' set, which is the opposite of what would be required if this criterion applied to that node type.; [The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node instead. While the Chain LLM prompt does request action items, the criterion specifically requires an AI Agent node with a system prompt.; [Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.] The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails from 'Get Weekend Emails' are passed directly to 'Analyze Emails with GPT-4o-mini' without aggregation.; [Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). The Chain LLM node ('Analyze Emails with GPT-4o-mini') does use 'promptType: define', but this is not the AI Agent node specified in the criterion.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: While the workflow doesn't use an AI Agent node, the Chain LLM node 'Analyze Emails with GPT-4o-mini' has a prompt that only references {{ $json.snippet }}, {{ $json.from }}, {{ $json.subject }}, and {{ $json.date }}. Notably, it uses 'snippet' instead of the full email body, which is the anti-pattern this criterion warns against. The Gmail node has 'simple: true' which means it only returns snippets, not full email bodies."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement for an AI Agent system prompt cannot be met.; [The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Schedule Trigger ('Every Monday at 9 AM') and a Gmail node ('Get Weekend Emails' with type 'n8n-nodes-base.gmail') with operation 'getAll'. The Gmail node has 'simple: true' set in parameters, which means simplify is enabled, not disabled.; [The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node instead. Therefore, this requirement for an AI Agent system prompt cannot be met.; [Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.] The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails flow directly from 'Get Weekend Emails' to 'Analyze Emails with GPT-4o-mini' without aggregation.; [Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node ('Analyze Emails with GPT-4o-mini') which has 'promptType: define', but this is not an AI Agent node as required.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] This is a <dont> criterion (anti-pattern to avoid). The workflow uses a Chain LLM node (not an AI Agent), and its prompt includes snippet, from, subject, and date fields: '{{ $json.snippet }}', '{{ $json.from }}', '{{ $json.subject }}', '{{ $json.date }}'. While this is not an AI Agent node, the prompt does include more than just subject and snippet, which would be good practice. However, since the workflow doesn't use the required AI Agent node type, this criterion cannot be properly evaluated as intended."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.; [The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Gmail node with operation 'getAll' (node 'Get Weekend Emails' with type 'n8n-nodes-base.gmail'). The criterion specifically requires a gmailTrigger node type, which is not present in the workflow.; [The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.; [Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.] The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails from 'Get Weekend Emails' are passed directly to 'Analyze Emails with GPT-4o-mini' without aggregation.; [Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: The Chain LLM node 'Analyze Emails with GPT-4o-mini' has a prompt that includes only snippet, from, subject, and date fields: '{{ $json.snippet }}', '{{ $json.from }}', '{{ $json.subject }}', '{{ $json.date }}'. Notably, it uses 'snippet' instead of the full email body, which is the anti-pattern this criterion warns against. While the criterion references an AI Agent node (which is not present), the same anti-pattern is present in the Chain LLM node being used."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.8749999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 0.5,
+          "kind": "metric",
+          "comment": "[critical] Node Structure Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.8749999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.14285714285714285,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 18,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met.; [The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Schedule Trigger ('Every Monday at 9 AM') and a Gmail node ('Get Weekend Emails' with type 'n8n-nodes-base.gmail') that performs a 'getAll' operation. The Gmail node has 'simple: true' set, which is the opposite of what would be required if this criterion applied to that node type.; [The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node instead. While the Chain LLM prompt does request action items, the criterion specifically requires an AI Agent node with a system prompt.; [Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.] The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails from 'Get Weekend Emails' are passed directly to 'Analyze Emails with GPT-4o-mini' without aggregation.; [Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). The Chain LLM node ('Analyze Emails with GPT-4o-mini') does use 'promptType: define', but this is not the AI Agent node specified in the criterion.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: While the workflow doesn't use an AI Agent node, the Chain LLM node 'Analyze Emails with GPT-4o-mini' has a prompt that only references {{ $json.snippet }}, {{ $json.from }}, {{ $json.subject }}, and {{ $json.date }}. Notably, it uses 'snippet' instead of the full email body, which is the anti-pattern this criterion warns against. The Gmail node has 'simple: true' which means it only returns snippets, not full email bodies.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met.",
+            "color": "red"
+          },
+          {
+            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Schedule Trigger ('Every Monday at 9 AM') and a Gmail node ('Get Weekend Emails' with type 'n8n-nodes-base.gmail') that performs a 'getAll' operation. The Gmail node has 'simple: true' set, which is the opposite of what would be required if this criterion applied to that node type.",
+            "color": "red"
+          },
+          {
+            "text": "[The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node instead. While the Chain LLM prompt does request action items, the criterion specifically requires an AI Agent node with a system prompt.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails from 'Get Weekend Emails' are passed directly to 'Analyze Emails with GPT-4o-mini' without aggregation.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). The Chain LLM node ('Analyze Emails with GPT-4o-mini') does use 'promptType: define', but this is not the AI Agent node specified in the criterion.",
+            "color": "red"
+          },
+          {
+            "text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: While the workflow doesn't use an AI Agent node, the Chain LLM node 'Analyze Emails with GPT-4o-mini' has a prompt that only references {{ $json.snippet }}, {{ $json.from }}, {{ $json.subject }}, and {{ $json.date }}. Notably, it uses 'snippet' instead of the full email body, which is the anti-pattern this criterion warns against. The Gmail node has 'simple: true' which means it only returns snippets, not full email bodies.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement for an AI Agent system prompt cannot be met.; [The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Schedule Trigger ('Every Monday at 9 AM') and a Gmail node ('Get Weekend Emails' with type 'n8n-nodes-base.gmail') with operation 'getAll'. The Gmail node has 'simple: true' set in parameters, which means simplify is enabled, not disabled.; [The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node instead. Therefore, this requirement for an AI Agent system prompt cannot be met.; [Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.] The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails flow directly from 'Get Weekend Emails' to 'Analyze Emails with GPT-4o-mini' without aggregation.; [Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node ('Analyze Emails with GPT-4o-mini') which has 'promptType: define', but this is not an AI Agent node as required.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] This is a <dont> criterion (anti-pattern to avoid). The workflow uses a Chain LLM node (not an AI Agent), and its prompt includes snippet, from, subject, and date fields: '{{ $json.snippet }}', '{{ $json.from }}', '{{ $json.subject }}', '{{ $json.date }}'. While this is not an AI Agent node, the prompt does include more than just subject and snippet, which would be good practice. However, since the workflow doesn't use the required AI Agent node type, this criterion cannot be properly evaluated as intended.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement for an AI Agent system prompt cannot be met.",
+            "color": "red"
+          },
+          {
+            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Schedule Trigger ('Every Monday at 9 AM') and a Gmail node ('Get Weekend Emails' with type 'n8n-nodes-base.gmail') with operation 'getAll'. The Gmail node has 'simple: true' set in parameters, which means simplify is enabled, not disabled.",
+            "color": "red"
+          },
+          {
+            "text": "[The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node instead. Therefore, this requirement for an AI Agent system prompt cannot be met.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails flow directly from 'Get Weekend Emails' to 'Analyze Emails with GPT-4o-mini' without aggregation.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). It uses a Chain LLM node ('Analyze Emails with GPT-4o-mini') which has 'promptType: define', but this is not an AI Agent node as required.",
+            "color": "red"
+          },
+          {
+            "text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "This is a <dont> criterion (anti-pattern to avoid). The workflow uses a Chain LLM node (not an AI Agent), and its prompt includes snippet, from, subject, and date fields: '{{ $json.snippet }}', '{{ $json.from }}', '{{ $json.subject }}', '{{ $json.date }}'. While this is not an AI Agent node, the prompt does include more than just subject and snippet, which would be good practice. However, since the workflow doesn't use the required AI Agent node type, this criterion cannot be properly evaluated as intended.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.; [The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Gmail node with operation 'getAll' (node 'Get Weekend Emails' with type 'n8n-nodes-base.gmail'). The criterion specifically requires a gmailTrigger node type, which is not present in the workflow.; [The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.; [Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.] The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails from 'Get Weekend Emails' are passed directly to 'Analyze Emails with GPT-4o-mini' without aggregation.; [Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).] The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] VIOLATION: The Chain LLM node 'Analyze Emails with GPT-4o-mini' has a prompt that includes only snippet, from, subject, and date fields: '{{ $json.snippet }}', '{{ $json.from }}', '{{ $json.subject }}', '{{ $json.date }}'. Notably, it uses 'snippet' instead of the full email body, which is the anti-pattern this criterion warns against. While the criterion references an AI Agent node (which is not present), the same anti-pattern is present in the Chain LLM node being used.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The AI Agent (n8n-nodes-langchain.agent) System prompt should aim to summarize emails based on the subject, sender, and the email body.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.",
+            "color": "red"
+          },
+          {
+            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use a Gmail Trigger node (n8n-nodes-base.gmailTrigger). Instead, it uses a Gmail node with operation 'getAll' (node 'Get Weekend Emails' with type 'n8n-nodes-base.gmail'). The criterion specifically requires a gmailTrigger node type, which is not present in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[The AI agent (n8n-nodes-langchain.agent) system prompt should aim to include a few action items after reading all the input emails.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the Aggregate node (n8n-nodes-base.aggregate) to combine multiple emails to send for AI for combined analysis. Set the Aggregate node to combine the relevant fields.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain an Aggregate node (n8n-nodes-base.aggregate). The emails from 'Get Weekend Emails' are passed directly to 'Analyze Emails with GPT-4o-mini' without aggregation.",
+            "color": "red"
+          },
+          {
+            "text": "[Use the \"define below\" source for prompt (user message) operation for AI Agent (n8n-nodes-langchain.agent).]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not use an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Chain LLM node (node 'Analyze Emails with GPT-4o-mini' with type '@n8n/n8n-nodes-langchain.chainLlm'). Therefore, this requirement cannot be met as the specified node type is not present.",
+            "color": "red"
+          },
+          {
+            "text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+            "color": "yellow"
+          },
+          {
+            "text": "VIOLATION: The Chain LLM node 'Analyze Emails with GPT-4o-mini' has a prompt that includes only snippet, from, subject, and date fields: '{{ $json.snippet }}', '{{ $json.from }}', '{{ $json.subject }}', '{{ $json.date }}'. Notably, it uses 'snippet' instead of the full email body, which is the anti-pattern this criterion warns against. While the criterion references an AI Agent node (which is not present), the same anti-pattern is present in the Chain LLM node being used.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.8749999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 0.5,
+      "kind": "metric",
+      "comment": "[critical] Node Structure Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

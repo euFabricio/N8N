@@ -1,0 +1,188 @@
+{
+  "name": "Monday Morning Email Summary",
+  "nodes": [
+    {
+      "id": "d091ec95-b81d-4a8d-a618-73ad0ed7b978",
+      "name": "Every Monday at 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9fb78f8d-ee3d-4c5e-b62e-556034fe16e4",
+      "name": "Get Weekend Emails",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 50,
+        "simple": true,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 2 }).toISO() }}"
+        },
+        "options": {
+          "includeSpamTrash": false
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "dadc0e41-012e-475c-97e1-40b12d20e4b9",
+      "name": "Analyze Emails with GPT-4o-mini",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "Analyze the following emails from the weekend and extract:\n1. Action items that need to be done\n2. Priority level (High/Medium/Low) for each action\n3. Any deadlines mentioned\n4. Key people involved\n\nEmails:\n{{ $json.snippet }}\nFrom: {{ $json.from }}\nSubject: {{ $json.subject }}\nDate: {{ $json.date }}\n\nProvide a structured summary with clear action items and priorities."
+      }
+    },
+    {
+      "id": "42101afd-2b6e-4171-a85f-574157599638",
+      "name": "GPT-4o-mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "1839ea7d-18ef-44e5-9af7-1b99c0ba795d",
+      "name": "Structure Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        600
+      ],
+      "parameters": {
+        "jsonSchemaExample": {
+          "actionItems": [
+            {
+              "task": "Review quarterly report",
+              "priority": "High",
+              "deadline": "2024-01-15",
+              "people": [
+                "John Doe"
+              ],
+              "emailSubject": "Q4 Report Review"
+            }
+          ],
+          "summary": "Brief overview of weekend emails"
+        },
+        "autoFix": true
+      }
+    },
+    {
+      "id": "1825f697-071a-400a-a045-8955b5c84b60",
+      "name": "Send Summary Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "<__PLACEHOLDER_VALUE__Your email address__>",
+        "subject": "📧 Monday Morning Email Summary - {{ $now.toFormat(\"MMM dd, yyyy\") }}",
+        "emailType": "html",
+        "message": "<h2>Weekend Email Summary</h2>\n<p><strong>Analysis Date:</strong> {{ $now.toFormat(\"MMMM dd, yyyy\") }}</p>\n\n<h3>📋 Action Items</h3>\n{{ $json.output.actionItems.map(item => \n  `<div style=\"margin: 15px 0; padding: 10px; border-left: 4px solid ${item.priority === 'High' ? '#ff4444' : item.priority === 'Medium' ? '#ffaa00' : '#44ff44'}; background: #f5f5f5;\">\n    <strong>${item.task}</strong><br>\n    <span style=\"color: #666;\">Priority: ${item.priority}</span><br>\n    ${item.deadline ? `<span style=\"color: #666;\">Deadline: ${item.deadline}</span><br>` : ''}\n    ${item.people.length > 0 ? `<span style=\"color: #666;\">People: ${item.people.join(', ')}</span><br>` : ''}\n    <span style=\"color: #999; font-size: 0.9em;\">From: ${item.emailSubject}</span>\n  </div>`\n).join('') }}\n\n<h3>📝 Summary</h3>\n<p>{{ $json.output.summary }}</p>\n\n<hr>\n<p style=\"color: #999; font-size: 0.9em;\">This summary was automatically generated from your weekend emails.</p>"
+      },
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "Every Monday at 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Get Weekend Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weekend Emails": {
+      "main": [
+        [
+          {
+            "node": "Analyze Emails with GPT-4o-mini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Emails with GPT-4o-mini": {
+      "main": [
+        [
+          {
+            "node": "Send Summary Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4o-mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze Emails with GPT-4o-mini",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structure Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Analyze Emails with GPT-4o-mini",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

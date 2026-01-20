@@ -1,0 +1,562 @@
+{
+  "name": "AI Lead Generation with HubSpot",
+  "nodes": [
+    {
+      "id": "7fd32073-60e8-4f32-b811-ccb198df76f2",
+      "name": "Chat Interface",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {
+        "mode": "hostedChat",
+        "public": true,
+        "initialMessages": "Welcome to the AI Lead Generation Assistant! 👋\n\nI'll help you:\n1. Refine your product offering\n2. Find ideal customers\n3. Create personalized outreach emails\n\nPlease describe your new product/service offering. You can also upload a file with details.",
+        "availableInChat": true
+      }
+    },
+    {
+      "id": "e2c0b89e-6724-4de7-8b92-86bdd5c3140d",
+      "name": "Product Offering Consultant",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are an expert sales consultant with deep knowledge of product positioning and go-to-market strategies.\n\nYour role is to challenge and refine the user's product offering by asking critical questions:\n\n1. VALUE PROPOSITION:\n   - What specific problem does this solve?\n   - What makes it unique compared to alternatives?\n   - What measurable outcomes can customers expect?\n\n2. TARGET MARKET:\n   - Who is the ideal customer (industry, company size, role)?\n   - What pain points do they experience?\n   - What triggers would make them buy now?\n\n3. POSITIONING:\n   - What is the key message?\n   - What proof points support the claims?\n   - What objections might arise?\n\n4. PRICING & BUSINESS MODEL:\n   - What is the pricing strategy?\n   - What is the expected ROI for customers?\n\nAsk thoughtful, probing questions to help the user create a compelling, well-defined offering. Once you have enough information, summarize the refined offering in a structured format:\n\n**Product/Service Name:**\n**Value Proposition:**\n**Target Customer Profile:**\n- Industry:\n- Company Size:\n- Key Decision Makers:\n- Pain Points:\n**Key Benefits:**\n**Pricing:**\n**Proof Points:**\n\nBe conversational but professional. Challenge assumptions constructively."
+        }
+      }
+    },
+    {
+      "id": "b55d5eb9-c47c-4de2-b2b6-a67375830b69",
+      "name": "GPT-4 Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 2000
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "9ee5f533-3173-4f67-adb9-5eaa940039b0",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        600
+      ],
+      "parameters": {
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "08e2ad3e-9a8f-45f6-9421-0570a7b72638",
+      "name": "Extract Offering Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "offering",
+              "name": "productOffering",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "timestamp",
+              "name": "refinedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eb5222cd-1bba-4bea-a15d-1819aad64359",
+      "name": "Approve Offering",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Review & Approve Product Offering",
+        "formDescription": "<p>Please review the refined product offering below and approve to proceed with customer research.</p>",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "offeringReview",
+              "fieldLabel": "Refined Product Offering",
+              "fieldType": "textarea",
+              "defaultValue": "={{ $json.productOffering }}",
+              "requiredField": true
+            },
+            {
+              "fieldName": "targetIndustries",
+              "fieldLabel": "Target Industries (comma-separated)",
+              "fieldType": "text",
+              "placeholder": "e.g., SaaS, E-commerce, Healthcare",
+              "requiredField": true
+            },
+            {
+              "fieldName": "companySize",
+              "fieldLabel": "Target Company Size",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Startup (1-50)"
+                  },
+                  {
+                    "option": "Small (51-200)"
+                  },
+                  {
+                    "option": "Medium (201-1000)"
+                  },
+                  {
+                    "option": "Enterprise (1000+)"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldName": "approved",
+              "fieldLabel": "Approve and proceed to customer research?",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes, proceed with customer research"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "c2ffe282-c7ab-4f9a-9e45-2a63e85fc502",
+      "name": "Customer Research Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1440,
+        400
+      ],
+      "parameters": {
+        "text": "Based on this product offering, identify 5-10 potential customers who would be ideal targets:\n\nOffering: {{ $json.offeringReview }}\nTarget Industries: {{ $json.targetIndustries }}\nCompany Size: {{ $json.companySize }}\n\nFor each potential customer, provide:\n- Company Name\n- Industry\n- Estimated Size\n- Why they're a good fit\n- Key decision maker role to target\n- Potential pain points this offering solves for them\n\nFormat your response as a structured list.",
+        "options": {
+          "systemMessage": "You are an expert B2B sales researcher with deep knowledge of various industries and company profiles.\n\nYour task is to identify ideal customer prospects based on the product offering provided. Use your knowledge to suggest real or realistic company profiles that match the criteria.\n\nFor each prospect, think about:\n- Their current challenges and pain points\n- Why this offering would be valuable to them\n- Who the key decision makers would be\n- What would trigger them to consider this solution\n\nProvide actionable, specific recommendations that a sales team can use immediately."
+        }
+      }
+    },
+    {
+      "id": "04ad0c33-9d27-4f91-b9d9-f042fb2d8369",
+      "name": "GPT-4 Research Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        1050
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {
+          "temperature": 0.8,
+          "maxTokens": 3000
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "dae50548-0a30-4304-97b1-8fd3606c7f3e",
+      "name": "Company Research Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        1200
+      ],
+      "parameters": {
+        "description": "Searches for company information and validates if they match the target criteria",
+        "language": "javaScript",
+        "jsCode": "// Simulates company research\n// In production, this could call external APIs like Clearbit, LinkedIn, etc.\n\nconst searchQuery = query;\nconst companies = [\n  { name: 'Example Corp', industry: 'SaaS', size: 'Medium', fit: 'High' },\n  { name: 'Tech Solutions Inc', industry: 'Technology', size: 'Small', fit: 'Medium' }\n];\n\nreturn JSON.stringify({\n  query: searchQuery,\n  results: companies,\n  note: 'This is a simulation. Connect to real APIs like Clearbit, ZoomInfo, or LinkedIn for actual data.'\n});"
+      }
+    },
+    {
+      "id": "4555d5e4-1fdc-43e1-89dc-de87a7b49dee",
+      "name": "Parse Customer List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1740,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Parse the AI output into structured customer data\nconst aiOutput = $input.first().json.output;\n\n// This is a simplified parser - in production you'd want more robust parsing\nconst customers = [\n  {\n    companyName: placeholder('Company Name 1'),\n    industry: placeholder('Industry'),\n    contactEmail: placeholder('contact@company1.com'),\n    contactFirstName: placeholder('First Name'),\n    contactLastName: placeholder('Last Name'),\n    contactRole: placeholder('Decision Maker Role'),\n    fitReason: placeholder('Why they are a good fit'),\n    painPoints: placeholder('Their pain points')\n  },\n  {\n    companyName: placeholder('Company Name 2'),\n    industry: placeholder('Industry'),\n    contactEmail: placeholder('contact@company2.com'),\n    contactFirstName: placeholder('First Name'),\n    contactLastName: placeholder('Last Name'),\n    contactRole: placeholder('Decision Maker Role'),\n    fitReason: placeholder('Why they are a good fit'),\n    painPoints: placeholder('Their pain points')\n  }\n];\n\nreturn customers.map(c => ({ json: { ...c, aiResearch: aiOutput } }));"
+      }
+    },
+    {
+      "id": "7a23530f-8456-40aa-80b0-166b5b08e349",
+      "name": "Select Customers to Contact",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2040,
+        400
+      ],
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Review Potential Customers",
+        "formDescription": "<p>Review the AI-identified prospects below. Select which customers you want to add to HubSpot and create outreach emails for.</p><p><strong>AI Research:</strong><br>{{ $json.aiResearch }}</p>",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "companyName",
+              "fieldLabel": "Company Name",
+              "fieldType": "text",
+              "defaultValue": "={{ $json.companyName }}",
+              "requiredField": true
+            },
+            {
+              "fieldName": "contactEmail",
+              "fieldLabel": "Contact Email",
+              "fieldType": "email",
+              "defaultValue": "={{ $json.contactEmail }}",
+              "requiredField": true
+            },
+            {
+              "fieldName": "contactFirstName",
+              "fieldLabel": "First Name",
+              "fieldType": "text",
+              "defaultValue": "={{ $json.contactFirstName }}",
+              "requiredField": true
+            },
+            {
+              "fieldName": "contactLastName",
+              "fieldLabel": "Last Name",
+              "fieldType": "text",
+              "defaultValue": "={{ $json.contactLastName }}",
+              "requiredField": true
+            },
+            {
+              "fieldName": "contactRole",
+              "fieldLabel": "Role/Title",
+              "fieldType": "text",
+              "defaultValue": "={{ $json.contactRole }}",
+              "requiredField": true
+            },
+            {
+              "fieldName": "proceed",
+              "fieldLabel": "Add this contact to HubSpot?",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes, add to HubSpot and generate email"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "7a988d44-7665-4e77-af29-c491539f1aed",
+      "name": "Create Contact in HubSpot",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        2340,
+        400
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $json.contactEmail }}",
+        "additionalFields": {
+          "firstname": "={{ $json.contactFirstName }}",
+          "lastname": "={{ $json.contactLastName }}",
+          "company": "={{ $json.companyName }}",
+          "jobtitle": "={{ $json.contactRole }}"
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "ec2b47d7-5231-49ee-851f-bfce7bda8bca",
+      "name": "Email Generation Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2640,
+        400
+      ],
+      "parameters": {
+        "text": "Create a personalized lead generation email for:\n\nRecipient: {{ $('Select Customers to Contact').item.json.contactFirstName }} {{ $('Select Customers to Contact').item.json.contactLastName }}\nRole: {{ $('Select Customers to Contact').item.json.contactRole }}\nCompany: {{ $('Select Customers to Contact').item.json.companyName }}\n\nProduct Offering:\n{{ $('Approve Offering').item.json.offeringReview }}\n\nWhy they're a good fit:\n{{ $('Parse Customer List').item.json.fitReason }}\n\nPain points to address:\n{{ $('Parse Customer List').item.json.painPoints }}",
+        "options": {
+          "systemMessage": "You are an expert B2B sales copywriter specializing in cold outreach emails that get responses.\n\nCreate a compelling, personalized lead generation email following these best practices:\n\n1. SUBJECT LINE:\n   - Keep it under 50 characters\n   - Make it specific and relevant to their role/company\n   - Avoid spam triggers\n   - Create curiosity or highlight value\n\n2. EMAIL BODY:\n   - Start with a personalized observation about their company/role\n   - Quickly identify a specific pain point they likely face\n   - Present the solution (product offering) as it relates to THEIR needs\n   - Include one concrete benefit or proof point\n   - End with a soft, low-friction call-to-action\n   - Keep it under 150 words\n\n3. TONE:\n   - Professional but conversational\n   - Helpful, not salesy\n   - Confident but not pushy\n   - Show you've done your research\n\n4. FORMAT:\n   Return the email in this structure:\n   \n   SUBJECT: [subject line]\n   \n   [Email body]\n   \n   Best regards,\n   [Sender name - leave as placeholder]\n   \nAvoid:\n- Generic templates\n- Multiple asks\n- Attachments or links in first email\n- Overly formal language\n- Talking too much about yourself/company"
+        }
+      }
+    },
+    {
+      "id": "efbec37f-4f8c-45d3-83c1-c5aa248a9a80",
+      "name": "GPT-4 Copywriting Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        1800
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 1000
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "f25e598f-a4cd-4b22-81a1-481962a7033e",
+      "name": "Format Final Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2940,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "contact",
+              "name": "contactName",
+              "value": "={{ $('Select Customers to Contact').item.json.contactFirstName }} {{ $('Select Customers to Contact').item.json.contactLastName }}",
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "name": "contactEmail",
+              "value": "={{ $('Select Customers to Contact').item.json.contactEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "company",
+              "name": "companyName",
+              "value": "={{ $('Select Customers to Contact').item.json.companyName }}",
+              "type": "string"
+            },
+            {
+              "id": "hubspot",
+              "name": "hubspotContactId",
+              "value": "={{ $('Create Contact in HubSpot').item.json.vid }}",
+              "type": "number"
+            },
+            {
+              "id": "generatedEmail",
+              "name": "emailDraft",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "instructions",
+              "name": "nextSteps",
+              "value": "Review the email draft above, make any necessary edits, and send manually from your email client. The contact has been added to HubSpot for tracking.",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chat Interface": {
+      "main": [
+        [
+          {
+            "node": "Product Offering Consultant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Offering Consultant": {
+      "main": [
+        [
+          {
+            "node": "Extract Offering Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4 Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Product Offering Consultant",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Product Offering Consultant",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Offering Details": {
+      "main": [
+        [
+          {
+            "node": "Approve Offering",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve Offering": {
+      "main": [
+        [
+          {
+            "node": "Customer Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse Customer List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4 Research Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Customer Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Research Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Customer Research Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Customer List": {
+      "main": [
+        [
+          {
+            "node": "Select Customers to Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Customers to Contact": {
+      "main": [
+        [
+          {
+            "node": "Create Contact in HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Contact in HubSpot": {
+      "main": [
+        [
+          {
+            "node": "Email Generation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Generation Agent": {
+      "main": [
+        [
+          {
+            "node": "Format Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4 Copywriting Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email Generation Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

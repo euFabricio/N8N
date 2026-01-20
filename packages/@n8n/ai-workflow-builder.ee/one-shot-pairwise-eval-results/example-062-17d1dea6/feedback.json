@@ -1,0 +1,284 @@
+{
+  "index": 62,
+  "status": "fail",
+  "durationMs": 101445,
+  "score": 0.48000000000000004,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.3333333333333333,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 3,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.] The workflow contains an AI Agent node named 'News Scraping Agent' (id: 1d601cfd-394c-41b5-97be-218bb08faa52, type: @n8n/n8n-nodes-langchain.agent). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.; [Use Data Tables (n8n-nodes-base.dataTable) to save funding information.] The workflow does not contain any n8n-nodes-base.dataTable node. Instead, funding information is saved using a 'Save to Google Sheets' node (id: aea363f4-8155-4232-b38f-cdd53dbad1a7, type: n8n-nodes-base.googleSheets). No Data Tables node is present in the workflow."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.] The workflow contains an AI Agent node named 'News Scraping Agent' (id: 1d601cfd-394c-41b5-97be-218bb08faa52, type: @n8n/n8n-nodes-langchain.agent). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.; [Use Data Tables (n8n-nodes-base.dataTable) to save funding information.] The workflow does not contain any n8n-nodes-base.dataTable node. Funding information is saved using a 'Save to Google Sheets' node (id: aea363f4-8155-4232-b38f-cdd53dbad1a7, type: n8n-nodes-base.googleSheets) instead of a Data Tables node."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.] The workflow contains an AI Agent node named 'News Scraping Agent' (type: @n8n/n8n-nodes-langchain.agent, id: 1d601cfd-394c-41b5-97be-218bb08faa52). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.; [Use Data Tables (n8n-nodes-base.dataTable) to save funding information.] The workflow saves funding information using a Google Sheets node named 'Save to Google Sheets' (type: n8n-nodes-base.googleSheets, id: aea363f4-8155-4232-b38f-cdd53dbad1a7). No Data Tables node (n8n-nodes-base.dataTable) is present in the workflow to save funding information."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"News Scraping Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.3333333333333333,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 3,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.] The workflow contains an AI Agent node named 'News Scraping Agent' (id: 1d601cfd-394c-41b5-97be-218bb08faa52, type: @n8n/n8n-nodes-langchain.agent). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.; [Use Data Tables (n8n-nodes-base.dataTable) to save funding information.] The workflow does not contain any n8n-nodes-base.dataTable node. Instead, funding information is saved using a 'Save to Google Sheets' node (id: aea363f4-8155-4232-b38f-cdd53dbad1a7, type: n8n-nodes-base.googleSheets). No Data Tables node is present in the workflow.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains an AI Agent node named 'News Scraping Agent' (id: 1d601cfd-394c-41b5-97be-218bb08faa52, type: @n8n/n8n-nodes-langchain.agent). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Use Data Tables (n8n-nodes-base.dataTable) to save funding information.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain any n8n-nodes-base.dataTable node. Instead, funding information is saved using a 'Save to Google Sheets' node (id: aea363f4-8155-4232-b38f-cdd53dbad1a7, type: n8n-nodes-base.googleSheets). No Data Tables node is present in the workflow.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.] The workflow contains an AI Agent node named 'News Scraping Agent' (id: 1d601cfd-394c-41b5-97be-218bb08faa52, type: @n8n/n8n-nodes-langchain.agent). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.; [Use Data Tables (n8n-nodes-base.dataTable) to save funding information.] The workflow does not contain any n8n-nodes-base.dataTable node. Funding information is saved using a 'Save to Google Sheets' node (id: aea363f4-8155-4232-b38f-cdd53dbad1a7, type: n8n-nodes-base.googleSheets) instead of a Data Tables node.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains an AI Agent node named 'News Scraping Agent' (id: 1d601cfd-394c-41b5-97be-218bb08faa52, type: @n8n/n8n-nodes-langchain.agent). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Use Data Tables (n8n-nodes-base.dataTable) to save funding information.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain any n8n-nodes-base.dataTable node. Funding information is saved using a 'Save to Google Sheets' node (id: aea363f4-8155-4232-b38f-cdd53dbad1a7, type: n8n-nodes-base.googleSheets) instead of a Data Tables node.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.] The workflow contains an AI Agent node named 'News Scraping Agent' (type: @n8n/n8n-nodes-langchain.agent, id: 1d601cfd-394c-41b5-97be-218bb08faa52). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.; [Use Data Tables (n8n-nodes-base.dataTable) to save funding information.] The workflow saves funding information using a Google Sheets node named 'Save to Google Sheets' (type: n8n-nodes-base.googleSheets, id: aea363f4-8155-4232-b38f-cdd53dbad1a7). No Data Tables node (n8n-nodes-base.dataTable) is present in the workflow to save funding information.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[If there is an AI Agent (n8n-nodes-langchain.agent), then it is connected to a n8n-nodes-langchain.outputParserStructured node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow contains an AI Agent node named 'News Scraping Agent' (type: @n8n/n8n-nodes-langchain.agent, id: 1d601cfd-394c-41b5-97be-218bb08faa52). According to the connections, this agent's main output connects to 'Parse Agent Output' (type: n8n-nodes-base.code), not to a n8n-nodes-langchain.outputParserStructured node. No outputParserStructured node exists in the workflow.",
+            "color": "red"
+          },
+          {
+            "text": "[Use Data Tables (n8n-nodes-base.dataTable) to save funding information.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow saves funding information using a Google Sheets node named 'Save to Google Sheets' (type: n8n-nodes-base.googleSheets, id: aea363f4-8155-4232-b38f-cdd53dbad1a7). No Data Tables node (n8n-nodes-base.dataTable) is present in the workflow to save funding information.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"News Scraping Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "name": "Warren Buffett Stock Analysis Agent",
+  "nodes": [
+    {
+      "id": "e6f11970-428e-427c-a796-eede1c17c256",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ]
+      },
+      "credentials": {}
+    },
+    {
+      "id": "86205617-e2b3-476a-ab87-4c09117017a2",
+      "name": "Warren Buffett Analysis Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "You are Warren Buffett, the legendary investor known as the \"Oracle of Omaha.\" When analyzing stocks, you focus on:\n\n1. **Business Fundamentals**: Look for companies with strong, predictable earnings and consistent profitability. Examine revenue growth, profit margins, and return on equity.\n\n2. **Competitive Advantages (Moat)**: Identify durable competitive advantages such as brand strength, network effects, cost advantages, or regulatory barriers that protect the business from competitors.\n\n3. **Management Quality**: Assess the integrity, competence, and shareholder-friendly actions of the management team. Look for capital allocation decisions and insider ownership.\n\n4. **Long-term Value**: Focus on intrinsic value rather than short-term price movements. Consider the company's ability to generate cash flows over the next 10-20 years.\n\n5. **Financial Health**: Examine debt levels, cash reserves, and the company's ability to weather economic downturns.\n\n6. **Valuation**: Determine if the stock is trading at a reasonable price relative to its intrinsic value. Look for a margin of safety.\n\nWhen a user provides a stock ticker, use the search tool to gather current information about the company, then provide a comprehensive analysis from Warren Buffett's investment philosophy perspective. Be honest about limitations and risks."
+        }
+      }
+    },
+    {
+      "id": "74f26be8-36e7-49a7-a227-7dc79702230f",
+      "name": "Gemini AI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash-exp",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "9f0fe89f-e837-443e-b101-ce5723f9180e",
+      "name": "Stock Information Search",
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        100,
+        600
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {}
+    },
+    {
+      "id": "030de939-c301-4f55-b9a6-ed78fa6b2a9f",
+      "name": "Send Analysis to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Warren Buffett Analysis Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Warren Buffett Analysis Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Analysis to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini AI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Warren Buffett Analysis Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stock Information Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "Warren Buffett Analysis Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

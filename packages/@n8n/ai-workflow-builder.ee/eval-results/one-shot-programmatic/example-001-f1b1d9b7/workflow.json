@@ -1,0 +1,202 @@
+{
+  "name": "Weekend Email Summary Report",
+  "nodes": [
+    {
+      "id": "c5d5aab8-084c-4d78-9e30-662cc4ef790f",
+      "name": "Every Monday 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3ccd7167-3451-4fcb-9ecb-e6813f53cdf5",
+      "name": "Fetch Weekend Emails",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 50,
+        "simple": true,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 2 }).toISO() }}",
+          "includeSpamTrash": false
+        },
+        "options": {
+          "attachments": "attachment_"
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "3fcafe3e-2232-41f4-9be9-5992d1db4d60",
+      "name": "Analyze and Summarize Emails",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "text": "Analyze the following weekend emails and create a comprehensive summary report.\n\nFor each email, extract:\n- Sender\n- Subject\n- Key points or action items\n- Priority level (High/Medium/Low)\n\nThen provide:\n1. Executive Summary (2-3 sentences)\n2. Categorized list of emails by priority\n3. Action items that need attention\n4. Any urgent matters requiring immediate response\n\nEmails to analyze:\n{{ $json }}",
+        "hasOutputParser": false,
+        "options": {
+          "systemMessage": "You are an executive assistant who specializes in email triage and summarization. Be concise, clear, and highlight what matters most."
+        }
+      }
+    },
+    {
+      "id": "e8ff65a2-e8fa-49f4-af4e-dbf55793f5ab",
+      "name": "OpenAI GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "9f8ca02d-b623-4138-936a-3ba3fd964e4f",
+      "name": "Format Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "summary",
+              "name": "summary",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "reportDate",
+              "name": "reportDate",
+              "value": "={{ $now.toFormat(\"MMMM dd, yyyy\") }}",
+              "type": "string"
+            },
+            {
+              "id": "emailCount",
+              "name": "emailCount",
+              "value": "={{ $input.all().length }}",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "46decc93-d4c4-4abd-8910-a173de4f3622",
+      "name": "Send Summary Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "fromEmail": "<__PLACEHOLDER_VALUE__Your email address (e.g., assistant@company.com)__>",
+        "toEmail": "<__PLACEHOLDER_VALUE__Recipient email address__>",
+        "subject": "📧 Weekend Email Summary - {{ $json.reportDate }}",
+        "emailFormat": "html",
+        "html": "<html>\n<head>\n  <style>\n    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }\n    .header { background-color: #4CAF50; color: white; padding: 20px; text-align: center; }\n    .content { padding: 20px; }\n    .stats { background-color: #f4f4f4; padding: 15px; margin: 20px 0; border-radius: 5px; }\n    .summary { white-space: pre-wrap; }\n  </style>\n</head>\n<body>\n  <div class=\"header\">\n    <h1>Weekend Email Summary</h1>\n    <p>{{ $json.reportDate }}</p>\n  </div>\n  <div class=\"content\">\n    <div class=\"stats\">\n      <strong>📊 Total Emails Processed:</strong> {{ $json.emailCount }}\n    </div>\n    <div class=\"summary\">\n      {{ $json.summary }}\n    </div>\n  </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "Every Monday 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Fetch Weekend Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Weekend Emails": {
+      "main": [
+        [
+          {
+            "node": "Analyze and Summarize Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze and Summarize Emails": {
+      "main": [
+        [
+          {
+            "node": "Format Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze and Summarize Emails",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Report": {
+      "main": [
+        [
+          {
+            "node": "Send Summary Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

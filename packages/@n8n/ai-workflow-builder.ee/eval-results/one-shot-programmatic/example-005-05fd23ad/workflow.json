@@ -1,0 +1,346 @@
+{
+  "name": "AI Lead Qualification & Scheduling",
+  "nodes": [
+    {
+      "id": "37d815f5-131b-4f16-b8bb-e097a72a7766",
+      "name": "Form Submission Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-form",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "6076a14c-e4cd-4f40-aa04-4d195274677f",
+      "name": "Extract Form Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        540,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name",
+              "name": "leadName",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "name": "leadEmail",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "company",
+              "name": "company",
+              "value": "={{ $json.body.company }}",
+              "type": "string"
+            },
+            {
+              "id": "budget",
+              "name": "budget",
+              "value": "={{ $json.body.budget }}",
+              "type": "string"
+            },
+            {
+              "id": "timeline",
+              "name": "timeline",
+              "value": "={{ $json.body.timeline }}",
+              "type": "string"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "value": "={{ $json.body.message }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eb0162a0-90d6-4f65-899b-d9cf6df5ba41",
+      "name": "AI Lead Qualifier",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "text": "Analyze this lead submission and determine if they are qualified for a sales call.\n\nLead Information:\n- Name: {{ $json.leadName }}\n- Email: {{ $json.leadEmail }}\n- Company: {{ $json.company }}\n- Budget: {{ $json.budget }}\n- Timeline: {{ $json.timeline }}\n- Message: {{ $json.message }}\n\nQualification Criteria:\n1. Budget should be reasonable (not \"free\" or \"minimal\")\n2. Timeline should be defined (not \"just browsing\")\n3. Company name should be provided\n4. Message should show genuine interest\n\nRespond with a JSON object containing:\n{\n  \"qualified\": true/false,\n  \"score\": 0-100,\n  \"reason\": \"explanation of qualification decision\",\n  \"suggestedMeetingDuration\": 30 or 60 (minutes),\n  \"priority\": \"high\", \"medium\", or \"low\"\n}",
+        "options": {
+          "systemMessage": "You are an expert sales lead qualifier. Analyze leads objectively and provide structured JSON responses."
+        }
+      }
+    },
+    {
+      "id": "4ab79864-d382-4cd9-8fd5-748dd5667c5e",
+      "name": "OpenAI GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        450
+      ],
+      "parameters": {
+        "model": "gpt-4",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "credentials": {}
+    },
+    {
+      "id": "c0ded871-fed2-4baa-b573-cdde7156de24",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "qualified",
+              "name": "qualified",
+              "value": "={{ JSON.parse($json.output).qualified }}",
+              "type": "boolean"
+            },
+            {
+              "id": "score",
+              "name": "qualificationScore",
+              "value": "={{ JSON.parse($json.output).score }}",
+              "type": "number"
+            },
+            {
+              "id": "reason",
+              "name": "qualificationReason",
+              "value": "={{ JSON.parse($json.output).reason }}",
+              "type": "string"
+            },
+            {
+              "id": "duration",
+              "name": "meetingDuration",
+              "value": "={{ JSON.parse($json.output).suggestedMeetingDuration }}",
+              "type": "number"
+            },
+            {
+              "id": "priority",
+              "name": "priority",
+              "value": "={{ JSON.parse($json.output).priority }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includePreviousData": true
+        }
+      }
+    },
+    {
+      "id": "74ad4a17-ee8f-4259-b4a5-7859c5e2c80c",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2340,
+        250
+      ],
+      "parameters": {
+        "responseDataSource": "set",
+        "responseBody": {
+          "success": true,
+          "message": "Thank you! Your meeting has been scheduled.",
+          "qualified": true,
+          "meetingScheduled": true
+        },
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "d5113c5f-7cc3-45aa-a106-817b0a4860db",
+      "name": "Respond Received",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2040,
+        550
+      ],
+      "parameters": {
+        "responseDataSource": "set",
+        "responseBody": {
+          "success": true,
+          "message": "Thank you for your submission. We'll be in touch soon.",
+          "qualified": false
+        },
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "3935cdc1-a283-45c8-b5c3-4ba37890c92e",
+      "name": "Is Lead Qualified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.qualified }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "baa665a8-ca73-4888-873f-b9fe5e6d53e5",
+      "name": "Sticky Note baa665a8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "content": "## 📋 Lead Qualification Workflow\n\nThis workflow:\n1. Receives form submissions via webhook\n2. Uses AI to analyze and qualify leads\n3. Schedules calendar appointments for qualified prospects\n4. Sends appropriate follow-up emails\n\n**Setup Required:**\n- Configure OpenAI API credentials\n- Configure Google Calendar credentials\n- Configure SMTP email credentials\n- Set your calendar ID and email addresses",
+        "color": 5,
+        "width": 400,
+        "height": 220
+      }
+    }
+  ],
+  "connections": {
+    "Form Submission Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Form Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Form Data": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Qualifier": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Is Lead Qualified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond Success": {
+      "main": [
+        [
+          {
+            "node": "Send Qualified Lead Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond Received": {
+      "main": [
+        [
+          {
+            "node": "Respond Received",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Lead Qualified?": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Received",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

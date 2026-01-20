@@ -1,0 +1,356 @@
+{
+  "index": 68,
+  "status": "fail",
+  "durationMs": 84748,
+  "score": 0.48000000000000004,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.2857142857142857,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 6,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 15,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.] The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted and returned as a direct output named 'missing_keywords' at the workflow level.; [Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.] No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented using Phantombuster.; [Use n8n-nodes-base.dataTable to save discovered job leads] No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not include any data table node for saving job leads.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node present in the workflow, there is no upsert operation configured. The workflow does not save job leads to any persistent storage.; [Use random Job IDs changing on every execution as it will break upsert functionality] The AI Agent prompt in node 'Job Analysis Agent' instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones. This is a violation of the anti-pattern to avoid."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.] The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted and provided as a direct workflow output named 'missing_keywords'.; [Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.] No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented using Phantombuster.; [Use n8n-nodes-base.dataTable to save discovered job leads] No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not save job leads to a data table. The workflow only formats tracking data but does not persist it.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node present in the workflow, there is no upsert operation configured. The workflow does not save job leads at all, therefore it cannot use an upsert operation.; [Use random Job IDs changing on every execution as it will break upsert functionality] The AI Agent prompt in node 'Job Analysis Agent' instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones. This is the forbidden anti-pattern."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.] The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted or surfaced as a direct workflow output named 'missing_keywords'.; [Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.] No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented via Phantombuster.; [Use n8n-nodes-base.dataTable to save discovered job leads] No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not persist job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured. The workflow does not save job leads to any persistent storage.; [Use random Job IDs changing on every execution as it will break upsert functionality] The AI Agent prompt in 'Job Analysis Agent' node instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9600000000000001,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 0.8,
+          "kind": "metric",
+          "comment": "[major] Agent node \"Job Analysis Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9600000000000001
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.2857142857142857,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 6,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 15,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.] The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted and returned as a direct output named 'missing_keywords' at the workflow level.; [Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.] No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented using Phantombuster.; [Use n8n-nodes-base.dataTable to save discovered job leads] No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not include any data table node for saving job leads.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node present in the workflow, there is no upsert operation configured. The workflow does not save job leads to any persistent storage.; [Use random Job IDs changing on every execution as it will break upsert functionality] The AI Agent prompt in node 'Job Analysis Agent' instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones. This is a violation of the anti-pattern to avoid.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted and returned as a direct output named 'missing_keywords' at the workflow level.",
+            "color": "red"
+          },
+          {
+            "text": "[Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented using Phantombuster.",
+            "color": "red"
+          },
+          {
+            "text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not include any data table node for saving job leads.",
+            "color": "red"
+          },
+          {
+            "text": "[Use upsert operation when saving job leads to avoid duplication]",
+            "color": "yellow"
+          },
+          {
+            "text": "Since there is no n8n-nodes-base.dataTable node present in the workflow, there is no upsert operation configured. The workflow does not save job leads to any persistent storage.",
+            "color": "red"
+          },
+          {
+            "text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
+            "color": "yellow"
+          },
+          {
+            "text": "The AI Agent prompt in node 'Job Analysis Agent' instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones. This is a violation of the anti-pattern to avoid.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.] The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted and provided as a direct workflow output named 'missing_keywords'.; [Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.] No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented using Phantombuster.; [Use n8n-nodes-base.dataTable to save discovered job leads] No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not save job leads to a data table. The workflow only formats tracking data but does not persist it.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node present in the workflow, there is no upsert operation configured. The workflow does not save job leads at all, therefore it cannot use an upsert operation.; [Use random Job IDs changing on every execution as it will break upsert functionality] The AI Agent prompt in node 'Job Analysis Agent' instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones. This is the forbidden anti-pattern.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted and provided as a direct workflow output named 'missing_keywords'.",
+            "color": "red"
+          },
+          {
+            "text": "[Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented using Phantombuster.",
+            "color": "red"
+          },
+          {
+            "text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not save job leads to a data table. The workflow only formats tracking data but does not persist it.",
+            "color": "red"
+          },
+          {
+            "text": "[Use upsert operation when saving job leads to avoid duplication]",
+            "color": "yellow"
+          },
+          {
+            "text": "Since there is no n8n-nodes-base.dataTable node present in the workflow, there is no upsert operation configured. The workflow does not save job leads at all, therefore it cannot use an upsert operation.",
+            "color": "red"
+          },
+          {
+            "text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
+            "color": "yellow"
+          },
+          {
+            "text": "The AI Agent prompt in node 'Job Analysis Agent' instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones. This is the forbidden anti-pattern.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.] The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted or surfaced as a direct workflow output named 'missing_keywords'.; [Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.] No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented via Phantombuster.; [Use n8n-nodes-base.dataTable to save discovered job leads] No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not persist job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured. The workflow does not save job leads to any persistent storage.; [Use random Job IDs changing on every execution as it will break upsert functionality] The AI Agent prompt in 'Job Analysis Agent' node instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[One output of the workflow is an array of missing keywords in the resume as missing_keywords.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Parse and Format Results' node (id: 08bed00f-2fb6-4bd9-b734-fc53371158b0) outputs 'eligibility_result' which contains the parsed data from the AI agent, but the final workflow output structure does not expose 'missing_keywords' as a top-level output field. The missing_keywords array is nested within 'eligibility_result' (parsedData.eligibility.missing_keywords) but is not explicitly extracted or surfaced as a direct workflow output named 'missing_keywords'.",
+            "color": "red"
+          },
+          {
+            "text": "[Use n8n-nodes-base.phantombusterTool or n8n-nodes-base.phantombuster to scrape linkedin pages.]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node in the workflow has type 'n8n-nodes-base.phantombusterTool' or 'n8n-nodes-base.phantombuster'. The workflow contains only: manualTrigger, agent, lmChatOpenAi, and code nodes. There is no LinkedIn scraping functionality implemented via Phantombuster.",
+            "color": "red"
+          },
+          {
+            "text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
+            "color": "yellow"
+          },
+          {
+            "text": "No node in the workflow has type 'n8n-nodes-base.dataTable'. The workflow ends with the 'Parse and Format Results' code node and does not persist job leads to a data table.",
+            "color": "red"
+          },
+          {
+            "text": "[Use upsert operation when saving job leads to avoid duplication]",
+            "color": "yellow"
+          },
+          {
+            "text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured. The workflow does not save job leads to any persistent storage.",
+            "color": "red"
+          },
+          {
+            "text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
+            "color": "yellow"
+          },
+          {
+            "text": "The AI Agent prompt in 'Job Analysis Agent' node instructs: 'Job_ID should be generated as a unique identifier (e.g., timestamp-based or company-position format)'. A timestamp-based Job_ID would change on every execution for the same job, which would break upsert functionality by creating duplicate entries instead of updating existing ones.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9600000000000001,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 0.8,
+      "kind": "metric",
+      "comment": "[major] Agent node \"Job Analysis Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "index": 53,
+  "status": "fail",
+  "durationMs": 79366,
+  "score": 0.49999999999999994,
+  "evaluators": [
+    {
+      "name": "pairwise",
+      "feedback": [
+        {
+          "key": "pairwise.pairwise_primary",
+          "metric": "pairwise_primary",
+          "score": 0,
+          "kind": "score",
+          "comment": "0/3 judges passed"
+        },
+        {
+          "key": "pairwise.pairwise_diagnostic",
+          "metric": "pairwise_diagnostic",
+          "score": 0.037037037037037035,
+          "kind": "metric"
+        },
+        {
+          "key": "pairwise.pairwise_judges_passed",
+          "metric": "pairwise_judges_passed",
+          "score": 0,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_passes",
+          "metric": "pairwise_total_passes",
+          "score": 1,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.pairwise_total_violations",
+          "metric": "pairwise_total_violations",
+          "score": 24,
+          "kind": "detail"
+        },
+        {
+          "key": "pairwise.judge1",
+          "metric": "judge1",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.] The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it does NOT have a n8n-nodes-base.googleSheetsTool node. Instead, it has a n8n-nodes-langchain.toolWorkflow node (node 'Google Sheets Query Tool' with type '@n8n/n8n-nodes-langchain.toolWorkflow').; [n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.] The 'Chat Interface' node has public: true, but it does NOT have loadPreviousSession: memory configured. The parameters only show mode, public, initialMessages, and availableInChat.; [There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.] The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger node). The connections object only shows ai_memory from Conversation Memory to the agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.; [The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.] The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('helpful AI assistant that can query and analyze Google Sheets data'), but it does NOT include the name of the google sheets tool node. The systemMessage mentions 'Google Sheets Query Tool' generically but does not reference the actual node name 'Google Sheets Query Tool' explicitly as a node identifier.; [The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It has a toolWorkflow node instead, so this criterion cannot be satisfied.; [The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It has a toolWorkflow node instead, so this criterion cannot be satisfied.; [The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.] The 'OpenAI GPT-4' node does not have responsesApiEnabled: false configured in its parameters. The parameters only show model and options.temperature, with no responsesApiEnabled field present. Since this is a <dont> criterion requiring the field to be false, and the field is not explicitly set to false, this is a violation."
+        },
+        {
+          "key": "pairwise.judge2",
+          "metric": "judge2",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.] The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it does NOT have a n8n-nodes-base.googleSheetsTool node. Instead, it has a n8n-nodes-langchain.toolWorkflow node (node 'Google Sheets Query Tool' with type '@n8n/n8n-nodes-langchain.toolWorkflow').; [n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.] The 'Chat Interface' node has public: true, but it does NOT have loadPreviousSession: memory configured. The parameters only show mode, public, initialMessages, and availableInChat.; [There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.] The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger node). The connections object only shows ai_memory connection to the agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.; [The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.] The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('You are a helpful AI assistant that can query and analyze Google Sheets data') and mentions 'Google Sheets Query Tool', but the actual node name is 'Google Sheets Query Tool' and the systemMessage says 'use the Google Sheets Query Tool' which matches. However, since the workflow uses toolWorkflow instead of googleSheetsTool, this is technically referring to a different node type than expected.; [The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It contains a n8n-nodes-langchain.toolWorkflow node instead, which does use $fromAI and has a description, but this is not the required node type.; [The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node, so this requirement cannot be met. The workflow uses a toolWorkflow node instead.; [The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.] The 'OpenAI GPT-4' node does not have responsesApiEnabled explicitly set to false in its parameters. The parameters only show model and options.temperature. Since this is a <dont> criterion and the parameter is not explicitly set to false (it's absent), we cannot verify this anti-pattern is avoided."
+        },
+        {
+          "key": "pairwise.judge3",
+          "metric": "judge3",
+          "score": 0,
+          "kind": "detail",
+          "comment": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.] The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it uses '@n8n/n8n-nodes-langchain.toolWorkflow' (node 'Google Sheets Query Tool') instead of the required 'n8n-nodes-base.googleSheetsTool' node.; [n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.] The 'Chat Interface' node has 'public: true' configured, but does NOT have 'loadPreviousSession: memory' in its parameters. The parameters only show: mode, public, initialMessages, and availableInChat.; [There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.] The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger) in the connections object.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.; [The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.] The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('helpful AI assistant that can query and analyze Google Sheets data'), but it does NOT include the name of the google sheets tool node ('Google Sheets Query Tool'). The systemMessage only refers to 'Google Sheets Query Tool' generically, not by its actual node name.; [The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.] The workflow does not contain a 'n8n-nodes-base.googleSheetsTool' node. Instead, it uses a 'toolWorkflow' node ('Google Sheets Query Tool'), which is a different node type.; [The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.] The workflow does not contain a 'n8n-nodes-base.googleSheetsTool' node. The 'Google Sheets Query Tool' is a 'toolWorkflow' node, not a googleSheetsTool node.; [The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.] The 'OpenAI GPT-4' node does not have 'responsesApiEnabled: false' configured in its parameters. The parameters only show model and options.temperature, with no responsesApiEnabled field present."
+        }
+      ],
+      "averageScore": 0
+    },
+    {
+      "name": "programmatic",
+      "feedback": [
+        {
+          "key": "programmatic.overall",
+          "metric": "overall",
+          "score": 0.9999999999999999,
+          "kind": "score"
+        },
+        {
+          "key": "programmatic.connections",
+          "metric": "connections",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.nodes",
+          "metric": "nodes",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.trigger",
+          "metric": "trigger",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.agentPrompt",
+          "metric": "agentPrompt",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.tools",
+          "metric": "tools",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.fromAi",
+          "metric": "fromAi",
+          "score": 1,
+          "kind": "metric"
+        },
+        {
+          "key": "programmatic.credentials",
+          "metric": "credentials",
+          "score": 1,
+          "kind": "metric"
+        }
+      ],
+      "averageScore": 0.9999999999999999
+    }
+  ],
+  "allFeedback": [
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_primary",
+      "score": 0,
+      "kind": "score",
+      "comment": "0/3 judges passed"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_diagnostic",
+      "score": 0.037037037037037035,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_judges_passed",
+      "score": 0,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_passes",
+      "score": 1,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "pairwise_total_violations",
+      "score": 24,
+      "kind": "detail"
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge1",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.] The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it does NOT have a n8n-nodes-base.googleSheetsTool node. Instead, it has a n8n-nodes-langchain.toolWorkflow node (node 'Google Sheets Query Tool' with type '@n8n/n8n-nodes-langchain.toolWorkflow').; [n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.] The 'Chat Interface' node has public: true, but it does NOT have loadPreviousSession: memory configured. The parameters only show mode, public, initialMessages, and availableInChat.; [There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.] The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger node). The connections object only shows ai_memory from Conversation Memory to the agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.; [The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.] The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('helpful AI assistant that can query and analyze Google Sheets data'), but it does NOT include the name of the google sheets tool node. The systemMessage mentions 'Google Sheets Query Tool' generically but does not reference the actual node name 'Google Sheets Query Tool' explicitly as a node identifier.; [The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It has a toolWorkflow node instead, so this criterion cannot be satisfied.; [The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It has a toolWorkflow node instead, so this criterion cannot be satisfied.; [The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.] The 'OpenAI GPT-4' node does not have responsesApiEnabled: false configured in its parameters. The parameters only show model and options.temperature, with no responsesApiEnabled field present. Since this is a <dont> criterion requiring the field to be false, and the field is not explicitly set to false, this is a violation.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it does NOT have a n8n-nodes-base.googleSheetsTool node. Instead, it has a n8n-nodes-langchain.toolWorkflow node (node 'Google Sheets Query Tool' with type '@n8n/n8n-nodes-langchain.toolWorkflow').",
+            "color": "red"
+          },
+          {
+            "text": "[n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Chat Interface' node has public: true, but it does NOT have loadPreviousSession: memory configured. The parameters only show mode, public, initialMessages, and availableInChat.",
+            "color": "red"
+          },
+          {
+            "text": "[There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger node). The connections object only shows ai_memory from Conversation Memory to the agent.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('helpful AI assistant that can query and analyze Google Sheets data'), but it does NOT include the name of the google sheets tool node. The systemMessage mentions 'Google Sheets Query Tool' generically but does not reference the actual node name 'Google Sheets Query Tool' explicitly as a node identifier.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It has a toolWorkflow node instead, so this criterion cannot be satisfied.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It has a toolWorkflow node instead, so this criterion cannot be satisfied.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'OpenAI GPT-4' node does not have responsesApiEnabled: false configured in its parameters. The parameters only show model and options.temperature, with no responsesApiEnabled field present. Since this is a <dont> criterion requiring the field to be false, and the field is not explicitly set to false, this is a violation.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge2",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.] The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it does NOT have a n8n-nodes-base.googleSheetsTool node. Instead, it has a n8n-nodes-langchain.toolWorkflow node (node 'Google Sheets Query Tool' with type '@n8n/n8n-nodes-langchain.toolWorkflow').; [n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.] The 'Chat Interface' node has public: true, but it does NOT have loadPreviousSession: memory configured. The parameters only show mode, public, initialMessages, and availableInChat.; [There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.] The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger node). The connections object only shows ai_memory connection to the agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.; [The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.] The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('You are a helpful AI assistant that can query and analyze Google Sheets data') and mentions 'Google Sheets Query Tool', but the actual node name is 'Google Sheets Query Tool' and the systemMessage says 'use the Google Sheets Query Tool' which matches. However, since the workflow uses toolWorkflow instead of googleSheetsTool, this is technically referring to a different node type than expected.; [The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It contains a n8n-nodes-langchain.toolWorkflow node instead, which does use $fromAI and has a description, but this is not the required node type.; [The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.] The workflow does not contain a n8n-nodes-base.googleSheetsTool node, so this requirement cannot be met. The workflow uses a toolWorkflow node instead.; [The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.] The 'OpenAI GPT-4' node does not have responsesApiEnabled explicitly set to false in its parameters. The parameters only show model and options.temperature. Since this is a <dont> criterion and the parameter is not explicitly set to false (it's absent), we cannot verify this anti-pattern is avoided.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it does NOT have a n8n-nodes-base.googleSheetsTool node. Instead, it has a n8n-nodes-langchain.toolWorkflow node (node 'Google Sheets Query Tool' with type '@n8n/n8n-nodes-langchain.toolWorkflow').",
+            "color": "red"
+          },
+          {
+            "text": "[n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Chat Interface' node has public: true, but it does NOT have loadPreviousSession: memory configured. The parameters only show mode, public, initialMessages, and availableInChat.",
+            "color": "red"
+          },
+          {
+            "text": "[There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger node). The connections object only shows ai_memory connection to the agent.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('You are a helpful AI assistant that can query and analyze Google Sheets data') and mentions 'Google Sheets Query Tool', but the actual node name is 'Google Sheets Query Tool' and the systemMessage says 'use the Google Sheets Query Tool' which matches. However, since the workflow uses toolWorkflow instead of googleSheetsTool, this is technically referring to a different node type than expected.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain a n8n-nodes-base.googleSheetsTool node. It contains a n8n-nodes-langchain.toolWorkflow node instead, which does use $fromAI and has a description, but this is not the required node type.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain a n8n-nodes-base.googleSheetsTool node, so this requirement cannot be met. The workflow uses a toolWorkflow node instead.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'OpenAI GPT-4' node does not have responsesApiEnabled explicitly set to false in its parameters. The parameters only show model and options.temperature. Since this is a <dont> criterion and the parameter is not explicitly set to false (it's absent), we cannot verify this anti-pattern is avoided.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "pairwise",
+      "metric": "judge3",
+      "score": 0,
+      "kind": "detail",
+      "comment": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.] The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it uses '@n8n/n8n-nodes-langchain.toolWorkflow' (node 'Google Sheets Query Tool') instead of the required 'n8n-nodes-base.googleSheetsTool' node.; [n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.] The 'Chat Interface' node has 'public: true' configured, but does NOT have 'loadPreviousSession: memory' in its parameters. The parameters only show: mode, public, initialMessages, and availableInChat.; [There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.] The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger) in the connections object.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.; [The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.] The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('helpful AI assistant that can query and analyze Google Sheets data'), but it does NOT include the name of the google sheets tool node ('Google Sheets Query Tool'). The systemMessage only refers to 'Google Sheets Query Tool' generically, not by its actual node name.; [The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.] The workflow does not contain a 'n8n-nodes-base.googleSheetsTool' node. Instead, it uses a 'toolWorkflow' node ('Google Sheets Query Tool'), which is a different node type.; [The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.] The workflow does not contain a 'n8n-nodes-base.googleSheetsTool' node. The 'Google Sheets Query Tool' is a 'toolWorkflow' node, not a googleSheetsTool node.; [The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.] The 'OpenAI GPT-4' node does not have 'responsesApiEnabled: false' configured in its parameters. The parameters only show model and options.temperature, with no responsesApiEnabled field present.",
+      "details": {
+        "displayLines": [
+          {
+            "text": "[The workflow should have n8n-nodes-langchain.chatTrigger, n8n-nodes-langchain.agent, n8n-nodes-langchain.lmChatOpenAi, n8n-nodes-langchain.memoryBufferWindow, and n8n-nodes-base.googleSheetsTool nodes.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow has chatTrigger (node 'Chat Interface'), agent (node 'AI Agent with Sheets Access'), lmChatOpenAi (node 'OpenAI GPT-4'), and memoryBufferWindow (node 'Conversation Memory'), but it uses '@n8n/n8n-nodes-langchain.toolWorkflow' (node 'Google Sheets Query Tool') instead of the required 'n8n-nodes-base.googleSheetsTool' node.",
+            "color": "red"
+          },
+          {
+            "text": "[n8n-nodes-langchain.chatTrigger node should have public: true, and loadPreviousSession: memory.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Chat Interface' node has 'public: true' configured, but does NOT have 'loadPreviousSession: memory' in its parameters. The parameters only show: mode, public, initialMessages, and availableInChat.",
+            "color": "red"
+          },
+          {
+            "text": "[There exists an ai_memory connection from n8n-nodes-langchain.memoryBufferWindow to n8n-nodes-langchain.chatTrigger and to n8n-nodes-langchain.agent.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'Conversation Memory' node has an ai_memory connection to 'AI Agent with Sheets Access', but there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chatTrigger) in the connections object.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'OpenAI GPT-4' node uses model 'gpt-4o-mini', not 'gpt-5-mini' as required.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.agent has a systemMessage which includes its purpose and name of the google sheets tool node.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'AI Agent with Sheets Access' node has a systemMessage that includes its purpose ('helpful AI assistant that can query and analyze Google Sheets data'), but it does NOT include the name of the google sheets tool node ('Google Sheets Query Tool'). The systemMessage only refers to 'Google Sheets Query Tool' generically, not by its actual node name.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-base.googleSheetsTool node uses $fromAI in 1+ fields and has a toolDescription.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain a 'n8n-nodes-base.googleSheetsTool' node. Instead, it uses a 'toolWorkflow' node ('Google Sheets Query Tool'), which is a different node type.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-base.googleSheetsTool node uses resource Sheet Within Document and Operation Get Rows.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The workflow does not contain a 'n8n-nodes-base.googleSheetsTool' node. The 'Google Sheets Query Tool' is a 'toolWorkflow' node, not a googleSheetsTool node.",
+            "color": "red"
+          },
+          {
+            "text": "[The n8n-nodes-langchain.lmChatOpenAi has responsesApiEnabled: false.]",
+            "color": "yellow"
+          },
+          {
+            "text": "The 'OpenAI GPT-4' node does not have 'responsesApiEnabled: false' configured in its parameters. The parameters only show model and options.temperature, with no responsesApiEnabled field present.",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "overall",
+      "score": 0.9999999999999999,
+      "kind": "score"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "connections",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "nodes",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "trigger",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "agentPrompt",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "tools",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "fromAi",
+      "score": 1,
+      "kind": "metric"
+    },
+    {
+      "evaluator": "programmatic",
+      "metric": "credentials",
+      "score": 1,
+      "kind": "metric"
+    }
+  ]
+}
