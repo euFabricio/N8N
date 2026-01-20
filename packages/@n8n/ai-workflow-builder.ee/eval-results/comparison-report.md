@@ -207,15 +207,19 @@ Multi-agent provides:
 3. **Better Tool Integration**: Higher programmatic scores (98.2% vs 92.6%) show more correct node connections
 	Right now code-based agent still has some edge cases that were not addressed in the POC.
 4. **Best Practices**: Multi-agent has a lot of best practices that were not ported over to the coding agent. These are what are our pairwise evals are looking for.
-5. **Bugs**: 20+ timeouts indicate either there's a bug in the POC.
+5. **Bugs**: 20+ minutes timeouts indicate either there's a bug in the POC.
 
 ### Code-Based Failure Patterns
 
 The code-based agent struggles most with:
 1. **Complex configurations** - Multi-step node setups like Structured Output Parsers
+	- This is a missing piece in the workflow-sdk that needs to be addressed.
 2. **Mode/option selection** - Choosing correct modes (list vs manual, simplify vs full)
+	- We can add modes as a split parameter similar to resource and operation.
+	- For gmail simplify specifically, we need to add some hint to the node itself to guide the agent to select this.
 3. **Connection topology** - Ensuring all required inputs are connected
 4. **Node variant selection** - Picking the right node from similar options
+	- We don't have best practices included here. Current implementation defaults to code node for example, which the evals look for and frown upon.
 
 ### Areas Where Both Struggle
 
@@ -232,11 +236,10 @@ Even multi-agent shows 50% fail rate, indicating shared challenges:
 
 1. **Add configuration validation** before finalizing workflows
 2. **Enhance node selection logic** with better disambiguation.
-
 	- right now we split the node types by version. We can also split them by resource/operation.
 	- search_nodes would search by node, that would return resource/operations.
 	- get_nodes would return types just for that resource operation
 3. **Include mode/option defaults** based on common patterns
 4. Experiment with adding common node-used types to initial prompt for caching.
-5. Fix bug leading to timeout.
+5. Fix bug leading to timeout and empty generations.
 6. Fix sdk to support the subconnection issue that's failing a lot. And other workflow representation issues that I did not get to finish.
