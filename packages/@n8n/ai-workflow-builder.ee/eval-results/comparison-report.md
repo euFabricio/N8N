@@ -1,114 +1,239 @@
-# Evaluation Comparison Report: One-Shot vs Multi-Agent
+# Evaluation Comparison Report: Code-Based vs Multi-Agent
 
 **Generated:** 2026-01-20
-**Test Cases:** 10 (default-prompts.csv)
+**Test Cases:** 142 (pairwise evaluation suite)
 
 ## Executive Summary
 
-| Metric | One-Shot | Multi-Agent | Winner |
+| Metric | Code-Based | Multi-Agent | Winner |
 |--------|----------|-------------|--------|
-| **Pass Rate (llm-judge)** | 80% | 100% | Multi-Agent |
-| **Pass Rate (programmatic)** | 90% | 100% | Multi-Agent |
-| **Avg Score (llm-judge)** | 70% | 89% | Multi-Agent |
-| **Avg Score (programmatic)** | 88% | 97% | Multi-Agent |
-| **Total Duration (llm-judge)** | 694.8s | 1632.3s | One-Shot |
-| **Total Duration (programmatic)** | 556.4s | 1390.5s | One-Shot |
-| **Errors** | 2 | 0 | Multi-Agent |
+| **Pass Rate** | 25.4% (36/142) | 50.0% (71/142) | Multi-Agent |
+| **Fail Rate** | 65.5% (93/142) | 50.0% (71/142) | Multi-Agent |
+| **Error Rate** | 9.2% (13/142) | 0% (0/142) | Multi-Agent |
+| **Overall Avg Score** | 54.7% | 74.1% | Multi-Agent |
+| **Pairwise Evaluator Avg** | 27.9% | 50.0% | Multi-Agent |
+| **Programmatic Evaluator Avg** | 92.6% | 98.2% | Multi-Agent |
+| **Avg Judges Passed (of 3)** | 0.82 | 1.50 | Multi-Agent |
+| **Total Violations** | 632 (4.9/test) | 500 (3.5/test) | Multi-Agent |
+| **Latency P50** | 90.3s | 171.9s | Code-Based |
+| **Latency P99** | 206.9s | 345.3s | Code-Based |
+| **Cost P50** | $0.09 | $0.39 | Code-Based |
+| **Cost P99** | $3.10 | $1.01 | Multi-Agent |
+| **Cost Mean** | $0.48 | $0.44 | Multi-Agent |
+
+You can find the full langsmith comparison view here https://smith.langchain.com/o/f3711c2a-fe3f-43a3-96aa-692f8f979c5a/datasets/06956533-5582-4d9c-8b4c-7fe21c31d572/compare?selectedSessions=2b1f9969-8fd4-40b0-a363-07ca111b9454%2Ce34c867d-b938-454d-b4c9-0c9559a7bf87&textDisplayMode=compact&activeSession=2b1f9969-8fd4-40b0-a363-07ca111b9454
 
 ## Key Finding
 
-**The multi-agent system outperforms one-shot on quality metrics** with 100% pass rate and higher scores across both evaluation suites. However, it requires approximately 2-2.5x more time to generate workflows.
+**The multi-agent system significantly outperforms code-based across all quality metrics.** The pairwise evaluation reveals that:
+- Multi-agent has **2x the pass rate** (50% vs 25.4%)
+- Multi-agent has **zero errors** vs 13 errors for code-based
+- Multi-agent scores **35% higher** on the pairwise evaluator (50% vs 27.9%)
+- Multi-agent has **28% fewer violations** per test (3.5 vs 4.9)
+
+The trade-off is approximately **1.6x longer generation time** (177s vs 110s average).
+
+---
+
+## Most Common Code-Based Issues
+
+Analysis of 281 pairwise judge violations in code-based results reveals these recurring patterns:
+
+### 1. Wrong Node Type Selection (12+ occurrences)
+The code-based agent frequently selects incorrect node variants:
+- Using `googleGemini` instead of `embeddingsGoogleGemini` for embedding operations
+- Using `lmChatOpenAi` without specifying the correct model (`gpt-5-mini`)
+- Confusing similar node types (e.g., Google Gemini vs Gemini image analysis)
+
+### 2. Google Sheets Configuration Errors (12 occurrences)
+- Not using `mode: list` for `documentId` and `sheetName` parameters
+- Hardcoding values instead of using the list selection mode
+
+### 3. Gemini Image Analysis Misconfiguration (12 occurrences)
+- Not properly setting `resource: image` and `operation: analyze` when image analysis is needed
+- Using generic Gemini node instead of image-specific configuration
+
+### 4. Missing Structured Output Parser Connections (25+ occurrences)
+- AI Agent nodes created without connecting Structured Output Parser
+- Output Parser nodes created but not connected to language model inputs
+- Incorrect output reference format (using `$json.myfield` instead of `$json.output.myfield`)
+
+### 5. Gmail Trigger Simplify Setting (30 occurrences)
+- Failing to disable the "Simplify" option on Gmail trigger nodes
+- This causes loss of full email body and attachments needed for processing
+
+### 6. Tool Selection and Connection Issues (108 occurrences)
+- Not connecting appropriate tools (SERP API, Perplexity, HTTP) to AI Agents
+- Using Code nodes instead of dedicated nodes (e.g., Remove Duplicates, Aggregate)
+- Missing tool descriptions in AI Agent system prompts
+
+### 7. Multiple Trigger Handling (94 occurrences)
+- Workflows requiring multiple triggers (e.g., form + email) often misconfigured
+- Missing webhook response mode configuration
+- Chat trigger nodes missing required settings (`public: true`, `loadPreviousSession: memory`)
+
+### 8. Vector Store Connection Issues (12 occurrences)
+- Vector Store Retriever not properly connected to Vector Store
+- Missing embedding inputs on vector store nodes
+- Text splitter connection errors
+
+### 9. Data Flow Pattern Errors (6+ occurrences each)
+- Not using Set nodes to organize data before sending
+- Missing Aggregate nodes before AI Agent inputs
+- Incorrect Merge node configuration (wrong number of inputs)
+
+### 10. Programmatic Connection Failures
+Critical connection errors found in code-based workflows:
+- `outputParserStructured` missing `ai_languageModel` input (5 instances)
+- AI Agent missing language model connections (4 instances)
+- Node types not found errors (`removeDuplicates`, `toolVectorStore`)
+- Sticky notes incorrectly receiving main connections (3 instances)
+
+---
+
+## Latency and Cost Analysis
+
+Data from LangSmith (142 runs per agent, 2 repetitions per example).
+
+### Latency (seconds)
+
+| Metric | Code-Based | Multi-Agent | Ratio |
+|--------|----------|-------------|-------|
+| **P50** | 90.3s | 171.9s | 1.9x |
+| **P99** | 206.9s | 345.3s | 1.7x |
+| **Mean** | 109.9s | 176.6s | 1.6x |
+| **Min** | 34.0s | 42.4s | 1.2x |
+| **Max** | 1210.4s | 354.8s | 0.3x |
+
+**Key Insight:** While multi-agent is consistently slower at median (1.9x), code-based has extreme outliers (max 1210s vs 355s). Multi-agent is more predictable.
+
+### Cost (USD)
+
+| Metric | Code-Based | Multi-Agent | Ratio |
+|--------|----------|-------------|-------|
+| **P50** | $0.09 | $0.39 | 4.3x |
+| **P99** | $3.10 | $1.01 | 0.3x |
+| **Mean** | $0.48 | $0.44 | 0.9x |
+
+**Key Insight:** One-shot has lower median cost but extreme variance. At P99, code-based costs 3x more than multi-agent. Mean costs are nearly identical ($0.48 vs $0.44).
+
+### Token Usage
+
+| Metric | Code-Based | Multi-Agent | Ratio |
+|--------|----------|-------------|-------|
+| **P50** | 19,891 | 36,823 | 1.9x |
+| **P99** | 911,572 | 122,976 | 0.1x |
+| **Mean** | 135,046 | 42,122 | 0.3x |
+
+**Key Insight:** One-shot shows extreme token variance - P99 is 46x its P50 (vs 3.3x for multi-agent).
+
+### Total Dataset Run (71 examples)
+
+| Metric | Code-Based | Multi-Agent |
+|--------|----------|-------------|
+| **Total Time** | 130.0 min (2.2 hr) | 209.0 min (3.5 hr) |
+| **Total Cost** | $34.31 | $30.98 |
+
+**Key Insight:** Running the full 71-example dataset costs **$3.33 less with multi-agent** ($30.98 vs $34.31) while taking 1.6x longer. The cost savings come from multi-agent's more predictable token usage.
+
+### Code-Based Agent: Slowest/Most Expensive Examples
+
+**Timed Out (20+ minutes):**
+
+1. **example-048** ([`one-shot-pairwise-eval-results/example-048-f44cba21/`](../one-shot-pairwise-eval-results/example-048-f44cba21/workflow.json))
+   - Duration: 1210s (20 min timeout)
+   - Prompt: "Design a production‑ready n8n workflow implementing the TUKE Helpdesk F1‑Chat process using: HTTP Webhook, Supabase (pgvector), Azure OpenAI, Guardrails, chat_sessions..."
+   - Issue: Extremely complex multi-system integration with RAG
+
+2. **example-138** ([`one-shot-pairwise-eval-results/example-138-039d8610/`](../one-shot-pairwise-eval-results/example-138-039d8610/workflow.json))
+   - Duration: 1207s (20 min timeout)
+   - Prompt: "Build an automation where I provide a list of companies... AI agent scrapes them... prepare emails... rag system with pinecone..."
+   - Issue: Multi-step workflow with scraping, RAG, and email drafting
+
+**Most Expensive (from LangSmith):**
+
+| Cost | Latency | Pattern |
+|------|---------|---------|
+| $9.34 | 51.7s | High token churn without timeout |
+| $5.64 | 65.1s | Expensive retry loops |
+| $3.10 | 46.5s | Multiple generation attempts |
+
+**Common Pattern:** Complex prompts requiring RAG, multi-system integration, or multi-step workflows cause the code-based agent to enter expensive generation loops or timeout entirely.
+
+**There's some bug here.** In these cases the coding agent generated an empty workflow.
+
+### Summary
+
+Multi-agent provides:
+- **More predictable latency** - tighter distribution, no extreme outliers
+- **More predictable cost** - P99 cost 3x lower than code-based
+- **Consistent token usage** - less variance in API consumption
+- **Lower total cost** - $30.98 vs $34.31 for full dataset run
+
+---
 
 ## Detailed Results
 
-### One-Shot Agent Performance
-
-#### LLM-Judge Suite
-- **Pass:** 8 | **Fail:** 0 | **Error:** 2
-- **Pass Rate:** 80%
-- **Average Score:** 70%
+### Code-Based Agent Performance
+- **Pass:** 36 (25.4%)
+- **Fail:** 93 (65.5%)
+- **Error:** 13 (9.2%)
+- **Overall Average Score:** 54.7%
 - **Evaluator Averages:**
-  - LLM-Judge: 82.25%
-  - Programmatic: 94.75%
-
-#### Programmatic Suite
-- **Pass:** 9 | **Fail:** 0 | **Error:** 1
-- **Pass Rate:** 90%
-- **Average Score:** 87.55%
-- **Evaluator Average:** 97.28%
+  - Pairwise: 27.9%
+  - Programmatic: 92.6%
 
 ### Multi-Agent Performance
-
-#### LLM-Judge Suite
-- **Pass:** 10 | **Fail:** 0 | **Error:** 0
-- **Pass Rate:** 100%
-- **Average Score:** 88.66%
+- **Pass:** 71 (50.0%)
+- **Fail:** 71 (50.0%)
+- **Error:** 0 (0%)
+- **Overall Average Score:** 74.1%
 - **Evaluator Averages:**
-  - LLM-Judge: 82.34%
-  - Programmatic: 97.50%
+  - Pairwise: 50.0%
+  - Programmatic: 98.2%
 
-#### Programmatic Suite
-- **Pass:** 10 | **Fail:** 0 | **Error:** 0
-- **Pass Rate:** 100%
-- **Average Score:** 97.50%
-- **Evaluator Average:** 97.50%
+---
 
-## Per-Test-Case Breakdown
+## Comparative Analysis
 
-| # | Prompt (truncated) | One-Shot LLM | One-Shot Prog | Multi-Agent LLM | Multi-Agent Prog |
-|---|-------------------|--------------|---------------|-----------------|------------------|
-| 1 | Monday morning email analysis... | 90% PASS | 96% PASS | 87% PASS | 100% PASS |
-| 2 | Nightly news fetch with AI summary... | 84% PASS | 100% PASS | 94% PASS | 100% PASS |
-| 3 | Morning weather report email... | 98% PASS | 100% PASS | 99% PASS | 100% PASS |
-| 4 | Invoice processing from PDF... | ERROR | ERROR | 92% PASS | 87% PASS |
-| 5 | Web form lead qualification... | 71% PASS | 96% PASS | 94% PASS | 100% PASS |
-| 6 | Database monitor with Slack... | 95% PASS | 100% PASS | 89% PASS | 100% PASS |
-| 7 | GitHub issues auto-labeling... | 92% PASS | 96% PASS | 84% PASS | 100% PASS |
-| 8 | CSV processing to Google Sheets... | 94% PASS | 100% PASS | 78% PASS | 100% PASS |
-| 9 | E-commerce order processing... | ERROR | 100% PASS | 91% PASS | 100% PASS |
-| 10 | Content moderation workflow... | 75% PASS | 87% PASS | 79% PASS | 87% PASS |
+### Why Multi-Agent Performs Better
 
-## Error Analysis
+1. **Iterative Refinement**: Multi-agent can review and correct its own work, catching connection errors that code-based misses
+	Right now code-based agent one-shots the first workflow. There's no validation or iterative loop.
+2. **Specialized Reasoning**: Separate planning and execution phases allow for better node selection
+	That can be added to coding agent.
+3. **Better Tool Integration**: Higher programmatic scores (98.2% vs 92.6%) show more correct node connections
+	Right now code-based agent still has some edge cases that were not addressed in the POC.
+4. **Best Practices**: Multi-agent has a lot of best practices that were not ported over to the coding agent. These are what are our pairwise evals are looking for.
+5. **Bugs**: 20+ timeouts indicate either there's a bug in the POC.
 
-### One-Shot Errors (2 cases)
-1. **Test #4 (Invoice processing):** "One-shot agent did not produce a workflow"
-2. **Test #9 (E-commerce orders):** "One-shot agent did not produce a workflow" (LLM-judge only)
+### Code-Based Failure Patterns
 
-### Multi-Agent Errors
-- **None** - All 10 test cases completed successfully
+The code-based agent struggles most with:
+1. **Complex configurations** - Multi-step node setups like Structured Output Parsers
+2. **Mode/option selection** - Choosing correct modes (list vs manual, simplify vs full)
+3. **Connection topology** - Ensuring all required inputs are connected
+4. **Node variant selection** - Picking the right node from similar options
 
-## Performance Timing Comparison
+### Areas Where Both Struggle
 
-| Test | One-Shot LLM-Judge | One-Shot Programmatic | Multi-Agent LLM | Multi-Agent Prog |
-|------|-------------------|----------------------|-----------------|------------------|
-| 1 | 60.0s | 34.2s | 132.3s | 113.2s |
-| 2 | 79.7s | 43.4s | 143.5s | 127.2s |
-| 3 | 54.7s | 42.0s | 106.4s | 104.7s |
-| 4 | 74.6s | 184.2s | 256.0s | 226.6s |
-| 5 | 81.8s | 58.1s | 240.1s | 202.6s |
-| 6 | 50.0s | 32.0s | 125.1s | 97.4s |
-| 7 | 52.8s | 33.4s | 166.2s | 129.1s |
-| 8 | 64.8s | 45.0s | 135.4s | 104.7s |
-| 9 | 38.6s | 38.0s | 123.5s | 105.3s |
-| 10 | 137.7s | 46.1s | 203.8s | 179.6s |
-| **Total** | 694.8s | 556.4s | 1632.3s | 1390.5s |
+Even multi-agent shows 50% fail rate, indicating shared challenges:
+- Very specific node configurations (e.g., exact model names)
+- Edge case handling in complex workflows
+- Domain-specific patterns not well represented in training
 
-## Trade-off Analysis
+---
 
-### Multi-Agent Advantages
-- **100% reliability** - No errors or failed workflow generations
-- **Higher quality scores** - 89% vs 70% (LLM-judge), 97% vs 88% (programmatic)
-- **Handles complex prompts** - Successfully processes invoice and e-commerce workflows that one-shot fails on
+## Recommendations
 
-### One-Shot Advantages
-- **2-2.5x faster** - Average ~60s vs ~150s per workflow
-- **Lower cost** - Fewer API calls due to single-pass generation
+### For Improving Code-Based
 
-## Conclusion
-
-**The multi-agent system is now the recommended approach** with:
-- 100% pass rate (vs 80-90% for one-shot)
-- 89-97% average scores (vs 70-88% for one-shot)
-- Zero errors across all test cases
-
-The trade-off is approximately 2x longer generation time, which is acceptable given the significant quality and reliability improvements.
+1. **Add configuration validation** before finalizing workflows
+2. **Enhance node selection logic** with better disambiguation.
+	-> right now we split the node types by version. We can also split them by resource/operation.
+	-> search_nodes would search by node, that would return resource/operations.
+	-> get_nodes would return types just for that resource operation
+3. **Include mode/option defaults** based on common patterns
+4. Experiment with adding common node-used types to initial prompt for caching.
+5. Fix bug leading to timeout.
+6. Fix sdk to support the subconnection issue that's failing a lot. And other workflow representation issues that I did not get to finish.
