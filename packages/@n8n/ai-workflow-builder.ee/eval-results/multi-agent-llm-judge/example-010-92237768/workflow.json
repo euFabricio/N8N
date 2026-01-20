@@ -1,0 +1,408 @@
+{
+	"name": "Content Moderation Review and Flagging System",
+	"nodes": [
+		{
+			"id": "47e6aaac-7b52-4f12-84e7-7733fffc4046",
+			"name": "Content Submission Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "content-submission",
+				"responseMode": "responseNode",
+				"authentication": "none",
+				"options": {
+					"responseData": "firstEntryJson"
+				}
+			},
+			"webhookId": "1e42bba4-a7af-49ed-a9ef-93089bd4db4c"
+		},
+		{
+			"id": "f28d861f-d45b-4d1e-b32d-f2e8332af6ba",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "submittedContent",
+							"value": "={{ $json.body.content || $json.content }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "submitterName",
+							"value": "={{ $json.body.submitterName || $json.submitterName || 'Anonymous' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "submitterEmail",
+							"value": "={{ $json.body.submitterEmail || $json.submitterEmail || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "submissionTimestamp",
+							"value": "={{ new Date().toISOString() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "contentId",
+							"value": "={{ $json.body.contentId || Date.now().toString() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "d80f3469-ba2c-4b39-9b33-2db55c400ffd",
+			"name": "Store Submitted Content",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Content Submissions"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": {
+						"contentId": "={{ $json.contentId }}",
+						"submittedContent": "={{ $json.submittedContent }}",
+						"submitterName": "={{ $json.submitterName }}",
+						"submitterEmail": "={{ $json.submitterEmail }}",
+						"submissionTimestamp": "={{ $json.submissionTimestamp }}",
+						"moderationStatus": "={{ $json.moderationStatus }}",
+						"moderationDecision": "={{ $json.moderationDecision }}",
+						"violationType": "={{ $json.violationType }}",
+						"severity": "={{ $json.severity }}",
+						"reasoning": "={{ $json.reasoning }}"
+					}
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "f5d0a9c2-dd79-4ddd-8ce2-a12daebef0d1",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "839dea96-b6cd-404b-8f15-0fa9dc7562fd",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\"type\":\"object\",\"properties\":{\"decision\":{\"type\":\"string\",\"enum\":[\"Approved\",\"Flagged\",\"Rejected\"],\"description\":\"The moderation decision\"},\"violationType\":{\"type\":\"string\",\"description\":\"Type of policy violation if any (e.g., hate speech, spam, violence, adult content, harassment)\"},\"severity\":{\"type\":\"string\",\"enum\":[\"None\",\"Low\",\"Medium\",\"High\",\"Critical\"],\"description\":\"Severity level of the violation\"},\"reasoning\":{\"type\":\"string\",\"description\":\"Detailed explanation for the moderation decision\"}},\"required\":[\"decision\",\"severity\",\"reasoning\"]}",
+				"autoFix": true,
+				"customizeRetryPrompt": false
+			}
+		},
+		{
+			"id": "9aafc0b6-294a-4eb5-9f18-26c7a26155d3",
+			"name": "Content Moderation AI",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": true,
+				"promptType": "define",
+				"text": "=Content to review:\n{{ $json.submittedContent }}\n\nSubmitter: {{ $json.submitterName }}",
+				"options": {
+					"systemMessage": "You are a content moderation AI assistant. Your task is to review user-submitted content and determine if it violates community guidelines or policies.\n\nAnalyze content for:\n- Hate speech, discrimination, or harassment\n- Violence, threats, or dangerous content\n- Adult or sexually explicit material\n- Spam or misleading information\n- Copyright violations or impersonation\n- Other policy violations\n\nProvide your moderation decision:\n- Approved: Content is appropriate and follows all guidelines\n- Flagged: Content may violate policies and needs human moderator review\n- Rejected: Content clearly violates policies and should be removed immediately\n\nInclude the violation type, severity level, and detailed reasoning for your decision."
+				}
+			}
+		},
+		{
+			"id": "1aec7911-afca-44af-836c-e98d7d91f337",
+			"name": "Route by Moderation Decision",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.output.decision }}",
+										"rightValue": "Approved",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Approved"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.output.decision }}",
+										"rightValue": "Flagged",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Flagged"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.output.decision }}",
+										"rightValue": "Rejected",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Rejected"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "78cce188-37a8-4a5b-b3ec-291da252d547",
+			"name": "Notify Moderators - Flagged",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "#moderation"
+				},
+				"messageType": "text",
+				"text": "=:warning: *Content Flagged for Review*\n\n*Content ID:* {{ $('Workflow Configuration').item.json.contentId }}\n*Submitter:* {{ $('Workflow Configuration').item.json.submitterName }} ({{ $('Workflow Configuration').item.json.submitterEmail }})\n*Submitted:* {{ $('Workflow Configuration').item.json.submissionTimestamp }}\n\n*Content:*\n```\n{{ $('Workflow Configuration').item.json.submittedContent }}\n```\n\n*AI Analysis:*\n• *Decision:* {{ $json.decision }}\n• *Violation Type:* {{ $json.violationType || 'N/A' }}\n• *Severity:* {{ $json.severity }}\n• *Reasoning:* {{ $json.reasoning }}\n\n_This content requires human moderator review._",
+				"otherOptions": {}
+			},
+			"webhookId": "7ad86869-4382-4abf-acf5-5fcc8dd1283a"
+		},
+		{
+			"id": "ca964207-6fa9-4540-9a48-2701fbb5fc74",
+			"name": "Notify Moderators - Rejected",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "#moderation"
+				},
+				"messageType": "text",
+				"text": "=:no_entry: *Content Rejected - Immediate Action Required*\n\n*Content ID:* {{ $('Workflow Configuration').item.json.contentId }}\n*Submitter:* {{ $('Workflow Configuration').item.json.submitterName }} ({{ $('Workflow Configuration').item.json.submitterEmail }})\n*Submitted:* {{ $('Workflow Configuration').item.json.submissionTimestamp }}\n\n*Content:*\n```\n{{ $('Workflow Configuration').item.json.submittedContent }}\n```\n\n*AI Analysis:*\n• *Decision:* {{ $json.decision }}\n• *Violation Type:* {{ $json.violationType || 'N/A' }}\n• *Severity:* {{ $json.severity }}\n• *Reasoning:* {{ $json.reasoning }}\n\n_This content has been automatically rejected due to clear policy violations._",
+				"otherOptions": {}
+			},
+			"webhookId": "ffde6cf1-8e6d-420e-8d8a-7ed63a28be9f"
+		},
+		{
+			"id": "07928369-2ccd-4515-bcab-6b272c47777b",
+			"name": "Update Moderation Results",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "update",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $('Store Submitted Content').params.dataTableId }}"
+				},
+				"matchType": "anyCondition",
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "contentId",
+							"condition": "eq",
+							"keyValue": "={{ $('Workflow Configuration').item.json.contentId }}"
+						}
+					]
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"moderationStatus": "Processed",
+						"moderationDecision": "={{ $json.output.decision }}",
+						"violationType": "={{ $json.output.violationType || '' }}",
+						"severity": "={{ $json.output.severity }}",
+						"reasoning": "={{ $json.output.reasoning }}"
+					}
+				},
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Content Submission Webhook": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Store Submitted Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store Submitted Content": {
+			"main": [
+				[
+					{
+						"node": "Content Moderation AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Content Moderation AI",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Content Moderation AI",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Content Moderation AI": {
+			"main": [
+				[
+					{
+						"node": "Route by Moderation Decision",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Moderation Decision": {
+			"main": [
+				[],
+				[
+					{
+						"node": "Notify Moderators - Flagged",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Notify Moderators - Rejected",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Notify Moderators - Flagged": {
+			"main": [
+				[
+					{
+						"node": "Update Moderation Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Notify Moderators - Rejected": {
+			"main": [
+				[
+					{
+						"node": "Update Moderation Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

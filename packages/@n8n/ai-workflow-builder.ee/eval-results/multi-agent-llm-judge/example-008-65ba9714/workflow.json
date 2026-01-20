@@ -1,0 +1,244 @@
+{
+	"name": "CSV Data Transformation and Google Sheets Upload with Rate Limiting",
+	"nodes": [
+		{
+			"id": "04c6b212-0560-4379-851a-d6dde8626c9c",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "a8812983-4005-480b-a560-6be9aa6f9e3e",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "csvFilePath",
+							"value": "<__PLACEHOLDER_VALUE__CSV File Path__>",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "batchSize",
+							"value": 100,
+							"type": "number"
+						},
+						{
+							"id": "id-3",
+							"name": "delaySeconds",
+							"value": 2,
+							"type": "number"
+						},
+						{
+							"id": "id-4",
+							"name": "spreadsheetId",
+							"value": "<__PLACEHOLDER_VALUE__Spreadsheet ID__>",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "sheetName",
+							"value": "Sheet1",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "064fcdc5-a43e-44e3-a9d5-d08ce5b1abf6",
+			"name": "Extract CSV Data",
+			"type": "n8n-nodes-base.extractFromFile",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "csv",
+				"binaryPropertyName": "data",
+				"options": {
+					"delimiter": ",",
+					"enableBOM": false
+				}
+			}
+		},
+		{
+			"id": "5be064d1-a1ba-4403-94e3-5f13d107755c",
+			"name": "Split Into Batches",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"batchSize": "={{ $('Workflow Configuration').item.json.batchSize }}",
+				"options": {
+					"reset": false
+				}
+			}
+		},
+		{
+			"id": "bce92c63-99f4-4415-9888-5a19492a27e5",
+			"name": "Transform Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": []
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "aaeef0f0-9fc6-4d85-a2ad-8faf888369cc",
+			"name": "Upload to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $('Workflow Configuration').item.json.spreadsheetId }}"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "={{ $('Workflow Configuration').item.json.sheetName }}"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				},
+				"options": {
+					"useAppend": true
+				}
+			}
+		},
+		{
+			"id": "abb6baee-6954-4de3-9bd1-d9c71c1fbc7c",
+			"name": "Rate Limit Delay",
+			"type": "n8n-nodes-base.wait",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resume": "timeInterval",
+				"amount": "={{ $('Workflow Configuration').item.json.delaySeconds }}",
+				"unit": "seconds"
+			},
+			"webhookId": "8c52874a-338a-4a6a-b5d4-7ad50cf6559b"
+		},
+		{
+			"id": "6545b110-f638-4a3c-9211-491f9f6ab121",
+			"name": "Aggregate Results",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "data",
+				"include": "allFields",
+				"options": {
+					"keepMissing": false
+				}
+			}
+		}
+	],
+	"connections": {
+		"Manual Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Extract CSV Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract CSV Data": {
+			"main": [
+				[
+					{
+						"node": "Split Into Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Into Batches": {
+			"main": [
+				[
+					{
+						"node": "Aggregate Results",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Transform Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Transform Data": {
+			"main": [
+				[
+					{
+						"node": "Upload to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Rate Limit Delay",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Rate Limit Delay": {
+			"main": [
+				[
+					{
+						"node": "Split Into Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

@@ -1,30 +1,314 @@
 {
 	"index": 7,
-	"status": "error",
-	"durationMs": 33673,
-	"score": 0,
+	"status": "pass",
+	"durationMs": 166218,
+	"score": 0.8433796296296294,
 	"evaluators": [
 		{
-			"name": "runner",
+			"name": "llm-judge",
 			"feedback": [
 				{
-					"key": "runner.error",
-					"metric": "error",
-					"score": 0,
+					"key": "llm-judge.functionality",
+					"metric": "functionality",
+					"score": 0.85,
+					"kind": "metric",
+					"comment": "[major] Workflow Configuration node is positioned in the main execution flow after the GitHub trigger, but it's a static configuration node that should execute independently or be referenced directly. This creates a structural issue where the workflow expects configuration data to flow through the trigger path, which is illogical and would cause execution problems."
+				},
+				{
+					"key": "llm-judge.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.expressions",
+					"metric": "expressions",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] AI Issue Classifier node: Missing '=' prefix for expressions in text parameter. Should be '=Analyze this GitHub issue...' instead of 'Analyze this GitHub issue...' when using {{ }} expressions"
+				},
+				{
+					"key": "llm-judge.nodeConfiguration",
+					"metric": "nodeConfiguration",
+					"score": 0.88,
+					"kind": "metric",
+					"comment": "[major] OpenAI Chat Model node uses invalid model 'gpt-5-mini' which does not exist. Valid OpenAI models include gpt-4, gpt-4o, gpt-4o-mini, gpt-3.5-turbo, etc. This would cause runtime failure."
+				},
+				{
+					"key": "llm-judge.efficiency",
+					"metric": "efficiency",
+					"score": 0.7233333333333333,
+					"kind": "metric",
+					"comment": "[major] Three separate Set nodes (Workflow Configuration, Extract Issue Data, Prepare GitHub Update) could be consolidated into one or two nodes. The data extraction and preparation steps are unnecessarily fragmented.; [minor] Extract Issue Data node pulls data from both GitHub Issue Trigger and Workflow Configuration, then passes everything to AI. This could be simplified by having the AI agent access the trigger data directly.; [minor] Prepare GitHub Update node is redundant - it only reformats data that's already available. The Update GitHub Issue node could reference the AI output directly."
+				},
+				{
+					"key": "llm-judge.efficiency.redundancyScore",
+					"metric": "efficiency.redundancyScore",
+					"score": 0.67,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.pathOptimization",
+					"metric": "efficiency.pathOptimization",
+					"score": 0.85,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.nodeCountEfficiency",
+					"metric": "efficiency.nodeCountEfficiency",
+					"score": 0.65,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.dataFlow",
+					"metric": "dataFlow",
+					"score": 0.65,
+					"kind": "metric",
+					"comment": "[critical] Type mismatch in 'Prepare GitHub Update' node: 'labels' field is set to type 'string' but receives an array from $json.output.labels. This will cause the GitHub API call to fail as it expects an array of labels.; [critical] Incorrect data flow in 'Workflow Configuration' node: This node is positioned in the workflow but appears to be a static configuration node that should execute independently or before the trigger, not as part of the triggered flow. It won't have access to trigger data when executed in sequence.; [major] Type conversion issue in 'Prepare GitHub Update': 'issueNumber' is converted from number to string, but the 'Update GitHub Issue' node uses it in an expression that may expect consistent typing with the original number type.; [major] Missing data validation: No check to ensure 'availableAssignees' array is not empty before AI classification. If empty, the AI will have no valid assignees to choose from, potentially causing invalid assignee values.; [minor] Inefficient data transformation: The 'Prepare GitHub Update' node extracts fields that could be used directly from the AI output without an intermediate transformation step.; [minor] Potential data loss: The 'priority' and 'reasoning' fields are extracted in 'Prepare GitHub Update' but never used in subsequent nodes, representing unnecessary data processing."
+				},
+				{
+					"key": "llm-judge.maintainability",
+					"metric": "maintainability",
+					"score": 0.85,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.maintainability.nodeNamingQuality",
+					"metric": "maintainability.nodeNamingQuality",
+					"score": 0.95,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.workflowOrganization",
+					"metric": "maintainability.workflowOrganization",
+					"score": 0.85,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.modularity",
+					"metric": "maintainability.modularity",
+					"score": 0.75,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.bestPractices",
+					"metric": "bestPractices",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[minor] Workflow Configuration node is disconnected from the main execution flow. The GitHub Issue Trigger connects to 'Workflow Configuration', but this node appears to be a static configuration node that should execute once or be referenced, not be in the main trigger flow. This creates confusion about execution order and may cause the configuration to execute on every issue trigger unnecessarily.; [minor] Missing default/fallback path for AI classification failures. Best practices for triage workflows state 'CRITICAL: Always include a default/fallback path to catch unclassified items. Never allow data to drop silently.' If the AI Agent fails or returns unexpected output, there's no error handling or manual review path.; [minor] AI Agent prompt could be improved with structured output best practices. While a Structured Output Parser is used, the prompt doesn't include few-shot examples as recommended: 'Include few-shot examples of input + classification' for better consistency in AI-powered classification."
+				},
+				{
+					"key": "llm-judge.overallScore",
+					"metric": "overallScore",
+					"score": 0.8207936507936506,
 					"kind": "score",
-					"comment": "Invalid workflow state: workflow or messages missing"
+					"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, well-configured nodes, maintainable structure."
 				}
 			],
-			"averageScore": 0
+			"averageScore": 0.8207936507936506
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8749999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8749999999999999
 		}
 	],
 	"allFeedback": [
 		{
-			"evaluator": "runner",
-			"metric": "error",
-			"score": 0,
+			"evaluator": "llm-judge",
+			"metric": "functionality",
+			"score": 0.85,
+			"kind": "metric",
+			"comment": "[major] Workflow Configuration node is positioned in the main execution flow after the GitHub trigger, but it's a static configuration node that should execute independently or be referenced directly. This creates a structural issue where the workflow expects configuration data to flow through the trigger path, which is illogical and would cause execution problems."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "expressions",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] AI Issue Classifier node: Missing '=' prefix for expressions in text parameter. Should be '=Analyze this GitHub issue...' instead of 'Analyze this GitHub issue...' when using {{ }} expressions"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "nodeConfiguration",
+			"score": 0.88,
+			"kind": "metric",
+			"comment": "[major] OpenAI Chat Model node uses invalid model 'gpt-5-mini' which does not exist. Valid OpenAI models include gpt-4, gpt-4o, gpt-4o-mini, gpt-3.5-turbo, etc. This would cause runtime failure."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency",
+			"score": 0.7233333333333333,
+			"kind": "metric",
+			"comment": "[major] Three separate Set nodes (Workflow Configuration, Extract Issue Data, Prepare GitHub Update) could be consolidated into one or two nodes. The data extraction and preparation steps are unnecessarily fragmented.; [minor] Extract Issue Data node pulls data from both GitHub Issue Trigger and Workflow Configuration, then passes everything to AI. This could be simplified by having the AI agent access the trigger data directly.; [minor] Prepare GitHub Update node is redundant - it only reformats data that's already available. The Update GitHub Issue node could reference the AI output directly."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.redundancyScore",
+			"score": 0.67,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.pathOptimization",
+			"score": 0.85,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.nodeCountEfficiency",
+			"score": 0.65,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "dataFlow",
+			"score": 0.65,
+			"kind": "metric",
+			"comment": "[critical] Type mismatch in 'Prepare GitHub Update' node: 'labels' field is set to type 'string' but receives an array from $json.output.labels. This will cause the GitHub API call to fail as it expects an array of labels.; [critical] Incorrect data flow in 'Workflow Configuration' node: This node is positioned in the workflow but appears to be a static configuration node that should execute independently or before the trigger, not as part of the triggered flow. It won't have access to trigger data when executed in sequence.; [major] Type conversion issue in 'Prepare GitHub Update': 'issueNumber' is converted from number to string, but the 'Update GitHub Issue' node uses it in an expression that may expect consistent typing with the original number type.; [major] Missing data validation: No check to ensure 'availableAssignees' array is not empty before AI classification. If empty, the AI will have no valid assignees to choose from, potentially causing invalid assignee values.; [minor] Inefficient data transformation: The 'Prepare GitHub Update' node extracts fields that could be used directly from the AI output without an intermediate transformation step.; [minor] Potential data loss: The 'priority' and 'reasoning' fields are extracted in 'Prepare GitHub Update' but never used in subsequent nodes, representing unnecessary data processing."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability",
+			"score": 0.85,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.nodeNamingQuality",
+			"score": 0.95,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.workflowOrganization",
+			"score": 0.85,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.modularity",
+			"score": 0.75,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "bestPractices",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[minor] Workflow Configuration node is disconnected from the main execution flow. The GitHub Issue Trigger connects to 'Workflow Configuration', but this node appears to be a static configuration node that should execute once or be referenced, not be in the main trigger flow. This creates confusion about execution order and may cause the configuration to execute on every issue trigger unnecessarily.; [minor] Missing default/fallback path for AI classification failures. Best practices for triage workflows state 'CRITICAL: Always include a default/fallback path to catch unclassified items. Never allow data to drop silently.' If the AI Agent fails or returns unexpected output, there's no error handling or manual review path.; [minor] AI Agent prompt could be improved with structured output best practices. While a Structured Output Parser is used, the prompt doesn't include few-shot examples as recommended: 'Include few-shot examples of input + classification' for better consistency in AI-powered classification."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "overallScore",
+			"score": 0.8207936507936506,
 			"kind": "score",
-			"comment": "Invalid workflow state: workflow or messages missing"
+			"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, well-configured nodes, maintainable structure."
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8749999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
 		}
 	]
 }

@@ -1,0 +1,267 @@
+{
+	"name": "E-commerce Order Processing and Inventory Management",
+	"nodes": [
+		{
+			"id": "d5a49c24-aa87-456d-a679-fea59726375b",
+			"name": "Order Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "order-webhook",
+				"authentication": "none",
+				"responseMode": "lastNode",
+				"responseData": "firstEntryJson"
+			},
+			"webhookId": "456c9f16-46d3-48e1-83fd-e0b37cb39b4b"
+		},
+		{
+			"id": "6079962c-cba7-44b2-bde0-97fb2a46fde2",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "inventoryTableId",
+							"value": "REPLACE_WITH_YOUR_INVENTORY_TABLE_ID",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailFrom",
+							"value": "orders@yourstore.com",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "emailSubjectPrefix",
+							"value": "Order Confirmation",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "057ca235-ac1c-49ec-91e8-a94d2371625f",
+			"name": "Extract Order Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "orderId",
+							"value": "={{ $json.orderId }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "customerEmail",
+							"value": "={{ $json.customerEmail }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "customerName",
+							"value": "={{ $json.customerName }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "productId",
+							"value": "={{ $json.productId }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "productName",
+							"value": "={{ $json.productName }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "quantity",
+							"value": "={{ $json.quantity }}",
+							"type": "number"
+						},
+						{
+							"id": "id-7",
+							"name": "totalAmount",
+							"value": "={{ $json.totalAmount }}",
+							"type": "number"
+						},
+						{
+							"id": "id-8",
+							"name": "orderDate",
+							"value": "={{ $json.orderDate || $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "c6d11679-73a4-4e49-b002-014cf5f7362c",
+			"name": "Update Inventory",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "update",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $('Workflow Configuration').item.json.inventoryTableId }}"
+				},
+				"matchType": "anyCondition",
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "productId",
+							"condition": "eq",
+							"keyValue": "={{ $json.productId }}"
+						}
+					]
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"quantity": "={{ $json.currentQuantity - $json.quantity }}",
+						"lastUpdated": "={{ $now.toISO() }}"
+					}
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "469fb3d7-d551-4ae9-8d0f-b2adb5e7d886",
+			"name": "Format Email Content",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSubject",
+							"value": "={{ $('Workflow Configuration').item.json.emailSubjectPrefix + ' #' + $json.orderId }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailBody",
+							"value": "=<h2>Thank you for your order!</h2><p>Dear {{ $json.customerName }},</p><p>Your order has been confirmed and is being processed.</p><h3>Order Details:</h3><ul><li><strong>Order ID:</strong> {{ $json.orderId }}</li><li><strong>Product:</strong> {{ $json.productName }}</li><li><strong>Quantity:</strong> {{ $json.quantity }}</li><li><strong>Total Amount:</strong> ${{ $json.totalAmount }}</li><li><strong>Order Date:</strong> {{ $json.orderDate }}</li></ul><p>We'll send you another email when your order ships.</p><p>Thank you for shopping with us!</p>",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "toEmail",
+							"value": "={{ $json.customerEmail }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "fromEmail",
+							"value": "={{ $('Workflow Configuration').item.json.emailFrom }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "6d5064e3-7174-43e6-b046-67b55bb7c372",
+			"name": "Send Confirmation Email",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "email",
+				"operation": "send",
+				"fromEmail": "={{ $json.fromEmail }}",
+				"toEmail": "={{ $json.toEmail }}",
+				"subject": "={{ $json.emailSubject }}",
+				"emailFormat": "html",
+				"html": "={{ $json.emailBody }}",
+				"options": {}
+			},
+			"webhookId": "c11744f8-4813-40e3-a169-36a49477f6ec"
+		}
+	],
+	"connections": {
+		"Order Webhook": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Extract Order Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Order Data": {
+			"main": [
+				[
+					{
+						"node": "Update Inventory",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Update Inventory": {
+			"main": [
+				[
+					{
+						"node": "Format Email Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Email Content": {
+			"main": [
+				[
+					{
+						"node": "Send Confirmation Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

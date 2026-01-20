@@ -1,30 +1,314 @@
 {
 	"index": 2,
-	"status": "error",
-	"durationMs": 51167,
-	"score": 0,
+	"status": "pass",
+	"durationMs": 143515,
+	"score": 0.9385185185185185,
 	"evaluators": [
 		{
-			"name": "runner",
+			"name": "llm-judge",
 			"feedback": [
 				{
-					"key": "runner.error",
-					"metric": "error",
-					"score": 0,
+					"key": "llm-judge.functionality",
+					"metric": "functionality",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.expressions",
+					"metric": "expressions",
+					"score": 0.85,
+					"kind": "metric",
+					"comment": "[major] In 'Summarize Article with AI' node: The 'text' parameter uses mixed text/expression format but is missing the '=' prefix. Should be '=\"Title: {{ $json.title }}\\n\\nDescription: {{ $json.description }}\\n\\nContent: {{ $json.content }}\"' instead of '=Title: {{ $json.title }}\\n\\nDescription: {{ $json.description }}\\n\\nContent: {{ $json.content }}'"
+				},
+				{
+					"key": "llm-judge.nodeConfiguration",
+					"metric": "nodeConfiguration",
+					"score": 0.95,
+					"kind": "metric",
+					"comment": "[minor] Split Articles node uses 'articles' as fieldToSplitOut - this assumes the NewsAPI response structure has an 'articles' field. While this is correct for NewsAPI, it's worth noting as a structural assumption.; [minor] Prepare Image Prompt node references '$('Limit to Top Stories').item.json.title' which may not be available in the current execution context since it's referencing a previous node's data that has already been transformed by the AI Agent node."
+				},
+				{
+					"key": "llm-judge.efficiency",
+					"metric": "efficiency",
+					"score": 0.7766666666666667,
+					"kind": "metric",
+					"comment": "[minor] The 'Prepare Image Prompt' Set node could potentially be eliminated by directly constructing the prompt in the 'Generate Image with DALL-E' node's prompt parameter; [minor] The 'Prepare Image Prompt' node stores 'articleTitle' and 'articleSummary' fields that don't appear to be used downstream, creating unnecessary data assignments; [minor] The workflow fetches 20 articles (pageSize=20) but only processes 5 (maxArticles=5), which could be optimized by setting pageSize to match maxArticles to reduce API data transfer; [minor] The 'Workflow Configuration' Set node could be simplified - some values like 'newsQuery' are defined but never used in the workflow"
+				},
+				{
+					"key": "llm-judge.efficiency.redundancyScore",
+					"metric": "efficiency.redundancyScore",
+					"score": 0.83,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.pathOptimization",
+					"metric": "efficiency.pathOptimization",
+					"score": 0.75,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.nodeCountEfficiency",
+					"metric": "efficiency.nodeCountEfficiency",
+					"score": 0.75,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.dataFlow",
+					"metric": "dataFlow",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Incorrect data reference in 'Prepare Image Prompt' node - references '$('Limit to Top Stories').item.json.title' but should reference current item '$json.title' since data flows through 'Summarize Article with AI' node first; [major] Potential data loss in 'Split Articles' node - uses 'articles' field but NewsAPI returns data in 'articles' array within response object. Should reference 'data.articles' or handle the response structure properly"
+				},
+				{
+					"key": "llm-judge.maintainability",
+					"metric": "maintainability",
+					"score": 0.8333333333333334,
+					"kind": "metric",
+					"comment": "[minor] Node 'Workflow Configuration' uses generic 'Set' node type - while the name is descriptive, it could be more specific like 'Set News API Configuration' to better indicate its purpose; [minor] Node 'Prepare Image Prompt' could be more descriptive - consider 'Build DALL-E Image Prompt from Summary' to better indicate the transformation happening; [minor] Missing error handling nodes - workflow lacks modularity for handling API failures or rate limits, which would improve maintainability"
+				},
+				{
+					"key": "llm-judge.maintainability.nodeNamingQuality",
+					"metric": "maintainability.nodeNamingQuality",
+					"score": 0.85,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.workflowOrganization",
+					"metric": "maintainability.workflowOrganization",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.modularity",
+					"metric": "maintainability.modularity",
+					"score": 0.75,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.bestPractices",
+					"metric": "bestPractices",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[minor] Missing rate limiting/batching for API calls: The workflow fetches 20 articles from NewsAPI and processes each through OpenAI summarization and DALL-E image generation sequentially without any Wait nodes or batching strategy. Best practices documentation states 'Batch requests and introduce delays to avoid hitting API rate limits' and 'Use Wait nodes and batching options'. For a nightly workflow processing multiple items through paid APIs (OpenAI), this could lead to rate limiting issues and unnecessary costs.; [minor] Hardcoded API key in workflow configuration: The 'Workflow Configuration' Set node contains 'YOUR_NEWSAPI_KEY_HERE' as a hardcoded placeholder. While not explicitly covered in the provided best practices, this is a security concern and makes the workflow non-functional without manual editing. Best practice would be to use credentials or environment variables.; [minor] No error handling for API failures: The workflow lacks IF nodes or error handling for potential failures in HTTP requests (NewsAPI), AI summarization, or image generation. Best practices mention 'Use IF nodes for error handling' and validating inputs. For a nightly automated workflow, failures in any API call would stop the entire execution without graceful degradation."
+				},
+				{
+					"key": "llm-judge.overallScore",
+					"metric": "overallScore",
+					"score": 0.8946031746031746,
 					"kind": "score",
-					"comment": "Invalid workflow state: workflow or messages missing"
+					"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure."
 				}
 			],
-			"averageScore": 0
+			"averageScore": 0.8946031746031746
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Set node \"Workflow Configuration\" has a field named \"newsApiKey\" which appears to be storing credentials. Credentials should be stored securely using n8n's credential system, not in workflow data."
+				}
+			],
+			"averageScore": 0.9999999999999999
 		}
 	],
 	"allFeedback": [
 		{
-			"evaluator": "runner",
-			"metric": "error",
-			"score": 0,
+			"evaluator": "llm-judge",
+			"metric": "functionality",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "expressions",
+			"score": 0.85,
+			"kind": "metric",
+			"comment": "[major] In 'Summarize Article with AI' node: The 'text' parameter uses mixed text/expression format but is missing the '=' prefix. Should be '=\"Title: {{ $json.title }}\\n\\nDescription: {{ $json.description }}\\n\\nContent: {{ $json.content }}\"' instead of '=Title: {{ $json.title }}\\n\\nDescription: {{ $json.description }}\\n\\nContent: {{ $json.content }}'"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "nodeConfiguration",
+			"score": 0.95,
+			"kind": "metric",
+			"comment": "[minor] Split Articles node uses 'articles' as fieldToSplitOut - this assumes the NewsAPI response structure has an 'articles' field. While this is correct for NewsAPI, it's worth noting as a structural assumption.; [minor] Prepare Image Prompt node references '$('Limit to Top Stories').item.json.title' which may not be available in the current execution context since it's referencing a previous node's data that has already been transformed by the AI Agent node."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency",
+			"score": 0.7766666666666667,
+			"kind": "metric",
+			"comment": "[minor] The 'Prepare Image Prompt' Set node could potentially be eliminated by directly constructing the prompt in the 'Generate Image with DALL-E' node's prompt parameter; [minor] The 'Prepare Image Prompt' node stores 'articleTitle' and 'articleSummary' fields that don't appear to be used downstream, creating unnecessary data assignments; [minor] The workflow fetches 20 articles (pageSize=20) but only processes 5 (maxArticles=5), which could be optimized by setting pageSize to match maxArticles to reduce API data transfer; [minor] The 'Workflow Configuration' Set node could be simplified - some values like 'newsQuery' are defined but never used in the workflow"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.redundancyScore",
+			"score": 0.83,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.pathOptimization",
+			"score": 0.75,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.nodeCountEfficiency",
+			"score": 0.75,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "dataFlow",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Incorrect data reference in 'Prepare Image Prompt' node - references '$('Limit to Top Stories').item.json.title' but should reference current item '$json.title' since data flows through 'Summarize Article with AI' node first; [major] Potential data loss in 'Split Articles' node - uses 'articles' field but NewsAPI returns data in 'articles' array within response object. Should reference 'data.articles' or handle the response structure properly"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability",
+			"score": 0.8333333333333334,
+			"kind": "metric",
+			"comment": "[minor] Node 'Workflow Configuration' uses generic 'Set' node type - while the name is descriptive, it could be more specific like 'Set News API Configuration' to better indicate its purpose; [minor] Node 'Prepare Image Prompt' could be more descriptive - consider 'Build DALL-E Image Prompt from Summary' to better indicate the transformation happening; [minor] Missing error handling nodes - workflow lacks modularity for handling API failures or rate limits, which would improve maintainability"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.nodeNamingQuality",
+			"score": 0.85,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.workflowOrganization",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.modularity",
+			"score": 0.75,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "bestPractices",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[minor] Missing rate limiting/batching for API calls: The workflow fetches 20 articles from NewsAPI and processes each through OpenAI summarization and DALL-E image generation sequentially without any Wait nodes or batching strategy. Best practices documentation states 'Batch requests and introduce delays to avoid hitting API rate limits' and 'Use Wait nodes and batching options'. For a nightly workflow processing multiple items through paid APIs (OpenAI), this could lead to rate limiting issues and unnecessary costs.; [minor] Hardcoded API key in workflow configuration: The 'Workflow Configuration' Set node contains 'YOUR_NEWSAPI_KEY_HERE' as a hardcoded placeholder. While not explicitly covered in the provided best practices, this is a security concern and makes the workflow non-functional without manual editing. Best practice would be to use credentials or environment variables.; [minor] No error handling for API failures: The workflow lacks IF nodes or error handling for potential failures in HTTP requests (NewsAPI), AI summarization, or image generation. Best practices mention 'Use IF nodes for error handling' and validating inputs. For a nightly automated workflow, failures in any API call would stop the entire execution without graceful degradation."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "overallScore",
+			"score": 0.8946031746031746,
 			"kind": "score",
-			"comment": "Invalid workflow state: workflow or messages missing"
+			"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure."
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Set node \"Workflow Configuration\" has a field named \"newsApiKey\" which appears to be storing credentials. Credentials should be stored securely using n8n's credential system, not in workflow data."
 		}
 	]
 }

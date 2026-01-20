@@ -1,0 +1,540 @@
+{
+	"name": "Automated Invoice Data Extraction and Weekly Reporting",
+	"nodes": [
+		{
+			"id": "820328d4-7bd2-43e8-9a9c-31841e715c58",
+			"name": "Invoice Upload Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "invoice-upload",
+				"responseMode": "lastNode",
+				"responseData": "firstEntryJson",
+				"options": {
+					"responseCode": {
+						"values": {
+							"responseCode": 200
+						}
+					}
+				}
+			},
+			"webhookId": "8ae97ee2-38bb-46df-9b1c-94782445635c"
+		},
+		{
+			"id": "6b6d4225-b28f-42b5-b7c9-26eb24610266",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "mimeType",
+							"value": "={{ $json.body.mimeType || $json.mimeType || 'application/pdf' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "fileName",
+							"value": "={{ $json.body.fileName || $json.fileName || 'invoice.pdf' }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "8c910bb5-117b-484b-95ff-77f9d6f36bf7",
+			"name": "Route by File Type",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.mimeType }}",
+										"rightValue": "application/pdf",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "PDF"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.mimeType }}",
+										"rightValue": "image",
+										"operator": {
+											"type": "string",
+											"operation": "contains"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Image"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c4385b4c-d43a-45d7-b984-6c12daa2884a",
+			"name": "Extract from PDF",
+			"type": "n8n-nodes-base.extractFromFile",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "pdf",
+				"binaryPropertyName": "data"
+			}
+		},
+		{
+			"id": "04e039d0-cc6e-4a4f-8a15-5577855f5cf2",
+			"name": "Extract from Image",
+			"type": "n8n-nodes-base.extractFromFile",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "pdf",
+				"binaryPropertyName": "data"
+			}
+		},
+		{
+			"id": "cf0f2600-9590-4e8f-b130-4e3fb7af1ebc",
+			"name": "Invoice Data Schema",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"invoiceNumber\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Invoice number or ID\"\n\t\t},\n\t\t\"invoiceDate\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Invoice date in YYYY-MM-DD format\"\n\t\t},\n\t\t\"vendorName\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Vendor or supplier name\"\n\t\t},\n\t\t\"vendorAddress\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Vendor address\"\n\t\t},\n\t\t\"totalAmount\": {\n\t\t\t\"type\": \"number\",\n\t\t\t\"description\": \"Total invoice amount\"\n\t\t},\n\t\t\"currency\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Currency code (e.g., USD, EUR)\"\n\t\t},\n\t\t\"taxAmount\": {\n\t\t\t\"type\": \"number\",\n\t\t\t\"description\": \"Tax amount\"\n\t\t},\n\t\t\"lineItems\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\",\n\t\t\t\t\"properties\": {\n\t\t\t\t\t\"description\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"quantity\": {\n\t\t\t\t\t\t\"type\": \"number\"\n\t\t\t\t\t},\n\t\t\t\t\t\"unitPrice\": {\n\t\t\t\t\t\t\"type\": \"number\"\n\t\t\t\t\t},\n\t\t\t\t\t\"amount\": {\n\t\t\t\t\t\t\"type\": \"number\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t},\n\t\"required\": [\"invoiceNumber\", \"invoiceDate\", \"vendorName\", \"totalAmount\"]\n}",
+				"autoFix": true,
+				"customizeRetryPrompt": false
+			}
+		},
+		{
+			"id": "33291151-a9f0-4794-8043-65a55de60e45",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "9e0234d9-48f5-4c69-a347-001634a96090",
+			"name": "Extract Invoice Data",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "={{ $json.text }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are an expert invoice data extraction assistant. Your task is to extract structured information from invoice text with high accuracy. Always format dates as YYYY-MM-DD. Extract all line items with complete details. If a field is not found, return null for that field."
+				}
+			}
+		},
+		{
+			"id": "66fded2e-93b6-41cc-a27a-e317e35dfd83",
+			"name": "Validate Invoice Data",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $json.output.invoiceNumber }}",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty"
+							}
+						},
+						{
+							"id": "id-2",
+							"leftValue": "={{ $json.output.invoiceDate }}",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty"
+							}
+						},
+						{
+							"id": "id-3",
+							"leftValue": "={{ $json.output.vendorName }}",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty"
+							}
+						},
+						{
+							"id": "id-4",
+							"leftValue": "={{ $json.output.totalAmount }}",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "881b874e-f7ce-47eb-9144-e5443d8230cb",
+			"name": "Add Processing Metadata",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "processedDate",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "status",
+							"value": "processed",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "validationPassed",
+							"value": true,
+							"type": "boolean"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "ddbde04b-8dfe-4cc7-8355-91a83b23a6db",
+			"name": "Store Invoice Data",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		},
+		{
+			"id": "cf5ea862-8f45-4250-a17d-6c91060b91c1",
+			"name": "Weekly Report Schedule",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "weeks",
+							"weeksInterval": 1,
+							"triggerAtDay": [1],
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "e79be909-3bd0-4926-92e5-89b4101f7c66",
+			"name": "Retrieve Weekly Invoices",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "get",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"returnAll": true,
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "processedDate",
+							"condition": "afterDate",
+							"keyValue": "={{ $now.minus({ days: 7 }).toISO() }}"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ca74a9ac-b6d1-4f04-bda1-6284c9bdc1e0",
+			"name": "Calculate Report Statistics",
+			"type": "n8n-nodes-base.summarize",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldsToSummarize": {
+					"values": [
+						{
+							"aggregation": "sum",
+							"field": "totalAmount"
+						},
+						{
+							"aggregation": "countUnique",
+							"field": "invoiceNumber"
+						},
+						{
+							"aggregation": "average",
+							"field": "totalAmount"
+						}
+					]
+				},
+				"fieldsToSplitBy": "vendorName",
+				"options": {}
+			}
+		},
+		{
+			"id": "1cf3e67b-5120-450b-9894-992b2a7f6a5d",
+			"name": "Generate HTML Report",
+			"type": "n8n-nodes-base.html",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "generateHtmlTemplate",
+				"html": "=<html><head><style>body{font-family:Arial,sans-serif;margin:20px}h1{color:#333}table{border-collapse:collapse;width:100%;margin-top:20px}th,td{border:1px solid #ddd;padding:12px;text-align:left}th{background-color:#4CAF50;color:white}.summary{background-color:#f2f2f2;padding:15px;margin:20px 0;border-radius:5px}</style></head><body><h1>Weekly Invoice Processing Report</h1><div class=\"summary\"><h2>Summary</h2><p><strong>Report Period:</strong> {{ $now.minus({ days: 7 }).toFormat(\"yyyy-MM-dd\") }} to {{ $now.toFormat(\"yyyy-MM-dd\") }}</p><p><strong>Total Invoices Processed:</strong> {{ $json.totalInvoices || 0 }}</p><p><strong>Total Amount:</strong> {{ ($json.totalInvoiceAmount || 0).toFixed(2) }}</p><p><strong>Average Invoice Amount:</strong> {{ ($json.averageInvoiceAmount || 0).toFixed(2) }}</p></div><h2>Breakdown by Vendor</h2><table><tr><th>Vendor Name</th><th>Invoice Count</th><th>Total Amount</th><th>Average Amount</th></tr>{{ $items.map(item => `<tr><td>${item.json.vendorName || \"Unknown\"}</td><td>${item.json.totalInvoices || 0}</td><td>${(item.json.totalInvoiceAmount || 0).toFixed(2)}</td><td>${(item.json.averageInvoiceAmount || 0).toFixed(2)}</td></tr>`).join(\"\") }}</table></body></html>"
+			}
+		},
+		{
+			"id": "c550913d-abdc-4797-8a17-777998595d61",
+			"name": "Send Weekly Report",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "email",
+				"operation": "send",
+				"fromEmail": "invoices@company.com",
+				"toEmail": "finance@company.com",
+				"subject": "=Weekly Invoice Processing Report - {{ $now.toFormat(\"yyyy-MM-dd\") }}",
+				"emailFormat": "html",
+				"html": "={{ $json.html }}",
+				"options": {}
+			},
+			"webhookId": "71152e99-1899-464f-b270-01be5a130914"
+		}
+	],
+	"connections": {
+		"Invoice Upload Webhook": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Route by File Type",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by File Type": {
+			"main": [
+				[
+					{
+						"node": "Extract from PDF",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Extract from Image",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract from PDF": {
+			"main": [
+				[
+					{
+						"node": "Extract Invoice Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract from Image": {
+			"main": [
+				[
+					{
+						"node": "Extract Invoice Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Invoice Data Schema": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Extract Invoice Data",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Extract Invoice Data",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Invoice Data": {
+			"main": [
+				[
+					{
+						"node": "Validate Invoice Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Validate Invoice Data": {
+			"main": [
+				[
+					{
+						"node": "Add Processing Metadata",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Add Processing Metadata": {
+			"main": [
+				[
+					{
+						"node": "Store Invoice Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Weekly Report Schedule": {
+			"main": [
+				[
+					{
+						"node": "Retrieve Weekly Invoices",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Retrieve Weekly Invoices": {
+			"main": [
+				[
+					{
+						"node": "Calculate Report Statistics",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Calculate Report Statistics": {
+			"main": [
+				[
+					{
+						"node": "Generate HTML Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate HTML Report": {
+			"main": [
+				[
+					{
+						"node": "Send Weekly Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

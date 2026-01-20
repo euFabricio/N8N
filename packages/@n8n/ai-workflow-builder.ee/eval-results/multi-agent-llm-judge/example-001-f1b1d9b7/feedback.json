@@ -1,30 +1,314 @@
 {
 	"index": 1,
-	"status": "error",
-	"durationMs": 38769,
-	"score": 0,
+	"status": "pass",
+	"durationMs": 132300,
+	"score": 0.8677777777777778,
 	"evaluators": [
 		{
-			"name": "runner",
+			"name": "llm-judge",
 			"feedback": [
 				{
-					"key": "runner.error",
-					"metric": "error",
-					"score": 0,
+					"key": "llm-judge.functionality",
+					"metric": "functionality",
+					"score": 0.85,
+					"kind": "metric",
+					"comment": "[major] The workflow does not save or deliver the generated summary report. The user requested to 'create a summary report' but the workflow ends after formatting the report without sending it via email, saving it to a file, or storing it in any accessible location. The report exists only in the workflow execution data."
+				},
+				{
+					"key": "llm-judge.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.expressions",
+					"metric": "expressions",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] In 'Analyze Emails and Generate Summary' node, the text parameter uses '={{ $json }}' which will output the entire JSON object as '[object Object]' instead of meaningful email data. Should reference the formatted email summaries from the previous node, e.g., '{{ $('Format Email Data').all().map(item => item.json.emailSummary).join('\\n\\n') }}'"
+				},
+				{
+					"key": "llm-judge.nodeConfiguration",
+					"metric": "nodeConfiguration",
+					"score": 0.65,
+					"kind": "metric",
+					"comment": "[critical] OpenAI Chat Model node uses invalid model 'gpt-5-mini' which does not exist. Valid models include gpt-4, gpt-4o, gpt-4o-mini, gpt-3.5-turbo, etc. This will cause runtime failure."
+				},
+				{
+					"key": "llm-judge.efficiency",
+					"metric": "efficiency",
+					"score": 0.7200000000000001,
+					"kind": "metric",
+					"comment": "[major] Format Email Data node extracts individual fields (from, subject, date, snippet) that are already available in the Gmail output and then also creates an emailSummary field combining them. These individual fields are never used downstream - only the combined emailSummary would be needed.; [minor] Format Summary Report node creates redundant metadata fields (reportTitle, generatedDate, emailCount) that could be generated directly in the final output node if one existed, or consolidated into a single structured object.; [minor] The workflow lacks a final output/delivery node (email, document, database). The Format Summary Report node prepares data but doesn't send/store it anywhere, making it an incomplete path."
+				},
+				{
+					"key": "llm-judge.efficiency.redundancyScore",
+					"metric": "efficiency.redundancyScore",
+					"score": 0.7,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.pathOptimization",
+					"metric": "efficiency.pathOptimization",
+					"score": 0.75,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.nodeCountEfficiency",
+					"metric": "efficiency.nodeCountEfficiency",
+					"score": 0.71,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.dataFlow",
+					"metric": "dataFlow",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] AI Agent receives stringified JSON object instead of structured email data. The prompt uses '{{ $json }}' which will pass the entire JSON object as a string representation, making it difficult for the AI to parse and analyze individual emails properly.; [major] Data loss in 'Format Email Data' node - only extracts 5 fields (from, subject, date, snippet, emailSummary) but Gmail API returns many more potentially useful fields like labels, threadId, messageId, attachments info that could be valuable for analysis.; [major] Incorrect data aggregation for AI analysis - multiple email items from Gmail are passed individually to the AI agent, but the agent prompt expects all emails together. The workflow should aggregate all formatted emails before sending to the AI agent.; [minor] Inefficient data transformation in 'Format Email Data' - creates 'emailSummary' field by concatenating data, then also keeps individual fields separately. This duplication is unnecessary and could be streamlined."
+				},
+				{
+					"key": "llm-judge.maintainability",
+					"metric": "maintainability",
+					"score": 0.85,
+					"kind": "metric",
+					"comment": "[minor] Multiple 'Set' nodes could have more specific naming - while 'Workflow Configuration', 'Format Email Data', and 'Format Summary Report' are descriptive, they could be even more specific about what they're setting (e.g., 'Set Weekend Date Range', 'Extract Email Fields'); [minor] Missing error handling nodes - workflow lacks explicit error handling for cases like no emails found, API failures, or AI processing errors; [minor] Missing output/notification step - the workflow generates a summary report but doesn't send it anywhere (email, Slack, save to file, etc.), making it incomplete for production use"
+				},
+				{
+					"key": "llm-judge.maintainability.nodeNamingQuality",
+					"metric": "maintainability.nodeNamingQuality",
+					"score": 0.85,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.workflowOrganization",
+					"metric": "maintainability.workflowOrganization",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.modularity",
+					"metric": "maintainability.modularity",
+					"score": 0.8,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.bestPractices",
+					"metric": "bestPractices",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Missing output/delivery mechanism for the summary report. Best practices state workflows should follow 'Input → Transform → Output' pattern. The workflow generates a formatted summary report but has no output node to deliver it (e.g., email, save to file, store in database). The Format Summary Report node is a dead-end, making the generated report inaccessible."
+				},
+				{
+					"key": "llm-judge.overallScore",
+					"metric": "overallScore",
+					"score": 0.7733333333333333,
 					"kind": "score",
-					"comment": "Invalid workflow state: workflow or messages missing"
+					"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, maintainable structure."
 				}
 			],
-			"averageScore": 0
+			"averageScore": 0.7733333333333333
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
 		}
 	],
 	"allFeedback": [
 		{
-			"evaluator": "runner",
-			"metric": "error",
-			"score": 0,
+			"evaluator": "llm-judge",
+			"metric": "functionality",
+			"score": 0.85,
+			"kind": "metric",
+			"comment": "[major] The workflow does not save or deliver the generated summary report. The user requested to 'create a summary report' but the workflow ends after formatting the report without sending it via email, saving it to a file, or storing it in any accessible location. The report exists only in the workflow execution data."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "expressions",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] In 'Analyze Emails and Generate Summary' node, the text parameter uses '={{ $json }}' which will output the entire JSON object as '[object Object]' instead of meaningful email data. Should reference the formatted email summaries from the previous node, e.g., '{{ $('Format Email Data').all().map(item => item.json.emailSummary).join('\\n\\n') }}'"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "nodeConfiguration",
+			"score": 0.65,
+			"kind": "metric",
+			"comment": "[critical] OpenAI Chat Model node uses invalid model 'gpt-5-mini' which does not exist. Valid models include gpt-4, gpt-4o, gpt-4o-mini, gpt-3.5-turbo, etc. This will cause runtime failure."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency",
+			"score": 0.7200000000000001,
+			"kind": "metric",
+			"comment": "[major] Format Email Data node extracts individual fields (from, subject, date, snippet) that are already available in the Gmail output and then also creates an emailSummary field combining them. These individual fields are never used downstream - only the combined emailSummary would be needed.; [minor] Format Summary Report node creates redundant metadata fields (reportTitle, generatedDate, emailCount) that could be generated directly in the final output node if one existed, or consolidated into a single structured object.; [minor] The workflow lacks a final output/delivery node (email, document, database). The Format Summary Report node prepares data but doesn't send/store it anywhere, making it an incomplete path."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.redundancyScore",
+			"score": 0.7,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.pathOptimization",
+			"score": 0.75,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.nodeCountEfficiency",
+			"score": 0.71,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "dataFlow",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] AI Agent receives stringified JSON object instead of structured email data. The prompt uses '{{ $json }}' which will pass the entire JSON object as a string representation, making it difficult for the AI to parse and analyze individual emails properly.; [major] Data loss in 'Format Email Data' node - only extracts 5 fields (from, subject, date, snippet, emailSummary) but Gmail API returns many more potentially useful fields like labels, threadId, messageId, attachments info that could be valuable for analysis.; [major] Incorrect data aggregation for AI analysis - multiple email items from Gmail are passed individually to the AI agent, but the agent prompt expects all emails together. The workflow should aggregate all formatted emails before sending to the AI agent.; [minor] Inefficient data transformation in 'Format Email Data' - creates 'emailSummary' field by concatenating data, then also keeps individual fields separately. This duplication is unnecessary and could be streamlined."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability",
+			"score": 0.85,
+			"kind": "metric",
+			"comment": "[minor] Multiple 'Set' nodes could have more specific naming - while 'Workflow Configuration', 'Format Email Data', and 'Format Summary Report' are descriptive, they could be even more specific about what they're setting (e.g., 'Set Weekend Date Range', 'Extract Email Fields'); [minor] Missing error handling nodes - workflow lacks explicit error handling for cases like no emails found, API failures, or AI processing errors; [minor] Missing output/notification step - the workflow generates a summary report but doesn't send it anywhere (email, Slack, save to file, etc.), making it incomplete for production use"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.nodeNamingQuality",
+			"score": 0.85,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.workflowOrganization",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.modularity",
+			"score": 0.8,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "bestPractices",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Missing output/delivery mechanism for the summary report. Best practices state workflows should follow 'Input → Transform → Output' pattern. The workflow generates a formatted summary report but has no output node to deliver it (e.g., email, save to file, store in database). The Format Summary Report node is a dead-end, making the generated report inaccessible."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "overallScore",
+			"score": 0.7733333333333333,
 			"kind": "score",
-			"comment": "Invalid workflow state: workflow or messages missing"
+			"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, maintainable structure."
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
 		}
 	]
 }

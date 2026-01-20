@@ -1,0 +1,492 @@
+{
+	"name": "Content Moderation Review and Flagging System",
+	"nodes": [
+		{
+			"id": "1fa8415c-57ee-4611-b8a3-f11dbc762e5f",
+			"name": "Content Submission Form",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"formTitle": "Content Submission for Moderation",
+				"formDescription": "Submit your content for review by our moderation team",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Submitter Name",
+							"fieldType": "text",
+							"requiredField": true,
+							"fieldName": "",
+							"placeholder": "",
+							"defaultValue": ""
+						},
+						{
+							"fieldLabel": "Submitter Email",
+							"fieldType": "email",
+							"requiredField": true,
+							"fieldName": "",
+							"placeholder": "",
+							"defaultValue": ""
+						},
+						{
+							"fieldLabel": "Content",
+							"fieldType": "textarea",
+							"requiredField": true,
+							"fieldName": "",
+							"placeholder": "",
+							"defaultValue": ""
+						},
+						{
+							"fieldLabel": "Content Type",
+							"fieldType": "dropdown",
+							"requiredField": true,
+							"fieldName": "",
+							"fieldOptions": {
+								"values": [
+									{
+										"option": "Comment"
+									},
+									{
+										"option": "Post"
+									},
+									{
+										"option": "Review"
+									},
+									{
+										"option": "Message"
+									}
+								]
+							},
+							"defaultValue": ""
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"appendAttribution": false,
+					"buttonLabel": "Submit for Review"
+				},
+				"authentication": "none"
+			},
+			"webhookId": "5723dfc8-3962-4215-90fb-5937d7a83854"
+		},
+		{
+			"id": "1c04c279-cdd0-4671-8b19-a9c7606f33f1",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "submitterName",
+							"value": "={{ $json.submitterName }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "submitterEmail",
+							"value": "={{ $json.submitterEmail }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "content",
+							"value": "={{ $json.content }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "contentType",
+							"value": "={{ $json.contentType }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "submittedAt",
+							"value": "={{ new Date().toISOString() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "status",
+							"value": "pending",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "dac172c9-c486-4ce9-a515-1cc31984e6db",
+			"name": "Store Submitted Content",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "content_moderation"
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": null
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "8bac11c4-a169-4e34-88c7-f711689734eb",
+			"name": "AI Content Moderator",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "={{ $json.content }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "=You are a content moderation AI. Analyze the submitted content for inappropriate material including: hate speech, harassment, explicit content, spam, violence, illegal activities, or other policy violations.\n\nContent Type: {{ $json.contentType }}\nContent: {{ $json.content }}\n\nProvide your analysis with:\n- flagStatus: \"approved\", \"flagged\", or \"needs_review\"\n- severity: \"none\", \"low\", \"medium\", \"high\", or \"critical\"\n- category: specific violation category if flagged (e.g., \"hate_speech\", \"spam\", \"explicit_content\", \"harassment\", \"violence\", \"none\")\n- reasoning: detailed explanation of your decision\n- confidence: your confidence level (0-1)\n\nUse \"approved\" for clean content, \"flagged\" for clear violations, and \"needs_review\" for borderline cases requiring human judgment.",
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "09c5fc6f-75df-4957-8b88-c24f495ba026",
+			"name": "Moderation Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\"type\":\"object\",\"properties\":{\"flagStatus\":{\"type\":\"string\",\"enum\":[\"approved\",\"flagged\",\"needs_review\"]},\"severity\":{\"type\":\"string\",\"enum\":[\"none\",\"low\",\"medium\",\"high\",\"critical\"]},\"category\":{\"type\":\"string\"},\"reasoning\":{\"type\":\"string\"},\"confidence\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1}},\"required\":[\"flagStatus\",\"severity\",\"category\",\"reasoning\",\"confidence\"]}",
+				"autoFix": true
+			}
+		},
+		{
+			"id": "cfd00f0d-e42d-475f-8f11-1452fb882a74",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"builtInTools": {},
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "936f1d70-f993-4b03-a000-d856487da84e",
+			"name": "Route by Moderation Result",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.flagStatus }}",
+										"rightValue": "approved",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Approved"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.flagStatus }}",
+										"rightValue": "flagged",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Flagged"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.flagStatus }}",
+										"rightValue": "needs_review",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Needs Review"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6e24b173-fcfc-421d-b091-97671b54c75e",
+			"name": "Email Moderators - Flagged",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "email",
+				"operation": "send",
+				"fromEmail": "moderation@yourcompany.com",
+				"toEmail": "moderators@yourcompany.com",
+				"subject": "=🚨 FLAGGED Content Alert - {{ $('Content Submission Form').item.json.contentType }} - {{ $json.output.severity.toUpperCase() }} Severity",
+				"emailFormat": "html",
+				"html": "=<h2>Flagged Content Alert</h2>\n<p><strong>Status:</strong> <span style=\"color: red;\">FLAGGED</span></p>\n<p><strong>Severity:</strong> {{ $json.output.severity.toUpperCase() }}</p>\n<p><strong>Category:</strong> {{ $json.output.category }}</p>\n<p><strong>Confidence:</strong> {{ ($json.output.confidence * 100).toFixed(1) }}%</p>\n\n<h3>Submission Details</h3>\n<p><strong>Submitter:</strong> {{ $('Content Submission Form').item.json.submitterName }} ({{ $('Content Submission Form').item.json.submitterEmail }})</p>\n<p><strong>Content Type:</strong> {{ $('Content Submission Form').item.json.contentType }}</p>\n<p><strong>Submitted:</strong> {{ $('Workflow Configuration').item.json.submittedAt }}</p>\n\n<h3>Content</h3>\n<div style=\"background: #f5f5f5; padding: 15px; border-left: 4px solid red;\">\n{{ $('Content Submission Form').item.json.content }}\n</div>\n\n<h3>AI Analysis</h3>\n<p>{{ $json.output.reasoning }}</p>\n\n<p><em>This content has been automatically flagged and requires immediate moderator action.</em></p>",
+				"options": {}
+			},
+			"webhookId": "987d684d-ec20-457a-8e0c-ac3a1dec9e72"
+		},
+		{
+			"id": "bbf0a700-cd79-4041-a201-dfd25c6149fb",
+			"name": "Slack Alert - Flagged",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_ID_PLACEHOLDER__>"
+				},
+				"messageType": "text",
+				"text": "=🚨 *FLAGGED CONTENT ALERT*\n\n*Status:* FLAGGED\n*Severity:* {{ $json.output.severity.toUpperCase() }}\n*Category:* {{ $json.output.category }}\n*Confidence:* {{ ($json.output.confidence * 100).toFixed(1) }}%\n\n*Submission Details:*\n• Submitter: {{ $('Content Submission Form').item.json.submitterName }} ({{ $('Content Submission Form').item.json.submitterEmail }})\n• Content Type: {{ $('Content Submission Form').item.json.contentType }}\n• Submitted: {{ $('Workflow Configuration').item.json.submittedAt }}\n\n*Content:*\n```{{ $('Content Submission Form').item.json.content }}```\n\n*AI Analysis:*\n{{ $json.output.reasoning }}\n\n_This content requires immediate moderator action._",
+				"otherOptions": {
+					"sendAsUser": ""
+				}
+			},
+			"webhookId": "435ab540-6061-49e1-acce-959982036434"
+		},
+		{
+			"id": "94bc0952-05cf-4e05-9aa7-4c23c8d5a063",
+			"name": "Slack Alert - Needs Review",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_ID_PLACEHOLDER__>"
+				},
+				"messageType": "text",
+				"text": "=⚠️ *CONTENT NEEDS REVIEW*\n\n*Status:* NEEDS MANUAL REVIEW\n*Severity:* {{ $json.output.severity.toUpperCase() }}\n*Category:* {{ $json.output.category }}\n*Confidence:* {{ ($json.output.confidence * 100).toFixed(1) }}%\n\n*Submission Details:*\n• Submitter: {{ $('Content Submission Form').item.json.submitterName }} ({{ $('Content Submission Form').item.json.submitterEmail }})\n• Content Type: {{ $('Content Submission Form').item.json.contentType }}\n• Submitted: {{ $('Workflow Configuration').item.json.submittedAt }}\n\n*Content:*\n```{{ $('Content Submission Form').item.json.content }}```\n\n*AI Analysis:*\n{{ $json.output.reasoning }}\n\n_This is a borderline case requiring human judgment._",
+				"otherOptions": {
+					"sendAsUser": ""
+				}
+			},
+			"webhookId": "8f931924-73fe-4ba1-a3ee-ab7cd45e26c2"
+		},
+		{
+			"id": "f11b097a-da6d-4fe4-a0d2-8832b5aefb45",
+			"name": "Update Moderation Results",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "update",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "content_moderation"
+				},
+				"matchType": "anyCondition",
+				"filters": {
+					"conditions": []
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": null,
+					"matchingColumns": ["id"],
+					"schema": []
+				},
+				"options": {
+					"dryRun": false
+				}
+			}
+		}
+	],
+	"connections": {
+		"Content Submission Form": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Store Submitted Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store Submitted Content": {
+			"main": [
+				[
+					{
+						"node": "AI Content Moderator",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Moderation Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "AI Content Moderator",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "AI Content Moderator",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"AI Content Moderator": {
+			"main": [
+				[
+					{
+						"node": "Route by Moderation Result",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Moderation Result": {
+			"main": [
+				[],
+				[
+					{
+						"node": "Email Moderators - Flagged",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Slack Alert - Flagged",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Slack Alert - Needs Review",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Email Moderators - Flagged": {
+			"main": [
+				[
+					{
+						"node": "Update Moderation Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Slack Alert - Flagged": {
+			"main": [
+				[
+					{
+						"node": "Update Moderation Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Slack Alert - Needs Review": {
+			"main": [
+				[
+					{
+						"node": "Update Moderation Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

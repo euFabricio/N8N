@@ -1,0 +1,286 @@
+{
+	"name": "Nightly News Summarization and Image Generation",
+	"nodes": [
+		{
+			"id": "b5d62f29-718c-4647-ae81-bc42a1d9cfad",
+			"name": "Nightly Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 2,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3c507165-8866-4d10-a9f4-4cb2faba4158",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "newsApiKey",
+							"value": "YOUR_NEWSAPI_KEY_HERE",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "newsQuery",
+							"value": "top headlines",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "newsCategory",
+							"value": "technology",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "maxArticles",
+							"value": 5,
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "93f09b69-5109-4f95-a34c-261fb82d7435",
+			"name": "Fetch News from NewsAPI",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "https://newsapi.org/v2/top-headlines",
+				"authentication": "none",
+				"sendQuery": true,
+				"specifyQuery": "keypair",
+				"queryParameters": {
+					"parameters": [
+						{
+							"name": "apiKey",
+							"value": "={{ $('Workflow Configuration').item.json.newsApiKey }}"
+						},
+						{
+							"name": "category",
+							"value": "={{ $('Workflow Configuration').item.json.newsCategory }}"
+						},
+						{
+							"name": "language",
+							"value": "en"
+						},
+						{
+							"name": "pageSize",
+							"value": "20"
+						}
+					]
+				},
+				"sendHeaders": false,
+				"sendBody": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "6ab445f2-affd-4a70-8e31-1ac06ac602bb",
+			"name": "Split Articles",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "articles",
+				"include": "noOtherFields"
+			}
+		},
+		{
+			"id": "56e28298-1ddd-4d76-96a4-c0bdb58cbc28",
+			"name": "Limit to Top Stories",
+			"type": "n8n-nodes-base.limit",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"maxItems": "={{ $('Workflow Configuration').item.json.maxArticles }}"
+			}
+		},
+		{
+			"id": "96988a96-7ce9-4baf-9003-8213b313686e",
+			"name": "Summarize Article with AI",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "=Title: {{ $json.title }}\n\nDescription: {{ $json.description }}\n\nContent: {{ $json.content }}",
+				"options": {
+					"systemMessage": "You are a professional news summarizer. Your task is to create concise, accurate summaries of news articles in 2-3 sentences, focusing on key facts and main points."
+				}
+			}
+		},
+		{
+			"id": "5957802f-e30f-4488-a1c6-a2d01f618aee",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "162ed29a-6a5b-4050-8245-8ba4f995e558",
+			"name": "Prepare Image Prompt",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "imagePrompt",
+							"value": "={{ 'Create a professional news illustration for: ' + $json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "articleTitle",
+							"value": "={{ $('Limit to Top Stories').item.json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "articleSummary",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "f73177af-be81-4f4a-abd0-34423bf45b34",
+			"name": "Generate Image with DALL-E",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "image",
+				"operation": "generate",
+				"prompt": "={{ $json.imagePrompt }}",
+				"model": "dall-e-3",
+				"options": {
+					"size": "1024x1024",
+					"dalleQuality": "standard"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Nightly Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Fetch News from NewsAPI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch News from NewsAPI": {
+			"main": [
+				[
+					{
+						"node": "Split Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Articles": {
+			"main": [
+				[
+					{
+						"node": "Limit to Top Stories",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Limit to Top Stories": {
+			"main": [
+				[
+					{
+						"node": "Summarize Article with AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Summarize Article with AI",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Summarize Article with AI": {
+			"main": [
+				[
+					{
+						"node": "Prepare Image Prompt",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Image Prompt": {
+			"main": [
+				[
+					{
+						"node": "Generate Image with DALL-E",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

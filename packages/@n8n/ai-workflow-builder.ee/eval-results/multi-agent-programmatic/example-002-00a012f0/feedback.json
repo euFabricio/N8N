@@ -1,30 +1,114 @@
 {
 	"index": 2,
-	"status": "error",
-	"durationMs": 43647,
-	"score": 0,
+	"status": "pass",
+	"durationMs": 127246,
+	"score": 0.9999999999999999,
 	"evaluators": [
 		{
-			"name": "runner",
+			"name": "programmatic",
 			"feedback": [
 				{
-					"key": "runner.error",
-					"metric": "error",
-					"score": 0,
-					"kind": "score",
-					"comment": "Invalid workflow state: workflow or messages missing"
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Set node \"Workflow Configuration\" has a field named \"newsApiKey\" which appears to be storing credentials. Credentials should be stored securely using n8n's credential system, not in workflow data."
 				}
 			],
-			"averageScore": 0
+			"averageScore": 0.9999999999999999
 		}
 	],
 	"allFeedback": [
 		{
-			"evaluator": "runner",
-			"metric": "error",
-			"score": 0,
-			"kind": "score",
-			"comment": "Invalid workflow state: workflow or messages missing"
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Set node \"Workflow Configuration\" has a field named \"newsApiKey\" which appears to be storing credentials. Credentials should be stored securely using n8n's credential system, not in workflow data."
 		}
 	]
 }

@@ -1,0 +1,260 @@
+{
+	"name": "Weekly Weekend Email Summary Report Generator",
+	"nodes": [
+		{
+			"id": "e73bb483-95d7-4c8c-9b0b-dc1100adf517",
+			"name": "Every Monday Morning",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "weeks",
+							"weeksInterval": 1,
+							"triggerAtDay": [1],
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ad64a86d-cb3b-4d0d-8e28-dfa3ae5beece",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "weekendStartDate",
+							"value": "={{ $now.minus({ days: $now.weekday === 1 ? 2 : 1 }).startOf('day').toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "weekendEndDate",
+							"value": "={{ $now.minus({ days: $now.weekday === 1 ? 0 : -1 }).endOf('day').toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "currentDate",
+							"value": "={{ $now.toFormat('yyyy-MM-dd') }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "2e9a4471-95d7-40ab-b94a-3cc42f824787",
+			"name": "Get Weekend Emails",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "getAll",
+				"returnAll": true,
+				"filters": {
+					"receivedAfter": "={{ $('Workflow Configuration').item.json.weekendStartDate }}",
+					"receivedBefore": "={{ $('Workflow Configuration').item.json.weekendEndDate }}"
+				}
+			},
+			"webhookId": "ce8151fb-16fc-42e8-8eea-22f799eca90e"
+		},
+		{
+			"id": "189a787f-ba97-49b1-a462-bc0e0d432687",
+			"name": "Format Email Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSummary",
+							"value": "={{ 'From: ' + $json.from + '\\nSubject: ' + $json.subject + '\\nDate: ' + $json.date + '\\nSnippet: ' + $json.snippet }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "from",
+							"value": "={{ $json.from }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "subject",
+							"value": "={{ $json.subject }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "date",
+							"value": "={{ $json.date }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "snippet",
+							"value": "={{ $json.snippet }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "30c38e34-84d1-4b55-a881-68d7cb406fa0",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				}
+			}
+		},
+		{
+			"id": "dda42537-e098-48ca-ae7e-6b38b1164de1",
+			"name": "Analyze Emails and Generate Summary",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Analyze the following weekend emails and create a comprehensive summary report:\n\n{{ $json }}",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are an email analyst. Analyze the following weekend emails and create a comprehensive summary report. Group emails by topic/category, highlight important messages, identify action items, and provide key insights. Format the output as a clear, structured report with sections for: 1) Overview (total emails, date range), 2) Key Topics/Categories, 3) Important Messages, 4) Action Items, 5) Summary Insights."
+				}
+			}
+		},
+		{
+			"id": "a0bbcadb-bad0-4675-9c46-8a72dbf4af4f",
+			"name": "Format Summary Report",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "reportTitle",
+							"value": "={{ 'Weekend Email Summary Report - ' + $('Workflow Configuration').item.json.currentDate }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "reportContent",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "generatedDate",
+							"value": "={{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "emailCount",
+							"value": "={{ $('Get Weekend Emails').all().length }}",
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Every Monday Morning": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Weekend Emails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Weekend Emails": {
+			"main": [
+				[
+					{
+						"node": "Format Email Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Email Data": {
+			"main": [
+				[
+					{
+						"node": "Analyze Emails and Generate Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze Emails and Generate Summary",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Emails and Generate Summary": {
+			"main": [
+				[
+					{
+						"node": "Format Summary Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

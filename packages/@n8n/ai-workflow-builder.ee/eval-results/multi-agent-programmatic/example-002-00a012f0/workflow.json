@@ -1,0 +1,335 @@
+{
+	"name": "Nightly News Summarization and Image Generation",
+	"nodes": [
+		{
+			"id": "7afb9dd8-182c-4510-afd8-c5df87801e9f",
+			"name": "Nightly Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 2,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "8e514ccc-8e7a-4e34-974a-26329771ed8c",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "newsApiKey",
+							"value": "YOUR_NEWSAPI_KEY_HERE",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "newsCategory",
+							"value": "general",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "newsCountry",
+							"value": "us",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "maxArticles",
+							"value": 5,
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "62706d33-8160-4878-b4df-d5bdbaf31677",
+			"name": "Fetch News from NewsAPI",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ 'https://newsapi.org/v2/top-headlines?country=' + $('Workflow Configuration').item.json.newsCountry + '&category=' + $('Workflow Configuration').item.json.newsCategory + '&apiKey=' + $('Workflow Configuration').item.json.newsApiKey }}",
+				"authentication": "none",
+				"sendQuery": false,
+				"sendHeaders": false,
+				"sendBody": false,
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "json"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "842e5108-879a-4488-b616-cfd68ffb8140",
+			"name": "Split Articles",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "articles",
+				"include": "noOtherFields"
+			}
+		},
+		{
+			"id": "834c6de0-ab6c-4b39-9882-8316e7d80348",
+			"name": "Limit to Top Stories",
+			"type": "n8n-nodes-base.limit",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"maxItems": "={{ $('Workflow Configuration').item.json.maxArticles }}",
+				"keep": "firstItems"
+			}
+		},
+		{
+			"id": "9360244c-4e85-4836-9556-5171057e0dc4",
+			"name": "Prepare Article for Summarization",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "title",
+							"value": "={{ $json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "description",
+							"value": "={{ $json.description }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "content",
+							"value": "={{ $json.content }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "url",
+							"value": "={{ $json.url }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "publishedAt",
+							"value": "={{ $json.publishedAt }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "972f7462-9649-4a64-a6f6-83f9cd2e8649",
+			"name": "Summarize Article with AI",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "=Summarize this article:\n\nTitle: {{ $json.title }}\nDescription: {{ $json.description }}\nContent: {{ $json.content }}",
+				"options": {
+					"systemMessage": "You are a professional news summarizer. Your task is to create concise, accurate summaries of news articles in 2-3 sentences, focusing on key facts and main points."
+				}
+			}
+		},
+		{
+			"id": "e1c7ccce-d2c6-4133-910b-6ad0f49d2d39",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o-mini"
+				}
+			}
+		},
+		{
+			"id": "83e09778-9158-4b17-b9ec-e2f98ab45dda",
+			"name": "Prepare Image Prompt",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "imagePrompt",
+							"value": "={{ 'Create a professional news illustration for: ' + $('Prepare Article for Summarization').item.json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "articleTitle",
+							"value": "={{ $('Prepare Article for Summarization').item.json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "summary",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "d87c723e-9a6e-4572-b84e-459485ccf8f0",
+			"name": "Generate Image with DALL-E",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "image",
+				"operation": "generate",
+				"model": "dall-e-3",
+				"prompt": "={{ $json.imagePrompt }}",
+				"options": {
+					"size": "1024x1024",
+					"dalleQuality": "standard"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Nightly Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Fetch News from NewsAPI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch News from NewsAPI": {
+			"main": [
+				[
+					{
+						"node": "Split Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Articles": {
+			"main": [
+				[
+					{
+						"node": "Limit to Top Stories",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Limit to Top Stories": {
+			"main": [
+				[
+					{
+						"node": "Prepare Article for Summarization",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Article for Summarization": {
+			"main": [
+				[
+					{
+						"node": "Summarize Article with AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Summarize Article with AI",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Summarize Article with AI": {
+			"main": [
+				[
+					{
+						"node": "Prepare Image Prompt",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Image Prompt": {
+			"main": [
+				[
+					{
+						"node": "Generate Image with DALL-E",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}
