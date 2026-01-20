@@ -1,0 +1,190 @@
+{
+	"name": "Wound Image Analysis and Care Recommendation System",
+	"nodes": [
+		{
+			"id": "5be886a0-13f0-46a7-95de-16767b31dc86",
+			"name": "Receive Wound Image",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "wound-analysis",
+				"responseMode": "lastNode",
+				"responseData": "firstEntryJson",
+				"authentication": "none",
+				"options": {
+					"responseHeaders": {
+						"entries": [
+							{
+								"name": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					}
+				}
+			},
+			"webhookId": "98cc3ea7-1e67-43d2-aa7c-21dcf8dd28f1"
+		},
+		{
+			"id": "fb8e836a-831d-4970-b55d-b7bd45ca3956",
+			"name": "Check Image Exists",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $json.body.data }}",
+							"operator": {
+								"type": "string",
+								"operation": "notEmpty"
+							}
+						},
+						{
+							"id": "id-2",
+							"leftValue": "={{ $json.body.data.startsWith('data:image/') }}",
+							"rightValue": true,
+							"operator": {
+								"type": "boolean",
+								"operation": "equals"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "186a318c-4d62-4e57-9865-a763cae6f410",
+			"name": "Gemini Vision Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"modelName": "gemini-1.5-flash"
+			}
+		},
+		{
+			"id": "875c7673-60ec-4c3d-86ad-df85f876c082",
+			"name": "Structure JSON Output",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"woundType\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"The type of wound detected (e.g., abrasion, laceration, burn, pressure ulcer, surgical wound, puncture)\"\n\t\t},\n\t\t\"severity\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"enum\": [\"minor\", \"moderate\", \"severe\"],\n\t\t\t\"description\": \"The severity level of the wound\"\n\t\t},\n\t\t\"characteristics\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"string\"\n\t\t\t},\n\t\t\t\"description\": \"Observable characteristics of the wound (e.g., redness, swelling, drainage, size)\"\n\t\t},\n\t\t\"recommendations\": {\n\t\t\t\"type\": \"object\",\n\t\t\t\"properties\": {\n\t\t\t\t\"immediate\": {\n\t\t\t\t\t\"type\": \"array\",\n\t\t\t\t\t\"items\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"description\": \"Immediate care steps to take\"\n\t\t\t\t},\n\t\t\t\t\"ongoing\": {\n\t\t\t\t\t\"type\": \"array\",\n\t\t\t\t\t\"items\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"description\": \"Ongoing care recommendations\"\n\t\t\t\t},\n\t\t\t\t\"seekMedicalAttention\": {\n\t\t\t\t\t\"type\": \"boolean\",\n\t\t\t\t\t\"description\": \"Whether professional medical attention is recommended\"\n\t\t\t\t},\n\t\t\t\t\"warning\": {\n\t\t\t\t\t\"type\": \"string\",\n\t\t\t\t\t\"description\": \"Important warning or disclaimer\"\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t\"confidence\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Confidence level of the analysis\"\n\t\t}\n\t},\n\t\"required\": [\"woundType\", \"severity\", \"characteristics\", \"recommendations\", \"confidence\"]\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "836c31d0-f770-4f8c-b11a-0326a8206d9c",
+			"name": "Analyze Wound Image",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Please analyze this wound image and provide care recommendations: {{ $json.body.data }}",
+				"hasOutputParser": true,
+				"needsFallback": false,
+				"options": {
+					"systemMessage": "You are a medical wound analysis assistant. Analyze the provided wound image carefully and provide a detailed assessment.\n\nExamine the image for:\n- Type of wound (abrasion, laceration, burn, pressure ulcer, surgical wound, puncture, etc.)\n- Severity level (minor, moderate, severe)\n- Observable characteristics (size, depth, redness, swelling, drainage, infection signs)\n- Appropriate care recommendations\n\nProvide immediate care steps, ongoing care recommendations, and clearly indicate if professional medical attention is needed.\n\nIMPORTANT: Always include a disclaimer that this is an AI analysis and should not replace professional medical advice. For serious wounds, always recommend seeking medical attention."
+				}
+			}
+		},
+		{
+			"id": "f33d94d3-1ed8-4c0e-9aca-062729540281",
+			"name": "Return Analysis Results",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [250, 300],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ { success: true, analysis: $json } }}"
+			}
+		},
+		{
+			"id": "25ec0c96-bf2d-48a4-81a1-92e779e926f3",
+			"name": "Error: Missing Image",
+			"type": "n8n-nodes-base.stopAndError",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"errorType": "errorMessage",
+				"errorMessage": "Invalid or missing wound image. Please provide a valid image in the request body as base64 data URL (data:image/...)"
+			}
+		}
+	],
+	"connections": {
+		"Receive Wound Image": {
+			"main": [
+				[
+					{
+						"node": "Check Image Exists",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Image Exists": {
+			"main": [
+				[
+					{
+						"node": "Analyze Wound Image",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Error: Missing Image",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Gemini Vision Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze Wound Image",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structure JSON Output": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Analyze Wound Image",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Wound Image": {
+			"main": [
+				[
+					{
+						"node": "Return Analysis Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

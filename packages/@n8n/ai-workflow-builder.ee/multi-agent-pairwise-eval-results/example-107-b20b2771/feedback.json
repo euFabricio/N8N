@@ -1,0 +1,282 @@
+{
+	"index": 107,
+	"status": "fail",
+	"durationMs": 144094,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration rather than using the predefined credential system properly."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration, which violates the anti-pattern of putting credentials in plain text within the workflow configuration."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration, which violates the anti-pattern of putting credentials in plain text within the workflow configuration."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration rather than using the predefined credential system properly.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration rather than using the predefined credential system properly.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration, which violates the anti-pattern of putting credentials in plain text within the workflow configuration.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration, which violates the anti-pattern of putting credentials in plain text within the workflow configuration.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration, which violates the anti-pattern of putting credentials in plain text within the workflow configuration.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.embeddingsGoogleGemini' exists in the workflow. The workflow uses 'n8n-nodes-base.httpRequest' node (Call Banana 3D Model API) to call the Banana API directly, but does not use the required embeddingsGoogleGemini node.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Call Banana 3D Model API' (id: c85c4737-98f6-4d13-8c14-9d8dca037ac1) contains API credentials as plain text placeholders in the jsonBody parameter: '\"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\"' and '\"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\"'. While these are placeholders, they represent API credentials being embedded in the HTTP request body configuration, which violates the anti-pattern of putting credentials in plain text within the workflow configuration.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

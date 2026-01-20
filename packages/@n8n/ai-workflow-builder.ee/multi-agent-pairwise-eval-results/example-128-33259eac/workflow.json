@@ -1,0 +1,309 @@
+{
+	"name": "AI-Powered Email Reply Triage and Routing",
+	"nodes": [
+		{
+			"id": "8260838d-484e-40e3-88af-b2e3997144d0",
+			"name": "Gmail Trigger",
+			"type": "n8n-nodes-base.gmailTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"event": "messageReceived",
+				"filters": {
+					"labelIds": ["INBOX"]
+				}
+			}
+		},
+		{
+			"id": "7cf6248c-0d09-4fdb-b2c8-c3c1c2e9756b",
+			"name": "Find Contact",
+			"type": "n8n-nodes-base.hubspot",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "search",
+				"returnAll": false,
+				"limit": 1,
+				"filterGroupsUi": {
+					"filterGroupsValues": [
+						{
+							"filtersUi": {
+								"filterValues": [
+									{
+										"propertyName": "email",
+										"operator": "EQ",
+										"value": "={{ $('Gmail Trigger').item.json.from }}"
+									}
+								]
+							}
+						}
+					]
+				},
+				"additionalFields": {}
+			}
+		},
+		{
+			"id": "fe1e0882-2dd1-42f1-90e8-f47a75d33757",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "2a73279d-a635-4b47-bf02-dbc6d5bdaf06",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"intent\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"enum\": [\"INTERESTED\", \"NOT_INTERESTED\", \"QUESTION\"],\n\t\t\t\"description\": \"The classified intent of the email\"\n\t\t},\n\t\t\"reasoning\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Explanation of why this intent was chosen for debugging purposes\"\n\t\t}\n\t},\n\t\"required\": [\"intent\", \"reasoning\"]\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "be3290e8-f75a-498d-9279-6e742e1f888e",
+			"name": "Classify Email Intent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Classify this email:\n\nFrom: {{ $('Gmail Trigger').item.json.from }}\nSubject: {{ $('Gmail Trigger').item.json.subject }}\nBody: {{ $('Gmail Trigger').item.json.snippet || $('Gmail Trigger').item.json.plainText }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are an email classification assistant. Your task is to analyze incoming emails and classify the sender's intent into one of three categories: INTERESTED (showing interest in products/services or wanting to engage), NOT_INTERESTED (declining, unsubscribing, or explicitly not interested), or QUESTION (asking questions that need human review). Provide clear reasoning for your classification."
+				}
+			}
+		},
+		{
+			"id": "6a83371b-d74e-4e84-a656-93c5d5c6b05d",
+			"name": "Route by Intent",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $('Classify Email Intent').item.json.output.intent }}",
+										"rightValue": "INTERESTED",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "INTERESTED"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $('Classify Email Intent').item.json.output.intent }}",
+										"rightValue": "NOT_INTERESTED",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "NOT_INTERESTED"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $('Classify Email Intent').item.json.output.intent }}",
+										"rightValue": "QUESTION",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "QUESTION"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f2d24ac5-c96e-44dd-8136-b0748089bc42",
+			"name": "Create Task for Sales Rep",
+			"type": "n8n-nodes-base.hubspot",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "engagement",
+				"operation": "create",
+				"type": "task",
+				"dueDate": "",
+				"metadata": {
+					"subject": "=Follow up with interested lead: {{ $('Gmail Trigger').item.json.from }}",
+					"body": "=Email received from {{ $('Gmail Trigger').item.json.from }} showing interest. Subject: {{ $('Gmail Trigger').item.json.subject }}. Please follow up."
+				},
+				"additionalFields": {
+					"associations": {
+						"contactIds": "={{ $('Find Contact').item.json.id }}"
+					}
+				}
+			}
+		},
+		{
+			"id": "1d7db113-dd17-4869-8ede-98b2219ca10d",
+			"name": "Update Contact Status",
+			"type": "n8n-nodes-base.hubspot",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "upsert",
+				"email": "={{ $('Gmail Trigger').item.json.from }}",
+				"additionalFields": {
+					"leadStatus": "NOT_INTERESTED"
+				},
+				"options": {
+					"resolveData": false
+				}
+			}
+		},
+		{
+			"id": "630417aa-8c60-43b1-8f32-c37c815718dd",
+			"name": "Send to Slack Channel",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "#email-questions"
+				},
+				"messageType": "text",
+				"text": "=*Question received - needs human review*\n\n*From:* {{ $('Gmail Trigger').item.json.from }}\n*Subject:* {{ $('Gmail Trigger').item.json.subject }}\n*Email Body:*\n{{ $('Gmail Trigger').item.json.snippet || $('Gmail Trigger').item.json.plainText }}",
+				"otherOptions": {}
+			},
+			"webhookId": "8f06d55d-4aa8-4901-8224-bd4a1d1dada1"
+		}
+	],
+	"connections": {
+		"Gmail Trigger": {
+			"main": [
+				[
+					{
+						"node": "Find Contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Find Contact": {
+			"main": [
+				[
+					{
+						"node": "Classify Email Intent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Classify Email Intent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Classify Email Intent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Classify Email Intent": {
+			"main": [
+				[
+					{
+						"node": "Route by Intent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Intent": {
+			"main": [
+				[
+					{
+						"node": "Create Task for Sales Rep",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Update Contact Status",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Send to Slack Channel",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

@@ -1,0 +1,262 @@
+{
+	"name": "3D Avatar Generator from User Photo using Banana Model",
+	"nodes": [
+		{
+			"id": "e696f08c-955d-44d7-93d9-6e04d375f952",
+			"name": "Upload Photo Form",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"authentication": "none",
+				"formTitle": "3D Avatar Generator",
+				"formDescription": "Upload your photo to generate a 3D avatar model",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Upload Your Photo",
+							"fieldType": "file",
+							"fieldName": "user_photo",
+							"multipleFiles": false,
+							"acceptFileTypes": ".jpg, .jpeg, .png, .gif, .bmp, .webp",
+							"requiredField": false
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "4d6d5ab4-ed36-4381-af81-f9c24a7d3f35"
+		},
+		{
+			"id": "50339f36-9333-48ab-8fd0-be6d9ebd6321",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "submission_time",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "photo_filename",
+							"value": "={{ $json.user_photo[0].filename }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "photo_size",
+							"value": "={{ $json.user_photo[0].size }}",
+							"type": "number"
+						},
+						{
+							"id": "id-4",
+							"name": "photo_mimetype",
+							"value": "={{ $json.user_photo[0].mimetype }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "fd312488-5528-4073-814a-524452b36e15",
+			"name": "Store Form Submission",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataMode": "autoMapInputData"
+			}
+		},
+		{
+			"id": "57dd3bea-d7fd-4338-9436-a9225b8aa172",
+			"name": "Prepare Banana API Request",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "image_data",
+							"value": "={{ $binary.user_photo }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "model_type",
+							"value": "3d_avatar",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "c85c4737-98f6-4d13-8c14-9d8dca037ac1",
+			"name": "Call Banana 3D Model API",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "POST",
+				"url": "https://api.banana.dev/v1/run",
+				"authentication": "predefinedCredentialType",
+				"nodeCredentialType": "bananaDevApi",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				},
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": "={\n  \"apiKey\": \"<__PLACEHOLDER_VALUE__Your Banana API Key__>\",\n  \"modelKey\": \"<__PLACEHOLDER_VALUE__Your Model Key__>\",\n  \"modelInputs\": {\n    \"imageData\": {{ $json.imageData }},\n    \"parameters\": {\n      \"outputFormat\": \"glb\"\n    }\n  }\n}",
+				"options": {}
+			}
+		},
+		{
+			"id": "b524a30d-acd5-4bb0-a3d0-e09ba575301f",
+			"name": "Format Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "status",
+							"value": "={{ $json.status || 'success' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "model_url",
+							"value": "={{ $json.modelOutputs?.[0]?.url || $json.output?.model_url }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "generation_time",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "message",
+							"value": "Your 3D avatar has been generated successfully!",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "881bfe3d-0b46-416e-a97d-d79d3624aabd",
+			"name": "Return 3D Avatar",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [250, 300],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ { \"success\": true, \"message\": \"3D avatar generated successfully\", \"data\": $json } }}",
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Upload Photo Form": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Store Form Submission",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store Form Submission": {
+			"main": [
+				[
+					{
+						"node": "Prepare Banana API Request",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Banana API Request": {
+			"main": [
+				[
+					{
+						"node": "Call Banana 3D Model API",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Call Banana 3D Model API": {
+			"main": [
+				[
+					{
+						"node": "Format Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Response": {
+			"main": [
+				[
+					{
+						"node": "Return 3D Avatar",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

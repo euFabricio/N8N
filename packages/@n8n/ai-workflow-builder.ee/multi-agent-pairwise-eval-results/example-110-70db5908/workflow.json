@@ -1,0 +1,180 @@
+{
+	"name": "Zoom Meeting Summary to HighLevel Contact Notes",
+	"nodes": [
+		{
+			"id": "ddbe7f25-11ae-4964-9cc6-49002b7febc3",
+			"name": "Zoom Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "zoom-summary-webhook"
+			},
+			"webhookId": "657b28ee-50b8-4daf-9dbf-3f28dc3554b0"
+		},
+		{
+			"id": "81bfe63b-5053-4214-b82c-b8aa525600ca",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "participantEmail",
+							"value": "={{ $json.payload.object.participant_email || $json.payload.object.host_email }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "meetingTopic",
+							"value": "={{ $json.payload.object.topic }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "summaryContent",
+							"value": "={{ $json.payload.object.summary }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "026101dc-351e-4b2b-a30f-05953151b130",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"builtInTools": {},
+				"options": {}
+			}
+		},
+		{
+			"id": "9b7d978a-b502-4771-8929-8a84db999a46",
+			"name": "Process Zoom Summary",
+			"type": "@n8n/n8n-nodes-langchain.chainLlm",
+			"typeVersion": 1.9,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Please reformat the following Zoom meeting summary into a clear, professional note format. Include key discussion points, action items, and decisions made.\n\nMeeting Topic: {{ $('Workflow Configuration').item.json.meetingTopic }}\n\nSummary: {{ $('Workflow Configuration').item.json.summaryContent }}"
+			}
+		},
+		{
+			"id": "5a967f2e-0afb-450a-b0f4-f7c4b017c8d0",
+			"name": "Search Contact",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "getAll",
+				"returnAll": false,
+				"limit": 1,
+				"filters": {
+					"query": "={{ $('Workflow Configuration').item.json.participantEmail }}"
+				}
+			}
+		},
+		{
+			"id": "193e0991-0a86-4157-a472-4a7d842e6d13",
+			"name": "Create Note on Contact",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.2,
+			"position": [250, 300],
+			"parameters": {
+				"method": "POST",
+				"url": "=https://services.leadconnectorhq.com/contacts/{{ $('Search Contact').item.json.id }}/notes",
+				"authentication": "genericCredentialType",
+				"genericAuthType": "httpHeaderAuth",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				},
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": "={\n  \"body\": \"{{ $('Process Zoom Summary').item.json.output }}\"\n}",
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Zoom Webhook": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Process Zoom Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Process Zoom Summary",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process Zoom Summary": {
+			"main": [
+				[
+					{
+						"node": "Search Contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Contact": {
+			"main": [
+				[
+					{
+						"node": "Create Note on Contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

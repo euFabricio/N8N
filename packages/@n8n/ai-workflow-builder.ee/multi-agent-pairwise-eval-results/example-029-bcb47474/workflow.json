@@ -1,0 +1,307 @@
+{
+	"name": "Daily Slack Channel Digest and Summary Distribution",
+	"nodes": [
+		{
+			"id": "75ec5f5a-5d37-4e0b-b904-01f46f387706",
+			"name": "Daily Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f181be48-7e4d-470a-8287-08ec2fd25b2e",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "timestamp24HoursAgo",
+							"value": "={{ Math.floor((Date.now() - 24 * 60 * 60 * 1000) / 1000) }}",
+							"type": "number"
+						},
+						{
+							"id": "id-2",
+							"name": "currentTimestamp",
+							"value": "={{ Math.floor(Date.now() / 1000) }}",
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "070e759e-539c-4562-a015-2d7b2a3cc60a",
+			"name": "Get Channel 1 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_1_ID__>"
+				},
+				"returnAll": true,
+				"filters": {
+					"oldest": "={{ $('Workflow Configuration').item.json.timestamp24HoursAgo }}",
+					"latest": "={{ $('Workflow Configuration').item.json.currentTimestamp }}"
+				}
+			},
+			"webhookId": "88f78d66-7471-4ba6-bc1a-667a3c832486"
+		},
+		{
+			"id": "ba0b90e3-7e00-479f-994a-0cd36bb7ac0c",
+			"name": "Get Channel 2 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_2_ID__>"
+				},
+				"returnAll": true,
+				"filters": {
+					"oldest": "={{ $('Workflow Configuration').item.json.timestamp24HoursAgo }}",
+					"latest": "={{ $('Workflow Configuration').item.json.currentTimestamp }}"
+				}
+			},
+			"webhookId": "901b26d2-9bdc-4b15-864c-7002c8785124"
+		},
+		{
+			"id": "072984f9-65d3-4691-9f27-5e2c8ed82440",
+			"name": "Get Channel 3 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_3_ID__>"
+				},
+				"returnAll": true,
+				"filters": {
+					"oldest": "={{ $('Workflow Configuration').item.json.timestamp24HoursAgo }}",
+					"latest": "={{ $('Workflow Configuration').item.json.currentTimestamp }}"
+				}
+			},
+			"webhookId": "a5692422-e38b-4583-84a0-62843943b963"
+		},
+		{
+			"id": "a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32",
+			"name": "Combine All Messages",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "data",
+				"include": "allFields",
+				"options": {}
+			}
+		},
+		{
+			"id": "4ab5836e-922d-412c-ab5b-c7f3b7fc0843",
+			"name": "Format Messages for AI",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "allMessages",
+							"value": "={{ $json }}",
+							"type": "object"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "3da7961e-c073-4503-bf6e-b829cf343427",
+			"name": "Summarize Posts",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "={{ JSON.stringify($json.allMessages) }}",
+				"options": {
+					"systemMessage": "You are a helpful assistant that summarizes Slack channel activity. You will receive messages from 3 different Slack channels from the past 24 hours. Create a concise, well-organized summary that highlights: 1) Key topics discussed in each channel, 2) Important announcements or decisions, 3) Action items or follow-ups needed, 4) Overall themes across all channels. Format the summary in a clear, readable way suitable for posting in Slack."
+				}
+			}
+		},
+		{
+			"id": "5db795ae-e66d-407d-a3b8-86dafc82cd78",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "4e01e15a-ea8d-43b4-b528-90494f1543b6",
+			"name": "Post Summary to Channel",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__SUMMARY_CHANNEL_ID__>"
+				},
+				"messageType": "text",
+				"text": "={{ $json.output }}"
+			},
+			"webhookId": "f614d771-9456-40b3-bb75-5ed42ca3b047"
+		}
+	],
+	"connections": {
+		"Daily Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Channel 1 Messages",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Get Channel 2 Messages",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Get Channel 3 Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Channel 1 Messages": {
+			"main": [
+				[
+					{
+						"node": "Combine All Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Channel 2 Messages": {
+			"main": [
+				[
+					{
+						"node": "Combine All Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Channel 3 Messages": {
+			"main": [
+				[
+					{
+						"node": "Combine All Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Combine All Messages": {
+			"main": [
+				[
+					{
+						"node": "Format Messages for AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Messages for AI": {
+			"main": [
+				[
+					{
+						"node": "Summarize Posts",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Summarize Posts",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Summarize Posts": {
+			"main": [
+				[
+					{
+						"node": "Post Summary to Channel",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

@@ -1,0 +1,202 @@
+{
+	"name": "Portugal News Filter and Translation to Telegram",
+	"nodes": [
+		{
+			"id": "33450d4e-bd48-4374-aeaa-8bb09e17529a",
+			"name": "Telegram News Trigger",
+			"type": "n8n-nodes-base.telegramTrigger",
+			"typeVersion": 1.2,
+			"position": [250, 450],
+			"parameters": {
+				"updates": ["message"]
+			},
+			"webhookId": "31d05ed2-2baf-48b5-b900-5def6c6626b0"
+		},
+		{
+			"id": "15d8509d-5990-487d-bb4d-42eb8a7c28f1",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "newsText",
+							"value": "={{ $json.message.text }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "chatId",
+							"value": "={{ $json.message.chat.id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "messageId",
+							"value": "={{ $json.message.message_id }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "6dd12230-6919-459e-a9c8-b5462e816ed8",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "f7c8fcca-5c24-40eb-be69-f40c0aa037bf",
+			"name": "Classify Portugal News",
+			"type": "@n8n/n8n-nodes-langchain.textClassifier",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"inputText": "={{ $json.newsText }}",
+				"categories": {
+					"categories": [
+						{
+							"category": "Portugal",
+							"description": "News about Portugal, Portuguese politics, Portuguese economy, Portuguese culture, Portuguese sports, Portuguese events, or anything related to Portugal"
+						},
+						{
+							"category": "Not Portugal",
+							"description": "News not related to Portugal or Portuguese topics"
+						}
+					]
+				},
+				"options": {
+					"fallback": "other"
+				}
+			}
+		},
+		{
+			"id": "1a99b23b-245e-455b-be5c-a51f0aefb224",
+			"name": "OpenAI for Translation",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"options": {
+					"temperature": 0.2
+				}
+			}
+		},
+		{
+			"id": "d54fdc34-8f6e-4ee5-8836-bd198cf257b0",
+			"name": "Translate to Portuguese",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "={{ $json.newsText }}",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are a professional translator specializing in Portuguese (Portugal variant). Translate text accurately while maintaining the original meaning, tone, and style. Only output the translated text without any additional commentary or explanations."
+				}
+			}
+		},
+		{
+			"id": "5509cb2c-2b23-4672-ba95-84aa2612e908",
+			"name": "Send to My Channel",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendMessage",
+				"chatId": "<__PLACEHOLDER_VALUE__YOUR_TELEGRAM_CHANNEL_ID__>",
+				"text": "={{ $json.output }}"
+			},
+			"webhookId": "eafcec46-e726-44c1-ab45-5b77ed205d88"
+		}
+	],
+	"connections": {
+		"Telegram News Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Classify Portugal News",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Classify Portugal News",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Classify Portugal News": {
+			"main": [
+				[
+					{
+						"node": "Translate to Portuguese",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI for Translation": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Translate to Portuguese",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Translate to Portuguese": {
+			"main": [
+				[
+					{
+						"node": "Send to My Channel",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

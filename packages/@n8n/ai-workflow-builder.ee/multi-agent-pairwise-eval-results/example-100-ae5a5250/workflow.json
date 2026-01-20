@@ -1,0 +1,343 @@
+{
+	"name": "Daily Slack Channel Digest and Summary Distribution",
+	"nodes": [
+		{
+			"id": "8f4dc3de-b1a5-4ed6-b71c-a1f5abcb4aed",
+			"name": "Daily Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "343b780c-19ef-4a50-ad28-ede83a46c939",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "lookbackHours",
+							"value": 24,
+							"type": "number"
+						},
+						{
+							"id": "id-2",
+							"name": "currentTime",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "startTime",
+							"value": "={{ $now.minus({ hours: 24 }).toUnixInteger() }}",
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "ba462d61-a2fb-4d11-b6f9-6f115d8a478b",
+			"name": "Get Channel 1 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_1_ID__>"
+				},
+				"returnAll": true,
+				"filters": {
+					"oldest": "={{ $('Workflow Configuration').item.json.startTime }}"
+				}
+			},
+			"webhookId": "f39abae7-b28c-4994-b5e9-8dea5e578f2c"
+		},
+		{
+			"id": "932e7756-d812-4d0f-8a41-c97bce4e3180",
+			"name": "Get Channel 2 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_2_ID__>"
+				},
+				"returnAll": true,
+				"filters": {
+					"oldest": "={{ $('Workflow Configuration').item.json.startTime }}"
+				}
+			},
+			"webhookId": "78c2eae2-ac39-443f-a875-23e9b180e665"
+		},
+		{
+			"id": "995cc997-277c-4307-94cf-d31276c4aea6",
+			"name": "Get Channel 3 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__CHANNEL_3_ID__>"
+				},
+				"returnAll": true,
+				"filters": {
+					"oldest": "={{ $('Workflow Configuration').item.json.startTime }}"
+				}
+			},
+			"webhookId": "2bbef678-50ec-46fa-96ec-70857ef80bfc"
+		},
+		{
+			"id": "10572161-ba18-4d23-b44a-88435082d7ae",
+			"name": "Merge Channel Messages",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3.2,
+			"position": [250, 300],
+			"parameters": {
+				"numberInputs": 3
+			}
+		},
+		{
+			"id": "86c259e9-80f7-4aa2-9a8a-cef37b99615c",
+			"name": "Aggregate All Messages",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "data",
+				"include": "allFields"
+			}
+		},
+		{
+			"id": "7e66b6cd-33a1-408e-8356-6002a5abb28b",
+			"name": "Format Messages for AI",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "allMessages",
+							"value": "={{ $json.data }}",
+							"type": "object"
+						},
+						{
+							"id": "id-2",
+							"name": "messageCount",
+							"value": "={{ $json.data.length }}",
+							"type": "number"
+						},
+						{
+							"id": "id-3",
+							"name": "formattedMessages",
+							"value": "={{ $json.data.map((msg, i) => `Message ${i+1} (Channel: ${msg.channel_name || 'Unknown'}):\nUser: ${msg.user_name || msg.user || 'Unknown'}\nText: ${msg.text}\nTime: ${new Date(msg.ts * 1000).toLocaleString()}\n`).join('\n---\n') }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "2773bd33-8bdb-4e46-b375-8277b39979f7",
+			"name": "Summarize Messages",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Please summarize these messages from the past 24 hours:\n\n{{ $json.formattedMessages }}\n\nTotal messages: {{ $json.messageCount }}",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are a helpful assistant that summarizes Slack channel messages. You will receive messages from 3 different Slack channels from the past 24 hours. Please create a comprehensive summary that:\n\n1. Groups messages by channel\n2. Highlights key topics and discussions\n3. Notes any important decisions or action items\n4. Identifies trending themes across channels\n5. Keeps the summary concise but informative\n\nProvide a well-structured summary suitable for posting in a Slack channel."
+				}
+			}
+		},
+		{
+			"id": "8d4ef817-2270-432e-a95b-cf34ca668f4d",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "837a0c25-feae-443b-ae8a-a1c8efbaaa9b",
+			"name": "Post Summary to Channel",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__SUMMARY_CHANNEL_ID__>"
+				},
+				"messageType": "text",
+				"text": "={{ '📊 *Daily Slack Digest Summary*\\n\\n' + $json.output + '\\n\\n_Generated at ' + $now.toLocaleString() + '_' }}",
+				"otherOptions": {}
+			},
+			"webhookId": "d31dc341-37fb-4f39-bbb5-ea641b0ae3f1"
+		}
+	],
+	"connections": {
+		"Daily Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Channel 1 Messages",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Get Channel 2 Messages",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Get Channel 3 Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Channel 1 Messages": {
+			"main": [
+				[
+					{
+						"node": "Merge Channel Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Channel 2 Messages": {
+			"main": [
+				[
+					{
+						"node": "Merge Channel Messages",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Get Channel 3 Messages": {
+			"main": [
+				[
+					{
+						"node": "Merge Channel Messages",
+						"type": "main",
+						"index": 2
+					}
+				]
+			]
+		},
+		"Merge Channel Messages": {
+			"main": [
+				[
+					{
+						"node": "Aggregate All Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Aggregate All Messages": {
+			"main": [
+				[
+					{
+						"node": "Format Messages for AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Messages for AI": {
+			"main": [
+				[
+					{
+						"node": "Summarize Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Summarize Messages",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Summarize Messages": {
+			"main": [
+				[
+					{
+						"node": "Post Summary to Channel",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

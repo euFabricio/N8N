@@ -1,0 +1,1 @@
+I want to transfer tableau data  to google sheets, i do not have developer access. just view and edit access. I have pat access. I have url that can fetch sited id and other important details, I have pat that can be used to access the tableau data

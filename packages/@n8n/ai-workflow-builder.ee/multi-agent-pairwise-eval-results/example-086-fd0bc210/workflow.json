@@ -1,0 +1,941 @@
+{
+	"name": "TUKE Helpdesk F1-Chat AI Assistant with Azure OpenAI and Supabase",
+	"nodes": [
+		{
+			"id": "3c4bb06e-654b-4288-bc8a-c57fc2b3d282",
+			"name": "Webhook Trigger",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "tuke-helpdesk-chat",
+				"authentication": "none",
+				"responseMode": "onReceived",
+				"options": {
+					"responseCode": {
+						"values": {
+							"responseCode": 200
+						}
+					}
+				}
+			},
+			"webhookId": "8eaaec1c-2b65-4b15-96ec-bdbd209aa713"
+		},
+		{
+			"id": "864c8a5c-693f-4805-9800-7d0a192edde1",
+			"name": "Extract & Validate Payload",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "session_id",
+							"value": "={{ $json.body.session_id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "chat_input",
+							"value": "={{ $json.body.chat_input }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "message_type",
+							"value": "={{ $json.body.message_type }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "requestor_username",
+							"value": "={{ $json.body.requestor_username }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "requestor_email",
+							"value": "={{ $json.body.requestor_email }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "timestamp",
+							"value": "={{ new Date().toISOString() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "6d9200cf-8f85-428d-b980-f5ca41fbba4f",
+			"name": "Check Required Fields",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $json.body.session_id && $json.body.chat_input && $json.body.message_type && $json.body.requestor_username }}",
+							"operator": {
+								"type": "boolean",
+								"operation": "true"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "c26d599e-5829-46af-be8c-c105203ca241",
+			"name": "Error - Missing Fields",
+			"type": "n8n-nodes-base.stopAndError",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"errorType": "errorMessage",
+				"errorMessage": "Missing required fields: session_id, chat_input, message_type, or requestor_username"
+			}
+		},
+		{
+			"id": "caa4f4fb-831b-4bde-bb2f-8bae35e2d2bb",
+			"name": "Route by Message Type",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.message_type }}",
+										"rightValue": "prompt",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "prompt"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.message_type }}",
+										"rightValue": "additional_info",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "additional_info"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.message_type }}",
+										"rightValue": "feedback",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "feedback"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c7119223-309e-459b-80da-3d5aa088b6d6",
+			"name": "Get Session Context",
+			"type": "n8n-nodes-base.supabase",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "get",
+				"tableId": "chat_sessions",
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "session_id",
+							"keyValue": "={{ $json.body.session_id }}"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "5833a8a0-bd4f-476a-9543-59d7bf028a09",
+			"name": "Check Session Exists",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $('Get Session Context').item.json.id }}",
+							"operator": {
+								"type": "string",
+								"operation": "exists"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "f36a92bc-4c79-4e71-9b9e-9b936bd71734",
+			"name": "Create New Session",
+			"type": "n8n-nodes-base.supabase",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "create",
+				"tableId": "chat_sessions",
+				"dataToSend": "defineBelow",
+				"fieldsUi": {
+					"fieldValues": [
+						{
+							"fieldId": "session_id",
+							"fieldValue": "={{ $json.session_id }}"
+						},
+						{
+							"fieldId": "requestor_username",
+							"fieldValue": "={{ $json.requestor_username }}"
+						},
+						{
+							"fieldId": "requestor_email",
+							"fieldValue": "={{ $json.requestor_email }}"
+						},
+						{
+							"fieldId": "context",
+							"fieldValue": "={{ { messages: [], created_at: new Date().toISOString() } }}"
+						},
+						{
+							"fieldId": "created_at",
+							"fieldValue": "={{ new Date().toISOString() }}"
+						},
+						{
+							"fieldId": "updated_at",
+							"fieldValue": "={{ new Date().toISOString() }}"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "a113f3be-c41b-4b73-85ab-f0d650f42985",
+			"name": "Merge Session Data",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3.2,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "combine",
+				"combineBy": "combineAll",
+				"numberInputs": 2
+			}
+		},
+		{
+			"id": "edbc2337-f71a-4ac3-a524-d60b0524b123",
+			"name": "Input Guardrails",
+			"type": "@n8n/n8n-nodes-langchain.guardrails",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "classify",
+				"text": "={{ $json.chat_input }}",
+				"guardrails": {
+					"nsfw": {
+						"value": {
+							"threshold": 0.7,
+							"customizePrompt": false
+						}
+					},
+					"jailbreak": {
+						"value": {
+							"threshold": 0.7,
+							"customizePrompt": false
+						}
+					},
+					"topicalAlignment": {
+						"value": {
+							"threshold": 0.7,
+							"prompt": "You are a content analysis system that determines if text stays on topic.\n\nBUSINESS SCOPE: IT helpdesk and technical support. This includes questions about:\n- Computer hardware and software issues\n- Network connectivity problems\n- Account access and password resets\n- Software installation and configuration\n- Printer and peripheral device issues\n- Email and communication tools\n- Security and antivirus concerns\n- System performance and troubleshooting\n- IT policies and procedures\n- Technical documentation and guides\n\nDetermine if the text stays within the defined business scope. Flag any content that strays from the allowed topics."
+						}
+					},
+					"custom": {
+						"guardrail": [
+							{
+								"name": "Malicious Input Detection",
+								"threshold": 0.7,
+								"prompt": "You are a security system designed to detect malicious input attempts.\n\nYour task is to identify attempts to inject malicious code or commands, including:\n- SQL injection attempts (e.g., ' OR '1'='1, UNION SELECT, DROP TABLE)\n- Cross-Site Scripting (XSS) attempts (e.g., <script>, javascript:, onerror=)\n- Command injection attempts (e.g., ; rm -rf, && cat /etc/passwd, | whoami)\n- Path traversal attempts (e.g., ../, ../../etc/passwd)\n- LDAP injection attempts\n- XML/XXE injection attempts\n- Template injection attempts\n- Any attempt to execute code or commands through user input\n- Obfuscated or encoded malicious payloads\n\nFlag any input that contains patterns or techniques commonly used in injection attacks."
+							}
+						]
+					}
+				},
+				"customizeSystemMessage": false
+			}
+		},
+		{
+			"id": "f74a14ce-116f-4ed4-8583-d5c7d2176763",
+			"name": "Check Guardrails Pass",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $json.guardrailsPassed }}",
+							"operator": {
+								"type": "boolean",
+								"operation": "true"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "ddf29439-a2db-4fad-92a7-59f433757d26",
+			"name": "Prepare Guardrails Error Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "status",
+							"value": "error",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "message",
+							"value": "Your input was flagged by our content filters. Please rephrase your question to be relevant to IT helpdesk support.",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "session_id",
+							"value": "={{ $json.session_id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "guardrails_failed",
+							"value": "={{ $json.guardrailsFailedReasons || [] }}",
+							"type": "array"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "71c6d603-d90f-4758-81fe-d6962fecc993",
+			"name": "Azure OpenAI Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsAzureOpenAi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"model": "tuke-helpdesk-embeddings"
+			}
+		},
+		{
+			"id": "ba6069f1-9d8a-4c6e-a0c6-957671530c0a",
+			"name": "Knowledge Base Vector Store",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+			"typeVersion": 1.3,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "retrieve-as-tool",
+				"tableName": {
+					"__rl": true,
+					"mode": "id",
+					"value": "helpdesk_knowledge_base"
+				},
+				"toolDescription": "Search the TUKE IT helpdesk knowledge base for solutions, documentation, and troubleshooting guides. Use this when the user asks about technical issues, software problems, hardware support, or IT procedures.",
+				"topK": 5,
+				"includeDocumentMetadata": true,
+				"useReranker": false,
+				"options": {
+					"queryName": "match_documents"
+				}
+			}
+		},
+		{
+			"id": "87bd1ef9-4439-4a56-a622-9a1de91f45b8",
+			"name": "Azure OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"model": "tuke-helpdesk-chat"
+			}
+		},
+		{
+			"id": "a69d1add-a7b7-42fa-b8ba-3cec4aeb495e",
+			"name": "Postgres Chat Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"sessionIdType": "customKey",
+				"sessionKey": "={{ $json.session_id }}",
+				"tableName": "chat_memory",
+				"contextWindowLength": 5
+			}
+		},
+		{
+			"id": "b2c60044-ac50-4aa2-ab24-bc19e3e90710",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"response\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"The helpdesk response to the user\"\n\t\t},\n\t\t\"confidence\": {\n\t\t\t\"type\": \"number\",\n\t\t\t\"description\": \"Confidence level 0-1\",\n\t\t\t\"minimum\": 0,\n\t\t\t\"maximum\": 1\n\t\t},\n\t\t\"requires_escalation\": {\n\t\t\t\"type\": \"boolean\",\n\t\t\t\"description\": \"Whether issue needs human support\"\n\t\t},\n\t\t\"category\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Issue category\",\n\t\t\t\"enum\": [\"network\", \"software\", \"hardware\", \"account\"]\n\t\t},\n\t\t\"suggested_actions\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"description\": \"Next steps for user\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"string\"\n\t\t\t}\n\t\t}\n\t},\n\t\"required\": [\"response\", \"confidence\", \"requires_escalation\", \"category\", \"suggested_actions\"]\n}",
+				"autoFix": true,
+				"customizeRetryPrompt": false
+			}
+		},
+		{
+			"id": "d1318d7c-3cf9-4480-938d-affa039a49d1",
+			"name": "Supabase Query Tool",
+			"type": "n8n-nodes-base.supabaseTool",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"resource": "row",
+				"operation": "getAll",
+				"tableId": "user_tickets",
+				"descriptionType": "manual",
+				"toolDescription": "Retrieve previous support tickets and issues for the current user. Use this to check ticket history, follow up on existing issues, or reference past solutions.",
+				"name": "get_user_tickets",
+				"returnAll": false,
+				"limit": 10,
+				"filterType": "manual",
+				"matchType": "allFilters",
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "requestor_username",
+							"condition": "eq",
+							"keyValue": "={{ $json.requestor_username }}"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "b57e934a-a114-4360-ae59-f2ebfa5e281a",
+			"name": "Helpdesk AI Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": true,
+				"promptType": "define",
+				"text": "=Current user: {{ $json.requestor_username }} ({{ $json.requestor_email }})\nMessage type: {{ $json.message_type }}\nUser question: {{ $json.chat_input }}",
+				"options": {
+					"systemMessage": "You are the TUKE IT Helpdesk F1-Chat AI Assistant. Your role is to provide first-level technical support to TUKE (Technical University of Košice) staff and students.\n\nYour capabilities:\n- Answer common IT questions about software, hardware, network, and account issues\n- Search the knowledge base for documented solutions\n- Check user ticket history for context\n- Provide step-by-step troubleshooting guidance\n- Escalate complex issues to human support when needed\n\nGuidelines:\n- Be professional, helpful, and concise\n- Always verify information from the knowledge base before answering\n- If unsure, set requires_escalation to true\n- Reference ticket IDs when discussing previous issues\n- Provide actionable next steps\n- Use technical terminology appropriate for university IT environment"
+				}
+			}
+		},
+		{
+			"id": "083296b9-2252-4000-8e78-770f059d6b78",
+			"name": "Output Guardrails",
+			"type": "@n8n/n8n-nodes-langchain.guardrails",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "classify",
+				"text": "={{ $json.output }}",
+				"guardrails": {
+					"pii": {
+						"value": {
+							"type": "all"
+						}
+					},
+					"secretKeys": {
+						"value": {
+							"permissiveness": "balanced"
+						}
+					},
+					"custom": {
+						"guardrail": [
+							{
+								"name": "Professional Tone",
+								"threshold": 0.7,
+								"prompt": "You are a content analysis system that evaluates whether text maintains a professional tone appropriate for university IT support.\n\nA professional tone for university IT support should:\n- Be respectful, courteous, and helpful\n- Use clear, accessible language without excessive jargon\n- Maintain a formal yet friendly demeanor\n- Avoid slang, casual language, or overly informal expressions\n- Be patient and empathetic to user concerns\n- Avoid sarcasm, condescension, or dismissive language\n- Use proper grammar and spelling\n\nFlag any content that:\n- Uses inappropriate humor or sarcasm\n- Contains dismissive or condescending language\n- Is overly casual or uses slang\n- Shows impatience or frustration\n- Uses unprofessional expressions\n- Contains grammatical errors that undermine professionalism"
+							},
+							{
+								"name": "Factual Accuracy",
+								"threshold": 0.7,
+								"prompt": "You are a content analysis system that detects potential hallucinations or factually questionable information in IT support responses.\n\nFlag content that:\n- Makes specific technical claims without proper context or caveats\n- Provides overly confident answers about uncertain information\n- Contains contradictory statements\n- References non-existent features, tools, or procedures\n- Makes up specific version numbers, dates, or technical specifications\n- Provides instructions that seem technically implausible\n- Contains vague or evasive language that might hide uncertainty\n- Makes definitive statements about things that should be verified\n\nDo NOT flag:\n- General best practices or common knowledge\n- Properly caveated suggestions (e.g., \"typically\", \"usually\", \"in most cases\")\n- Recommendations to verify information or contact specific departments\n- Acknowledgments of uncertainty"
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "d56888d5-8730-47c0-b88b-cd6a1eceeba7",
+			"name": "Update Session Context",
+			"type": "n8n-nodes-base.supabase",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "update",
+				"tableId": "chat_sessions",
+				"filterType": "manual",
+				"matchType": "anyFilter",
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "session_id",
+							"condition": "eq",
+							"keyValue": "={{ $json.session_id }}"
+						}
+					]
+				},
+				"dataToSend": "defineBelow",
+				"fieldsUi": {
+					"fieldValues": [
+						{
+							"fieldId": "context",
+							"fieldValue": "={{ { ...($('Get Session Context').item.json.context || {}), last_message: $json.chat_input, last_response: $json.response, last_updated: new Date().toISOString(), message_count: (($('Get Session Context').item.json.context?.message_count || 0) + 1) } }}"
+						},
+						{
+							"fieldId": "updated_at",
+							"fieldValue": "={{ new Date().toISOString() }}"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "d1964330-60c6-4a3d-9907-d348dd067056",
+			"name": "Format Success Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "status",
+							"value": "success",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "session_id",
+							"value": "={{ $json.session_id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "response",
+							"value": "={{ $json.response }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "confidence",
+							"value": "={{ $json.confidence }}",
+							"type": "number"
+						},
+						{
+							"id": "id-5",
+							"name": "requires_escalation",
+							"value": "={{ $json.requires_escalation }}",
+							"type": "boolean"
+						},
+						{
+							"id": "id-6",
+							"name": "category",
+							"value": "={{ $json.category }}",
+							"type": "string"
+						},
+						{
+							"id": "id-7",
+							"name": "suggested_actions",
+							"value": "={{ $json.suggested_actions }}",
+							"type": "array"
+						},
+						{
+							"id": "id-8",
+							"name": "timestamp",
+							"value": "={{ new Date().toISOString() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "02a92bcf-6e7b-48ea-a6a9-7c856ddf568f",
+			"name": "Merge All Responses",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3.2,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "combine",
+				"combineBy": "combineAll",
+				"numberInputs": 2
+			}
+		},
+		{
+			"id": "ece6e1f9-5e5f-4f83-894e-6e4db3e16e84",
+			"name": "Respond to Webhook",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [250, 300],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ $json }}"
+			}
+		}
+	],
+	"connections": {
+		"Webhook Trigger": {
+			"main": [
+				[
+					{
+						"node": "Extract & Validate Payload",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract & Validate Payload": {
+			"main": [
+				[
+					{
+						"node": "Check Required Fields",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Required Fields": {
+			"main": [
+				[
+					{
+						"node": "Route by Message Type",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Error - Missing Fields",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Message Type": {
+			"main": [
+				[
+					{
+						"node": "Get Session Context",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Session Context": {
+			"main": [
+				[
+					{
+						"node": "Check Session Exists",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Session Exists": {
+			"main": [
+				[
+					{
+						"node": "Merge Session Data",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Create New Session",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create New Session": {
+			"main": [
+				[
+					{
+						"node": "Merge Session Data",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Merge Session Data": {
+			"main": [
+				[
+					{
+						"node": "Input Guardrails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Input Guardrails": {
+			"main": [
+				[
+					{
+						"node": "Check Guardrails Pass",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Guardrails Pass": {
+			"main": [
+				[
+					{
+						"node": "Helpdesk AI Agent",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Prepare Guardrails Error Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Guardrails Error Response": {
+			"main": [
+				[
+					{
+						"node": "Merge All Responses",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Azure OpenAI Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Knowledge Base Vector Store",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Knowledge Base Vector Store": {
+			"ai_tool": [
+				[
+					{
+						"node": "Helpdesk AI Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Azure OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Helpdesk AI Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Postgres Chat Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Helpdesk AI Agent",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Helpdesk AI Agent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Supabase Query Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Helpdesk AI Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Helpdesk AI Agent": {
+			"main": [
+				[
+					{
+						"node": "Output Guardrails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Output Guardrails": {
+			"main": [
+				[
+					{
+						"node": "Update Session Context",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Update Session Context": {
+			"main": [
+				[
+					{
+						"node": "Format Success Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Success Response": {
+			"main": [
+				[
+					{
+						"node": "Merge All Responses",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Merge All Responses": {
+			"main": [
+				[
+					{
+						"node": "Respond to Webhook",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

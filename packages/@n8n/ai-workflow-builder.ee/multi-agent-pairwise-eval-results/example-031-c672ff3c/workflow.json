@@ -1,0 +1,284 @@
+{
+	"name": "Startup Funding News Scraper and Tracker",
+	"nodes": [
+		{
+			"id": "3d4b417d-2303-4b3b-95b9-9b977827868a",
+			"name": "Daily Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3e094906-9ada-483f-924e-f6633daab3d7",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "searchQuery",
+							"value": "startups raised funding million last 24 hours",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "minFunding",
+							"value": 1000000,
+							"type": "number"
+						},
+						{
+							"id": "id-3",
+							"name": "timeframe",
+							"value": "24 hours",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "fec84947-c6e4-4f4e-8ad1-6bf31ceeebcc",
+			"name": "News Scraping Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": true,
+				"promptType": "define",
+				"text": "=Search for: {{ $json.searchQuery }}\n\nFind all startups that meet the criteria and return them in the structured format.",
+				"options": {
+					"systemMessage": "You are a news research agent specialized in finding startup funding announcements. Your task is to:\n\n1. Search for news articles about startups that raised over $1 million in funding in the last 24 hours\n2. For each relevant article found, extract the following information:\n   - Startup name\n   - Funding amount (in USD)\n   - Funding date\n   - Brief description of the startup\n   - Source URL\n\n3. Only include startups that raised MORE than $1,000,000\n4. Focus on announcements from the last 24 hours\n5. Verify the funding amount is clearly stated in the article"
+				}
+			}
+		},
+		{
+			"id": "938f8dff-e878-4d77-9664-27a26d13fd6f",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "0fbc21c6-c0cb-4568-a216-baae6f6a4d84",
+			"name": "Google Search Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"toolDescription": "Search Google for recent news articles about startup funding announcements. Use queries like \"startup raised million funding\" with date filters for last 24 hours."
+			}
+		},
+		{
+			"id": "27ea9dbb-ccaa-45ef-a26b-de3df662258d",
+			"name": "Web Scraper Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+			"typeVersion": 2.2,
+			"position": [250, 450],
+			"parameters": {
+				"description": "Scrape and extract content from a webpage URL. Provide the URL and this tool will return the text content of the page for analysis.",
+				"source": "database"
+			}
+		},
+		{
+			"id": "3188c431-d9ab-49f0-bb0e-7886f3281b95",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"startups\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\",\n\t\t\t\t\"properties\": {\n\t\t\t\t\t\"name\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"fundingAmount\": {\n\t\t\t\t\t\t\"type\": \"number\"\n\t\t\t\t\t},\n\t\t\t\t\t\"fundingDate\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"description\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"sourceUrl\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+				"autoFix": true
+			}
+		},
+		{
+			"id": "e64e44d4-74ad-4b79-87b5-2fdf94e53da2",
+			"name": "Filter and Transform Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "startupName",
+							"value": "={{ $json.name }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "fundingAmount",
+							"value": "={{ $json.fundingAmount }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "fundingDate",
+							"value": "={{ $json.fundingDate }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "description",
+							"value": "={{ $json.description }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "sourceUrl",
+							"value": "={{ $json.sourceUrl }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "discoveredAt",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "992a9e24-bec8-4874-8f72-09ce137f4eb8",
+			"name": "Save to Startups Table",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		}
+	],
+	"connections": {
+		"Daily Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Search Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Web Scraper Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"News Scraping Agent": {
+			"main": [
+				[
+					{
+						"node": "Filter and Transform Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Filter and Transform Data": {
+			"main": [
+				[
+					{
+						"node": "Save to Startups Table",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

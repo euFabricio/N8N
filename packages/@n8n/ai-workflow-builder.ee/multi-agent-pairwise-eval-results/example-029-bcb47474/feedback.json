@@ -1,0 +1,258 @@
+{
+	"index": 29,
+	"status": "fail",
+	"durationMs": 175135,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8333333333333334,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 15,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).] The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).] The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).] The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8333333333333334,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 15,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).] The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).] The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).] The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.merge with numberInputs: 3 and mode: append (which is the default).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses 'n8n-nodes-base.aggregate' node (id: a4812f3b-bd4b-4f1a-ad6d-219fd9b9dc32) named 'Combine All Messages' instead of a 'n8n-nodes-base.merge' node. No merge node with numberInputs: 3 and mode: append is present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,1 @@
+Information we need is Firstname Lastname Title/designation Company Industry Email Mobile if possible Company size Social media links LinkedIn link Website Location City i have to create an n8n workflow that scrape the leads, saves into google sheet and then send emails. how to do so?e.g, dental clinic info, its decision maker info etc. how to scrape

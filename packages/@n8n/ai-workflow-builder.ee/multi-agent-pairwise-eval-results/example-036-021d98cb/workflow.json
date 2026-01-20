@@ -1,0 +1,256 @@
+{
+	"name": "3D Avatar Generator from User Photo using Banana Model",
+	"nodes": [
+		{
+			"id": "9a90e597-0504-4a78-bab4-da5d00de43f1",
+			"name": "Upload Photo Form",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"authentication": "none",
+				"formTitle": "3D Avatar Generator",
+				"formDescription": "Upload your photo to generate a 3D avatar model",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Upload Your Photo",
+							"fieldType": "file",
+							"fieldName": "user_photo",
+							"multipleFiles": false,
+							"acceptFileTypes": ".jpg, .jpeg, .png, .gif, .bmp, .webp",
+							"requiredField": true
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"appendAttribution": false,
+					"buttonLabel": "Generate 3D Avatar"
+				}
+			},
+			"webhookId": "a3aab710-de40-46e7-bd09-dfbd9b608f78"
+		},
+		{
+			"id": "b6ff37bd-59f2-4d0a-8222-759540308bef",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "submission_time",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "photo_filename",
+							"value": "={{ $json.user_photo[0].filename }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "photo_mimetype",
+							"value": "={{ $json.user_photo[0].mimetype }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "photo_size",
+							"value": "={{ $json.user_photo[0].size }}",
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "8c10c53a-d717-4055-a872-a543b91c112e",
+			"name": "Store Form Submission",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		},
+		{
+			"id": "8f32e6f2-7445-4d0a-a8e4-e2fdc10c98b2",
+			"name": "Prepare Banana API Request",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "image_data",
+							"value": "={{ $binary.user_photo.data }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "model_type",
+							"value": "3d_avatar",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "08455b63-ecf4-4400-95e8-377b3cbf9611",
+			"name": "Call Banana 3D Model API",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "POST",
+				"url": "https://api.banana.dev/v1/models/YOUR_MODEL_KEY/inference",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"name": "Authorization",
+							"value": "Bearer YOUR_BANANA_API_KEY"
+						}
+					]
+				},
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": "={\n  \"image\": {{ $json.image_data }},\n  \"modelInputs\": {\n    \"type\": {{ $json.model_type }}\n  }\n}",
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "json"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "a2d04e72-fe10-4cb6-a5f7-a0289a98af26",
+			"name": "Format 3D Model Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "status",
+							"value": "={{ $json.status || 'completed' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "model_url",
+							"value": "={{ $json.modelOutputs?.model_url || $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "processing_time",
+							"value": "={{ $json.processingTime || 'N/A' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "original_filename",
+							"value": "={{ $('Workflow Configuration').item.json.photo_filename }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Upload Photo Form": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Store Form Submission",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store Form Submission": {
+			"main": [
+				[
+					{
+						"node": "Prepare Banana API Request",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Banana API Request": {
+			"main": [
+				[
+					{
+						"node": "Call Banana 3D Model API",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Call Banana 3D Model API": {
+			"main": [
+				[
+					{
+						"node": "Format 3D Model Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

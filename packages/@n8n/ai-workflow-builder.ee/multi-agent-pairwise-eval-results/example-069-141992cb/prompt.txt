@@ -1,0 +1,7 @@
+I need to automate researching investors, either venture capital firms or angel investors. The workflow should search for 3 investors at a time to maintain detail quality, as I plan to loop this process later.
+
+Use SerpAPI or Perplexity to find and gather information about investors. For each investor found, collect the following details: Name (investor/firm name), Address, Representative Name, Type (VC or Angel), Country, whether they're open to Crypto investments, Contact email, and Capital amount.
+
+Store all collected information in a Google Sheet with these columns: Name, Address, Name, Type, Country, Open to Crypto, Contact (email), and Capital.
+
+To prevent duplicates: ensure there are no repeat VCs or Angel investors in the results, and include only one representative person per organization. Use the Remove Duplicates node to filter out any duplicate organizations that may appear across searches.

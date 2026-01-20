@@ -1,0 +1,346 @@
+{
+	"name": "Automated Google Drive File Categorization and Organization",
+	"nodes": [
+		{
+			"id": "77bb7563-d907-49b1-be6c-bdd826cc9d8d",
+			"name": "Run Twice Daily",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						},
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 18,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ad8ccde0-88ee-4792-9c6e-f828270b027c",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "categories",
+							"value": "[\"Work Documents\", \"Personal Files\", \"Financial Records\", \"Media & Photos\", \"Projects & Code\", \"Education & Learning\", \"Health & Medical\", \"Legal Documents\", \"Archives & Backups\", \"Miscellaneous\"]",
+							"type": "array"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "533927bd-d913-45ce-b454-c6277c402911",
+			"name": "List All Files",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "fileFolder",
+				"operation": "search",
+				"searchMethod": "query",
+				"queryString": "trashed = false and mimeType != 'application/vnd.google-apps.folder'",
+				"returnAll": true
+			}
+		},
+		{
+			"id": "37c82fd6-cf8b-4a9f-b825-ba77c53de891",
+			"name": "Create Category Folders",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "folder",
+				"operation": "create",
+				"name": "={{ $('Workflow Configuration').item.json.categories[$itemIndex] }}",
+				"driveId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "My Drive"
+				},
+				"folderId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "root"
+				}
+			}
+		},
+		{
+			"id": "4773f424-d8b7-47d4-b3dc-d0f02d9bb519",
+			"name": "Loop Over Files",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"batchSize": 1
+			}
+		},
+		{
+			"id": "2d84d393-24b9-49b8-ad86-e818073eca08",
+			"name": "Prepare File Data for AI",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "fileName",
+							"value": "={{ $json.name }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "fileId",
+							"value": "={{ $json.id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "mimeType",
+							"value": "={{ $json.mimeType }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "categories",
+							"value": "={{ $('Workflow Configuration').item.json.categories }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "2cc7d9c7-4c47-4abc-a644-71bdeb7d2630",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"category\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"The exact category name from the provided list that best matches this file\"\n\t\t},\n\t\t\"reasoning\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Brief explanation for why this category was chosen\"\n\t\t}\n\t},\n\t\"required\": [\"category\", \"reasoning\"]\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "742151f0-6136-49bd-9c0e-e63f1848ae00",
+			"name": "Google Gemini Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"modelName": "models/gemini-2.5-flash",
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "a173aeb9-4e89-499f-b53f-a62ef01f4ee2",
+			"name": "Categorize File with Gemini",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Categorize this file into one of the following categories:\n\n{{ $json.categories.join('\\n') }}\n\nFile details:\n- Name: {{ $json.fileName }}\n- Type: {{ $json.mimeType }}\n\nSelect the MOST APPROPRIATE category from the list above.",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a file organization assistant. Your task is to categorize files into one of the provided categories based on file name and type. You must choose exactly one category from the list provided. Consider file name keywords, file type/format, and common use cases. If the file doesn't clearly fit any specific category, use 'Miscellaneous'."
+				}
+			}
+		},
+		{
+			"id": "4cd95bcb-dea7-4446-82e2-5438e535af29",
+			"name": "Move File to Folder",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "file",
+				"operation": "move",
+				"fileId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $('Prepare File Data for AI').item.json.fileId }}"
+				},
+				"folderId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $('Create Category Folders').item.json.id }}"
+				}
+			}
+		},
+		{
+			"id": "27a111db-5e0f-4483-8cd3-4b66ff88354f",
+			"name": "Aggregate Results",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "totalFilesProcessed",
+							"value": "={{ $('Loop Over Files').item.json.totalItems }}",
+							"type": "number"
+						},
+						{
+							"id": "id-2",
+							"name": "message",
+							"value": "Google Drive organization complete. All files have been categorized and moved to their respective folders.",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Run Twice Daily": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Create Category Folders",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Category Folders": {
+			"main": [
+				[
+					{
+						"node": "List All Files",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"List All Files": {
+			"main": [
+				[
+					{
+						"node": "Loop Over Files",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Loop Over Files": {
+			"main": [
+				[
+					{
+						"node": "Aggregate Results",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Prepare File Data for AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare File Data for AI": {
+			"main": [
+				[
+					{
+						"node": "Categorize File with Gemini",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Categorize File with Gemini",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Gemini Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Categorize File with Gemini",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Categorize File with Gemini": {
+			"main": [
+				[
+					{
+						"node": "Move File to Folder",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Move File to Folder": {
+			"main": [
+				[
+					{
+						"node": "Loop Over Files",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

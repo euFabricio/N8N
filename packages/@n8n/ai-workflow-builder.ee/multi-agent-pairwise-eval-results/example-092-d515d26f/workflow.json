@@ -1,0 +1,200 @@
+{
+	"name": "Tableau to Google Sheets Data Transfer via PAT",
+	"nodes": [
+		{
+			"id": "bc8e0f26-e55d-4859-92aa-b4b7e9fc686d",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "tableauUrl",
+							"value": "YOUR_TABLEAU_URL_HERE",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "tableauPAT",
+							"value": "YOUR_TABLEAU_PAT_TOKEN_HERE",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "tableauTokenName",
+							"value": "YOUR_PAT_TOKEN_NAME_HERE",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "d943502f-66a6-472e-a709-d515157e8744",
+			"name": "Fetch Tableau Site ID",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "POST",
+				"url": "={{ $('Workflow Configuration').item.json.tableauUrl + '/api/3.19/auth/signin' }}",
+				"authentication": "none",
+				"sendQuery": false,
+				"sendHeaders": false,
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": "={\n  \"credentials\": {\n    \"personalAccessTokenName\": {{ $('Workflow Configuration').item.json.tableauTokenName }},\n    \"personalAccessTokenSecret\": {{ $('Workflow Configuration').item.json.tableauPAT }},\n    \"site\": {\n      \"contentUrl\": \"\"\n    }\n  }\n}",
+				"options": {}
+			}
+		},
+		{
+			"id": "4dd45591-e149-4f80-8272-4b9a289dbc54",
+			"name": "Fetch Tableau Data",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $('Workflow Configuration').item.json.tableauUrl + '/api/3.19/sites/' + $('Fetch Tableau Site ID').item.json.credentials.site.id + '/views/YOUR_VIEW_ID/data' }}",
+				"authentication": "genericCredentialType",
+				"genericAuthType": "httpHeaderAuth",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "X-Tableau-Auth",
+							"value": "={{ $('Fetch Tableau Site ID').item.json.credentials.token }}"
+						}
+					]
+				},
+				"sendQuery": false,
+				"sendBody": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "5b7f38b6-bd5b-4ae8-a7ff-c810e7d26237",
+			"name": "Transform Data for Sheets",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": []
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "e4f79fb9-8b38-4170-9b19-09407bd8a693",
+			"name": "Write to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		},
+		{
+			"id": "d877828f-9cf6-409c-96c8-2f751066fb64",
+			"name": "Schedule Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.2,
+			"position": [250, 1050],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"Schedule Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Fetch Tableau Site ID",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Tableau Site ID": {
+			"main": [
+				[
+					{
+						"node": "Fetch Tableau Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Tableau Data": {
+			"main": [
+				[
+					{
+						"node": "Transform Data for Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Transform Data for Sheets": {
+			"main": [
+				[
+					{
+						"node": "Write to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

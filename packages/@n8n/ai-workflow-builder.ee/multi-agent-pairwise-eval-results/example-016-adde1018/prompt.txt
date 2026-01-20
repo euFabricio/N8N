@@ -1,0 +1,10 @@
+I'd like to build a multi-step form that writes to a Google Sheet. Some of the questions involve choosing from a list of projects, which should be read dynamically from a Notion database (it's made up of the titles of the pages in the DB)
+Form step 1: ask the following questions:
+• Did you take part in the hackmation?
+If the answer is 'yes', route to step 2, otherwise to step 3
+Form step 2: Ask the following questions
+• How much did you enjoy the hackmation? (scale of 1 to 5)
+• Which project did you work on? (Select)
+• To release an MVP of your project, how many days/weeks of how many people's time would be required? (free text, with placeholder: E.g. 1 FE, 1 BE - 2 weeks each)
+Form step 3: Ask the following questions:
+• Which was your favourite hackmation project? (Select)

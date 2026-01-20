@@ -1,0 +1,262 @@
+{
+	"name": "Automated Fantacalcio Newsletter Creation and Distribution",
+	"nodes": [
+		{
+			"id": "143075e2-e892-4be6-a150-38241536d17f",
+			"name": "Schedule Newsletter",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.2,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 8,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "cdce1eb0-545c-4799-9232-11c84f93848a",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "rss_feed_url",
+							"value": "https://www.fantacalcio.it/feed",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "recipient_email",
+							"value": "your-email@example.com",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "newsletter_subject",
+							"value": "Fantacalcio Newsletter - Top 10 News",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "b7bceb2d-e11e-4b7c-a870-de34e79583a1",
+			"name": "Read Fantacalcio Feed",
+			"type": "n8n-nodes-base.rssFeedRead",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"url": "={{ $('Workflow Configuration').item.json.rss_feed_url }}"
+			}
+		},
+		{
+			"id": "4eb8de1c-e9ad-44fd-9a59-3ebd3f997f46",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "2eb122b4-3d14-4256-a7c9-1d9126711fe9",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"articles\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\",\n\t\t\t\t\"properties\": {\n\t\t\t\t\t\"title\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"abstract\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"link\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"imageUrl\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "d74147ab-ae78-4058-a76e-37d4601bf5b5",
+			"name": "Select Top 10 Articles",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Analyze the following RSS feed articles and select the 10 most relevant and important news articles about Fantacalcio. Rank them by relevance, importance, and recency.\n\nArticles:\n{{ $json }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a sports news editor specializing in Fantacalcio content. Your expertise lies in identifying the most relevant, important, and timely news articles for Fantacalcio enthusiasts.\n\nYour task is to:\n1. Analyze all provided RSS feed articles\n2. Evaluate each article based on:\n   - Relevance to Fantacalcio (player news, injuries, transfers, tactical analysis)\n   - Importance (impact on fantasy football decisions)\n   - Recency (prioritize recent news)\n3. Select the top 10 articles that would be most valuable to Fantacalcio players\n4. Return structured output with complete article details including title, abstract, link, and image URL\n\nBe objective and focus on content that helps fantasy football managers make informed decisions."
+				}
+			}
+		},
+		{
+			"id": "16b8ba1f-7089-409e-94a3-b9ea2671c463",
+			"name": "Limit to 10 Articles",
+			"type": "n8n-nodes-base.limit",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"maxItems": 10,
+				"keep": "firstItems"
+			}
+		},
+		{
+			"id": "98c583e8-e3d1-4143-ba4e-a7da7fe0dc86",
+			"name": "Combine Articles",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "articles",
+				"include": "allFields"
+			}
+		},
+		{
+			"id": "9ef070be-a5f2-4495-9e87-136bf802b8a1",
+			"name": "Create Newsletter HTML",
+			"type": "n8n-nodes-base.html",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "generateHtmlTemplate",
+				"html": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Fantacalcio Newsletter</title>\n</head>\n<body style=\"margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;\">\n  <table role=\"presentation\" style=\"width: 100%; border-collapse: collapse;\">\n    <tr>\n      <td style=\"padding: 20px 0; text-align: center; background-color: #2c3e50;\">\n        <h1 style=\"color: #ffffff; margin: 0; font-size: 28px;\">Fantacalcio Newsletter</h1>\n        <p style=\"color: #ecf0f1; margin: 10px 0 0 0; font-size: 14px;\">Your weekly digest of top Fantacalcio news</p>\n      </td>\n    </tr>\n  </table>\n  \n  <table role=\"presentation\" style=\"max-width: 600px; margin: 20px auto; background-color: #ffffff; border-collapse: collapse;\">\n    <tr>\n      <td style=\"padding: 30px;\">\n        {{ $json.articles.forEach(function(article) { }}\n        <table role=\"presentation\" style=\"width: 100%; border-collapse: collapse; margin-bottom: 30px; border-bottom: 1px solid #e0e0e0; padding-bottom: 20px;\">\n          <tr>\n            <td>\n              {{ if (article.image) { }}\n              <img src=\"{{ article.image }}\" alt=\"{{ article.title }}\" style=\"width: 100%; max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;\" />\n              {{ } }}\n              \n              <h2 style=\"color: #2c3e50; font-size: 22px; margin: 0 0 10px 0; line-height: 1.3;\">{{ article.title }}</h2>\n              \n              <p style=\"color: #555555; font-size: 15px; line-height: 1.6; margin: 0 0 15px 0;\">{{ article.abstract }}</p>\n              \n              <a href=\"{{ article.link }}\" style=\"display: inline-block; padding: 12px 24px; background-color: #3498db; color: #ffffff; text-decoration: none; border-radius: 5px; font-size: 14px; font-weight: bold;\">Read More</a>\n            </td>\n          </tr>\n        </table>\n        {{ }); }}\n      </td>\n    </tr>\n  </table>\n  \n  <table role=\"presentation\" style=\"width: 100%; border-collapse: collapse;\">\n    <tr>\n      <td style=\"padding: 20px; text-align: center; background-color: #2c3e50;\">\n        <p style=\"color: #ecf0f1; margin: 0; font-size: 12px;\">© 2024 Fantacalcio Newsletter. All rights reserved.</p>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>"
+			}
+		},
+		{
+			"id": "c9c7a77d-3bba-4489-85eb-dd0f2fc7aed0",
+			"name": "Send via Gmail",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "={{ $('Workflow Configuration').item.json.recipient_email }}",
+				"subject": "={{ $('Workflow Configuration').item.json.newsletter_subject }}",
+				"emailType": "html",
+				"message": "={{ $('Create Newsletter HTML').item.json.html }}"
+			},
+			"webhookId": "23dae8a1-2032-4f7b-a6f4-5b3f8dc4768c"
+		}
+	],
+	"connections": {
+		"Schedule Newsletter": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Read Fantacalcio Feed",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read Fantacalcio Feed": {
+			"main": [
+				[
+					{
+						"node": "Select Top 10 Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Select Top 10 Articles",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Select Top 10 Articles",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Select Top 10 Articles": {
+			"main": [
+				[
+					{
+						"node": "Limit to 10 Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Limit to 10 Articles": {
+			"main": [
+				[
+					{
+						"node": "Combine Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Combine Articles": {
+			"main": [
+				[
+					{
+						"node": "Create Newsletter HTML",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Newsletter HTML": {
+			"main": [
+				[
+					{
+						"node": "Send via Gmail",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

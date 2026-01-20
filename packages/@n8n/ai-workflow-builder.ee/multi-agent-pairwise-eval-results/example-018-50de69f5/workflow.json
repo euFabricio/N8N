@@ -1,0 +1,137 @@
+{
+	"name": "Find Matching Rows Between Two Google Sheets by ID",
+	"nodes": [
+		{
+			"id": "5757c6dd-7b67-4ecd-bf42-1b87363e28a9",
+			"name": "Read First Sheet",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__First Google Sheet ID__>"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "<__PLACEHOLDER_VALUE__First Sheet Name__>"
+				},
+				"options": {
+					"dataLocationOnSheet": {
+						"values": {
+							"rangeDefinition": "specifyRangeA1",
+							"range": ""
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "11546b78-fcab-4c59-8d11-4555ff13b31f",
+			"name": "Read Second Sheet",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__Second Google Sheet ID__>"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "<__PLACEHOLDER_VALUE__Second Sheet Name__>"
+				},
+				"options": {
+					"dataLocationOnSheet": {
+						"values": {
+							"rangeDefinition": "specifyRangeA1",
+							"range": ""
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "6aaedf81-484b-49b5-bdf6-52e75f8270c1",
+			"name": "Find Matching Rows",
+			"type": "n8n-nodes-base.compareDatasets",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"mergeByFields": {
+					"values": [
+						{
+							"field1": "id",
+							"field2": "id"
+						}
+					]
+				},
+				"resolve": "includeBoth",
+				"fuzzyCompare": false,
+				"options": {
+					"disableDotNotation": false
+				}
+			}
+		},
+		{
+			"id": "d3a459c1-253c-4483-90d8-82f8ac4ce8ba",
+			"name": "When clicking 'Test workflow'",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 810],
+			"parameters": {
+				"rule": {
+					"interval": []
+				}
+			}
+		}
+	],
+	"connections": {
+		"When clicking 'Test workflow'": {
+			"main": [
+				[
+					{
+						"node": "Read First Sheet",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Read Second Sheet",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read First Sheet": {
+			"main": [
+				[
+					{
+						"node": "Find Matching Rows",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read Second Sheet": {
+			"main": [
+				[
+					{
+						"node": "Find Matching Rows",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

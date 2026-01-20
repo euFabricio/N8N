@@ -1,0 +1,169 @@
+{
+	"name": "Daily Morning Weather Report Email with AI Summary",
+	"nodes": [
+		{
+			"id": "058a42e1-d4a8-4e45-ba2b-bb0898dd0ec2",
+			"name": "Daily 5 AM Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 5,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "49a8db5e-3348-4489-8fd2-28f759b09911",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "location",
+							"value": "<__PLACEHOLDER_VALUE__YOUR_CITY_NAME__>",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "email",
+							"value": "<__PLACEHOLDER_VALUE__YOUR_EMAIL@gmail.com__>",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "8b35e4a2-3358-47dc-a0f5-6227384aa2f0",
+			"name": "Get Current Weather",
+			"type": "n8n-nodes-base.openWeatherMap",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "currentWeather",
+				"locationSelection": "cityName",
+				"cityName": "={{ $('Workflow Configuration').item.json.location }}",
+				"format": "metric"
+			}
+		},
+		{
+			"id": "88cf5ad6-f5be-4144-8144-2ff7eb176dff",
+			"name": "Generate Weather Email",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Weather Data:\nTemperature: {{ $json.main.temp }}°F (Feels like: {{ $json.main.feels_like }}°F)\nConditions: {{ $json.weather[0].description }}\nHumidity: {{ $json.main.humidity }}%\nWind Speed: {{ $json.wind.speed }} mph\nCloudiness: {{ $json.clouds.all }}%\n\nPlease create a personalized weather email for this morning.",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are a friendly weather reporter creating personalized morning weather emails. Analyze weather data and create fun, engaging content with personality. Include warm greetings, temperature and feels-like info, weather conditions, humidity comfort levels, wind conditions, precipitation info, practical advice (clothing, umbrella, outdoor activities), and cheerful closings. Be conversational, fun, and helpful. Use emojis sparingly. Keep it concise but informative."
+				}
+			}
+		},
+		{
+			"id": "58376de0-8a3a-4405-a779-ace401b55e53",
+			"name": "OpenAI GPT-4o-mini",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o-mini"
+				}
+			}
+		},
+		{
+			"id": "13b477d2-5e7e-4e8c-89e2-55eafac3ff88",
+			"name": "Send Weather Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "={{ $('Workflow Configuration').item.json.email }}",
+				"subject": "={{ '☀️ Your Weather Report for ' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) }}",
+				"message": "={{ $('Generate Weather Email').item.json.output }}",
+				"options": {
+					"senderName": "Weather Bot"
+				}
+			},
+			"webhookId": "0ce9aa21-e08f-4468-8ce5-8da5bbad2594"
+		}
+	],
+	"connections": {
+		"Daily 5 AM Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Current Weather",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Current Weather": {
+			"main": [
+				[
+					{
+						"node": "Generate Weather Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4o-mini": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Generate Weather Email",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Weather Email": {
+			"main": [
+				[
+					{
+						"node": "Send Weather Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

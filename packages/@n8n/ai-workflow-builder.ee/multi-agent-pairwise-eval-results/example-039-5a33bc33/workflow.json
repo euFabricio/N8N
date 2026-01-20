@@ -1,0 +1,174 @@
+{
+	"name": "Zoom Meeting Summary to HighLevel Contact Notes",
+	"nodes": [
+		{
+			"id": "b2eeedc6-1380-4acf-974d-87d78827f917",
+			"name": "Zoom Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "zoom-summary-webhook",
+				"authentication": "headerAuth",
+				"responseMode": "onReceived",
+				"responseData": "allEntries"
+			},
+			"webhookId": "e5ebac70-6c72-4bcd-8063-265ffc455740"
+		},
+		{
+			"id": "aa3f6134-e3b9-4f69-833e-b4c4dbc6c00d",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "participantEmail",
+							"value": "={{ $json.payload.object.participant.email }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "meetingTopic",
+							"value": "={{ $json.payload.object.topic }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "summaryContent",
+							"value": "={{ $json.payload.object.summary }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "meetingId",
+							"value": "={{ $json.payload.object.id }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "526c3f31-926a-4b35-ba6c-0af46eed2702",
+			"name": "Process Zoom Summary",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "text",
+				"operation": "response",
+				"modelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o-mini"
+				},
+				"responses": {
+					"values": [
+						{
+							"type": "text",
+							"role": "user",
+							"content": "=Please reformat the following Zoom meeting summary into a clear, professional note format:\n\nMeeting Topic: {{ $json.meetingTopic }}\nSummary: {{ $json.summaryContent }}\n\nFormat the output as a well-structured note with key points, action items, and important highlights."
+						}
+					]
+				},
+				"simplify": true
+			}
+		},
+		{
+			"id": "a547dfd4-2ec2-4f99-b4f2-30a7d2ee953e",
+			"name": "Search Contact by Email",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "getAll",
+				"returnAll": false,
+				"limit": 1,
+				"filters": {
+					"query": "={{ $('Workflow Configuration').item.json.participantEmail }}"
+				}
+			}
+		},
+		{
+			"id": "59fbe675-cbfd-40a3-a54e-f0f1e5ff00d7",
+			"name": "Create Note on Contact",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "update",
+				"contactId": "={{ $('Search Contact by Email').item.json.id }}",
+				"updateFields": {
+					"customFields": {
+						"values": [
+							{
+								"fieldId": {
+									"__rl": true,
+									"mode": "id",
+									"value": "<__PLACEHOLDER_VALUE__Custom Field ID for Notes__>"
+								},
+								"fieldValue": "={{ $('Process Zoom Summary').item.json.message.content }}"
+							}
+						]
+					}
+				}
+			}
+		}
+	],
+	"connections": {
+		"Zoom Webhook": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Process Zoom Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process Zoom Summary": {
+			"main": [
+				[
+					{
+						"node": "Search Contact by Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Contact by Email": {
+			"main": [
+				[
+					{
+						"node": "Create Note on Contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

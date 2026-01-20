@@ -1,0 +1,1 @@
+Create a workflow that runs on a schedule and uses the HTTP Request node to extract responses from https://api.typeform.com/forms/{form_id}/responses and inserts them into a BigQuery table. Configure authentication credentials directly in the HTTP Request node's credential settings rather than passing API keys as text strings through other nodes.

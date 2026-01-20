@@ -1,0 +1,297 @@
+{
+	"name": "AI-Powered HubSpot Lead Generation and Email Outreach Assistant",
+	"nodes": [
+		{
+			"id": "bee94f58-cb21-42fc-afab-63872e834490",
+			"name": "Chat Interface",
+			"type": "@n8n/n8n-nodes-langchain.chatTrigger",
+			"typeVersion": 1.4,
+			"position": [250, 450],
+			"parameters": {
+				"public": false,
+				"availableInChat": false,
+				"options": {
+					"loadPreviousSession": "memory"
+				}
+			},
+			"webhookId": "d6a987fb-2f9e-49c6-8b8d-5ddc1bf75984"
+		},
+		{
+			"id": "0b88e1f1-a554-4272-ace8-2efc5711df84",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "productOfferingText",
+							"value": "={{ $json.chatInput }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "timestamp",
+							"value": "={{ new Date().toISOString() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "sessionId",
+							"value": "={{ $json.sessionId }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "898e9189-9a7a-41be-83c3-c5301d7023b4",
+			"name": "Extract Product Offering",
+			"type": "n8n-nodes-base.extractFromFile",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "text",
+				"binaryPropertyName": "data",
+				"destinationKey": "data"
+			}
+		},
+		{
+			"id": "f0369365-df56-4101-ba32-fcbeed3fb029",
+			"name": "Sales AI Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": true,
+				"promptType": "define",
+				"text": "={{ $json.chatInput }}",
+				"options": {
+					"systemMessage": "You are an expert sales consultant with deep knowledge of product positioning, target market analysis, and lead generation. Your role is to:\n\n1. CHALLENGE & REFINE: When a user presents a product offering, ask probing questions to help them refine:\n   - Target audience definition\n   - Unique value proposition\n   - Key differentiators\n   - Pricing strategy\n   - Ideal customer profile\n\n2. SEARCH HUBSPOT: Once the offering is well-defined, use the HubSpot tool to search for contacts that match the ideal customer profile based on:\n   - Industry\n   - Company size\n   - Job title\n   - Previous interactions\n   - Any other relevant criteria\n\n3. GENERATE OUTPUT: After finding potential leads, output a structured JSON with:\n   - Selected contact details (name, email, company)\n   - Personalized email subject line\n   - Personalized email body that highlights how the offering solves their specific pain points\n   - Reasoning for why this contact is a good fit\n\nBe conversational, ask one question at a time, and guide the user to create a compelling offering before searching for leads."
+				}
+			}
+		},
+		{
+			"id": "351ae1ac-e546-4b08-8e8f-162263678185",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "bb6487d6-1497-4f60-b8cf-6cb1b3665633",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"contextWindowLength": 10
+			}
+		},
+		{
+			"id": "e9872243-140a-47eb-b51c-8fbf15d22051",
+			"name": "HubSpot Search Tool",
+			"type": "n8n-nodes-base.hubspotTool",
+			"typeVersion": 2.2,
+			"position": [250, 450],
+			"parameters": {
+				"descriptionType": "manual",
+				"toolDescription": "Search HubSpot contacts to find potential customers matching specific criteria like industry, job title, company size, or other attributes. Use this to identify leads most likely interested in the product offering.",
+				"resource": "contact",
+				"operation": "search"
+			}
+		},
+		{
+			"id": "ce09cc2e-2ea9-48a0-807c-482d2a935a74",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"contactName\": {\n      \"type\": \"string\",\n      \"description\": \"Full name of the selected contact\"\n    },\n    \"contactEmail\": {\n      \"type\": \"string\",\n      \"description\": \"Email address of the contact\"\n    },\n    \"company\": {\n      \"type\": \"string\",\n      \"description\": \"Company name\"\n    },\n    \"jobTitle\": {\n      \"type\": \"string\",\n      \"description\": \"Job title of the contact\"\n    },\n    \"emailSubject\": {\n      \"type\": \"string\",\n      \"description\": \"Personalized email subject line\"\n    },\n    \"emailBody\": {\n      \"type\": \"string\",\n      \"description\": \"Personalized email body content\"\n    },\n    \"reasoning\": {\n      \"type\": \"string\",\n      \"description\": \"Why this contact is a good fit for the offering\"\n    }\n  },\n  \"required\": [\"contactName\", \"contactEmail\", \"emailSubject\", \"emailBody\", \"reasoning\"]\n}",
+				"autoFix": true,
+				"customizeRetryPrompt": false
+			}
+		},
+		{
+			"id": "6042fe17-58f6-472e-baa1-b5caa08a3b78",
+			"name": "Wait for User Approval",
+			"type": "n8n-nodes-base.wait",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resume": "webhook",
+				"httpMethod": "GET",
+				"responseMode": "onReceived",
+				"responseCode": 200,
+				"limitWaitTime": false,
+				"options": {}
+			},
+			"webhookId": "ad5ea674-90f2-4ced-b592-0820ec052c06"
+		},
+		{
+			"id": "bfd6f941-0ce0-4b18-ba48-d322594da8d1",
+			"name": "Create HubSpot Contact",
+			"type": "n8n-nodes-base.hubspot",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "upsert",
+				"email": "={{ $json.contactEmail }}",
+				"additionalFields": {
+					"firstName": "={{ $json.contactName.split(' ')[0] }}",
+					"lastName": "={{ $json.contactName.split(' ').slice(1).join(' ') }}",
+					"companyName": "={{ $json.company }}",
+					"jobTitle": "={{ $json.jobTitle }}"
+				}
+			}
+		},
+		{
+			"id": "986f3a3f-9308-47aa-8cc7-4faa11ddd726",
+			"name": "Create Email Draft",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "draft",
+				"operation": "create",
+				"subject": "={{ $json.emailSubject }}",
+				"emailType": "text",
+				"message": "={{ $json.emailBody }}",
+				"options": {
+					"sendTo": "={{ $json.contactEmail }}"
+				}
+			},
+			"webhookId": "a29ea2e4-aa41-49be-b67e-adf54f7447fb"
+		}
+	],
+	"connections": {
+		"Chat Interface": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Extract Product Offering",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Product Offering": {
+			"main": [
+				[
+					{
+						"node": "Sales AI Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Sales AI Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Sales AI Agent",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot Search Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Sales AI Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Sales AI Agent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Sales AI Agent": {
+			"main": [
+				[
+					{
+						"node": "Wait for User Approval",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Wait for User Approval": {
+			"main": [
+				[
+					{
+						"node": "Create HubSpot Contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create HubSpot Contact": {
+			"main": [
+				[
+					{
+						"node": "Create Email Draft",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

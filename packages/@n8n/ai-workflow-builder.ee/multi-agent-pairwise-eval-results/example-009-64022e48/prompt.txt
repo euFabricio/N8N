@@ -1,0 +1,45 @@
+You are building a B2B Lead Generation workflow that analyzes LinkedIn profiles. The workflow should be triggered by an n8n form where users can input a LinkedIn profile URL. Use a service like PhantomBuster or Apify to scrape the LinkedIn data from the provided URL.
+
+Once the LinkedIn data is retrieved, configure an AI Agent to process it with the following objective:
+
+The AI Agent should extract, structure, and qualify leads from the scraped LinkedIn profile data. It must extract:
+
+**Basic Info:** full_name, headline, location, profile_url, about_section (short summary)
+
+**Work Information:** current_company, current_position, previous_positions (last 3), skills (top 10)
+
+**Industry Details:** industry, experience_level (Junior / Mid / Senior / Director / C-Level)
+
+**Contact Signals:** email (if visible), phone (if visible), website, twitter / instagram / other links
+
+The AI Agent should score each lead from 1 to 100 based on: relevance to Social Media Marketing / Digital Marketing services, decision-making power, company size, LinkedIn activity, and fit for paid ads or social media management.
+
+Scoring rules:
+• 90–100 → HIGH Value Lead
+• 60–89 → MEDIUM Value Lead
+• 0–59 → LOW Value Lead
+
+After the AI Agent processes the data, connect a Structured Output Parser to parse the agent's output into this exact JSON structure:
+
+{
+"full_name": "",
+"headline": "",
+"location": "",
+"profile_url": "",
+"about": "",
+"current_company": "",
+"current_position": "",
+"previous_positions": [],
+"skills": [],
+"industry": "",
+"experience_level": "",
+"email": "",
+"phone": "",
+"website": "",
+"social_links": [],
+"lead_score": 0,
+"lead_category": "",
+"reason": ""
+}
+
+The agent should not hallucinate missing information—if data is unavailable, leave fields as empty strings or empty arrays. The lead_score reason should be 1–2 sentences explaining the scoring rationale. Keep all text concise and focused on business value.

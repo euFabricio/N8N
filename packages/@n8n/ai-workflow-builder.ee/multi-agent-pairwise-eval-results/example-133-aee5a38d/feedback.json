@@ -1,0 +1,258 @@
+{
+	"index": 133,
+	"status": "fail",
+	"durationMs": 184061,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a, type: @n8n/n8n-nodes-langchain.agent) with 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a) of type '@n8n/n8n-nodes-langchain.agent' connected to 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220) of type '@n8n/n8n-nodes-langchain.toolSerpApi' for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a) with type '@n8n/n8n-nodes-langchain.agent' connected to 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220) with type '@n8n/n8n-nodes-langchain.toolSerpApi' for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a, type: @n8n/n8n-nodes-langchain.agent) with 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a, type: @n8n/n8n-nodes-langchain.agent) with 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a) of type '@n8n/n8n-nodes-langchain.agent' connected to 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220) of type '@n8n/n8n-nodes-langchain.toolSerpApi' for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a) of type '@n8n/n8n-nodes-langchain.agent' connected to 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220) of type '@n8n/n8n-nodes-langchain.toolSerpApi' for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a) with type '@n8n/n8n-nodes-langchain.agent' connected to 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220) with type '@n8n/n8n-nodes-langchain.toolSerpApi' for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Perplexity node. Instead, it uses 'AI Agent - Search & Collect News' (node ID: 24df6e5d-0546-4c48-bd4d-e70fd745da2a) with type '@n8n/n8n-nodes-langchain.agent' connected to 'SerpAPI Search Tool' (node ID: 4536f4fa-5012-4881-a990-a61601e17220) with type '@n8n/n8n-nodes-langchain.toolSerpApi' for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}
