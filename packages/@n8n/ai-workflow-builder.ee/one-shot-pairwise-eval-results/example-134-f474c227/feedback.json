@@ -1,286 +1,286 @@
 {
-  "index": 134,
-  "status": "fail",
-  "durationMs": 113430,
-  "score": 0.375,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.7142857142857143,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 15,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 6,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] No node of type 'n8n-nodes-langchain.agent' is present in the workflow. The workflow uses 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead, which is a different node type. This is a <do> criterion requiring the AI Agent node, which is not present.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow at position [840, 500]. This is a <dont> criterion, so the presence of this node type is a VIOLATION (anti-pattern present)."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.75,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0,
-          "kind": "metric",
-          "comment": "[critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) is missing required input of type ai_embedding; [critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) received unsupported connection type ai_textSplitter; [critical] Node Load PDF Documents (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.75
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.7142857142857143,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 15,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 6,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Use n8n-nodes-langchain.chainRetrievalQa]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Use n8n-nodes-langchain.chainRetrievalQa]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] No node of type 'n8n-nodes-langchain.agent' is present in the workflow. The workflow uses 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead, which is a different node type. This is a <do> criterion requiring the AI Agent node, which is not present.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow at position [840, 500]. This is a <dont> criterion, so the presence of this node type is a VIOLATION (anti-pattern present).",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No node of type 'n8n-nodes-langchain.agent' is present in the workflow. The workflow uses 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead, which is a different node type. This is a <do> criterion requiring the AI Agent node, which is not present.",
-            "color": "red"
-          },
-          {
-            "text": "[Use n8n-nodes-langchain.chainRetrievalQa]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow at position [840, 500]. This is a <dont> criterion, so the presence of this node type is a VIOLATION (anti-pattern present).",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.75,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0,
-      "kind": "metric",
-      "comment": "[critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) is missing required input of type ai_embedding; [critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) received unsupported connection type ai_textSplitter; [critical] Node Load PDF Documents (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 134,
+	"status": "fail",
+	"durationMs": 113430,
+	"score": 0.375,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.7142857142857143,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 15,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] No node of type 'n8n-nodes-langchain.agent' is present in the workflow. The workflow uses 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead, which is a different node type. This is a <do> criterion requiring the AI Agent node, which is not present.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow at position [840, 500]. This is a <dont> criterion, so the presence of this node type is a VIOLATION (anti-pattern present)."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.75,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) is missing required input of type ai_embedding; [critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) received unsupported connection type ai_textSplitter; [critical] Node Load PDF Documents (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.75
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.7142857142857143,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 15,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use n8n-nodes-langchain.chainRetrievalQa]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead of an AI Agent node (type: n8n-nodes-langchain.agent). No node of type 'n8n-nodes-langchain.agent' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use n8n-nodes-langchain.chainRetrievalQa]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow. This is a <dont> criterion, so the presence of this node type is a VIOLATION.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] No node of type 'n8n-nodes-langchain.agent' is present in the workflow. The workflow uses 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead, which is a different node type. This is a <do> criterion requiring the AI Agent node, which is not present.; [Use n8n-nodes-langchain.chainRetrievalQa] Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow at position [840, 500]. This is a <dont> criterion, so the presence of this node type is a VIOLATION (anti-pattern present).",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.agent' is present in the workflow. The workflow uses 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) instead, which is a different node type. This is a <do> criterion requiring the AI Agent node, which is not present.",
+						"color": "red"
+					},
+					{
+						"text": "[Use n8n-nodes-langchain.chainRetrievalQa]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Compliance Analysis Agent' (type: @n8n/n8n-nodes-langchain.chainRetrievalQa) is present in the workflow at position [840, 500]. This is a <dont> criterion, so the presence of this node type is a VIOLATION (anti-pattern present).",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.75,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) is missing required input of type ai_embedding; [critical] Node Store Regulations in Vector DB (@n8n/n8n-nodes-langchain.vectorStoreInMemory) received unsupported connection type ai_textSplitter; [critical] Node Load PDF Documents (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

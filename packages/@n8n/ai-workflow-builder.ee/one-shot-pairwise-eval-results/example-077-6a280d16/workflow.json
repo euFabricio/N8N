@@ -1,630 +1,567 @@
 {
-  "name": "Daily YouTube Shorts - AI Story Videos",
-  "nodes": [
-    {
-      "id": "ba5a86a1-d1ef-4700-8b64-cf7e02204c4c",
-      "name": "Morning Schedule (9 AM)",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        200
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 9,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "8bea7a5b-22b3-4b0b-aa63-4f6f9bec4f79",
-      "name": "Morning Topics",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        540,
-        200
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "1",
-              "name": "timeSlot",
-              "value": "morning",
-              "type": "string"
-            },
-            {
-              "id": "2",
-              "name": "topics",
-              "value": [
-                "A mysterious stranger arrives in a small town",
-                "An unexpected discovery in an old attic",
-                "A chance encounter that changes everything"
-              ],
-              "type": "array"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "e1dded3b-eeb8-4c61-8368-ccee011c3691",
-      "name": "Afternoon Schedule (2 PM)",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        400
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 14,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "6051fdf0-6f56-42e4-8485-4af93ddf9fee",
-      "name": "Afternoon Topics",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "1",
-              "name": "timeSlot",
-              "value": "afternoon",
-              "type": "string"
-            },
-            {
-              "id": "2",
-              "name": "topics",
-              "value": [
-                "The last message from a forgotten friend",
-                "A secret hidden in plain sight",
-                "When time stood still for just a moment"
-              ],
-              "type": "array"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "06b52864-c6f2-47a3-aed7-b7183fa9a525",
-      "name": "Night Schedule (9 PM)",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        600
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 21,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "086a990a-8f99-4619-88d2-e3143e8d972b",
-      "name": "Night Topics",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        540,
-        600
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "1",
-              "name": "timeSlot",
-              "value": "night",
-              "type": "string"
-            },
-            {
-              "id": "2",
-              "name": "topics",
-              "value": [
-                "The shadow that followed me home",
-                "A dream that became reality",
-                "The choice that haunted forever"
-              ],
-              "type": "array"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "4e4d5fb5-b29b-4643-91b1-b9aec9a6f249",
-      "name": "Morning Path",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
-      "position": [
-        840,
-        200
-      ]
-    },
-    {
-      "id": "63136993-5b2d-4c01-bfd5-6dcd20e7f0a1",
-      "name": "Afternoon Path",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
-      "position": [
-        840,
-        400
-      ]
-    },
-    {
-      "id": "e7bf38fa-b8d3-462d-b273-5ffc8b397f92",
-      "name": "Night Path",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
-      "position": [
-        840,
-        600
-      ]
-    },
-    {
-      "id": "c030d80f-570b-4b17-9266-9ab1753fa32f",
-      "name": "Merge Schedules",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [
-        500,
-        1050
-      ],
-      "parameters": {
-        "mode": "append",
-        "numberInputs": 3
-      }
-    },
-    {
-      "id": "113dd502-1af9-4ab0-8215-313f6ee2515a",
-      "name": "Split Topics into Items",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "const items = [];\nfor (const item of $input.all()) {\n  const timeSlot = item.timeSlot;\n  const topics = item.topics;\n  \n  topics.forEach((topic, index) => {\n    items.push({\n      json: {\n        timeSlot: timeSlot,\n        topic: topic,\n        videoNumber: index + 1\n      }\n    });\n  });\n}\nreturn items;"
-      }
-    },
-    {
-      "id": "08140866-ed0e-4e39-83e6-c29d86b48b41",
-      "name": "Story Creator Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        1740,
-        400
-      ],
-      "parameters": {
-        "text": "={{ $json.topic }}",
-        "options": {
-          "systemMessage": "You are a creative storyteller specializing in short-form video content for YouTube Shorts.\n\nYour task:\n1. Take the given story topic and create a compelling 30-45 second narrative\n2. Write a vivid, visual description that can be used to generate video content\n3. Focus on strong imagery, emotion, and a clear beginning-middle-end structure\n4. Keep the language cinematic and descriptive\n5. Make it engaging for a young adult audience\n\nFormat your response as a single paragraph visual description suitable for video generation, without any additional commentary or metadata."
-        }
-      }
-    },
-    {
-      "id": "e7aa861a-d54b-4f7b-97e7-7708a2e05c4c",
-      "name": "GPT-4 Model",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        1200
-      ],
-      "parameters": {
-        "model": "gpt-4",
-        "options": {
-          "temperature": 0.8,
-          "maxTokens": 300
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "bbf786b9-ae6d-4028-91df-326dcdbd519c",
-      "name": "Prepare Video Generation",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        2040,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "1",
-              "name": "storyScript",
-              "value": "={{ $json.output }}",
-              "type": "string"
-            },
-            {
-              "id": "2",
-              "name": "topic",
-              "value": "={{ $json.topic }}",
-              "type": "string"
-            },
-            {
-              "id": "3",
-              "name": "timeSlot",
-              "value": "={{ $json.timeSlot }}",
-              "type": "string"
-            },
-            {
-              "id": "4",
-              "name": "videoNumber",
-              "value": "={{ $json.videoNumber }}",
-              "type": "number"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "f52b2c49-6814-44ad-ae02-a44ce93eb6b8",
-      "name": "Generate Video with Sora",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 2.1,
-      "position": [
-        2340,
-        400
-      ],
-      "parameters": {
-        "resource": "video",
-        "operation": "generate",
-        "modelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "sora-2-pro"
-        },
-        "prompt": "={{ $json.storyScript }}",
-        "seconds": 10,
-        "size": "720x1280",
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "f833ace1-ec24-46a8-a845-df5bbf787ac8",
-      "name": "Process Video Response",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2640,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// Extract video URL or file data from Sora response\nconst videoData = $input.item;\n\n// Sora returns video data - extract the URL or binary data\nlet videoUrl = '';\nif (videoData.url) {\n  videoUrl = videoData.url;\n} else if (videoData.data && videoData.data.url) {\n  videoUrl = videoData.data.url;\n}\n\nreturn {\n  json: {\n    videoUrl: videoUrl,\n    topic: videoData.topic,\n    storyScript: videoData.storyScript,\n    timeSlot: videoData.timeSlot,\n    videoNumber: videoData.videoNumber,\n    title: `Short Story: ${videoData.topic.substring(0, 50)}`,\n    description: `${videoData.storyScript}\n\n#Shorts #Story #AIGenerated`\n  }\n};"
-      }
-    },
-    {
-      "id": "dd2ab52c-4b2a-4c76-bcdf-16980f379493",
-      "name": "Download Video File",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        2940,
-        400
-      ],
-      "parameters": {
-        "authentication": "none",
-        "method": "GET",
-        "url": "={{ $json.videoUrl }}",
-        "options": {
-          "response": {
-            "response": {
-              "responseFormat": "file",
-              "outputPropertyName": "videoData"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "1b70ad54-ee48-4a90-a6c1-5c962df533d8",
-      "name": "Upload to YouTube",
-      "type": "n8n-nodes-base.youTube",
-      "typeVersion": 1,
-      "position": [
-        3240,
-        400
-      ],
-      "parameters": {
-        "resource": "video",
-        "operation": "upload",
-        "title": "={{ $json.title }}",
-        "regionCode": "US",
-        "categoryId": "24",
-        "binaryProperty": "videoData",
-        "options": {
-          "description": "={{ $json.description }}",
-          "privacyStatus": "public",
-          "tags": [
-            "shorts",
-            "story",
-            "ai",
-            "short story",
-            "creative"
-          ],
-          "madeForKids": false
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "c299fa42-3849-437f-95f9-3c6d1e255fe5",
-      "name": "Log Upload Success",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        3540,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "1",
-              "name": "status",
-              "value": "success",
-              "type": "string"
-            },
-            {
-              "id": "2",
-              "name": "videoId",
-              "value": "={{ $json.id }}",
-              "type": "string"
-            },
-            {
-              "id": "3",
-              "name": "uploadedAt",
-              "value": "={{ $now }}",
-              "type": "string"
-            },
-            {
-              "id": "4",
-              "name": "topic",
-              "value": "={{ $json.topic }}",
-              "type": "string"
-            },
-            {
-              "id": "5",
-              "name": "timeSlot",
-              "value": "={{ $json.timeSlot }}",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    }
-  ],
-  "connections": {
-    "Morning Schedule (9 AM)": {
-      "main": [
-        [
-          {
-            "node": "Morning Topics",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Afternoon Schedule (2 PM)": {
-      "main": [
-        [
-          {
-            "node": "Afternoon Topics",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Night Schedule (9 PM)": {
-      "main": [
-        [
-          {
-            "node": "Night Topics",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Night Topics": {
-      "main": [
-        [
-          {
-            "node": "Morning Path",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Afternoon Path",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Night Path",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Morning Path": {
-      "main": [
-        [
-          {
-            "node": "Merge Schedules",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Afternoon Path": {
-      "main": [
-        [
-          {
-            "node": "Merge Schedules",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "Night Path": {
-      "main": [
-        [
-          {
-            "node": "Merge Schedules",
-            "type": "main",
-            "index": 2
-          }
-        ]
-      ]
-    },
-    "Merge Schedules": {
-      "main": [
-        [
-          {
-            "node": "Split Topics into Items",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Split Topics into Items": {
-      "main": [
-        [
-          {
-            "node": "Story Creator Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Story Creator Agent": {
-      "main": [
-        [
-          {
-            "node": "Prepare Video Generation",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GPT-4 Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Story Creator Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Prepare Video Generation": {
-      "main": [
-        [
-          {
-            "node": "Generate Video with Sora",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Generate Video with Sora": {
-      "main": [
-        [
-          {
-            "node": "Process Video Response",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Process Video Response": {
-      "main": [
-        [
-          {
-            "node": "Download Video File",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Download Video File": {
-      "main": [
-        [
-          {
-            "node": "Upload to YouTube",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Upload to YouTube": {
-      "main": [
-        [
-          {
-            "node": "Log Upload Success",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Daily YouTube Shorts - AI Story Videos",
+	"nodes": [
+		{
+			"id": "ba5a86a1-d1ef-4700-8b64-cf7e02204c4c",
+			"name": "Morning Schedule (9 AM)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 200],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "8bea7a5b-22b3-4b0b-aa63-4f6f9bec4f79",
+			"name": "Morning Topics",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 200],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "timeSlot",
+							"value": "morning",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "topics",
+							"value": [
+								"A mysterious stranger arrives in a small town",
+								"An unexpected discovery in an old attic",
+								"A chance encounter that changes everything"
+							],
+							"type": "array"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "e1dded3b-eeb8-4c61-8368-ccee011c3691",
+			"name": "Afternoon Schedule (2 PM)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 400],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 14,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6051fdf0-6f56-42e4-8485-4af93ddf9fee",
+			"name": "Afternoon Topics",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "timeSlot",
+							"value": "afternoon",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "topics",
+							"value": [
+								"The last message from a forgotten friend",
+								"A secret hidden in plain sight",
+								"When time stood still for just a moment"
+							],
+							"type": "array"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "06b52864-c6f2-47a3-aed7-b7183fa9a525",
+			"name": "Night Schedule (9 PM)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 600],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 21,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "086a990a-8f99-4619-88d2-e3143e8d972b",
+			"name": "Night Topics",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 600],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "timeSlot",
+							"value": "night",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "topics",
+							"value": [
+								"The shadow that followed me home",
+								"A dream that became reality",
+								"The choice that haunted forever"
+							],
+							"type": "array"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "4e4d5fb5-b29b-4643-91b1-b9aec9a6f249",
+			"name": "Morning Path",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"position": [840, 200]
+		},
+		{
+			"id": "63136993-5b2d-4c01-bfd5-6dcd20e7f0a1",
+			"name": "Afternoon Path",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"position": [840, 400]
+		},
+		{
+			"id": "e7bf38fa-b8d3-462d-b273-5ffc8b397f92",
+			"name": "Night Path",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"position": [840, 600]
+		},
+		{
+			"id": "c030d80f-570b-4b17-9266-9ab1753fa32f",
+			"name": "Merge Schedules",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3,
+			"position": [500, 1050],
+			"parameters": {
+				"mode": "append",
+				"numberInputs": 3
+			}
+		},
+		{
+			"id": "113dd502-1af9-4ab0-8215-313f6ee2515a",
+			"name": "Split Topics into Items",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "const items = [];\nfor (const item of $input.all()) {\n  const timeSlot = item.timeSlot;\n  const topics = item.topics;\n  \n  topics.forEach((topic, index) => {\n    items.push({\n      json: {\n        timeSlot: timeSlot,\n        topic: topic,\n        videoNumber: index + 1\n      }\n    });\n  });\n}\nreturn items;"
+			}
+		},
+		{
+			"id": "08140866-ed0e-4e39-83e6-c29d86b48b41",
+			"name": "Story Creator Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1740, 400],
+			"parameters": {
+				"text": "={{ $json.topic }}",
+				"options": {
+					"systemMessage": "You are a creative storyteller specializing in short-form video content for YouTube Shorts.\n\nYour task:\n1. Take the given story topic and create a compelling 30-45 second narrative\n2. Write a vivid, visual description that can be used to generate video content\n3. Focus on strong imagery, emotion, and a clear beginning-middle-end structure\n4. Keep the language cinematic and descriptive\n5. Make it engaging for a young adult audience\n\nFormat your response as a single paragraph visual description suitable for video generation, without any additional commentary or metadata."
+				}
+			}
+		},
+		{
+			"id": "e7aa861a-d54b-4f7b-97e7-7708a2e05c4c",
+			"name": "GPT-4 Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 1200],
+			"parameters": {
+				"model": "gpt-4",
+				"options": {
+					"temperature": 0.8,
+					"maxTokens": 300
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "bbf786b9-ae6d-4028-91df-326dcdbd519c",
+			"name": "Prepare Video Generation",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [2040, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "storyScript",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "topic",
+							"value": "={{ $json.topic }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "timeSlot",
+							"value": "={{ $json.timeSlot }}",
+							"type": "string"
+						},
+						{
+							"id": "4",
+							"name": "videoNumber",
+							"value": "={{ $json.videoNumber }}",
+							"type": "number"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f52b2c49-6814-44ad-ae02-a44ce93eb6b8",
+			"name": "Generate Video with Sora",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [2340, 400],
+			"parameters": {
+				"resource": "video",
+				"operation": "generate",
+				"modelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "sora-2-pro"
+				},
+				"prompt": "={{ $json.storyScript }}",
+				"seconds": 10,
+				"size": "720x1280",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f833ace1-ec24-46a8-a845-df5bbf787ac8",
+			"name": "Process Video Response",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2640, 400],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Extract video URL or file data from Sora response\nconst videoData = $input.item;\n\n// Sora returns video data - extract the URL or binary data\nlet videoUrl = '';\nif (videoData.url) {\n  videoUrl = videoData.url;\n} else if (videoData.data && videoData.data.url) {\n  videoUrl = videoData.data.url;\n}\n\nreturn {\n  json: {\n    videoUrl: videoUrl,\n    topic: videoData.topic,\n    storyScript: videoData.storyScript,\n    timeSlot: videoData.timeSlot,\n    videoNumber: videoData.videoNumber,\n    title: `Short Story: ${videoData.topic.substring(0, 50)}`,\n    description: `${videoData.storyScript}\n\n#Shorts #Story #AIGenerated`\n  }\n};"
+			}
+		},
+		{
+			"id": "dd2ab52c-4b2a-4c76-bcdf-16980f379493",
+			"name": "Download Video File",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [2940, 400],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "={{ $json.videoUrl }}",
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "file",
+							"outputPropertyName": "videoData"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "1b70ad54-ee48-4a90-a6c1-5c962df533d8",
+			"name": "Upload to YouTube",
+			"type": "n8n-nodes-base.youTube",
+			"typeVersion": 1,
+			"position": [3240, 400],
+			"parameters": {
+				"resource": "video",
+				"operation": "upload",
+				"title": "={{ $json.title }}",
+				"regionCode": "US",
+				"categoryId": "24",
+				"binaryProperty": "videoData",
+				"options": {
+					"description": "={{ $json.description }}",
+					"privacyStatus": "public",
+					"tags": ["shorts", "story", "ai", "short story", "creative"],
+					"madeForKids": false
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "c299fa42-3849-437f-95f9-3c6d1e255fe5",
+			"name": "Log Upload Success",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [3540, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "status",
+							"value": "success",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoId",
+							"value": "={{ $json.id }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "uploadedAt",
+							"value": "={{ $now }}",
+							"type": "string"
+						},
+						{
+							"id": "4",
+							"name": "topic",
+							"value": "={{ $json.topic }}",
+							"type": "string"
+						},
+						{
+							"id": "5",
+							"name": "timeSlot",
+							"value": "={{ $json.timeSlot }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"Morning Schedule (9 AM)": {
+			"main": [
+				[
+					{
+						"node": "Morning Topics",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Afternoon Schedule (2 PM)": {
+			"main": [
+				[
+					{
+						"node": "Afternoon Topics",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Night Schedule (9 PM)": {
+			"main": [
+				[
+					{
+						"node": "Night Topics",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Night Topics": {
+			"main": [
+				[
+					{
+						"node": "Morning Path",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Afternoon Path",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Night Path",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Morning Path": {
+			"main": [
+				[
+					{
+						"node": "Merge Schedules",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Afternoon Path": {
+			"main": [
+				[
+					{
+						"node": "Merge Schedules",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Night Path": {
+			"main": [
+				[
+					{
+						"node": "Merge Schedules",
+						"type": "main",
+						"index": 2
+					}
+				]
+			]
+		},
+		"Merge Schedules": {
+			"main": [
+				[
+					{
+						"node": "Split Topics into Items",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Topics into Items": {
+			"main": [
+				[
+					{
+						"node": "Story Creator Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Story Creator Agent": {
+			"main": [
+				[
+					{
+						"node": "Prepare Video Generation",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4 Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Story Creator Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Video Generation": {
+			"main": [
+				[
+					{
+						"node": "Generate Video with Sora",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Video with Sora": {
+			"main": [
+				[
+					{
+						"node": "Process Video Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process Video Response": {
+			"main": [
+				[
+					{
+						"node": "Download Video File",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Download Video File": {
+			"main": [
+				[
+					{
+						"node": "Upload to YouTube",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to YouTube": {
+			"main": [
+				[
+					{
+						"node": "Log Upload Success",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

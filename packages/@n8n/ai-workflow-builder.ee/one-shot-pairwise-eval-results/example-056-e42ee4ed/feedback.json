@@ -1,306 +1,306 @@
 {
-  "index": 56,
-  "status": "fail",
-  "durationMs": 90675,
-  "score": 0.49999999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.25,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 9,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. There is no node of type 'n8n-nodes-base.formTrigger' or '@n8n/n8n-nodes-base.formTrigger' present in the workflow that would allow users to enter a LinkedIn profile URL through a form interface."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to accept LinkedIn profile URL input."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to collect LinkedIn profile URL input from users."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9999999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9999999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.25,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. There is no node of type 'n8n-nodes-base.formTrigger' or '@n8n/n8n-nodes-base.formTrigger' present in the workflow that would allow users to enter a LinkedIn profile URL through a form interface.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.",
-            "color": "red"
-          },
-          {
-            "text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. There is no node of type 'n8n-nodes-base.formTrigger' or '@n8n/n8n-nodes-base.formTrigger' present in the workflow that would allow users to enter a LinkedIn profile URL through a form interface.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to accept LinkedIn profile URL input.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.",
-            "color": "red"
-          },
-          {
-            "text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to accept LinkedIn profile URL input.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to collect LinkedIn profile URL input from users.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.",
-            "color": "red"
-          },
-          {
-            "text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to collect LinkedIn profile URL input from users.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9999999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 56,
+	"status": "fail",
+	"durationMs": 90675,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.25,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. There is no node of type 'n8n-nodes-base.formTrigger' or '@n8n/n8n-nodes-base.formTrigger' present in the workflow that would allow users to enter a LinkedIn profile URL through a form interface."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to accept LinkedIn profile URL input."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to collect LinkedIn profile URL input from users."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.25,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. There is no node of type 'n8n-nodes-base.formTrigger' or '@n8n/n8n-nodes-base.formTrigger' present in the workflow that would allow users to enter a LinkedIn profile URL through a form interface.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.",
+						"color": "red"
+					},
+					{
+						"text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. There is no node of type 'n8n-nodes-base.formTrigger' or '@n8n/n8n-nodes-base.formTrigger' present in the workflow that would allow users to enter a LinkedIn profile URL through a form interface.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to accept LinkedIn profile URL input.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.",
+						"color": "red"
+					},
+					{
+						"text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to accept LinkedIn profile URL input.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.] The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.; [Use a service like PhantomBuster or Apify to scrap linkedin data.] The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to collect LinkedIn profile URL input from users.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) to parse the AI Agent (n8n-nodes-langchain.agent) output.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain a Structured Output Parser node. Instead, it uses a Code node named 'Structure Lead Data' (id: b08eef14-18d7-4acd-b3a1-224b130904ea, type: n8n-nodes-base.code) to manually parse the AI Agent output. No node of type '@n8n/n8n-nodes-langchain.outputParserStructured' or 'n8n-nodes-langchain.outputParserStructured' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain any PhantomBuster or Apify nodes. The workflow only contains: a manual trigger (Start Analysis), an AI Agent (LinkedIn Lead Analyzer), a language model sub-node (GPT-4 Model), and a Code node (Structure Lead Data). There is no evidence of integration with PhantomBuster or Apify services for scraping LinkedIn data.",
+						"color": "red"
+					},
+					{
+						"text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a manual trigger node (id: 6e0159d2-c743-4abc-9ce3-3bd97712f25a, name: 'Start Analysis', type: n8n-nodes-base.manualTrigger) instead of an n8n form trigger. No form trigger node is present in the workflow to collect LinkedIn profile URL input from users.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

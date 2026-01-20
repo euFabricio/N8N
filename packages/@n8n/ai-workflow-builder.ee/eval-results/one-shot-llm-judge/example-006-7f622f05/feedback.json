@@ -1,310 +1,310 @@
 {
-  "index": 6,
-  "status": "pass",
-  "durationMs": 50014,
-  "score": 0.9509259259259258,
-  "evaluators": [
-    {
-      "name": "llm-judge",
-      "feedback": [
-        {
-          "key": "llm-judge.functionality",
-          "metric": "functionality",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.expressions",
-          "metric": "expressions",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.nodeConfiguration",
-          "metric": "nodeConfiguration",
-          "score": 0.95,
-          "kind": "metric",
-          "comment": "[minor] Postgres node 'Query New Entries' has a placeholder SQL query. While this is acceptable since the user didn't provide a specific query, a more concrete example query would be more helpful (though the placeholder does include a reasonable example in the description).; [minor] Slack node 'Send Slack Notification' has a placeholder channel ID. This is expected since the user didn't specify a channel, but it's a required runtime configuration."
-        },
-        {
-          "key": "llm-judge.efficiency",
-          "metric": "efficiency",
-          "score": 0.75,
-          "kind": "metric",
-          "comment": "[major] Workflow sends Slack notifications even when no new entries are found, creating unnecessary API calls and noise. The Code node handles empty results but still passes to Slack.; [minor] The workflow could benefit from an IF node to conditionally send Slack messages only when hasNewEntries is true, avoiding empty notifications."
-        },
-        {
-          "key": "llm-judge.efficiency.redundancyScore",
-          "metric": "efficiency.redundancyScore",
-          "score": 0.85,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.efficiency.pathOptimization",
-          "metric": "efficiency.pathOptimization",
-          "score": 0.65,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.efficiency.nodeCountEfficiency",
-          "metric": "efficiency.nodeCountEfficiency",
-          "score": 0.75,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.dataFlow",
-          "metric": "dataFlow",
-          "score": 0.75,
-          "kind": "metric",
-          "comment": "[major] Workflow sends Slack notification even when no new entries are found (hasNewEntries: false case). The Code node returns data in both cases, but there's no conditional routing to prevent unnecessary notifications.; [minor] JSON.stringify in the summary formatting could produce overly verbose output for complex database entries, making Slack messages difficult to read. Better to selectively format specific fields.; [minor] The Code node uses 'runOnceForAllItems' mode and manually accesses $input.all(), which is correct, but the data structure transformation doesn't preserve original item metadata that might be useful for debugging."
-        },
-        {
-          "key": "llm-judge.maintainability",
-          "metric": "maintainability",
-          "score": 0.8833333333333334,
-          "kind": "metric",
-          "comment": "[minor] No conditional logic to prevent Slack notification when no new entries are found - the workflow will send 'No new entries found' messages every 5 minutes unnecessarily; [minor] Error handling is not implemented - if database query fails or Slack API is unavailable, the workflow has no fallback mechanism"
-        },
-        {
-          "key": "llm-judge.maintainability.nodeNamingQuality",
-          "metric": "maintainability.nodeNamingQuality",
-          "score": 0.95,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.maintainability.workflowOrganization",
-          "metric": "maintainability.workflowOrganization",
-          "score": 0.9,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.maintainability.modularity",
-          "metric": "maintainability.modularity",
-          "score": 0.8,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.bestPractices",
-          "metric": "bestPractices",
-          "score": 0.75,
-          "kind": "metric",
-          "comment": "[minor] Missing empty notification prevention - The workflow does not check if there are new entries before sending Slack notification. Best practice states: 'Always include empty notification prevention - check that alert-worthy items exist (items.length > 0) before proceeding to notification nodes.' While the Code node sets hasNewEntries flag, there's no IF node to prevent sending notifications when no entries exist, which could result in 'No new entries found' messages being sent to Slack every 5 minutes.; [minor] Missing post-notification logging/tracking - Best practices recommend including 'Post-Notification: logging/tracking' in the workflow structure to track sent notifications for audit trails and duplicate prevention. The workflow has saveDataSuccessExecution enabled but no dedicated logging node for tracking which notifications were sent.; [minor] No error handling or Continue on Fail configuration - Best practices mention 'Consider using error handling paths with Continue on Fail settings for redundancy.' While not explicitly required for a basic monitoring workflow, the absence of any error handling means a single failure (database connection issue, Slack API error) will stop the entire workflow without notification."
-        },
-        {
-          "key": "llm-judge.overallScore",
-          "metric": "overallScore",
-          "score": 0.9158730158730158,
-          "kind": "score",
-          "comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure."
-        }
-      ],
-      "averageScore": 0.9158730158730158
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9999999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9999999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "llm-judge",
-      "metric": "functionality",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "expressions",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "nodeConfiguration",
-      "score": 0.95,
-      "kind": "metric",
-      "comment": "[minor] Postgres node 'Query New Entries' has a placeholder SQL query. While this is acceptable since the user didn't provide a specific query, a more concrete example query would be more helpful (though the placeholder does include a reasonable example in the description).; [minor] Slack node 'Send Slack Notification' has a placeholder channel ID. This is expected since the user didn't specify a channel, but it's a required runtime configuration."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency",
-      "score": 0.75,
-      "kind": "metric",
-      "comment": "[major] Workflow sends Slack notifications even when no new entries are found, creating unnecessary API calls and noise. The Code node handles empty results but still passes to Slack.; [minor] The workflow could benefit from an IF node to conditionally send Slack messages only when hasNewEntries is true, avoiding empty notifications."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.redundancyScore",
-      "score": 0.85,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.pathOptimization",
-      "score": 0.65,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.nodeCountEfficiency",
-      "score": 0.75,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "dataFlow",
-      "score": 0.75,
-      "kind": "metric",
-      "comment": "[major] Workflow sends Slack notification even when no new entries are found (hasNewEntries: false case). The Code node returns data in both cases, but there's no conditional routing to prevent unnecessary notifications.; [minor] JSON.stringify in the summary formatting could produce overly verbose output for complex database entries, making Slack messages difficult to read. Better to selectively format specific fields.; [minor] The Code node uses 'runOnceForAllItems' mode and manually accesses $input.all(), which is correct, but the data structure transformation doesn't preserve original item metadata that might be useful for debugging."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability",
-      "score": 0.8833333333333334,
-      "kind": "metric",
-      "comment": "[minor] No conditional logic to prevent Slack notification when no new entries are found - the workflow will send 'No new entries found' messages every 5 minutes unnecessarily; [minor] Error handling is not implemented - if database query fails or Slack API is unavailable, the workflow has no fallback mechanism"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.nodeNamingQuality",
-      "score": 0.95,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.workflowOrganization",
-      "score": 0.9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.modularity",
-      "score": 0.8,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "bestPractices",
-      "score": 0.75,
-      "kind": "metric",
-      "comment": "[minor] Missing empty notification prevention - The workflow does not check if there are new entries before sending Slack notification. Best practice states: 'Always include empty notification prevention - check that alert-worthy items exist (items.length > 0) before proceeding to notification nodes.' While the Code node sets hasNewEntries flag, there's no IF node to prevent sending notifications when no entries exist, which could result in 'No new entries found' messages being sent to Slack every 5 minutes.; [minor] Missing post-notification logging/tracking - Best practices recommend including 'Post-Notification: logging/tracking' in the workflow structure to track sent notifications for audit trails and duplicate prevention. The workflow has saveDataSuccessExecution enabled but no dedicated logging node for tracking which notifications were sent.; [minor] No error handling or Continue on Fail configuration - Best practices mention 'Consider using error handling paths with Continue on Fail settings for redundancy.' While not explicitly required for a basic monitoring workflow, the absence of any error handling means a single failure (database connection issue, Slack API error) will stop the entire workflow without notification."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "overallScore",
-      "score": 0.9158730158730158,
-      "kind": "score",
-      "comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure."
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9999999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 6,
+	"status": "pass",
+	"durationMs": 50014,
+	"score": 0.9509259259259258,
+	"evaluators": [
+		{
+			"name": "llm-judge",
+			"feedback": [
+				{
+					"key": "llm-judge.functionality",
+					"metric": "functionality",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.expressions",
+					"metric": "expressions",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.nodeConfiguration",
+					"metric": "nodeConfiguration",
+					"score": 0.95,
+					"kind": "metric",
+					"comment": "[minor] Postgres node 'Query New Entries' has a placeholder SQL query. While this is acceptable since the user didn't provide a specific query, a more concrete example query would be more helpful (though the placeholder does include a reasonable example in the description).; [minor] Slack node 'Send Slack Notification' has a placeholder channel ID. This is expected since the user didn't specify a channel, but it's a required runtime configuration."
+				},
+				{
+					"key": "llm-judge.efficiency",
+					"metric": "efficiency",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Workflow sends Slack notifications even when no new entries are found, creating unnecessary API calls and noise. The Code node handles empty results but still passes to Slack.; [minor] The workflow could benefit from an IF node to conditionally send Slack messages only when hasNewEntries is true, avoiding empty notifications."
+				},
+				{
+					"key": "llm-judge.efficiency.redundancyScore",
+					"metric": "efficiency.redundancyScore",
+					"score": 0.85,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.pathOptimization",
+					"metric": "efficiency.pathOptimization",
+					"score": 0.65,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.nodeCountEfficiency",
+					"metric": "efficiency.nodeCountEfficiency",
+					"score": 0.75,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.dataFlow",
+					"metric": "dataFlow",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Workflow sends Slack notification even when no new entries are found (hasNewEntries: false case). The Code node returns data in both cases, but there's no conditional routing to prevent unnecessary notifications.; [minor] JSON.stringify in the summary formatting could produce overly verbose output for complex database entries, making Slack messages difficult to read. Better to selectively format specific fields.; [minor] The Code node uses 'runOnceForAllItems' mode and manually accesses $input.all(), which is correct, but the data structure transformation doesn't preserve original item metadata that might be useful for debugging."
+				},
+				{
+					"key": "llm-judge.maintainability",
+					"metric": "maintainability",
+					"score": 0.8833333333333334,
+					"kind": "metric",
+					"comment": "[minor] No conditional logic to prevent Slack notification when no new entries are found - the workflow will send 'No new entries found' messages every 5 minutes unnecessarily; [minor] Error handling is not implemented - if database query fails or Slack API is unavailable, the workflow has no fallback mechanism"
+				},
+				{
+					"key": "llm-judge.maintainability.nodeNamingQuality",
+					"metric": "maintainability.nodeNamingQuality",
+					"score": 0.95,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.workflowOrganization",
+					"metric": "maintainability.workflowOrganization",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.modularity",
+					"metric": "maintainability.modularity",
+					"score": 0.8,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.bestPractices",
+					"metric": "bestPractices",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[minor] Missing empty notification prevention - The workflow does not check if there are new entries before sending Slack notification. Best practice states: 'Always include empty notification prevention - check that alert-worthy items exist (items.length > 0) before proceeding to notification nodes.' While the Code node sets hasNewEntries flag, there's no IF node to prevent sending notifications when no entries exist, which could result in 'No new entries found' messages being sent to Slack every 5 minutes.; [minor] Missing post-notification logging/tracking - Best practices recommend including 'Post-Notification: logging/tracking' in the workflow structure to track sent notifications for audit trails and duplicate prevention. The workflow has saveDataSuccessExecution enabled but no dedicated logging node for tracking which notifications were sent.; [minor] No error handling or Continue on Fail configuration - Best practices mention 'Consider using error handling paths with Continue on Fail settings for redundancy.' While not explicitly required for a basic monitoring workflow, the absence of any error handling means a single failure (database connection issue, Slack API error) will stop the entire workflow without notification."
+				},
+				{
+					"key": "llm-judge.overallScore",
+					"metric": "overallScore",
+					"score": 0.9158730158730158,
+					"kind": "score",
+					"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure."
+				}
+			],
+			"averageScore": 0.9158730158730158
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "llm-judge",
+			"metric": "functionality",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "expressions",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "nodeConfiguration",
+			"score": 0.95,
+			"kind": "metric",
+			"comment": "[minor] Postgres node 'Query New Entries' has a placeholder SQL query. While this is acceptable since the user didn't provide a specific query, a more concrete example query would be more helpful (though the placeholder does include a reasonable example in the description).; [minor] Slack node 'Send Slack Notification' has a placeholder channel ID. This is expected since the user didn't specify a channel, but it's a required runtime configuration."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Workflow sends Slack notifications even when no new entries are found, creating unnecessary API calls and noise. The Code node handles empty results but still passes to Slack.; [minor] The workflow could benefit from an IF node to conditionally send Slack messages only when hasNewEntries is true, avoiding empty notifications."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.redundancyScore",
+			"score": 0.85,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.pathOptimization",
+			"score": 0.65,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.nodeCountEfficiency",
+			"score": 0.75,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "dataFlow",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Workflow sends Slack notification even when no new entries are found (hasNewEntries: false case). The Code node returns data in both cases, but there's no conditional routing to prevent unnecessary notifications.; [minor] JSON.stringify in the summary formatting could produce overly verbose output for complex database entries, making Slack messages difficult to read. Better to selectively format specific fields.; [minor] The Code node uses 'runOnceForAllItems' mode and manually accesses $input.all(), which is correct, but the data structure transformation doesn't preserve original item metadata that might be useful for debugging."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability",
+			"score": 0.8833333333333334,
+			"kind": "metric",
+			"comment": "[minor] No conditional logic to prevent Slack notification when no new entries are found - the workflow will send 'No new entries found' messages every 5 minutes unnecessarily; [minor] Error handling is not implemented - if database query fails or Slack API is unavailable, the workflow has no fallback mechanism"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.nodeNamingQuality",
+			"score": 0.95,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.workflowOrganization",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.modularity",
+			"score": 0.8,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "bestPractices",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[minor] Missing empty notification prevention - The workflow does not check if there are new entries before sending Slack notification. Best practice states: 'Always include empty notification prevention - check that alert-worthy items exist (items.length > 0) before proceeding to notification nodes.' While the Code node sets hasNewEntries flag, there's no IF node to prevent sending notifications when no entries exist, which could result in 'No new entries found' messages being sent to Slack every 5 minutes.; [minor] Missing post-notification logging/tracking - Best practices recommend including 'Post-Notification: logging/tracking' in the workflow structure to track sent notifications for audit trails and duplicate prevention. The workflow has saveDataSuccessExecution enabled but no dedicated logging node for tracking which notifications were sent.; [minor] No error handling or Continue on Fail configuration - Best practices mention 'Consider using error handling paths with Continue on Fail settings for redundancy.' While not explicitly required for a basic monitoring workflow, the absence of any error handling means a single failure (database connection issue, Slack API error) will stop the entire workflow without notification."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "overallScore",
+			"score": 0.9158730158730158,
+			"kind": "score",
+			"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, maintainable structure."
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

@@ -1,308 +1,308 @@
 {
-  "index": 47,
-  "status": "fail",
-  "durationMs": 136631,
-  "score": 0.43749999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.25,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 9,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] VIOLATION: The workflow uses a Code node named 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data before sending to the Gmail node. No Set node is used between the scraped leads and the email node to organize the information.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] VIOLATION: The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize the information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] VIOLATION: The workflow uses Code nodes to organize information for both Google Sheets and email. Node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields. Additionally, nodes 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) structure and organize data that flows to Google Sheets."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) to organize and prepare email data (emailSubject, emailBody, emailTo) before sending to the Gmail node. No Set node is used for this purpose between the scraped leads and the email node.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) structures and organizes lead data that flows to the Google Sheets node."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data for the email node. This Code node creates the emailSubject, emailBody, and emailTo fields that are consumed by the Gmail node. No Set node is used between the scraped leads and the email node for this purpose.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow flows directly from 'Has Email?' (IF node, id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to 'Save to Google Sheets' (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without any Set node in between to organize the data. The data organization for Google Sheets is performed by Code nodes earlier in the workflow ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn'), not by a Set node.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) organize and structure data that flows to the Google Sheets node."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.8749999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Node Sticky Note a432297c (n8n-nodes-base.stickyNote) received unsupported connection type main"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.8749999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.25,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] VIOLATION: The workflow uses a Code node named 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data before sending to the Gmail node. No Set node is used between the scraped leads and the email node to organize the information.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] VIOLATION: The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize the information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] VIOLATION: The workflow uses Code nodes to organize information for both Google Sheets and email. Node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields. Additionally, nodes 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) structure and organize data that flows to Google Sheets.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "VIOLATION: The workflow uses a Code node named 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data before sending to the Gmail node. No Set node is used between the scraped leads and the email node to organize the information.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "VIOLATION: The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize the information specifically for Google Sheets.",
-            "color": "red"
-          },
-          {
-            "text": "[Use code node to organize the information for google sheets or email node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "VIOLATION: The workflow uses Code nodes to organize information for both Google Sheets and email. Node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields. Additionally, nodes 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) structure and organize data that flows to Google Sheets.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) to organize and prepare email data (emailSubject, emailBody, emailTo) before sending to the Gmail node. No Set node is used for this purpose between the scraped leads and the email node.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) structures and organizes lead data that flows to the Google Sheets node.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) to organize and prepare email data (emailSubject, emailBody, emailTo) before sending to the Gmail node. No Set node is used for this purpose between the scraped leads and the email node.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize information specifically for Google Sheets.",
-            "color": "red"
-          },
-          {
-            "text": "[Use code node to organize the information for google sheets or email node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) structures and organizes lead data that flows to the Google Sheets node.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data for the email node. This Code node creates the emailSubject, emailBody, and emailTo fields that are consumed by the Gmail node. No Set node is used between the scraped leads and the email node for this purpose.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow flows directly from 'Has Email?' (IF node, id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to 'Save to Google Sheets' (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without any Set node in between to organize the data. The data organization for Google Sheets is performed by Code nodes earlier in the workflow ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn'), not by a Set node.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) organize and structure data that flows to the Google Sheets node.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data for the email node. This Code node creates the emailSubject, emailBody, and emailTo fields that are consumed by the Gmail node. No Set node is used between the scraped leads and the email node for this purpose.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow flows directly from 'Has Email?' (IF node, id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to 'Save to Google Sheets' (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without any Set node in between to organize the data. The data organization for Google Sheets is performed by Code nodes earlier in the workflow ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn'), not by a Set node.",
-            "color": "red"
-          },
-          {
-            "text": "[Use code node to organize the information for google sheets or email node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) organize and structure data that flows to the Google Sheets node.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.8749999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Node Sticky Note a432297c (n8n-nodes-base.stickyNote) received unsupported connection type main"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 47,
+	"status": "fail",
+	"durationMs": 136631,
+	"score": 0.43749999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.25,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] VIOLATION: The workflow uses a Code node named 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data before sending to the Gmail node. No Set node is used between the scraped leads and the email node to organize the information.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] VIOLATION: The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize the information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] VIOLATION: The workflow uses Code nodes to organize information for both Google Sheets and email. Node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields. Additionally, nodes 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) structure and organize data that flows to Google Sheets."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) to organize and prepare email data (emailSubject, emailBody, emailTo) before sending to the Gmail node. No Set node is used for this purpose between the scraped leads and the email node.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) structures and organizes lead data that flows to the Google Sheets node."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data for the email node. This Code node creates the emailSubject, emailBody, and emailTo fields that are consumed by the Gmail node. No Set node is used between the scraped leads and the email node for this purpose.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow flows directly from 'Has Email?' (IF node, id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to 'Save to Google Sheets' (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without any Set node in between to organize the data. The data organization for Google Sheets is performed by Code nodes earlier in the workflow ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn'), not by a Set node.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) organize and structure data that flows to the Google Sheets node."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8749999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Sticky Note a432297c (n8n-nodes-base.stickyNote) received unsupported connection type main"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8749999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.25,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] VIOLATION: The workflow uses a Code node named 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data before sending to the Gmail node. No Set node is used between the scraped leads and the email node to organize the information.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] VIOLATION: The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize the information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] VIOLATION: The workflow uses Code nodes to organize information for both Google Sheets and email. Node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields. Additionally, nodes 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) structure and organize data that flows to Google Sheets.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: The workflow uses a Code node named 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data before sending to the Gmail node. No Set node is used between the scraped leads and the email node to organize the information.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize the information specifically for Google Sheets.",
+						"color": "red"
+					},
+					{
+						"text": "[Use code node to organize the information for google sheets or email node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: The workflow uses Code nodes to organize information for both Google Sheets and email. Node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields. Additionally, nodes 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) structure and organize data that flows to Google Sheets.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) to organize and prepare email data (emailSubject, emailBody, emailTo) before sending to the Gmail node. No Set node is used for this purpose between the scraped leads and the email node.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize information specifically for Google Sheets.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) structures and organizes lead data that flows to the Google Sheets node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) to organize and prepare email data (emailSubject, emailBody, emailTo) before sending to the Gmail node. No Set node is used for this purpose between the scraped leads and the email node.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow sends data directly from the 'Has Email?' IF node (id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to the 'Save to Google Sheets' node (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without using a Set node to organize the information. The data flows through Code nodes ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn') but no Set node is used to organize information specifically for Google Sheets.",
+						"color": "red"
+					},
+					{
+						"text": "[Use code node to organize the information for google sheets or email node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) structures and organizes lead data that flows to the Google Sheets node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.] The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data for the email node. This Code node creates the emailSubject, emailBody, and emailTo fields that are consumed by the Gmail node. No Set node is used between the scraped leads and the email node for this purpose.; [Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.] The workflow flows directly from 'Has Email?' (IF node, id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to 'Save to Google Sheets' (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without any Set node in between to organize the data. The data organization for Google Sheets is performed by Code nodes earlier in the workflow ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn'), not by a Set node.; [Use code node to organize the information for google sheets or email node.] The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) organize and structure data that flows to the Google Sheets node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to email node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625, type: n8n-nodes-base.code) to organize and prepare data for the email node. This Code node creates the emailSubject, emailBody, and emailTo fields that are consumed by the Gmail node. No Set node is used between the scraped leads and the email node for this purpose.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a set node (n8n-nodes-base.set) to organize the information to send from the scrapped leads to google sheets node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow flows directly from 'Has Email?' (IF node, id: 22a6aba9-c58d-4e01-9b59-b6f2f2f53753) to 'Save to Google Sheets' (id: 0779c0d3-4636-4461-ac92-f86262bd5b8d) without any Set node in between to organize the data. The data organization for Google Sheets is performed by Code nodes earlier in the workflow ('Parse & Enrich Lead Data' and 'Find Decision Maker LinkedIn'), not by a Set node.",
+						"color": "red"
+					},
+					{
+						"text": "[Use code node to organize the information for google sheets or email node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow violates this anti-pattern by using Code nodes to organize information: (1) 'Generate Personalized Email' (id: 22d02d16-400e-47be-b2ba-35b3530f9625) organizes data for the email node by creating emailSubject, emailBody, and emailTo fields; (2) 'Parse & Enrich Lead Data' (id: 1b3c4959-417f-4632-b012-7fe1c31b7766) and 'Find Decision Maker LinkedIn' (id: 45258158-8735-44a5-bc29-03e5f324d471) organize and structure data that flows to the Google Sheets node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8749999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Sticky Note a432297c (n8n-nodes-base.stickyNote) received unsupported connection type main"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

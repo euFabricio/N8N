@@ -1,260 +1,260 @@
 {
-  "index": 84,
-  "status": "fail",
-  "durationMs": 76399,
-  "score": 0.43749999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.5,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references {{ $json.tweetText }} and the Gmail node 'Send Email Summary' references {{ $json.emailSubject }} and {{ $json.emailBody }}, but there are no Set nodes that format these fields independently for each output channel. The workflow flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.8749999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Failed to resolve connections for node Process Both Outputs (n8n-nodes-base.merge): Expression did not resolve to an array"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.8749999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.5,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references {{ $json.tweetText }} and the Gmail node 'Send Email Summary' references {{ $json.emailSubject }} and {{ $json.emailBody }}, but there are no Set nodes that format these fields independently for each output channel. The workflow flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references {{ $json.tweetText }} and the Gmail node 'Send Email Summary' references {{ $json.emailSubject }} and {{ $json.emailBody }}, but there are no Set nodes that format these fields independently for each output channel. The workflow flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.8749999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Failed to resolve connections for node Process Both Outputs (n8n-nodes-base.merge): Expression did not resolve to an array"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 84,
+	"status": "fail",
+	"durationMs": 76399,
+	"score": 0.43749999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references {{ $json.tweetText }} and the Gmail node 'Send Email Summary' references {{ $json.emailSubject }} and {{ $json.emailBody }}, but there are no Set nodes that format these fields independently for each output channel. The workflow flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8749999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Failed to resolve connections for node Process Both Outputs (n8n-nodes-base.merge): Expression did not resolve to an array"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8749999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references '={{ $json.tweetText }}' and the Gmail node 'Send Email Summary' references '={{ $json.emailSubject }}' and '={{ $json.emailBody }}', but there are no Set nodes that independently format these fields for each output channel. The data flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references {{ $json.tweetText }} and the Gmail node 'Send Email Summary' references {{ $json.emailSubject }} and {{ $json.emailBody }}, but there are no Set nodes that format these fields independently for each output channel. The workflow flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Set nodes (n8n-nodes-base.set). The Twitter node 'Post to Twitter' references {{ $json.tweetText }} and the Gmail node 'Send Email Summary' references {{ $json.emailSubject }} and {{ $json.emailBody }}, but there are no Set nodes that format these fields independently for each output channel. The workflow flows directly from 'Search Drone News' (Perplexity node) to both 'Post to Twitter' and 'Send Email Summary' without any intermediate Set nodes to format the data differently for each channel.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8749999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Failed to resolve connections for node Process Both Outputs (n8n-nodes-base.merge): Expression did not resolve to an array"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

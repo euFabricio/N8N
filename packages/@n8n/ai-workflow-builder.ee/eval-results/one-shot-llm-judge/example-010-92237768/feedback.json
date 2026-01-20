@@ -1,316 +1,316 @@
 {
-  "index": 10,
-  "status": "pass",
-  "durationMs": 137708,
-  "score": 0.7544444444444445,
-  "evaluators": [
-    {
-      "name": "llm-judge",
-      "feedback": [
-        {
-          "key": "llm-judge.functionality",
-          "metric": "functionality",
-          "score": 0.75,
-          "kind": "metric",
-          "comment": "[major] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators (Slack/Webhook)' - flagged content is formatted but never actually sent to moderators, breaking the core notification requirement; [minor] Using manualTrigger instead of a webhook or form trigger - for a content submission system, an automated trigger would be more appropriate to receive actual user submissions"
-        },
-        {
-          "key": "llm-judge.connections",
-          "metric": "connections",
-          "score": 0.75,
-          "kind": "metric",
-          "comment": "[major] Format Flagged Content Alert node (Set) has no outgoing main connection to the Notify Moderators node. The formatted alert data is prepared but never sent, breaking the execution path for flagged content.; [minor] Mark as Approved node (Set) has no outgoing connection. While approved content may not require further action, the workflow should either explicitly terminate or connect to a logging/storage node to complete the execution path."
-        },
-        {
-          "key": "llm-judge.expressions",
-          "metric": "expressions",
-          "score": 0.55,
-          "kind": "metric",
-          "comment": "[critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'reviewUrl': 'https://yourapp.com/moderation/review/{{ $json.contentId }}' should be '=https://yourapp.com/moderation/review/{{ $json.contentId }}'; [critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'alertMessage': Complex multi-line string with expressions requires '=' prefix"
-        },
-        {
-          "key": "llm-judge.nodeConfiguration",
-          "metric": "nodeConfiguration",
-          "score": 0.98,
-          "kind": "metric",
-          "comment": "[minor] HTTP Request node 'Notify Moderators (Slack/Webhook)' uses placeholder URL which is expected given no specific endpoint was provided by user, but the jsonBody structure could be simplified - currently sending both 'text' (formatted message) and duplicate data fields"
-        },
-        {
-          "key": "llm-judge.efficiency",
-          "metric": "efficiency",
-          "score": 0.9233333333333333,
-          "kind": "metric",
-          "comment": "[minor] The 'Format Flagged Content Alert' node contains redundant data copying (contentId, userId, content) that already exists in the data stream and could be referenced directly in the notification node; [minor] The 'Notify Moderators' node is missing from the connection chain - it should be connected to 'Format Flagged Content Alert' to complete the workflow execution path"
-        },
-        {
-          "key": "llm-judge.efficiency.redundancyScore",
-          "metric": "efficiency.redundancyScore",
-          "score": 0.9,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.efficiency.pathOptimization",
-          "metric": "efficiency.pathOptimization",
-          "score": 0.95,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.efficiency.nodeCountEfficiency",
-          "metric": "efficiency.nodeCountEfficiency",
-          "score": 0.92,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.dataFlow",
-          "metric": "dataFlow",
-          "score": 0.55,
-          "kind": "metric",
-          "comment": "[critical] Data structure mismatch in 'Format Flagged Content Alert' node - attempting to access fields (contentId, userId, submittedAt) from $json that don't exist in the guardrails node output. The guardrails node only outputs guardrailResults and the original text, not the metadata from previous nodes.; [major] Complex JavaScript expression in alertMessage field uses array methods (.map, .join) on guardrailResults without proper error handling. If guardrailResults is not an array or is undefined, this will cause runtime errors.; [major] The 'Is Content Flagged?' IF node references $json.guardrailResults.some() but the actual output structure from the guardrails node may not match this assumption. The guardrails node outputs a specific structure that needs to be verified.; [minor] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators' node - the formatted alert data won't flow to the notification endpoint, breaking the workflow's core functionality.; [minor] The 'Mark as Approved' node output is not connected to any downstream action, resulting in approved content having no further processing or logging."
-        },
-        {
-          "key": "llm-judge.maintainability",
-          "metric": "maintainability",
-          "score": 0.8733333333333334,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.maintainability.nodeNamingQuality",
-          "metric": "maintainability.nodeNamingQuality",
-          "score": 0.94,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.maintainability.workflowOrganization",
-          "metric": "maintainability.workflowOrganization",
-          "score": 0.85,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.maintainability.modularity",
-          "metric": "maintainability.modularity",
-          "score": 0.83,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.bestPractices",
-          "metric": "bestPractices",
-          "score": 0.75,
-          "kind": "metric",
-          "comment": "[major] Missing data persistence for moderation results. Best practice for triage workflows states 'Always include logging nodes to track outcomes for monitoring and analysis.' The workflow flags content and notifies moderators but doesn't store the moderation results (flagged items, violations detected, approval status) anywhere for audit trails or tracking. This is critical for a moderation system where you need to track what was flagged, when, and why."
-        },
-        {
-          "key": "llm-judge.overallScore",
-          "metric": "overallScore",
-          "score": 0.7576190476190476,
-          "kind": "score",
-          "comment": "The workflow demonstrates well-configured nodes, efficient design, maintainable structure."
-        }
-      ],
-      "averageScore": 0.7576190476190476
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.75,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0,
-          "kind": "metric",
-          "comment": "[critical] Node AI Content Moderation (@n8n/n8n-nodes-langchain.guardrails) received unsupported connection type ai_languageModel; [critical] Node Notify Moderators (Slack/Webhook) (n8n-nodes-base.httpRequest) is missing required input of type main"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.75
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "llm-judge",
-      "metric": "functionality",
-      "score": 0.75,
-      "kind": "metric",
-      "comment": "[major] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators (Slack/Webhook)' - flagged content is formatted but never actually sent to moderators, breaking the core notification requirement; [minor] Using manualTrigger instead of a webhook or form trigger - for a content submission system, an automated trigger would be more appropriate to receive actual user submissions"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "connections",
-      "score": 0.75,
-      "kind": "metric",
-      "comment": "[major] Format Flagged Content Alert node (Set) has no outgoing main connection to the Notify Moderators node. The formatted alert data is prepared but never sent, breaking the execution path for flagged content.; [minor] Mark as Approved node (Set) has no outgoing connection. While approved content may not require further action, the workflow should either explicitly terminate or connect to a logging/storage node to complete the execution path."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "expressions",
-      "score": 0.55,
-      "kind": "metric",
-      "comment": "[critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'reviewUrl': 'https://yourapp.com/moderation/review/{{ $json.contentId }}' should be '=https://yourapp.com/moderation/review/{{ $json.contentId }}'; [critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'alertMessage': Complex multi-line string with expressions requires '=' prefix"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "nodeConfiguration",
-      "score": 0.98,
-      "kind": "metric",
-      "comment": "[minor] HTTP Request node 'Notify Moderators (Slack/Webhook)' uses placeholder URL which is expected given no specific endpoint was provided by user, but the jsonBody structure could be simplified - currently sending both 'text' (formatted message) and duplicate data fields"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency",
-      "score": 0.9233333333333333,
-      "kind": "metric",
-      "comment": "[minor] The 'Format Flagged Content Alert' node contains redundant data copying (contentId, userId, content) that already exists in the data stream and could be referenced directly in the notification node; [minor] The 'Notify Moderators' node is missing from the connection chain - it should be connected to 'Format Flagged Content Alert' to complete the workflow execution path"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.redundancyScore",
-      "score": 0.9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.pathOptimization",
-      "score": 0.95,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.nodeCountEfficiency",
-      "score": 0.92,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "dataFlow",
-      "score": 0.55,
-      "kind": "metric",
-      "comment": "[critical] Data structure mismatch in 'Format Flagged Content Alert' node - attempting to access fields (contentId, userId, submittedAt) from $json that don't exist in the guardrails node output. The guardrails node only outputs guardrailResults and the original text, not the metadata from previous nodes.; [major] Complex JavaScript expression in alertMessage field uses array methods (.map, .join) on guardrailResults without proper error handling. If guardrailResults is not an array or is undefined, this will cause runtime errors.; [major] The 'Is Content Flagged?' IF node references $json.guardrailResults.some() but the actual output structure from the guardrails node may not match this assumption. The guardrails node outputs a specific structure that needs to be verified.; [minor] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators' node - the formatted alert data won't flow to the notification endpoint, breaking the workflow's core functionality.; [minor] The 'Mark as Approved' node output is not connected to any downstream action, resulting in approved content having no further processing or logging."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability",
-      "score": 0.8733333333333334,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.nodeNamingQuality",
-      "score": 0.94,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.workflowOrganization",
-      "score": 0.85,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.modularity",
-      "score": 0.83,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "bestPractices",
-      "score": 0.75,
-      "kind": "metric",
-      "comment": "[major] Missing data persistence for moderation results. Best practice for triage workflows states 'Always include logging nodes to track outcomes for monitoring and analysis.' The workflow flags content and notifies moderators but doesn't store the moderation results (flagged items, violations detected, approval status) anywhere for audit trails or tracking. This is critical for a moderation system where you need to track what was flagged, when, and why."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "overallScore",
-      "score": 0.7576190476190476,
-      "kind": "score",
-      "comment": "The workflow demonstrates well-configured nodes, efficient design, maintainable structure."
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.75,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0,
-      "kind": "metric",
-      "comment": "[critical] Node AI Content Moderation (@n8n/n8n-nodes-langchain.guardrails) received unsupported connection type ai_languageModel; [critical] Node Notify Moderators (Slack/Webhook) (n8n-nodes-base.httpRequest) is missing required input of type main"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 10,
+	"status": "pass",
+	"durationMs": 137708,
+	"score": 0.7544444444444445,
+	"evaluators": [
+		{
+			"name": "llm-judge",
+			"feedback": [
+				{
+					"key": "llm-judge.functionality",
+					"metric": "functionality",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators (Slack/Webhook)' - flagged content is formatted but never actually sent to moderators, breaking the core notification requirement; [minor] Using manualTrigger instead of a webhook or form trigger - for a content submission system, an automated trigger would be more appropriate to receive actual user submissions"
+				},
+				{
+					"key": "llm-judge.connections",
+					"metric": "connections",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Format Flagged Content Alert node (Set) has no outgoing main connection to the Notify Moderators node. The formatted alert data is prepared but never sent, breaking the execution path for flagged content.; [minor] Mark as Approved node (Set) has no outgoing connection. While approved content may not require further action, the workflow should either explicitly terminate or connect to a logging/storage node to complete the execution path."
+				},
+				{
+					"key": "llm-judge.expressions",
+					"metric": "expressions",
+					"score": 0.55,
+					"kind": "metric",
+					"comment": "[critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'reviewUrl': 'https://yourapp.com/moderation/review/{{ $json.contentId }}' should be '=https://yourapp.com/moderation/review/{{ $json.contentId }}'; [critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'alertMessage': Complex multi-line string with expressions requires '=' prefix"
+				},
+				{
+					"key": "llm-judge.nodeConfiguration",
+					"metric": "nodeConfiguration",
+					"score": 0.98,
+					"kind": "metric",
+					"comment": "[minor] HTTP Request node 'Notify Moderators (Slack/Webhook)' uses placeholder URL which is expected given no specific endpoint was provided by user, but the jsonBody structure could be simplified - currently sending both 'text' (formatted message) and duplicate data fields"
+				},
+				{
+					"key": "llm-judge.efficiency",
+					"metric": "efficiency",
+					"score": 0.9233333333333333,
+					"kind": "metric",
+					"comment": "[minor] The 'Format Flagged Content Alert' node contains redundant data copying (contentId, userId, content) that already exists in the data stream and could be referenced directly in the notification node; [minor] The 'Notify Moderators' node is missing from the connection chain - it should be connected to 'Format Flagged Content Alert' to complete the workflow execution path"
+				},
+				{
+					"key": "llm-judge.efficiency.redundancyScore",
+					"metric": "efficiency.redundancyScore",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.pathOptimization",
+					"metric": "efficiency.pathOptimization",
+					"score": 0.95,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.nodeCountEfficiency",
+					"metric": "efficiency.nodeCountEfficiency",
+					"score": 0.92,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.dataFlow",
+					"metric": "dataFlow",
+					"score": 0.55,
+					"kind": "metric",
+					"comment": "[critical] Data structure mismatch in 'Format Flagged Content Alert' node - attempting to access fields (contentId, userId, submittedAt) from $json that don't exist in the guardrails node output. The guardrails node only outputs guardrailResults and the original text, not the metadata from previous nodes.; [major] Complex JavaScript expression in alertMessage field uses array methods (.map, .join) on guardrailResults without proper error handling. If guardrailResults is not an array or is undefined, this will cause runtime errors.; [major] The 'Is Content Flagged?' IF node references $json.guardrailResults.some() but the actual output structure from the guardrails node may not match this assumption. The guardrails node outputs a specific structure that needs to be verified.; [minor] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators' node - the formatted alert data won't flow to the notification endpoint, breaking the workflow's core functionality.; [minor] The 'Mark as Approved' node output is not connected to any downstream action, resulting in approved content having no further processing or logging."
+				},
+				{
+					"key": "llm-judge.maintainability",
+					"metric": "maintainability",
+					"score": 0.8733333333333334,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.maintainability.nodeNamingQuality",
+					"metric": "maintainability.nodeNamingQuality",
+					"score": 0.94,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.workflowOrganization",
+					"metric": "maintainability.workflowOrganization",
+					"score": 0.85,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.modularity",
+					"metric": "maintainability.modularity",
+					"score": 0.83,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.bestPractices",
+					"metric": "bestPractices",
+					"score": 0.75,
+					"kind": "metric",
+					"comment": "[major] Missing data persistence for moderation results. Best practice for triage workflows states 'Always include logging nodes to track outcomes for monitoring and analysis.' The workflow flags content and notifies moderators but doesn't store the moderation results (flagged items, violations detected, approval status) anywhere for audit trails or tracking. This is critical for a moderation system where you need to track what was flagged, when, and why."
+				},
+				{
+					"key": "llm-judge.overallScore",
+					"metric": "overallScore",
+					"score": 0.7576190476190476,
+					"kind": "score",
+					"comment": "The workflow demonstrates well-configured nodes, efficient design, maintainable structure."
+				}
+			],
+			"averageScore": 0.7576190476190476
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.75,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node AI Content Moderation (@n8n/n8n-nodes-langchain.guardrails) received unsupported connection type ai_languageModel; [critical] Node Notify Moderators (Slack/Webhook) (n8n-nodes-base.httpRequest) is missing required input of type main"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.75
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "llm-judge",
+			"metric": "functionality",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators (Slack/Webhook)' - flagged content is formatted but never actually sent to moderators, breaking the core notification requirement; [minor] Using manualTrigger instead of a webhook or form trigger - for a content submission system, an automated trigger would be more appropriate to receive actual user submissions"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "connections",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Format Flagged Content Alert node (Set) has no outgoing main connection to the Notify Moderators node. The formatted alert data is prepared but never sent, breaking the execution path for flagged content.; [minor] Mark as Approved node (Set) has no outgoing connection. While approved content may not require further action, the workflow should either explicitly terminate or connect to a logging/storage node to complete the execution path."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "expressions",
+			"score": 0.55,
+			"kind": "metric",
+			"comment": "[critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'reviewUrl': 'https://yourapp.com/moderation/review/{{ $json.contentId }}' should be '=https://yourapp.com/moderation/review/{{ $json.contentId }}'; [critical] Missing '=' prefix in 'Format Flagged Content Alert' node, field 'alertMessage': Complex multi-line string with expressions requires '=' prefix"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "nodeConfiguration",
+			"score": 0.98,
+			"kind": "metric",
+			"comment": "[minor] HTTP Request node 'Notify Moderators (Slack/Webhook)' uses placeholder URL which is expected given no specific endpoint was provided by user, but the jsonBody structure could be simplified - currently sending both 'text' (formatted message) and duplicate data fields"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency",
+			"score": 0.9233333333333333,
+			"kind": "metric",
+			"comment": "[minor] The 'Format Flagged Content Alert' node contains redundant data copying (contentId, userId, content) that already exists in the data stream and could be referenced directly in the notification node; [minor] The 'Notify Moderators' node is missing from the connection chain - it should be connected to 'Format Flagged Content Alert' to complete the workflow execution path"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.redundancyScore",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.pathOptimization",
+			"score": 0.95,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.nodeCountEfficiency",
+			"score": 0.92,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "dataFlow",
+			"score": 0.55,
+			"kind": "metric",
+			"comment": "[critical] Data structure mismatch in 'Format Flagged Content Alert' node - attempting to access fields (contentId, userId, submittedAt) from $json that don't exist in the guardrails node output. The guardrails node only outputs guardrailResults and the original text, not the metadata from previous nodes.; [major] Complex JavaScript expression in alertMessage field uses array methods (.map, .join) on guardrailResults without proper error handling. If guardrailResults is not an array or is undefined, this will cause runtime errors.; [major] The 'Is Content Flagged?' IF node references $json.guardrailResults.some() but the actual output structure from the guardrails node may not match this assumption. The guardrails node outputs a specific structure that needs to be verified.; [minor] Missing connection from 'Format Flagged Content Alert' to 'Notify Moderators' node - the formatted alert data won't flow to the notification endpoint, breaking the workflow's core functionality.; [minor] The 'Mark as Approved' node output is not connected to any downstream action, resulting in approved content having no further processing or logging."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability",
+			"score": 0.8733333333333334,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.nodeNamingQuality",
+			"score": 0.94,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.workflowOrganization",
+			"score": 0.85,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.modularity",
+			"score": 0.83,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "bestPractices",
+			"score": 0.75,
+			"kind": "metric",
+			"comment": "[major] Missing data persistence for moderation results. Best practice for triage workflows states 'Always include logging nodes to track outcomes for monitoring and analysis.' The workflow flags content and notifies moderators but doesn't store the moderation results (flagged items, violations detected, approval status) anywhere for audit trails or tracking. This is critical for a moderation system where you need to track what was flagged, when, and why."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "overallScore",
+			"score": 0.7576190476190476,
+			"kind": "score",
+			"comment": "The workflow demonstrates well-configured nodes, efficient design, maintainable structure."
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.75,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node AI Content Moderation (@n8n/n8n-nodes-langchain.guardrails) received unsupported connection type ai_languageModel; [critical] Node Notify Moderators (Slack/Webhook) (n8n-nodes-base.httpRequest) is missing required input of type main"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

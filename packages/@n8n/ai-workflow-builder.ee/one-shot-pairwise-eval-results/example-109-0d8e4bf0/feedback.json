@@ -1,308 +1,308 @@
 {
-  "index": 109,
-  "status": "fail",
-  "durationMs": 138963,
-  "score": 0.44,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.5,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 9,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 9,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest', not the OpenAI node. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes used as language models for the AI Agent, which are not the same as the standalone OpenAI node.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing prompt, duration, format, and resolution parameters for Sora video generation. This violates the 'dont' criterion.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes set videoNumber, batchName, and batchTime properties which can be considered as topics/metadata. This violates the 'dont' criterion."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Instead, video generation is performed using HTTP Request nodes: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest'.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow uses HTTP Request nodes to create Sora videos. Three nodes are present: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create multiple items with videoNumber, batchName, and batchTime properties, effectively setting topics/data for subsequent processing."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest'. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes which are language model connectors, not the required OpenAI node for Sora video creation.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters. This violates the anti-pattern requirement.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create video items with properties including 'videoNumber', 'batchName', and 'batchTime', which effectively set topic-related information. This violates the anti-pattern requirement."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.88,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.4,
-          "kind": "metric",
-          "comment": "[major] Agent node \"Generate Story Script\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 2\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 3\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.88
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.5,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest', not the OpenAI node. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes used as language models for the AI Agent, which are not the same as the standalone OpenAI node.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing prompt, duration, format, and resolution parameters for Sora video generation. This violates the 'dont' criterion.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes set videoNumber, batchName, and batchTime properties which can be considered as topics/metadata. This violates the 'dont' criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest', not the OpenAI node. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes used as language models for the AI Agent, which are not the same as the standalone OpenAI node.",
-            "color": "red"
-          },
-          {
-            "text": "[Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing prompt, duration, format, and resolution parameters for Sora video generation. This violates the 'dont' criterion.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a Code node to set the topics.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes set videoNumber, batchName, and batchTime properties which can be considered as topics/metadata. This violates the 'dont' criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Instead, video generation is performed using HTTP Request nodes: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest'.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow uses HTTP Request nodes to create Sora videos. Three nodes are present: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create multiple items with videoNumber, batchName, and batchTime properties, effectively setting topics/data for subsequent processing.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Instead, video generation is performed using HTTP Request nodes: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest'.",
-            "color": "red"
-          },
-          {
-            "text": "[Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses HTTP Request nodes to create Sora videos. Three nodes are present: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a Code node to set the topics.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create multiple items with videoNumber, batchName, and batchTime properties, effectively setting topics/data for subsequent processing.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest'. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes which are language model connectors, not the required OpenAI node for Sora video creation.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters. This violates the anti-pattern requirement.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create video items with properties including 'videoNumber', 'batchName', and 'batchTime', which effectively set topic-related information. This violates the anti-pattern requirement.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest'. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes which are language model connectors, not the required OpenAI node for Sora video creation.",
-            "color": "red"
-          },
-          {
-            "text": "[Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters. This violates the anti-pattern requirement.",
-            "color": "red"
-          },
-          {
-            "text": "[Use a Code node to set the topics.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create video items with properties including 'videoNumber', 'batchName', and 'batchTime', which effectively set topic-related information. This violates the anti-pattern requirement.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.88,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.4,
-      "kind": "metric",
-      "comment": "[major] Agent node \"Generate Story Script\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 2\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 3\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 109,
+	"status": "fail",
+	"durationMs": 138963,
+	"score": 0.44,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest', not the OpenAI node. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes used as language models for the AI Agent, which are not the same as the standalone OpenAI node.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing prompt, duration, format, and resolution parameters for Sora video generation. This violates the 'dont' criterion.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes set videoNumber, batchName, and batchTime properties which can be considered as topics/metadata. This violates the 'dont' criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Instead, video generation is performed using HTTP Request nodes: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest'.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow uses HTTP Request nodes to create Sora videos. Three nodes are present: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create multiple items with videoNumber, batchName, and batchTime properties, effectively setting topics/data for subsequent processing."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest'. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes which are language model connectors, not the required OpenAI node for Sora video creation.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters. This violates the anti-pattern requirement.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create video items with properties including 'videoNumber', 'batchName', and 'batchTime', which effectively set topic-related information. This violates the anti-pattern requirement."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.88,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.4,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Generate Story Script\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 2\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 3\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.88
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest', not the OpenAI node. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes used as language models for the AI Agent, which are not the same as the standalone OpenAI node.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing prompt, duration, format, and resolution parameters for Sora video generation. This violates the 'dont' criterion.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes set videoNumber, batchName, and batchTime properties which can be considered as topics/metadata. This violates the 'dont' criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest', not the OpenAI node. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes used as language models for the AI Agent, which are not the same as the standalone OpenAI node.",
+						"color": "red"
+					},
+					{
+						"text": "[Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing prompt, duration, format, and resolution parameters for Sora video generation. This violates the 'dont' criterion.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes set videoNumber, batchName, and batchTime properties which can be considered as topics/metadata. This violates the 'dont' criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Instead, video generation is performed using HTTP Request nodes: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest'.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow uses HTTP Request nodes to create Sora videos. Three nodes are present: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create multiple items with videoNumber, batchName, and batchTime properties, effectively setting topics/data for subsequent processing.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Instead, video generation is performed using HTTP Request nodes: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest'.",
+						"color": "red"
+					},
+					{
+						"text": "[Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses HTTP Request nodes to create Sora videos. Three nodes are present: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create multiple items with videoNumber, batchName, and batchTime properties, effectively setting topics/data for subsequent processing.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.] The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest'. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes which are language model connectors, not the required OpenAI node for Sora video creation.; [Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.] The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters. This violates the anti-pattern requirement.; [Use a Code node to set the topics.] The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create video items with properties including 'videoNumber', 'batchName', and 'batchTime', which effectively set topic-related information. This violates the anti-pattern requirement.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use openAI node (n8n-nodes-langchain.openAi) to create video using SoRa.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.openAi'. Video generation is performed using HTTP Request nodes ('Generate Video with Sora API', 'Generate Video with Sora API 2', 'Generate Video with Sora API 3') of type 'n8n-nodes-base.httpRequest'. The only OpenAI-related nodes present are 'lmChatOpenAi' sub-nodes which are language model connectors, not the required OpenAI node for Sora video creation.",
+						"color": "red"
+					},
+					{
+						"text": "[Use Http request node (n8n-nodes-base.httpRequest) to create SoRa video.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three HTTP Request nodes used to create Sora videos: 'Generate Video with Sora API' (id: c73404ac-a3fd-4f59-b013-c4a78013aa12), 'Generate Video with Sora API 2' (id: c7d1f457-d968-4ce1-bc96-2a5bba60bac7), and 'Generate Video with Sora API 3' (id: 3784f980-abce-4573-942f-324cb520df0c), all of type 'n8n-nodes-base.httpRequest' with POST method and JSON body containing video generation parameters. This violates the anti-pattern requirement.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three Code nodes: 'Create Video Items' (id: 028f4712-8c6b-4073-b986-7e8c1f19ac40), 'Create Video Items 2' (id: 2b9da46e-7c0e-4e5f-950f-758af710cae0), and 'Create Video Items 3' (id: c134a863-1bad-4c5c-bf8e-adfbb7a81a5d), all of type 'n8n-nodes-base.code'. These nodes create video items with properties including 'videoNumber', 'batchName', and 'batchTime', which effectively set topic-related information. This violates the anti-pattern requirement.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.88,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.4,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Generate Story Script\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 2\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Script 3\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

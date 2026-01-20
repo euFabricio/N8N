@@ -1,260 +1,260 @@
 {
-  "index": 42,
-  "status": "fail",
-  "durationMs": 117430,
-  "score": 0.48000000000000004,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.6666666666666666,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 6,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] VIOLATION: The workflow uses a Code node named 'Deduplicate Investors' (id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0, type: n8n-nodes-base.code) to remove duplicates. The jsCode parameter shows it filters duplicates by comparing organization names. The criterion requires using the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for this purpose."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9600000000000001,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.8,
-          "kind": "metric",
-          "comment": "[major] Agent node \"Research 3 Investors\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9600000000000001
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.6666666666666666,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 6,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] VIOLATION: The workflow uses a Code node named 'Deduplicate Investors' (id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0, type: n8n-nodes-base.code) to remove duplicates. The jsCode parameter shows it filters duplicates by comparing organization names. The criterion requires using the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for this purpose.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
-            "color": "yellow"
-          },
-          {
-            "text": "VIOLATION: The workflow uses a Code node named 'Deduplicate Investors' (id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0, type: n8n-nodes-base.code) to remove duplicates. The jsCode parameter shows it filters duplicates by comparing organization names. The criterion requires using the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for this purpose.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9600000000000001,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.8,
-      "kind": "metric",
-      "comment": "[major] Agent node \"Research 3 Investors\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 42,
+	"status": "fail",
+	"durationMs": 117430,
+	"score": 0.48000000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] VIOLATION: The workflow uses a Code node named 'Deduplicate Investors' (id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0, type: n8n-nodes-base.code) to remove duplicates. The jsCode parameter shows it filters duplicates by comparing organization names. The criterion requires using the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for this purpose."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9600000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Research 3 Investors\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9600000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node named 'Deduplicate Investors' (node id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0) with type 'n8n-nodes-base.code' to remove duplicates. The code explicitly filters out duplicate investors by comparing organization names. The workflow should use the n8n-nodes-base.removeDuplicates node instead of this code-based approach.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] VIOLATION: The workflow uses a Code node named 'Deduplicate Investors' (id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0, type: n8n-nodes-base.code) to remove duplicates. The jsCode parameter shows it filters duplicates by comparing organization names. The criterion requires using the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for this purpose.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: The workflow uses a Code node named 'Deduplicate Investors' (id: 5dc8d840-f927-4c17-986a-85a4e3b06ca0, type: n8n-nodes-base.code) to remove duplicates. The jsCode parameter shows it filters duplicates by comparing organization names. The criterion requires using the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for this purpose.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9600000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Research 3 Investors\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

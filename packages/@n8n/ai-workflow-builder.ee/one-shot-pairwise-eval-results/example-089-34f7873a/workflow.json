@@ -1,288 +1,270 @@
 {
-  "name": "3D Avatar Model Generator",
-  "nodes": [
-    {
-      "id": "d785282e-c431-436c-814c-499d799d89ef",
-      "name": "Avatar Upload Form",
-      "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.5,
-      "position": [
-        240,
-        400
-      ],
-      "parameters": {
-        "formTitle": "3D Avatar Generator",
-        "formDescription": "Upload your photo to generate a personalized 3D avatar model using AI. Supported formats: JPG, PNG. Maximum file size: 10MB.",
-        "options": {
-          "formFields": {
-            "values": [
-              {
-                "fieldLabel": "Your Photo",
-                "fieldType": "file",
-                "requiredField": true,
-                "fieldOptions": {
-                  "acceptFileTypes": ".jpg,.jpeg,.png",
-                  "multipleFiles": false
-                }
-              },
-              {
-                "fieldLabel": "Your Name",
-                "fieldType": "text",
-                "requiredField": true,
-                "placeholder": "Enter your name for the avatar"
-              },
-              {
-                "fieldLabel": "Email (for delivery)",
-                "fieldType": "email",
-                "requiredField": true,
-                "placeholder": "your@email.com"
-              }
-            ]
-          },
-          "respondWithOptions": {
-            "respondWith": "text",
-            "responseMessage": "Thank you! Your 3D avatar is being generated. Please wait..."
-          }
-        }
-      }
-    },
-    {
-      "id": "c10154b7-80c0-4d23-a71b-9cd3db5afe67",
-      "name": "Extract Form Data",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "photo_data",
-              "name": "photoData",
-              "value": "={{ $json.data[\"Your Photo\"] }}",
-              "type": "string"
-            },
-            {
-              "id": "user_name",
-              "name": "userName",
-              "value": "={{ $json.data[\"Your Name\"] }}",
-              "type": "string"
-            },
-            {
-              "id": "user_email",
-              "name": "userEmail",
-              "value": "={{ $json.data[\"Email (for delivery)\"] }}",
-              "type": "string"
-            },
-            {
-              "id": "timestamp",
-              "name": "timestamp",
-              "value": "={{ $now.toISO() }}",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "d6314649-c361-4f79-a276-a83c4a704b76",
-      "name": "Call Banana 3D Model API",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        840,
-        400
-      ],
-      "parameters": {
-        "authentication": "genericCredentialType",
-        "method": "POST",
-        "url": "<__PLACEHOLDER_VALUE__Banana API endpoint URL (e.g., https://api.banana.dev/v1/generate-3d)__>",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": {
-          "modelKey": "<__PLACEHOLDER_VALUE__Your Banana model key__>",
-          "modelInputs": {
-            "imageData": "={{ $json.photoData }}",
-            "userName": "={{ $json.userName }}",
-            "outputFormat": "3d_model",
-            "quality": "high"
-          }
-        },
-        "options": {
-          "timeout": 120000,
-          "redirect": {
-            "redirect": {
-              "followRedirects": true,
-              "maxRedirects": 5
-            }
-          }
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "acd9dd57-e77b-4010-be98-2d91f2e64431",
-      "name": "Format 3D Model Response",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1140,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "model_url",
-              "name": "modelUrl",
-              "value": "={{ $json.modelOutputs?.model_url || $json.output?.url }}",
-              "type": "string"
-            },
-            {
-              "id": "model_id",
-              "name": "modelId",
-              "value": "={{ $json.id || $json.modelOutputs?.id }}",
-              "type": "string"
-            },
-            {
-              "id": "status",
-              "name": "status",
-              "value": "={{ $json.status || \"completed\" }}",
-              "type": "string"
-            },
-            {
-              "id": "user_name",
-              "name": "userName",
-              "value": "={{ $('Extract Form Data').item.json.userName }}",
-              "type": "string"
-            },
-            {
-              "id": "user_email",
-              "name": "userEmail",
-              "value": "={{ $('Extract Form Data').item.json.userEmail }}",
-              "type": "string"
-            },
-            {
-              "id": "generation_time",
-              "name": "generationTime",
-              "value": "={{ $json.processingTime || \"N/A\" }}",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "b35bc972-981a-46d3-a72c-b1e1fd1bf1e0",
-      "name": "Return 3D Model to User",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        1440,
-        400
-      ],
-      "parameters": {
-        "responseDataSource": "set",
-        "responseBody": {
-          "success": true,
-          "message": "Your 3D avatar has been generated successfully!",
-          "data": {
-            "modelUrl": "={{ $json.modelUrl }}",
-            "modelId": "={{ $json.modelId }}",
-            "userName": "={{ $json.userName }}",
-            "status": "={{ $json.status }}",
-            "generationTime": "={{ $json.generationTime }}"
-          },
-          "instructions": "Download your 3D model from the URL above. You can use it in various 3D applications and games."
-        },
-        "options": {
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "responseCode": 200
-        }
-      }
-    },
-    {
-      "id": "3f48b889-d178-43b9-9a91-724584f9c699",
-      "name": "Sticky Note 3f48b889",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        200,
-        100
-      ],
-      "parameters": {
-        "content": "## 3D Avatar Generator Workflow\n\n**Process Flow:**\n1. User submits photo via form\n2. Extract form data (photo, name, email)\n3. Send to Banana API for 3D model generation\n4. Format and return the generated 3D model URL\n\n**Setup Required:**\n- Configure Banana API credentials\n- Set Banana API endpoint URL\n- Provide your Banana model key\n\n**Note:** Processing time may vary (30-120 seconds) depending on image complexity.",
-        "color": 5,
-        "width": 400,
-        "height": 220
-      }
-    }
-  ],
-  "connections": {
-    "Avatar Upload Form": {
-      "main": [
-        [
-          {
-            "node": "Extract Form Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Extract Form Data": {
-      "main": [
-        [
-          {
-            "node": "Call Banana 3D Model API",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Call Banana 3D Model API": {
-      "main": [
-        [
-          {
-            "node": "Format 3D Model Response",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format 3D Model Response": {
-      "main": [
-        [
-          {
-            "node": "Return 3D Model to User",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "3D Avatar Model Generator",
+	"nodes": [
+		{
+			"id": "d785282e-c431-436c-814c-499d799d89ef",
+			"name": "Avatar Upload Form",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [240, 400],
+			"parameters": {
+				"formTitle": "3D Avatar Generator",
+				"formDescription": "Upload your photo to generate a personalized 3D avatar model using AI. Supported formats: JPG, PNG. Maximum file size: 10MB.",
+				"options": {
+					"formFields": {
+						"values": [
+							{
+								"fieldLabel": "Your Photo",
+								"fieldType": "file",
+								"requiredField": true,
+								"fieldOptions": {
+									"acceptFileTypes": ".jpg,.jpeg,.png",
+									"multipleFiles": false
+								}
+							},
+							{
+								"fieldLabel": "Your Name",
+								"fieldType": "text",
+								"requiredField": true,
+								"placeholder": "Enter your name for the avatar"
+							},
+							{
+								"fieldLabel": "Email (for delivery)",
+								"fieldType": "email",
+								"requiredField": true,
+								"placeholder": "your@email.com"
+							}
+						]
+					},
+					"respondWithOptions": {
+						"respondWith": "text",
+						"responseMessage": "Thank you! Your 3D avatar is being generated. Please wait..."
+					}
+				}
+			}
+		},
+		{
+			"id": "c10154b7-80c0-4d23-a71b-9cd3db5afe67",
+			"name": "Extract Form Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "photo_data",
+							"name": "photoData",
+							"value": "={{ $json.data[\"Your Photo\"] }}",
+							"type": "string"
+						},
+						{
+							"id": "user_name",
+							"name": "userName",
+							"value": "={{ $json.data[\"Your Name\"] }}",
+							"type": "string"
+						},
+						{
+							"id": "user_email",
+							"name": "userEmail",
+							"value": "={{ $json.data[\"Email (for delivery)\"] }}",
+							"type": "string"
+						},
+						{
+							"id": "timestamp",
+							"name": "timestamp",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "d6314649-c361-4f79-a276-a83c4a704b76",
+			"name": "Call Banana 3D Model API",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [840, 400],
+			"parameters": {
+				"authentication": "genericCredentialType",
+				"method": "POST",
+				"url": "<__PLACEHOLDER_VALUE__Banana API endpoint URL (e.g., https://api.banana.dev/v1/generate-3d)__>",
+				"sendHeaders": true,
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				},
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": {
+					"modelKey": "<__PLACEHOLDER_VALUE__Your Banana model key__>",
+					"modelInputs": {
+						"imageData": "={{ $json.photoData }}",
+						"userName": "={{ $json.userName }}",
+						"outputFormat": "3d_model",
+						"quality": "high"
+					}
+				},
+				"options": {
+					"timeout": 120000,
+					"redirect": {
+						"redirect": {
+							"followRedirects": true,
+							"maxRedirects": 5
+						}
+					}
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "acd9dd57-e77b-4010-be98-2d91f2e64431",
+			"name": "Format 3D Model Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1140, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "model_url",
+							"name": "modelUrl",
+							"value": "={{ $json.modelOutputs?.model_url || $json.output?.url }}",
+							"type": "string"
+						},
+						{
+							"id": "model_id",
+							"name": "modelId",
+							"value": "={{ $json.id || $json.modelOutputs?.id }}",
+							"type": "string"
+						},
+						{
+							"id": "status",
+							"name": "status",
+							"value": "={{ $json.status || \"completed\" }}",
+							"type": "string"
+						},
+						{
+							"id": "user_name",
+							"name": "userName",
+							"value": "={{ $('Extract Form Data').item.json.userName }}",
+							"type": "string"
+						},
+						{
+							"id": "user_email",
+							"name": "userEmail",
+							"value": "={{ $('Extract Form Data').item.json.userEmail }}",
+							"type": "string"
+						},
+						{
+							"id": "generation_time",
+							"name": "generationTime",
+							"value": "={{ $json.processingTime || \"N/A\" }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "b35bc972-981a-46d3-a72c-b1e1fd1bf1e0",
+			"name": "Return 3D Model to User",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [1440, 400],
+			"parameters": {
+				"responseDataSource": "set",
+				"responseBody": {
+					"success": true,
+					"message": "Your 3D avatar has been generated successfully!",
+					"data": {
+						"modelUrl": "={{ $json.modelUrl }}",
+						"modelId": "={{ $json.modelId }}",
+						"userName": "={{ $json.userName }}",
+						"status": "={{ $json.status }}",
+						"generationTime": "={{ $json.generationTime }}"
+					},
+					"instructions": "Download your 3D model from the URL above. You can use it in various 3D applications and games."
+				},
+				"options": {
+					"responseHeaders": {
+						"entries": [
+							{
+								"name": "Content-Type",
+								"value": "application/json"
+							}
+						]
+					},
+					"responseCode": 200
+				}
+			}
+		},
+		{
+			"id": "3f48b889-d178-43b9-9a91-724584f9c699",
+			"name": "Sticky Note 3f48b889",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [200, 100],
+			"parameters": {
+				"content": "## 3D Avatar Generator Workflow\n\n**Process Flow:**\n1. User submits photo via form\n2. Extract form data (photo, name, email)\n3. Send to Banana API for 3D model generation\n4. Format and return the generated 3D model URL\n\n**Setup Required:**\n- Configure Banana API credentials\n- Set Banana API endpoint URL\n- Provide your Banana model key\n\n**Note:** Processing time may vary (30-120 seconds) depending on image complexity.",
+				"color": 5,
+				"width": 400,
+				"height": 220
+			}
+		}
+	],
+	"connections": {
+		"Avatar Upload Form": {
+			"main": [
+				[
+					{
+						"node": "Extract Form Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Form Data": {
+			"main": [
+				[
+					{
+						"node": "Call Banana 3D Model API",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Call Banana 3D Model API": {
+			"main": [
+				[
+					{
+						"node": "Format 3D Model Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format 3D Model Response": {
+			"main": [
+				[
+					{
+						"node": "Return 3D Model to User",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

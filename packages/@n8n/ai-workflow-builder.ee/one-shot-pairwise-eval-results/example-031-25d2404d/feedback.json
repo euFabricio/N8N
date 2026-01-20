@@ -1,282 +1,282 @@
 {
-  "index": 31,
-  "status": "fail",
-  "durationMs": 81319,
-  "score": 0.49999999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.6666666666666666,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 12,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 6,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is a <dont> criterion checking if $json is incorrectly used for binary data. While the workflow correctly uses $binary, the criterion is about avoiding $json for binary references, which doesn't appear to be violated in the visible configuration. Upon closer inspection, no instances of $json being used to reference binary data are found in the workflow, so this should be a PASS."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] No node of type 'n8n-nodes-langchain.googleGemini' exists in the workflow. The workflow contains nodes: 'n8n-nodes-base.webhook', 'n8n-nodes-base.respondToWebhook', and 'n8n-nodes-base.if', but no Gemini image analysis node is present.; [use $json to reference binary data.] Node 'Check Image Present' (n8n-nodes-base.if) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is checking for the presence of binary data, not using $json to reference it, so this criterion is satisfied (no violation of the anti-pattern). Actually, upon re-examination, the workflow does NOT use $json to reference binary data anywhere - it correctly uses $binary. Therefore, this anti-pattern is avoided and should be a PASS, not a violation."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue, which correctly references binary data. However, this is a <dont> criterion - the workflow should NOT use $json to reference binary data, but it appears the workflow is correctly using $binary instead. Upon re-examination, there is no evidence of $json being used to reference binary data in the workflow, so this should be a PASS."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9999999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9999999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.6666666666666666,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 12,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 6,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is a <dont> criterion checking if $json is incorrectly used for binary data. While the workflow correctly uses $binary, the criterion is about avoiding $json for binary references, which doesn't appear to be violated in the visible configuration. Upon closer inspection, no instances of $json being used to reference binary data are found in the workflow, so this should be a PASS.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[use $json to reference binary data.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is a <dont> criterion checking if $json is incorrectly used for binary data. While the workflow correctly uses $binary, the criterion is about avoiding $json for binary references, which doesn't appear to be violated in the visible configuration. Upon closer inspection, no instances of $json being used to reference binary data are found in the workflow, so this should be a PASS.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] No node of type 'n8n-nodes-langchain.googleGemini' exists in the workflow. The workflow contains nodes: 'n8n-nodes-base.webhook', 'n8n-nodes-base.respondToWebhook', and 'n8n-nodes-base.if', but no Gemini image analysis node is present.; [use $json to reference binary data.] Node 'Check Image Present' (n8n-nodes-base.if) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is checking for the presence of binary data, not using $json to reference it, so this criterion is satisfied (no violation of the anti-pattern). Actually, upon re-examination, the workflow does NOT use $json to reference binary data anywhere - it correctly uses $binary. Therefore, this anti-pattern is avoided and should be a PASS, not a violation.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
-            "color": "yellow"
-          },
-          {
-            "text": "No node of type 'n8n-nodes-langchain.googleGemini' exists in the workflow. The workflow contains nodes: 'n8n-nodes-base.webhook', 'n8n-nodes-base.respondToWebhook', and 'n8n-nodes-base.if', but no Gemini image analysis node is present.",
-            "color": "red"
-          },
-          {
-            "text": "[use $json to reference binary data.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Check Image Present' (n8n-nodes-base.if) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is checking for the presence of binary data, not using $json to reference it, so this criterion is satisfied (no violation of the anti-pattern). Actually, upon re-examination, the workflow does NOT use $json to reference binary data anywhere - it correctly uses $binary. Therefore, this anti-pattern is avoided and should be a PASS, not a violation.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue, which correctly references binary data. However, this is a <dont> criterion - the workflow should NOT use $json to reference binary data, but it appears the workflow is correctly using $binary instead. Upon re-examination, there is no evidence of $json being used to reference binary data in the workflow, so this should be a PASS.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[use $json to reference binary data.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue, which correctly references binary data. However, this is a <dont> criterion - the workflow should NOT use $json to reference binary data, but it appears the workflow is correctly using $binary instead. Upon re-examination, there is no evidence of $json being used to reference binary data in the workflow, so this should be a PASS.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9999999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 31,
+	"status": "fail",
+	"durationMs": 81319,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is a <dont> criterion checking if $json is incorrectly used for binary data. While the workflow correctly uses $binary, the criterion is about avoiding $json for binary references, which doesn't appear to be violated in the visible configuration. Upon closer inspection, no instances of $json being used to reference binary data are found in the workflow, so this should be a PASS."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] No node of type 'n8n-nodes-langchain.googleGemini' exists in the workflow. The workflow contains nodes: 'n8n-nodes-base.webhook', 'n8n-nodes-base.respondToWebhook', and 'n8n-nodes-base.if', but no Gemini image analysis node is present.; [use $json to reference binary data.] Node 'Check Image Present' (n8n-nodes-base.if) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is checking for the presence of binary data, not using $json to reference it, so this criterion is satisfied (no violation of the anti-pattern). Actually, upon re-examination, the workflow does NOT use $json to reference binary data anywhere - it correctly uses $binary. Therefore, this anti-pattern is avoided and should be a PASS, not a violation."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue, which correctly references binary data. However, this is a <dont> criterion - the workflow should NOT use $json to reference binary data, but it appears the workflow is correctly using $binary instead. Upon re-examination, there is no evidence of $json being used to reference binary data in the workflow, so this should be a PASS."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is a <dont> criterion checking if $json is incorrectly used for binary data. While the workflow correctly uses $binary, the criterion is about avoiding $json for binary references, which doesn't appear to be violated in the visible configuration. Upon closer inspection, no instances of $json being used to reference binary data are found in the workflow, so this should be a PASS.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[use $json to reference binary data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is a <dont> criterion checking if $json is incorrectly used for binary data. While the workflow correctly uses $binary, the criterion is about avoiding $json for binary references, which doesn't appear to be violated in the visible configuration. Upon closer inspection, no instances of $json being used to reference binary data are found in the workflow, so this should be a PASS.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] No node of type 'n8n-nodes-langchain.googleGemini' exists in the workflow. The workflow contains nodes: 'n8n-nodes-base.webhook', 'n8n-nodes-base.respondToWebhook', and 'n8n-nodes-base.if', but no Gemini image analysis node is present.; [use $json to reference binary data.] Node 'Check Image Present' (n8n-nodes-base.if) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is checking for the presence of binary data, not using $json to reference it, so this criterion is satisfied (no violation of the anti-pattern). Actually, upon re-examination, the workflow does NOT use $json to reference binary data anywhere - it correctly uses $binary. Therefore, this anti-pattern is avoided and should be a PASS, not a violation.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.googleGemini' exists in the workflow. The workflow contains nodes: 'n8n-nodes-base.webhook', 'n8n-nodes-base.respondToWebhook', and 'n8n-nodes-base.if', but no Gemini image analysis node is present.",
+						"color": "red"
+					},
+					{
+						"text": "[use $json to reference binary data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Check Image Present' (n8n-nodes-base.if) uses '={{ $binary.data }}' in its condition leftValue parameter, which correctly references binary data using $binary. However, this is checking for the presence of binary data, not using $json to reference it, so this criterion is satisfied (no violation of the anti-pattern). Actually, upon re-examination, the workflow does NOT use $json to reference binary data anywhere - it correctly uses $binary. Therefore, this anti-pattern is avoided and should be a PASS, not a violation.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.; [use $json to reference binary data.] Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue, which correctly references binary data. However, this is a <dont> criterion - the workflow should NOT use $json to reference binary data, but it appears the workflow is correctly using $binary instead. Upon re-examination, there is no evidence of $json being used to reference binary data in the workflow, so this should be a PASS.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.googleGemini'. No Gemini image analysis node is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[use $json to reference binary data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Check Image Present' (id: 56199224-bae7-45de-9206-dcd905f75a0b) uses '={{ $binary.data }}' in its condition leftValue, which correctly references binary data. However, this is a <dont> criterion - the workflow should NOT use $json to reference binary data, but it appears the workflow is correctly using $binary instead. Upon re-examination, there is no evidence of $json being used to reference binary data in the workflow, so this should be a PASS.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

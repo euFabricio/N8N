@@ -1,310 +1,310 @@
 {
-  "index": 1,
-  "status": "pass",
-  "durationMs": 60000,
-  "score": 0.9025925925925926,
-  "evaluators": [
-    {
-      "name": "llm-judge",
-      "feedback": [
-        {
-          "key": "llm-judge.functionality",
-          "metric": "functionality",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.expressions",
-          "metric": "expressions",
-          "score": 0.85,
-          "kind": "metric",
-          "comment": "[minor] In 'Fetch Weekend Emails' node: Missing '=' prefix for expression in 'receivedAfter' filter. Should be '={{ $now.minus({ days: 2 }).toISO() }}' instead of '={{ $now.minus({ days: 2 }).toISO() }}'; [major] In 'AI Email Analyzer' node: Expression '{{ $json.emails }}' is embedded in plain text without proper string concatenation syntax. Should use '=\"Analyze the following weekend emails...\\n\\nEmails data: {{ $json.emails }}\\n\\n...\"' format; [minor] In 'Format Email Report' node: Using 'toFormat()' method which is Luxon-specific. While valid, should verify $now supports this method (it does in n8n, so this is acceptable); [minor] In 'Format Email Report' node, 'subject' assignment: Missing '=' prefix. Should be '=\"Weekend Email Summary - {{ $now.toFormat(\"MMM dd, yyyy\") }}\"' for mixed text/expression; [minor] In 'Format Email Report' node, 'reportBody' assignment: Large HTML string with embedded expressions missing '=' prefix. Should be '=\"<html>...{{ $now.toFormat(...) }}...\"' for mixed text/expression"
-        },
-        {
-          "key": "llm-judge.nodeConfiguration",
-          "metric": "nodeConfiguration",
-          "score": 0.95,
-          "kind": "metric",
-          "comment": "[minor] Send Summary Report node uses placeholder values for fromEmail and toEmail, but this is expected since user didn't provide specific email addresses"
-        },
-        {
-          "key": "llm-judge.efficiency",
-          "metric": "efficiency",
-          "score": 0.9333333333333332,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.efficiency.redundancyScore",
-          "metric": "efficiency.redundancyScore",
-          "score": 1,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.efficiency.pathOptimization",
-          "metric": "efficiency.pathOptimization",
-          "score": 0.9,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.efficiency.nodeCountEfficiency",
-          "metric": "efficiency.nodeCountEfficiency",
-          "score": 0.9,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.dataFlow",
-          "metric": "dataFlow",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Aggregate node 'Combine Email Data' uses 'fieldsToInclude' parameter with value 'subject,from,snippet,date' but this field doesn't exist in the aggregate node configuration. The correct parameter for specifying fields in aggregate node v1 is 'fieldsToAggregate' with proper field mapping structure, not a comma-separated string.; [major] AI Email Analyzer references '{{ $json.emails }}' but the Aggregate node's output structure is unclear due to misconfiguration. The destinationFieldName 'emails' may not contain the expected data structure, potentially passing undefined or incorrectly formatted data to the AI.; [minor] Format Email Report node references '{{ $json.output }}' to access AI analysis results, but should verify this is the correct field name from the AI Agent node output. AI Agent nodes typically output to 'output' field, so this is likely correct but lacks explicit validation."
-        },
-        {
-          "key": "llm-judge.maintainability",
-          "metric": "maintainability",
-          "score": 0.8766666666666666,
-          "kind": "metric"
-        },
-        {
-          "key": "llm-judge.maintainability.nodeNamingQuality",
-          "metric": "maintainability.nodeNamingQuality",
-          "score": 0.93,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.maintainability.workflowOrganization",
-          "metric": "maintainability.workflowOrganization",
-          "score": 0.9,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.maintainability.modularity",
-          "metric": "maintainability.modularity",
-          "score": 0.8,
-          "kind": "detail"
-        },
-        {
-          "key": "llm-judge.bestPractices",
-          "metric": "bestPractices",
-          "score": 0.85,
-          "kind": "metric",
-          "comment": "[minor] Data Structure Management: The workflow uses the Aggregate node to combine email data, but this may not properly structure the data for AI processing. Best practice recommends using Split Out or proper data transformation to ensure data matches n8n's expected structure (array of objects with json key). The current approach of aggregating all email data into a single field may make it harder for the AI to process individual emails effectively.; [minor] Large Data Handling: The Gmail node is configured with a limit of 100 emails without any batching mechanism. Best practices state 'Batch datasets over 100 items using Split In Batches node to prevent timeouts' and 'Processing too many items or large files at once can crash your instance.' While the user requested a simple workflow, weekend emails could potentially exceed this limit during busy periods, and there's no batching to handle this scenario safely."
-        },
-        {
-          "key": "llm-judge.overallScore",
-          "metric": "overallScore",
-          "score": 0.8973015873015874,
-          "kind": "score",
-          "comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, efficient design, maintainable structure, follows best practices."
-        }
-      ],
-      "averageScore": 0.8973015873015874
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.91,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.55,
-          "kind": "metric",
-          "comment": "[major] Agent node \"AI Email Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"AI Email Analyzer\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.91
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "llm-judge",
-      "metric": "functionality",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "expressions",
-      "score": 0.85,
-      "kind": "metric",
-      "comment": "[minor] In 'Fetch Weekend Emails' node: Missing '=' prefix for expression in 'receivedAfter' filter. Should be '={{ $now.minus({ days: 2 }).toISO() }}' instead of '={{ $now.minus({ days: 2 }).toISO() }}'; [major] In 'AI Email Analyzer' node: Expression '{{ $json.emails }}' is embedded in plain text without proper string concatenation syntax. Should use '=\"Analyze the following weekend emails...\\n\\nEmails data: {{ $json.emails }}\\n\\n...\"' format; [minor] In 'Format Email Report' node: Using 'toFormat()' method which is Luxon-specific. While valid, should verify $now supports this method (it does in n8n, so this is acceptable); [minor] In 'Format Email Report' node, 'subject' assignment: Missing '=' prefix. Should be '=\"Weekend Email Summary - {{ $now.toFormat(\"MMM dd, yyyy\") }}\"' for mixed text/expression; [minor] In 'Format Email Report' node, 'reportBody' assignment: Large HTML string with embedded expressions missing '=' prefix. Should be '=\"<html>...{{ $now.toFormat(...) }}...\"' for mixed text/expression"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "nodeConfiguration",
-      "score": 0.95,
-      "kind": "metric",
-      "comment": "[minor] Send Summary Report node uses placeholder values for fromEmail and toEmail, but this is expected since user didn't provide specific email addresses"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency",
-      "score": 0.9333333333333332,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.redundancyScore",
-      "score": 1,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.pathOptimization",
-      "score": 0.9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "efficiency.nodeCountEfficiency",
-      "score": 0.9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "dataFlow",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Aggregate node 'Combine Email Data' uses 'fieldsToInclude' parameter with value 'subject,from,snippet,date' but this field doesn't exist in the aggregate node configuration. The correct parameter for specifying fields in aggregate node v1 is 'fieldsToAggregate' with proper field mapping structure, not a comma-separated string.; [major] AI Email Analyzer references '{{ $json.emails }}' but the Aggregate node's output structure is unclear due to misconfiguration. The destinationFieldName 'emails' may not contain the expected data structure, potentially passing undefined or incorrectly formatted data to the AI.; [minor] Format Email Report node references '{{ $json.output }}' to access AI analysis results, but should verify this is the correct field name from the AI Agent node output. AI Agent nodes typically output to 'output' field, so this is likely correct but lacks explicit validation."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability",
-      "score": 0.8766666666666666,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.nodeNamingQuality",
-      "score": 0.93,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.workflowOrganization",
-      "score": 0.9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "maintainability.modularity",
-      "score": 0.8,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "bestPractices",
-      "score": 0.85,
-      "kind": "metric",
-      "comment": "[minor] Data Structure Management: The workflow uses the Aggregate node to combine email data, but this may not properly structure the data for AI processing. Best practice recommends using Split Out or proper data transformation to ensure data matches n8n's expected structure (array of objects with json key). The current approach of aggregating all email data into a single field may make it harder for the AI to process individual emails effectively.; [minor] Large Data Handling: The Gmail node is configured with a limit of 100 emails without any batching mechanism. Best practices state 'Batch datasets over 100 items using Split In Batches node to prevent timeouts' and 'Processing too many items or large files at once can crash your instance.' While the user requested a simple workflow, weekend emails could potentially exceed this limit during busy periods, and there's no batching to handle this scenario safely."
-    },
-    {
-      "evaluator": "llm-judge",
-      "metric": "overallScore",
-      "score": 0.8973015873015874,
-      "kind": "score",
-      "comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, efficient design, maintainable structure, follows best practices."
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.91,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.55,
-      "kind": "metric",
-      "comment": "[major] Agent node \"AI Email Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"AI Email Analyzer\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 1,
+	"status": "pass",
+	"durationMs": 60000,
+	"score": 0.9025925925925926,
+	"evaluators": [
+		{
+			"name": "llm-judge",
+			"feedback": [
+				{
+					"key": "llm-judge.functionality",
+					"metric": "functionality",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.expressions",
+					"metric": "expressions",
+					"score": 0.85,
+					"kind": "metric",
+					"comment": "[minor] In 'Fetch Weekend Emails' node: Missing '=' prefix for expression in 'receivedAfter' filter. Should be '={{ $now.minus({ days: 2 }).toISO() }}' instead of '={{ $now.minus({ days: 2 }).toISO() }}'; [major] In 'AI Email Analyzer' node: Expression '{{ $json.emails }}' is embedded in plain text without proper string concatenation syntax. Should use '=\"Analyze the following weekend emails...\\n\\nEmails data: {{ $json.emails }}\\n\\n...\"' format; [minor] In 'Format Email Report' node: Using 'toFormat()' method which is Luxon-specific. While valid, should verify $now supports this method (it does in n8n, so this is acceptable); [minor] In 'Format Email Report' node, 'subject' assignment: Missing '=' prefix. Should be '=\"Weekend Email Summary - {{ $now.toFormat(\"MMM dd, yyyy\") }}\"' for mixed text/expression; [minor] In 'Format Email Report' node, 'reportBody' assignment: Large HTML string with embedded expressions missing '=' prefix. Should be '=\"<html>...{{ $now.toFormat(...) }}...\"' for mixed text/expression"
+				},
+				{
+					"key": "llm-judge.nodeConfiguration",
+					"metric": "nodeConfiguration",
+					"score": 0.95,
+					"kind": "metric",
+					"comment": "[minor] Send Summary Report node uses placeholder values for fromEmail and toEmail, but this is expected since user didn't provide specific email addresses"
+				},
+				{
+					"key": "llm-judge.efficiency",
+					"metric": "efficiency",
+					"score": 0.9333333333333332,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.efficiency.redundancyScore",
+					"metric": "efficiency.redundancyScore",
+					"score": 1,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.pathOptimization",
+					"metric": "efficiency.pathOptimization",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.efficiency.nodeCountEfficiency",
+					"metric": "efficiency.nodeCountEfficiency",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.dataFlow",
+					"metric": "dataFlow",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Aggregate node 'Combine Email Data' uses 'fieldsToInclude' parameter with value 'subject,from,snippet,date' but this field doesn't exist in the aggregate node configuration. The correct parameter for specifying fields in aggregate node v1 is 'fieldsToAggregate' with proper field mapping structure, not a comma-separated string.; [major] AI Email Analyzer references '{{ $json.emails }}' but the Aggregate node's output structure is unclear due to misconfiguration. The destinationFieldName 'emails' may not contain the expected data structure, potentially passing undefined or incorrectly formatted data to the AI.; [minor] Format Email Report node references '{{ $json.output }}' to access AI analysis results, but should verify this is the correct field name from the AI Agent node output. AI Agent nodes typically output to 'output' field, so this is likely correct but lacks explicit validation."
+				},
+				{
+					"key": "llm-judge.maintainability",
+					"metric": "maintainability",
+					"score": 0.8766666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "llm-judge.maintainability.nodeNamingQuality",
+					"metric": "maintainability.nodeNamingQuality",
+					"score": 0.93,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.workflowOrganization",
+					"metric": "maintainability.workflowOrganization",
+					"score": 0.9,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.maintainability.modularity",
+					"metric": "maintainability.modularity",
+					"score": 0.8,
+					"kind": "detail"
+				},
+				{
+					"key": "llm-judge.bestPractices",
+					"metric": "bestPractices",
+					"score": 0.85,
+					"kind": "metric",
+					"comment": "[minor] Data Structure Management: The workflow uses the Aggregate node to combine email data, but this may not properly structure the data for AI processing. Best practice recommends using Split Out or proper data transformation to ensure data matches n8n's expected structure (array of objects with json key). The current approach of aggregating all email data into a single field may make it harder for the AI to process individual emails effectively.; [minor] Large Data Handling: The Gmail node is configured with a limit of 100 emails without any batching mechanism. Best practices state 'Batch datasets over 100 items using Split In Batches node to prevent timeouts' and 'Processing too many items or large files at once can crash your instance.' While the user requested a simple workflow, weekend emails could potentially exceed this limit during busy periods, and there's no batching to handle this scenario safely."
+				},
+				{
+					"key": "llm-judge.overallScore",
+					"metric": "overallScore",
+					"score": 0.8973015873015874,
+					"kind": "score",
+					"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, efficient design, maintainable structure, follows best practices."
+				}
+			],
+			"averageScore": 0.8973015873015874
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.91,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.55,
+					"kind": "metric",
+					"comment": "[major] Agent node \"AI Email Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"AI Email Analyzer\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.91
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "llm-judge",
+			"metric": "functionality",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "expressions",
+			"score": 0.85,
+			"kind": "metric",
+			"comment": "[minor] In 'Fetch Weekend Emails' node: Missing '=' prefix for expression in 'receivedAfter' filter. Should be '={{ $now.minus({ days: 2 }).toISO() }}' instead of '={{ $now.minus({ days: 2 }).toISO() }}'; [major] In 'AI Email Analyzer' node: Expression '{{ $json.emails }}' is embedded in plain text without proper string concatenation syntax. Should use '=\"Analyze the following weekend emails...\\n\\nEmails data: {{ $json.emails }}\\n\\n...\"' format; [minor] In 'Format Email Report' node: Using 'toFormat()' method which is Luxon-specific. While valid, should verify $now supports this method (it does in n8n, so this is acceptable); [minor] In 'Format Email Report' node, 'subject' assignment: Missing '=' prefix. Should be '=\"Weekend Email Summary - {{ $now.toFormat(\"MMM dd, yyyy\") }}\"' for mixed text/expression; [minor] In 'Format Email Report' node, 'reportBody' assignment: Large HTML string with embedded expressions missing '=' prefix. Should be '=\"<html>...{{ $now.toFormat(...) }}...\"' for mixed text/expression"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "nodeConfiguration",
+			"score": 0.95,
+			"kind": "metric",
+			"comment": "[minor] Send Summary Report node uses placeholder values for fromEmail and toEmail, but this is expected since user didn't provide specific email addresses"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency",
+			"score": 0.9333333333333332,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.redundancyScore",
+			"score": 1,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.pathOptimization",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "efficiency.nodeCountEfficiency",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "dataFlow",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Aggregate node 'Combine Email Data' uses 'fieldsToInclude' parameter with value 'subject,from,snippet,date' but this field doesn't exist in the aggregate node configuration. The correct parameter for specifying fields in aggregate node v1 is 'fieldsToAggregate' with proper field mapping structure, not a comma-separated string.; [major] AI Email Analyzer references '{{ $json.emails }}' but the Aggregate node's output structure is unclear due to misconfiguration. The destinationFieldName 'emails' may not contain the expected data structure, potentially passing undefined or incorrectly formatted data to the AI.; [minor] Format Email Report node references '{{ $json.output }}' to access AI analysis results, but should verify this is the correct field name from the AI Agent node output. AI Agent nodes typically output to 'output' field, so this is likely correct but lacks explicit validation."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability",
+			"score": 0.8766666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.nodeNamingQuality",
+			"score": 0.93,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.workflowOrganization",
+			"score": 0.9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "maintainability.modularity",
+			"score": 0.8,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "bestPractices",
+			"score": 0.85,
+			"kind": "metric",
+			"comment": "[minor] Data Structure Management: The workflow uses the Aggregate node to combine email data, but this may not properly structure the data for AI processing. Best practice recommends using Split Out or proper data transformation to ensure data matches n8n's expected structure (array of objects with json key). The current approach of aggregating all email data into a single field may make it harder for the AI to process individual emails effectively.; [minor] Large Data Handling: The Gmail node is configured with a limit of 100 emails without any batching mechanism. Best practices state 'Batch datasets over 100 items using Split In Batches node to prevent timeouts' and 'Processing too many items or large files at once can crash your instance.' While the user requested a simple workflow, weekend emails could potentially exceed this limit during busy periods, and there's no batching to handle this scenario safely."
+		},
+		{
+			"evaluator": "llm-judge",
+			"metric": "overallScore",
+			"score": 0.8973015873015874,
+			"kind": "score",
+			"comment": "The workflow demonstrates strong functional implementation, well-connected nodes, correct expression syntax, well-configured nodes, efficient design, maintainable structure, follows best practices."
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.91,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.55,
+			"kind": "metric",
+			"comment": "[major] Agent node \"AI Email Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"AI Email Analyzer\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

@@ -1,262 +1,262 @@
 {
-  "index": 99,
-  "status": "fail",
-  "durationMs": 94323,
-  "score": 0.41750000000000004,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.8000000000000002,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 12,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and defines categories that are used in the workflow preparation chain. While the immediate preparation uses Set and Aggregate nodes as required, this Code node is part of the preparation process for the AI agent by defining the categories that will be used."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a code node to prepare files for AI agent.] VIOLATION: Node 'Extract Categorized Files' (id: 229a694f-c8a6-406b-9b33-e6a67d4f52c9) is a code node (type: n8n-nodes-base.code) that processes AI output after the AI agent. However, the criterion prohibits using a code node to prepare files FOR the AI agent. The workflow uses Set node 'Format File Data' followed by Aggregate node 'Combine Files for AI' to prepare files before the AI agent, which complies with the requirement. No code node is used to prepare files for the AI agent - the code nodes present are used for other purposes (defining categories and extracting/preparing data after AI processing). Therefore, this is actually a PASS - the anti-pattern is avoided."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and is part of the preparation chain before the AI agent. While the immediate preparation uses Set→Aggregate nodes as required, this code node earlier in the workflow defines categories that are used in the AI agent's prompt, contributing to the file preparation process."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.8350000000000001,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Node Structured Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.8,
-          "kind": "metric",
-          "comment": "[major] Agent node \"AI File Categorizer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.8350000000000001
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.8000000000000002,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 12,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and defines categories that are used in the workflow preparation chain. While the immediate preparation uses Set and Aggregate nodes as required, this Code node is part of the preparation process for the AI agent by defining the categories that will be used.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a code node to prepare files for AI agent.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and defines categories that are used in the workflow preparation chain. While the immediate preparation uses Set and Aggregate nodes as required, this Code node is part of the preparation process for the AI agent by defining the categories that will be used.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a code node to prepare files for AI agent.] VIOLATION: Node 'Extract Categorized Files' (id: 229a694f-c8a6-406b-9b33-e6a67d4f52c9) is a code node (type: n8n-nodes-base.code) that processes AI output after the AI agent. However, the criterion prohibits using a code node to prepare files FOR the AI agent. The workflow uses Set node 'Format File Data' followed by Aggregate node 'Combine Files for AI' to prepare files before the AI agent, which complies with the requirement. No code node is used to prepare files for the AI agent - the code nodes present are used for other purposes (defining categories and extracting/preparing data after AI processing). Therefore, this is actually a PASS - the anti-pattern is avoided.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a code node to prepare files for AI agent.]",
-            "color": "yellow"
-          },
-          {
-            "text": "VIOLATION: Node 'Extract Categorized Files' (id: 229a694f-c8a6-406b-9b33-e6a67d4f52c9) is a code node (type: n8n-nodes-base.code) that processes AI output after the AI agent. However, the criterion prohibits using a code node to prepare files FOR the AI agent. The workflow uses Set node 'Format File Data' followed by Aggregate node 'Combine Files for AI' to prepare files before the AI agent, which complies with the requirement. No code node is used to prepare files for the AI agent - the code nodes present are used for other purposes (defining categories and extracting/preparing data after AI processing). Therefore, this is actually a PASS - the anti-pattern is avoided.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and is part of the preparation chain before the AI agent. While the immediate preparation uses Set→Aggregate nodes as required, this code node earlier in the workflow defines categories that are used in the AI agent's prompt, contributing to the file preparation process.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a code node to prepare files for AI agent.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and is part of the preparation chain before the AI agent. While the immediate preparation uses Set→Aggregate nodes as required, this code node earlier in the workflow defines categories that are used in the AI agent's prompt, contributing to the file preparation process.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.8350000000000001,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Node Structured Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.8,
-      "kind": "metric",
-      "comment": "[major] Agent node \"AI File Categorizer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 99,
+	"status": "fail",
+	"durationMs": 94323,
+	"score": 0.41750000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8000000000000002,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and defines categories that are used in the workflow preparation chain. While the immediate preparation uses Set and Aggregate nodes as required, this Code node is part of the preparation process for the AI agent by defining the categories that will be used."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a code node to prepare files for AI agent.] VIOLATION: Node 'Extract Categorized Files' (id: 229a694f-c8a6-406b-9b33-e6a67d4f52c9) is a code node (type: n8n-nodes-base.code) that processes AI output after the AI agent. However, the criterion prohibits using a code node to prepare files FOR the AI agent. The workflow uses Set node 'Format File Data' followed by Aggregate node 'Combine Files for AI' to prepare files before the AI agent, which complies with the requirement. No code node is used to prepare files for the AI agent - the code nodes present are used for other purposes (defining categories and extracting/preparing data after AI processing). Therefore, this is actually a PASS - the anti-pattern is avoided."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and is part of the preparation chain before the AI agent. While the immediate preparation uses Set→Aggregate nodes as required, this code node earlier in the workflow defines categories that are used in the AI agent's prompt, contributing to the file preparation process."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8350000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Structured Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"AI File Categorizer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8350000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8000000000000002,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and defines categories that are used in the workflow preparation chain. While the immediate preparation uses Set and Aggregate nodes as required, this Code node is part of the preparation process for the AI agent by defining the categories that will be used.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a code node to prepare files for AI agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and defines categories that are used in the workflow preparation chain. While the immediate preparation uses Set and Aggregate nodes as required, this Code node is part of the preparation process for the AI agent by defining the categories that will be used.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a code node to prepare files for AI agent.] VIOLATION: Node 'Extract Categorized Files' (id: 229a694f-c8a6-406b-9b33-e6a67d4f52c9) is a code node (type: n8n-nodes-base.code) that processes AI output after the AI agent. However, the criterion prohibits using a code node to prepare files FOR the AI agent. The workflow uses Set node 'Format File Data' followed by Aggregate node 'Combine Files for AI' to prepare files before the AI agent, which complies with the requirement. No code node is used to prepare files for the AI agent - the code nodes present are used for other purposes (defining categories and extracting/preparing data after AI processing). Therefore, this is actually a PASS - the anti-pattern is avoided.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a code node to prepare files for AI agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: Node 'Extract Categorized Files' (id: 229a694f-c8a6-406b-9b33-e6a67d4f52c9) is a code node (type: n8n-nodes-base.code) that processes AI output after the AI agent. However, the criterion prohibits using a code node to prepare files FOR the AI agent. The workflow uses Set node 'Format File Data' followed by Aggregate node 'Combine Files for AI' to prepare files before the AI agent, which complies with the requirement. No code node is used to prepare files for the AI agent - the code nodes present are used for other purposes (defining categories and extracting/preparing data after AI processing). Therefore, this is actually a PASS - the anti-pattern is avoided.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a code node to prepare files for AI agent.] Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and is part of the preparation chain before the AI agent. While the immediate preparation uses Set→Aggregate nodes as required, this code node earlier in the workflow defines categories that are used in the AI agent's prompt, contributing to the file preparation process.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a code node to prepare files for AI agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Define Categories' (id: 57f26a61-949d-41fb-9752-a91461e5c103) has type 'n8n-nodes-base.code' and is part of the preparation chain before the AI agent. While the immediate preparation uses Set→Aggregate nodes as required, this code node earlier in the workflow defines categories that are used in the AI agent's prompt, contributing to the file preparation process.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8350000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Structured Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"AI File Categorizer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

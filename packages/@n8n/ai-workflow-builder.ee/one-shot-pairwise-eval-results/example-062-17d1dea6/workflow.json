@@ -1,212 +1,188 @@
 {
-  "name": "Startup Funding News Scraper",
-  "nodes": [
-    {
-      "id": "53f0d952-0c2c-4ca4-82b4-5c4337587fd2",
-      "name": "Start Scraping",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "1d601cfd-394c-41b5-97be-218bb08faa52",
-      "name": "News Scraping Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "text": "Search for news about startups that have raised over $1 million in funding in the last 24 hours. For each startup you find, extract: company name, funding amount, funding round type, investors, industry/sector, and news source URL. Return the results as a structured JSON array with these fields: companyName, fundingAmount, roundType, investors, industry, sourceUrl, date.",
-        "options": {
-          "systemMessage": "You are a news research agent specialized in finding and analyzing startup funding announcements. Search thoroughly for recent funding news from the past 24 hours. Focus on startups that raised $1M or more. Be precise with funding amounts and dates. Return data in a clean, structured format."
-        }
-      }
-    },
-    {
-      "id": "a753beb3-6ea1-44c9-97a6-bd36f5cf3a0c",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o",
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "b931d20c-431a-45ae-a355-627a4a2f2e48",
-      "name": "Google Search",
-      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
-      "typeVersion": 1,
-      "position": [
-        100,
-        600
-      ],
-      "parameters": {
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "e308fcf1-ca61-48dc-aafa-943831575be1",
-      "name": "Data Processor",
-      "type": "@n8n/n8n-nodes-langchain.toolCode",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        750
-      ],
-      "parameters": {
-        "description": "Process and structure startup funding data into a clean JSON format. Input should be raw text about funding announcements, output is structured JSON array.",
-        "language": "javaScript",
-        "jsCode": "// Parse and structure the funding data\nconst data = query;\n\n// If data is already structured, return it\nif (typeof data === 'object') {\n  return JSON.stringify(data);\n}\n\n// Otherwise, return the data as-is for the agent to process\nreturn data;",
-        "specifyInputSchema": false
-      }
-    },
-    {
-      "id": "81a4d2e9-4d5e-4f5d-8d47-fe6ef23a670e",
-      "name": "Parse Agent Output",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Extract the structured data from the agent's response\nconst agentOutput = $input.first().json.output;\n\nlet startups = [];\n\n// Try to parse if it's a JSON string\nif (typeof agentOutput === 'string') {\n  try {\n    // Look for JSON array in the response\n    const jsonMatch = agentOutput.match(/[s*{[\\s\\S]*}s*]/);\n    if (jsonMatch) {\n      startups = JSON.parse(jsonMatch[0]);\n    } else {\n      // If no JSON array found, try to extract data from text\n      console.log('No structured JSON found in response');\n      startups = [{\n        companyName: 'Parse Error',\n        fundingAmount: 'N/A',\n        roundType: 'N/A',\n        investors: 'N/A',\n        industry: 'N/A',\n        sourceUrl: 'N/A',\n        date: new Date().toISOString().split('T')[0],\n        rawOutput: agentOutput\n      }];\n    }\n  } catch (error) {\n    console.error('Error parsing agent output:', error);\n    startups = [{\n      companyName: 'Error',\n      fundingAmount: 'N/A',\n      roundType: 'N/A',\n      investors: 'N/A',\n      industry: 'N/A',\n      sourceUrl: 'N/A',\n      date: new Date().toISOString().split('T')[0],\n      error: error.message,\n      rawOutput: agentOutput\n    }];\n  }\n} else if (Array.isArray(agentOutput)) {\n  startups = agentOutput;\n} else if (typeof agentOutput === 'object') {\n  startups = [agentOutput];\n}\n\n// Ensure each startup has all required fields\nstartups = startups.map(startup => ({\n  companyName: startup.companyName || startup.company || 'Unknown',\n  fundingAmount: startup.fundingAmount || startup.amount || 'N/A',\n  roundType: startup.roundType || startup.round || 'N/A',\n  investors: Array.isArray(startup.investors) ? startup.investors.join(', ') : (startup.investors || 'N/A'),\n  industry: startup.industry || startup.sector || 'N/A',\n  sourceUrl: startup.sourceUrl || startup.url || startup.source || 'N/A',\n  date: startup.date || new Date().toISOString().split('T')[0]\n}));\n\nreturn startups.map(startup => ({ json: startup }));"
-      }
-    },
-    {
-      "id": "aea363f4-8155-4232-b38f-cdd53dbad1a7",
-      "name": "Save to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Google Sheet or enter Sheet ID__>",
-          "cachedResultName": "Startup Funding Tracker"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name (e.g., \"Funding News\")__>",
-        "options": {
-          "columns": {
-            "mappingMode": "defineBelow",
-            "value": {
-              "companyName": "={{ $json.companyName }}",
-              "fundingAmount": "={{ $json.fundingAmount }}",
-              "roundType": "={{ $json.roundType }}",
-              "investors": "={{ $json.investors }}",
-              "industry": "={{ $json.industry }}",
-              "sourceUrl": "={{ $json.sourceUrl }}",
-              "date": "={{ $json.date }}"
-            }
-          }
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "4aa22111-139d-428e-9532-afa541980215",
-      "name": "Sticky Note 4aa22111",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        220,
-        80
-      ],
-      "parameters": {
-        "content": "## 📰 Startup Funding News Scraper\n\n**What this does:**\n1. AI agent searches Google for startups that raised $1M+ in last 24h\n2. Extracts: company name, funding amount, round type, investors, industry, source\n3. Saves structured data to Google Sheets\n\n**Setup Required:**\n- OpenAI API key (GPT-4)\n- SerpAPI key (for Google search)\n- Google Sheets connection\n- Create a sheet with columns: Company Name, Funding Amount, Round Type, Investors, Industry, Source URL, Date",
-        "color": 5,
-        "width": 400,
-        "height": 180
-      }
-    }
-  ],
-  "connections": {
-    "Start Scraping": {
-      "main": [
-        [
-          {
-            "node": "News Scraping Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "News Scraping Agent": {
-      "main": [
-        [
-          {
-            "node": "Parse Agent Output",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "News Scraping Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Google Search": {
-      "ai_tool": [
-        [
-          {
-            "node": "News Scraping Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Data Processor": {
-      "ai_tool": [
-        [
-          {
-            "node": "News Scraping Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Parse Agent Output": {
-      "main": [
-        [
-          {
-            "node": "Save to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Startup Funding News Scraper",
+	"nodes": [
+		{
+			"id": "53f0d952-0c2c-4ca4-82b4-5c4337587fd2",
+			"name": "Start Scraping",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "1d601cfd-394c-41b5-97be-218bb08faa52",
+			"name": "News Scraping Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "Search for news about startups that have raised over $1 million in funding in the last 24 hours. For each startup you find, extract: company name, funding amount, funding round type, investors, industry/sector, and news source URL. Return the results as a structured JSON array with these fields: companyName, fundingAmount, roundType, investors, industry, sourceUrl, date.",
+				"options": {
+					"systemMessage": "You are a news research agent specialized in finding and analyzing startup funding announcements. Search thoroughly for recent funding news from the past 24 hours. Focus on startups that raised $1M or more. Be precise with funding amounts and dates. Return data in a clean, structured format."
+				}
+			}
+		},
+		{
+			"id": "a753beb3-6ea1-44c9-97a6-bd36f5cf3a0c",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "b931d20c-431a-45ae-a355-627a4a2f2e48",
+			"name": "Google Search",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [100, 600],
+			"parameters": {
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "e308fcf1-ca61-48dc-aafa-943831575be1",
+			"name": "Data Processor",
+			"type": "@n8n/n8n-nodes-langchain.toolCode",
+			"typeVersion": 1.3,
+			"position": [100, 750],
+			"parameters": {
+				"description": "Process and structure startup funding data into a clean JSON format. Input should be raw text about funding announcements, output is structured JSON array.",
+				"language": "javaScript",
+				"jsCode": "// Parse and structure the funding data\nconst data = query;\n\n// If data is already structured, return it\nif (typeof data === 'object') {\n  return JSON.stringify(data);\n}\n\n// Otherwise, return the data as-is for the agent to process\nreturn data;",
+				"specifyInputSchema": false
+			}
+		},
+		{
+			"id": "81a4d2e9-4d5e-4f5d-8d47-fe6ef23a670e",
+			"name": "Parse Agent Output",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract the structured data from the agent's response\nconst agentOutput = $input.first().json.output;\n\nlet startups = [];\n\n// Try to parse if it's a JSON string\nif (typeof agentOutput === 'string') {\n  try {\n    // Look for JSON array in the response\n    const jsonMatch = agentOutput.match(/[s*{[\\s\\S]*}s*]/);\n    if (jsonMatch) {\n      startups = JSON.parse(jsonMatch[0]);\n    } else {\n      // If no JSON array found, try to extract data from text\n      console.log('No structured JSON found in response');\n      startups = [{\n        companyName: 'Parse Error',\n        fundingAmount: 'N/A',\n        roundType: 'N/A',\n        investors: 'N/A',\n        industry: 'N/A',\n        sourceUrl: 'N/A',\n        date: new Date().toISOString().split('T')[0],\n        rawOutput: agentOutput\n      }];\n    }\n  } catch (error) {\n    console.error('Error parsing agent output:', error);\n    startups = [{\n      companyName: 'Error',\n      fundingAmount: 'N/A',\n      roundType: 'N/A',\n      investors: 'N/A',\n      industry: 'N/A',\n      sourceUrl: 'N/A',\n      date: new Date().toISOString().split('T')[0],\n      error: error.message,\n      rawOutput: agentOutput\n    }];\n  }\n} else if (Array.isArray(agentOutput)) {\n  startups = agentOutput;\n} else if (typeof agentOutput === 'object') {\n  startups = [agentOutput];\n}\n\n// Ensure each startup has all required fields\nstartups = startups.map(startup => ({\n  companyName: startup.companyName || startup.company || 'Unknown',\n  fundingAmount: startup.fundingAmount || startup.amount || 'N/A',\n  roundType: startup.roundType || startup.round || 'N/A',\n  investors: Array.isArray(startup.investors) ? startup.investors.join(', ') : (startup.investors || 'N/A'),\n  industry: startup.industry || startup.sector || 'N/A',\n  sourceUrl: startup.sourceUrl || startup.url || startup.source || 'N/A',\n  date: startup.date || new Date().toISOString().split('T')[0]\n}));\n\nreturn startups.map(startup => ({ json: startup }));"
+			}
+		},
+		{
+			"id": "aea363f4-8155-4232-b38f-cdd53dbad1a7",
+			"name": "Save to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1140, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheet or enter Sheet ID__>",
+					"cachedResultName": "Startup Funding Tracker"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name (e.g., \"Funding News\")__>",
+				"options": {
+					"columns": {
+						"mappingMode": "defineBelow",
+						"value": {
+							"companyName": "={{ $json.companyName }}",
+							"fundingAmount": "={{ $json.fundingAmount }}",
+							"roundType": "={{ $json.roundType }}",
+							"investors": "={{ $json.investors }}",
+							"industry": "={{ $json.industry }}",
+							"sourceUrl": "={{ $json.sourceUrl }}",
+							"date": "={{ $json.date }}"
+						}
+					}
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "4aa22111-139d-428e-9532-afa541980215",
+			"name": "Sticky Note 4aa22111",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [220, 80],
+			"parameters": {
+				"content": "## 📰 Startup Funding News Scraper\n\n**What this does:**\n1. AI agent searches Google for startups that raised $1M+ in last 24h\n2. Extracts: company name, funding amount, round type, investors, industry, source\n3. Saves structured data to Google Sheets\n\n**Setup Required:**\n- OpenAI API key (GPT-4)\n- SerpAPI key (for Google search)\n- Google Sheets connection\n- Create a sheet with columns: Company Name, Funding Amount, Round Type, Investors, Industry, Source URL, Date",
+				"color": 5,
+				"width": 400,
+				"height": 180
+			}
+		}
+	],
+	"connections": {
+		"Start Scraping": {
+			"main": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"News Scraping Agent": {
+			"main": [
+				[
+					{
+						"node": "Parse Agent Output",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Search": {
+			"ai_tool": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Data Processor": {
+			"ai_tool": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Parse Agent Output": {
+			"main": [
+				[
+					{
+						"node": "Save to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

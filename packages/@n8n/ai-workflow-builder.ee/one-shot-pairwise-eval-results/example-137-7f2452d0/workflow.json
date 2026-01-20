@@ -1,132 +1,120 @@
 {
-  "name": "Transfer Tableau Data to Google Sheets",
-  "nodes": [
-    {
-      "id": "d57cb6a4-b567-45b2-8ea0-54498a8ec819",
-      "name": "Start Transfer",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "46d29877-6e6d-4e5c-9a7d-49b76dcb64ae",
-      "name": "Get Tableau Site Details",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "authentication": "none",
-        "method": "GET",
-        "url": "<__PLACEHOLDER_VALUE__Your Tableau URL to fetch site ID (e.g., https://your-server/api/3.x/sites)__>",
-        "sendHeaders": true,
-        "specifyHeaders": "keypair",
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "X-Tableau-Auth",
-              "value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token (PAT)__>"
-            },
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "6731907d-fd1f-491f-932a-0635895162da",
-      "name": "Fetch Tableau Data",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "authentication": "none",
-        "method": "GET",
-        "url": "<__PLACEHOLDER_VALUE__Tableau data endpoint URL (e.g., https://your-server/api/3.x/sites/{{ $json.site.id }}/workbooks)__>",
-        "sendHeaders": true,
-        "specifyHeaders": "keypair",
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "X-Tableau-Auth",
-              "value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token (PAT)__>"
-            },
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "05c19080-6dab-4666-88d0-abb98df91227",
-      "name": "Write to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Google Sheets document__>"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
-        "options": {
-          "valueInputMode": "RAW"
-        }
-      },
-      "credentials": {}
-    }
-  ],
-  "connections": {
-    "Start Transfer": {
-      "main": [
-        [
-          {
-            "node": "Get Tableau Site Details",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Tableau Site Details": {
-      "main": [
-        [
-          {
-            "node": "Fetch Tableau Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fetch Tableau Data": {
-      "main": [
-        [
-          {
-            "node": "Write to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Transfer Tableau Data to Google Sheets",
+	"nodes": [
+		{
+			"id": "d57cb6a4-b567-45b2-8ea0-54498a8ec819",
+			"name": "Start Transfer",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "46d29877-6e6d-4e5c-9a7d-49b76dcb64ae",
+			"name": "Get Tableau Site Details",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [540, 300],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "<__PLACEHOLDER_VALUE__Your Tableau URL to fetch site ID (e.g., https://your-server/api/3.x/sites)__>",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "X-Tableau-Auth",
+							"value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token (PAT)__>"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6731907d-fd1f-491f-932a-0635895162da",
+			"name": "Fetch Tableau Data",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [840, 300],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "<__PLACEHOLDER_VALUE__Tableau data endpoint URL (e.g., https://your-server/api/3.x/sites/{{ $json.site.id }}/workbooks)__>",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "X-Tableau-Auth",
+							"value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token (PAT)__>"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "05c19080-6dab-4666-88d0-abb98df91227",
+			"name": "Write to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1140, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheets document__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+				"options": {
+					"valueInputMode": "RAW"
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Start Transfer": {
+			"main": [
+				[
+					{
+						"node": "Get Tableau Site Details",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Tableau Site Details": {
+			"main": [
+				[
+					{
+						"node": "Fetch Tableau Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Tableau Data": {
+			"main": [
+				[
+					{
+						"node": "Write to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

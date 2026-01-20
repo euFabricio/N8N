@@ -1,143 +1,128 @@
 {
-  "name": "Find Matching Rows in Google Sheets",
-  "nodes": [
-    {
-      "id": "1db60799-1f68-488b-8f3e-b2bb02e328c6",
-      "name": "Start",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "c874162a-93c7-4b45-bdc8-e6f27b8f1310",
-      "name": "Read Sheet 1",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        540,
-        200
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "read",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select first Google Sheet__>"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name for first sheet__>",
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "681d15dc-0a61-400a-bcdd-4adddef92c40",
-      "name": "Read Sheet 2",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "read",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select second Google Sheet__>"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name for second sheet__>",
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "f538f56f-d530-4773-8912-ec99bed09737",
-      "name": "Merge Sheets",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        500,
-        300
-      ],
-      "parameters": {
-        "mode": "combine",
-        "combineBy": "combineByFields",
-        "advanced": false,
-        "fieldsToMatchString": "id",
-        "joinMode": "keepMatches",
-        "outputDataFrom": "both"
-      }
-    },
-    {
-      "id": "65c7bbe3-6bda-4bd8-bc48-853cbc839785",
-      "name": "Format Matching Rows",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "language": "javaScript",
-        "jsCode": "// Get all matching items\nconst matchingRows = $input.all();\n\n// Return formatted results\nreturn matchingRows.map(item => ({\n  json: {\n    id: item.id,\n    matchCount: 1,\n    ...item\n  }\n}));"
-      }
-    }
-  ],
-  "connections": {
-    "Start": {
-      "main": [
-        [
-          {
-            "node": "Read Sheet 1",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Read Sheet 2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Read Sheet 1": {
-      "main": [
-        [
-          {
-            "node": "Merge Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Read Sheet 2": {
-      "main": [
-        [
-          {
-            "node": "Merge Sheets",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "Merge Sheets": {
-      "main": [
-        [
-          {
-            "node": "Format Matching Rows",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Find Matching Rows in Google Sheets",
+	"nodes": [
+		{
+			"id": "1db60799-1f68-488b-8f3e-b2bb02e328c6",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "c874162a-93c7-4b45-bdc8-e6f27b8f1310",
+			"name": "Read Sheet 1",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [540, 200],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select first Google Sheet__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name for first sheet__>",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "681d15dc-0a61-400a-bcdd-4adddef92c40",
+			"name": "Read Sheet 2",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [540, 400],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select second Google Sheet__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name for second sheet__>",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f538f56f-d530-4773-8912-ec99bed09737",
+			"name": "Merge Sheets",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3.2,
+			"position": [500, 300],
+			"parameters": {
+				"mode": "combine",
+				"combineBy": "combineByFields",
+				"advanced": false,
+				"fieldsToMatchString": "id",
+				"joinMode": "keepMatches",
+				"outputDataFrom": "both"
+			}
+		},
+		{
+			"id": "65c7bbe3-6bda-4bd8-bc48-853cbc839785",
+			"name": "Format Matching Rows",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1140, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"language": "javaScript",
+				"jsCode": "// Get all matching items\nconst matchingRows = $input.all();\n\n// Return formatted results\nreturn matchingRows.map(item => ({\n  json: {\n    id: item.id,\n    matchCount: 1,\n    ...item\n  }\n}));"
+			}
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Read Sheet 1",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Read Sheet 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read Sheet 1": {
+			"main": [
+				[
+					{
+						"node": "Merge Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read Sheet 2": {
+			"main": [
+				[
+					{
+						"node": "Merge Sheets",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Merge Sheets": {
+			"main": [
+				[
+					{
+						"node": "Format Matching Rows",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

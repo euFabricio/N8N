@@ -1,240 +1,222 @@
 {
-  "name": "Content Moderation System",
-  "nodes": [
-    {
-      "id": "9acf79fc-6160-4c84-949f-d72eb3eae687",
-      "name": "When Content Submitted",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "07707108-1e6e-4ff7-82d1-32e726f3dc0c",
-      "name": "Review Content",
-      "type": "@n8n/n8n-nodes-langchain.guardrails",
-      "typeVersion": 2,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "operation": "classify",
-        "text": "<__PLACEHOLDER_VALUE__User submitted content to review__>",
-        "guardrails": {
-          "values": [
-            {
-              "name": "Hate Speech",
-              "description": "Content containing hate speech, discrimination, or harassment based on race, religion, gender, sexual orientation, or other protected characteristics",
-              "threshold": 0.7
-            },
-            {
-              "name": "Violence",
-              "description": "Content depicting or promoting violence, gore, or harm to individuals or groups",
-              "threshold": 0.7
-            },
-            {
-              "name": "Sexual Content",
-              "description": "Explicit sexual content, nudity, or sexually suggestive material inappropriate for general audiences",
-              "threshold": 0.7
-            },
-            {
-              "name": "Spam",
-              "description": "Repetitive, promotional, or commercial content that appears to be spam or unsolicited advertising",
-              "threshold": 0.8
-            },
-            {
-              "name": "Misinformation",
-              "description": "False or misleading information that could cause harm or spread disinformation",
-              "threshold": 0.75
-            },
-            {
-              "name": "Personal Information",
-              "description": "Content containing private personal information like addresses, phone numbers, or financial data",
-              "threshold": 0.8
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "c50ad3b0-9ce7-4c2a-8a5d-73d18137bf9f",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.2
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "72363821-74a1-4256-a45a-071f597da188",
-      "name": "Notify Moderators",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        1340,
-        200
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "<__PLACEHOLDER_VALUE__Webhook URL for moderator notifications (e.g., Slack, Discord, or custom endpoint)__>",
-        "sendBody": true,
-        "contentType": "json",
-        "specifyBody": "json",
-        "jsonBody": {
-          "alert_type": "content_moderation",
-          "status": "={{ $json.status }}",
-          "severity": "={{ $json.severity }}",
-          "violations": "={{ $json.violations }}",
-          "content_preview": "={{ $json.content.substring(0, 200) }}...",
-          "timestamp": "={{ $json.timestamp }}",
-          "message": "🚨 Content flagged for moderation review"
-        }
-      }
-    },
-    {
-      "id": "59791696-0a4c-48a6-84ac-2076d1b1695d",
-      "name": "Mark as Approved",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1040,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "status",
-              "name": "status",
-              "value": "APPROVED",
-              "type": "string"
-            },
-            {
-              "id": "content",
-              "name": "content",
-              "value": "={{ $json.input }}",
-              "type": "string"
-            },
-            {
-              "id": "timestamp",
-              "name": "timestamp",
-              "value": "={{ $now.toISO() }}",
-              "type": "string"
-            },
-            {
-              "id": "message",
-              "name": "message",
-              "value": "Content passed all moderation checks",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "bbd5c578-4a82-48be-ac4c-a31676a54c20",
-      "name": "Content Flagged?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "leftValue": "={{ $json.violations }}",
-              "rightValue": "",
-              "operator": {
-                "type": "array",
-                "operation": "notEmpty"
-              }
-            }
-          ]
-        }
-      }
-    }
-  ],
-  "connections": {
-    "When Content Submitted": {
-      "main": [
-        [
-          {
-            "node": "Review Content",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Review Content": {
-      "main": [
-        [
-          {
-            "node": "Content Flagged?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Review Content",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Notify Moderators": {
-      "main": [
-        [
-          {
-            "node": "Notify Moderators",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Content Flagged?": {
-      "main": [
-        [
-          {
-            "node": "Notify Moderators",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Mark as Approved",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Content Moderation System",
+	"nodes": [
+		{
+			"id": "9acf79fc-6160-4c84-949f-d72eb3eae687",
+			"name": "When Content Submitted",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "07707108-1e6e-4ff7-82d1-32e726f3dc0c",
+			"name": "Review Content",
+			"type": "@n8n/n8n-nodes-langchain.guardrails",
+			"typeVersion": 2,
+			"position": [540, 300],
+			"parameters": {
+				"operation": "classify",
+				"text": "<__PLACEHOLDER_VALUE__User submitted content to review__>",
+				"guardrails": {
+					"values": [
+						{
+							"name": "Hate Speech",
+							"description": "Content containing hate speech, discrimination, or harassment based on race, religion, gender, sexual orientation, or other protected characteristics",
+							"threshold": 0.7
+						},
+						{
+							"name": "Violence",
+							"description": "Content depicting or promoting violence, gore, or harm to individuals or groups",
+							"threshold": 0.7
+						},
+						{
+							"name": "Sexual Content",
+							"description": "Explicit sexual content, nudity, or sexually suggestive material inappropriate for general audiences",
+							"threshold": 0.7
+						},
+						{
+							"name": "Spam",
+							"description": "Repetitive, promotional, or commercial content that appears to be spam or unsolicited advertising",
+							"threshold": 0.8
+						},
+						{
+							"name": "Misinformation",
+							"description": "False or misleading information that could cause harm or spread disinformation",
+							"threshold": 0.75
+						},
+						{
+							"name": "Personal Information",
+							"description": "Content containing private personal information like addresses, phone numbers, or financial data",
+							"threshold": 0.8
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c50ad3b0-9ce7-4c2a-8a5d-73d18137bf9f",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.2
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "72363821-74a1-4256-a45a-071f597da188",
+			"name": "Notify Moderators",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [1340, 200],
+			"parameters": {
+				"method": "POST",
+				"url": "<__PLACEHOLDER_VALUE__Webhook URL for moderator notifications (e.g., Slack, Discord, or custom endpoint)__>",
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": {
+					"alert_type": "content_moderation",
+					"status": "={{ $json.status }}",
+					"severity": "={{ $json.severity }}",
+					"violations": "={{ $json.violations }}",
+					"content_preview": "={{ $json.content.substring(0, 200) }}...",
+					"timestamp": "={{ $json.timestamp }}",
+					"message": "🚨 Content flagged for moderation review"
+				}
+			}
+		},
+		{
+			"id": "59791696-0a4c-48a6-84ac-2076d1b1695d",
+			"name": "Mark as Approved",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1040, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "status",
+							"name": "status",
+							"value": "APPROVED",
+							"type": "string"
+						},
+						{
+							"id": "content",
+							"name": "content",
+							"value": "={{ $json.input }}",
+							"type": "string"
+						},
+						{
+							"id": "timestamp",
+							"name": "timestamp",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "message",
+							"name": "message",
+							"value": "Content passed all moderation checks",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "bbd5c578-4a82-48be-ac4c-a31676a54c20",
+			"name": "Content Flagged?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [840, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"leftValue": "={{ $json.violations }}",
+							"rightValue": "",
+							"operator": {
+								"type": "array",
+								"operation": "notEmpty"
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"When Content Submitted": {
+			"main": [
+				[
+					{
+						"node": "Review Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Review Content": {
+			"main": [
+				[
+					{
+						"node": "Content Flagged?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Review Content",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Notify Moderators": {
+			"main": [
+				[
+					{
+						"node": "Notify Moderators",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Content Flagged?": {
+			"main": [
+				[
+					{
+						"node": "Notify Moderators",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Mark as Approved",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

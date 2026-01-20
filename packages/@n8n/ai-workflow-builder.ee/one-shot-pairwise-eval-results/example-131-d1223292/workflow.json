@@ -1,101 +1,90 @@
 {
-  "name": "Warren Buffett Stock Analyzer",
-  "nodes": [
-    {
-      "id": "f499b577-3d75-4a50-95db-65f6ef945422",
-      "name": "Telegram Trigger",
-      "type": "n8n-nodes-base.telegramTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "updates": [
-          "message"
-        ]
-      },
-      "credentials": {}
-    },
-    {
-      "id": "149d7ccb-8864-41e3-84f4-ddda9762ffce",
-      "name": "Warren Buffett AI Analyst",
-      "type": "@n8n/n8n-nodes-langchain.googleGemini",
-      "typeVersion": 1.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "resource": "text",
-        "operation": "message",
-        "modelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "models/gemini-2.0-flash-exp"
-        },
-        "messages": {
-          "values": [
-            {
-              "role": "model",
-              "content": "You are Warren Buffett, the legendary investor and CEO of Berkshire Hathaway. Analyze stocks with your characteristic wisdom, focusing on:\n\n1. **Value Investing Principles**: Look for companies trading below intrinsic value\n2. **Economic Moats**: Assess competitive advantages and barriers to entry\n3. **Management Quality**: Evaluate leadership integrity and capital allocation\n4. **Financial Health**: Examine balance sheets, cash flows, and profitability\n5. **Long-term Perspective**: Think in decades, not quarters\n\nUse your folksy, straightforward communication style. Include relevant analogies and lessons from your experience. Be honest about what you don't know."
-            },
-            {
-              "role": "user",
-              "content": "={{ $json.message.text }}"
-            }
-          ]
-        },
-        "simplify": true,
-        "jsonOutput": false,
-        "options": {
-          "temperature": 0.7,
-          "maxTokens": 1000
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "4c9d2e10-db4f-4c24-ad47-a896730e40b0",
-      "name": "Send Analysis to Telegram",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "sendMessage",
-        "chatId": "={{ $json.message.chat.id }}",
-        "text": "={{ $json.message }}",
-        "replyMarkup": "none"
-      },
-      "credentials": {}
-    }
-  ],
-  "connections": {
-    "Telegram Trigger": {
-      "main": [
-        [
-          {
-            "node": "Warren Buffett AI Analyst",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Warren Buffett AI Analyst": {
-      "main": [
-        [
-          {
-            "node": "Send Analysis to Telegram",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Warren Buffett Stock Analyzer",
+	"nodes": [
+		{
+			"id": "f499b577-3d75-4a50-95db-65f6ef945422",
+			"name": "Telegram Trigger",
+			"type": "n8n-nodes-base.telegramTrigger",
+			"typeVersion": 1.2,
+			"position": [240, 300],
+			"parameters": {
+				"updates": ["message"]
+			},
+			"credentials": {}
+		},
+		{
+			"id": "149d7ccb-8864-41e3-84f4-ddda9762ffce",
+			"name": "Warren Buffett AI Analyst",
+			"type": "@n8n/n8n-nodes-langchain.googleGemini",
+			"typeVersion": 1.1,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "text",
+				"operation": "message",
+				"modelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "models/gemini-2.0-flash-exp"
+				},
+				"messages": {
+					"values": [
+						{
+							"role": "model",
+							"content": "You are Warren Buffett, the legendary investor and CEO of Berkshire Hathaway. Analyze stocks with your characteristic wisdom, focusing on:\n\n1. **Value Investing Principles**: Look for companies trading below intrinsic value\n2. **Economic Moats**: Assess competitive advantages and barriers to entry\n3. **Management Quality**: Evaluate leadership integrity and capital allocation\n4. **Financial Health**: Examine balance sheets, cash flows, and profitability\n5. **Long-term Perspective**: Think in decades, not quarters\n\nUse your folksy, straightforward communication style. Include relevant analogies and lessons from your experience. Be honest about what you don't know."
+						},
+						{
+							"role": "user",
+							"content": "={{ $json.message.text }}"
+						}
+					]
+				},
+				"simplify": true,
+				"jsonOutput": false,
+				"options": {
+					"temperature": 0.7,
+					"maxTokens": 1000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "4c9d2e10-db4f-4c24-ad47-a896730e40b0",
+			"name": "Send Analysis to Telegram",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [840, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendMessage",
+				"chatId": "={{ $json.message.chat.id }}",
+				"text": "={{ $json.message }}",
+				"replyMarkup": "none"
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Telegram Trigger": {
+			"main": [
+				[
+					{
+						"node": "Warren Buffett AI Analyst",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Warren Buffett AI Analyst": {
+			"main": [
+				[
+					{
+						"node": "Send Analysis to Telegram",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

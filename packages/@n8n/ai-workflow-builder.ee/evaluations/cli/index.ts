@@ -97,6 +97,14 @@ function createWorkflowGenerator(
 
 		const state = await agent.getState(runId, EVAL_USERS.LANGSMITH);
 
+		// Debug logging to understand state structure
+		console.log('\n=== DEBUG: Multi-agent state retrieval ===');
+		console.log('runId:', runId);
+		console.log('state:', JSON.stringify(state, null, 2));
+		console.log('state.values:', state.values);
+		console.log('state.values keys:', state.values ? Object.keys(state.values) : 'N/A');
+		console.log('===========================================\n');
+
 		if (!state.values || !isWorkflowStateValues(state.values)) {
 			throw new Error('Invalid workflow state: workflow or messages missing');
 		}

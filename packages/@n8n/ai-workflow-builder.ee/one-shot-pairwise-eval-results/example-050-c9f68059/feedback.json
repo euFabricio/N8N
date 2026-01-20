@@ -1,258 +1,258 @@
 {
-  "index": 50,
-  "status": "fail",
-  "durationMs": 80848,
-  "score": 0.49999999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.5,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the presence of a code node in a workflow designed to find matching rows violates the anti-pattern criterion."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results (mapping over matchedItems to format output). The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the code node's presence in a workflow designed to 'find matching rows' (as stated in the workflow name and sticky note) constitutes using a code node in the matching process, which violates the anti-pattern criterion."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, which violates the anti-pattern of using code nodes to find matching rows."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9999999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9999999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.5,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the presence of a code node in a workflow designed to find matching rows violates the anti-pattern criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use code node to find matching rows]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the presence of a code node in a workflow designed to find matching rows violates the anti-pattern criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results (mapping over matchedItems to format output). The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the code node's presence in a workflow designed to 'find matching rows' (as stated in the workflow name and sticky note) constitutes using a code node in the matching process, which violates the anti-pattern criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use code node to find matching rows]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results (mapping over matchedItems to format output). The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the code node's presence in a workflow designed to 'find matching rows' (as stated in the workflow name and sticky note) constitutes using a code node in the matching process, which violates the anti-pattern criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, which violates the anti-pattern of using code nodes to find matching rows.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use code node to find matching rows]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, which violates the anti-pattern of using code nodes to find matching rows.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9999999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 50,
+	"status": "fail",
+	"durationMs": 80848,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the presence of a code node in a workflow designed to find matching rows violates the anti-pattern criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results (mapping over matchedItems to format output). The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the code node's presence in a workflow designed to 'find matching rows' (as stated in the workflow name and sticky note) constitutes using a code node in the matching process, which violates the anti-pattern criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, which violates the anti-pattern of using code nodes to find matching rows."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the presence of a code node in a workflow designed to find matching rows violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use code node to find matching rows]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the presence of a code node in a workflow designed to find matching rows violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results (mapping over matchedItems to format output). The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the code node's presence in a workflow designed to 'find matching rows' (as stated in the workflow name and sticky note) constitutes using a code node in the matching process, which violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use code node to find matching rows]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results (mapping over matchedItems to format output). The code node is being used in the matching workflow, though the primary matching logic is handled by the merge node. However, the code node's presence in a workflow designed to 'find matching rows' (as stated in the workflow name and sticky note) constitutes using a code node in the matching process, which violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use code node to find matching rows] Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, which violates the anti-pattern of using code nodes to find matching rows.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use code node to find matching rows]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Format Matched Rows' (id: add7feda-c9df-4065-b111-43ea8fd1fe69) is of type 'n8n-nodes-base.code' and is positioned after the merge node. While the merge node performs the actual matching, this code node processes the matched results with JavaScript code that maps through 'matchedItems' and formats the output. The code node is being used in the matching workflow, which violates the anti-pattern of using code nodes to find matching rows.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

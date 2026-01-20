@@ -1,133 +1,121 @@
 {
-  "name": "Zoom Summary to HighLevel",
-  "nodes": [
-    {
-      "id": "a1ece8b7-a5eb-40e3-9286-d61acb094025",
-      "name": "Zoom Webhook",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.1,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "zoom-meeting-summary",
-        "responseMode": "onReceived",
-        "responseData": "noData"
-      }
-    },
-    {
-      "id": "609b0f25-ab9c-4ee8-a26b-2fb78103f295",
-      "name": "Process Summary with OpenAI",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 2.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "resource": "text",
-        "operation": "response",
-        "modelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "gpt-4o-mini"
-        },
-        "responses": {
-          "values": [
-            {
-              "type": "text",
-              "role": "system",
-              "content": "You are a helpful assistant that reformats meeting summaries into clear, concise notes. Extract key points, action items, and important decisions."
-            },
-            {
-              "type": "text",
-              "role": "user",
-              "content": "={{ \"Please reformat this Zoom meeting summary:\n\n\" + JSON.stringify($json.payload, null, 2) }}"
-            }
-          ]
-        },
-        "simplify": true
-      },
-      "credentials": {}
-    },
-    {
-      "id": "465c353d-ddc6-4509-8642-022b8c1ac8c6",
-      "name": "Search Contact by Email",
-      "type": "n8n-nodes-base.highLevel",
-      "typeVersion": 2,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "resource": "contact",
-        "operation": "getAll",
-        "returnAll": false,
-        "limit": 1,
-        "filters": {
-          "email": "={{ $json.body.payload.object.participant.email || $json.body.payload.participant_email }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "84219765-10c9-410d-8fa4-b797521f18bc",
-      "name": "Create Note as Task",
-      "type": "n8n-nodes-base.highLevel",
-      "typeVersion": 2,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "resource": "task",
-        "operation": "create",
-        "contactId": "={{ $json.id }}",
-        "title": "Zoom Meeting Summary - {{ $now.format(\"MMM dd, yyyy\") }}",
-        "dueDate": "={{ $now.toISO() }}",
-        "completed": false,
-        "additionalFields": {
-          "description": "={{ $node[\"Process Summary with OpenAI\"].json.message.content }}"
-        }
-      },
-      "credentials": {}
-    }
-  ],
-  "connections": {
-    "Zoom Webhook": {
-      "main": [
-        [
-          {
-            "node": "Process Summary with OpenAI",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Process Summary with OpenAI": {
-      "main": [
-        [
-          {
-            "node": "Search Contact by Email",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Search Contact by Email": {
-      "main": [
-        [
-          {
-            "node": "Create Note as Task",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Zoom Summary to HighLevel",
+	"nodes": [
+		{
+			"id": "a1ece8b7-a5eb-40e3-9286-d61acb094025",
+			"name": "Zoom Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [240, 300],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "zoom-meeting-summary",
+				"responseMode": "onReceived",
+				"responseData": "noData"
+			}
+		},
+		{
+			"id": "609b0f25-ab9c-4ee8-a26b-2fb78103f295",
+			"name": "Process Summary with OpenAI",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "text",
+				"operation": "response",
+				"modelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-4o-mini"
+				},
+				"responses": {
+					"values": [
+						{
+							"type": "text",
+							"role": "system",
+							"content": "You are a helpful assistant that reformats meeting summaries into clear, concise notes. Extract key points, action items, and important decisions."
+						},
+						{
+							"type": "text",
+							"role": "user",
+							"content": "={{ \"Please reformat this Zoom meeting summary:\n\n\" + JSON.stringify($json.payload, null, 2) }}"
+						}
+					]
+				},
+				"simplify": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "465c353d-ddc6-4509-8642-022b8c1ac8c6",
+			"name": "Search Contact by Email",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "getAll",
+				"returnAll": false,
+				"limit": 1,
+				"filters": {
+					"email": "={{ $json.body.payload.object.participant.email || $json.body.payload.participant_email }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "84219765-10c9-410d-8fa4-b797521f18bc",
+			"name": "Create Note as Task",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [1140, 300],
+			"parameters": {
+				"resource": "task",
+				"operation": "create",
+				"contactId": "={{ $json.id }}",
+				"title": "Zoom Meeting Summary - {{ $now.format(\"MMM dd, yyyy\") }}",
+				"dueDate": "={{ $now.toISO() }}",
+				"completed": false,
+				"additionalFields": {
+					"description": "={{ $node[\"Process Summary with OpenAI\"].json.message.content }}"
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Zoom Webhook": {
+			"main": [
+				[
+					{
+						"node": "Process Summary with OpenAI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process Summary with OpenAI": {
+			"main": [
+				[
+					{
+						"node": "Search Contact by Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Contact by Email": {
+			"main": [
+				[
+					{
+						"node": "Create Note as Task",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

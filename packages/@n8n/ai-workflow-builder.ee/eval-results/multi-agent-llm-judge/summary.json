@@ -1,95 +1,95 @@
 {
-  "timestamp": "2026-01-20T10:41:12.256Z",
-  "totalExamples": 10,
-  "passed": 0,
-  "failed": 0,
-  "errors": 10,
-  "passRate": 0,
-  "averageScore": 0,
-  "totalDurationMs": 435827,
-  "evaluatorAverages": {
-    "runner": 0
-  },
-  "results": [
-    {
-      "index": 1,
-      "prompt": "Create a workflow that runs every Monday morning to analyze weekend emails and create a summary repo...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 38769,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 2,
-      "prompt": "Build a nightly workflow that fetches news from NewsAPI, uses OpenAI to summarize articles, and gene...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 51167,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 3,
-      "prompt": "Create a workflow that sends a personalized morning weather report email using OpenWeather API data.",
-      "status": "error",
-      "score": 0,
-      "durationMs": 42220,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 4,
-      "prompt": "Build an invoice processing workflow that extracts data from PDF/image invoices, validates the infor...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 67951,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 5,
-      "prompt": "Create a workflow that receives web form submissions, uses AI to qualify leads, and schedules calend...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 53866,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 6,
-      "prompt": "Build a workflow that monitors a database for new entries and sends Slack notifications with formatt...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 28059,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 7,
-      "prompt": "Create a workflow that automatically labels and assigns GitHub issues based on their content using A...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 33673,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 8,
-      "prompt": "Build a workflow that processes large CSV files, transforms the data, and uploads results to Google ...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 43232,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 9,
-      "prompt": "Create a webhook-triggered workflow that processes e-commerce orders, updates inventory, and sends c...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 34777,
-      "error": "Invalid workflow state: workflow or messages missing"
-    },
-    {
-      "index": 10,
-      "prompt": "Build a workflow that reviews user-submitted content for moderation, flags inappropriate items, and ...",
-      "status": "error",
-      "score": 0,
-      "durationMs": 42113,
-      "error": "Invalid workflow state: workflow or messages missing"
-    }
-  ]
+	"timestamp": "2026-01-20T10:41:12.256Z",
+	"totalExamples": 10,
+	"passed": 0,
+	"failed": 0,
+	"errors": 10,
+	"passRate": 0,
+	"averageScore": 0,
+	"totalDurationMs": 435827,
+	"evaluatorAverages": {
+		"runner": 0
+	},
+	"results": [
+		{
+			"index": 1,
+			"prompt": "Create a workflow that runs every Monday morning to analyze weekend emails and create a summary repo...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 38769,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 2,
+			"prompt": "Build a nightly workflow that fetches news from NewsAPI, uses OpenAI to summarize articles, and gene...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 51167,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 3,
+			"prompt": "Create a workflow that sends a personalized morning weather report email using OpenWeather API data.",
+			"status": "error",
+			"score": 0,
+			"durationMs": 42220,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 4,
+			"prompt": "Build an invoice processing workflow that extracts data from PDF/image invoices, validates the infor...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 67951,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 5,
+			"prompt": "Create a workflow that receives web form submissions, uses AI to qualify leads, and schedules calend...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 53866,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 6,
+			"prompt": "Build a workflow that monitors a database for new entries and sends Slack notifications with formatt...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 28059,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 7,
+			"prompt": "Create a workflow that automatically labels and assigns GitHub issues based on their content using A...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 33673,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 8,
+			"prompt": "Build a workflow that processes large CSV files, transforms the data, and uploads results to Google ...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 43232,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 9,
+			"prompt": "Create a webhook-triggered workflow that processes e-commerce orders, updates inventory, and sends c...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 34777,
+			"error": "Invalid workflow state: workflow or messages missing"
+		},
+		{
+			"index": 10,
+			"prompt": "Build a workflow that reviews user-submitted content for moderation, flags inappropriate items, and ...",
+			"status": "error",
+			"score": 0,
+			"durationMs": 42113,
+			"error": "Invalid workflow state: workflow or messages missing"
+		}
+	]
 }

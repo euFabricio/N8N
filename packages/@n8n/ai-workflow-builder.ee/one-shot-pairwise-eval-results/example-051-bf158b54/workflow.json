@@ -1,369 +1,327 @@
 {
-  "name": "Eco Community Rules Discord Bot",
-  "nodes": [
-    {
-      "id": "552e3318-7f05-4391-9ab5-9df73c63849b",
-      "name": "Discord Webhook",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.1,
-      "position": [
-        240,
-        400
-      ],
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "discord-bot",
-        "responseMode": "onReceived",
-        "options": {}
-      }
-    },
-    {
-      "id": "d9c51585-f191-4235-8cd1-3d50bf66939d",
-      "name": "Extract Discord Message",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Extract relevant data from Discord webhook\nconst items = $input.all();\nconst output = [];\n\nfor (const item of items) {\n  const data = item.json;\n  \n  // Check if this is a message event\n  if (data.type === 1) {\n    // This is a ping, respond with type 1\n    return [{ json: { type: 1 } }];\n  }\n  \n  // Extract message data\n  const message = data.data || {};\n  const content = message.content || '';\n  const channelId = data.channel_id || message.channel_id;\n  const guildId = data.guild_id || message.guild_id;\n  const author = message.author || data.member?.user || {};\n  \n  // Skip bot messages\n  if (author.bot) {\n    return [];\n  }\n  \n  output.push({\n    json: {\n      question: content,\n      channelId: channelId,\n      guildId: guildId,\n      userId: author.id,\n      username: author.username\n    }\n  });\n}\n\nreturn output;"
-      }
-    },
-    {
-      "id": "08ddffd6-d906-4e45-91ec-00aaf28a94fa",
-      "name": "Fetch Rules Doc 1",
-      "type": "n8n-nodes-base.googleDocs",
-      "typeVersion": 2,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "resource": "document",
-        "operation": "get",
-        "documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for first ruleset__>",
-        "simple": true
-      },
-      "credentials": {}
-    },
-    {
-      "id": "2990646e-05c5-435c-8417-e3f47f7d543d",
-      "name": "Fetch Rules Doc 2",
-      "type": "n8n-nodes-base.googleDocs",
-      "typeVersion": 2,
-      "position": [
-        840,
-        500
-      ],
-      "parameters": {
-        "resource": "document",
-        "operation": "get",
-        "documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for second ruleset (optional)__>",
-        "simple": true
-      },
-      "credentials": {}
-    },
-    {
-      "id": "28231efb-884a-43e7-9865-c21588f1548f",
-      "name": "Prepare Documents",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1140,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Combine all Google Docs content\nconst items = $input.all();\nconst documents = [];\n\nfor (const item of items) {\n  if (item.json.text) {\n    documents.push({\n      json: {\n        text: item.json.text,\n        source: item.json.title || 'Community Rules'\n      }\n    });\n  }\n}\n\nreturn documents;"
-      }
-    },
-    {
-      "id": "2e0115dd-99bf-410e-9d09-af52847d7161",
-      "name": "Merge Rule Documents",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [
-        1100,
-        300
-      ]
-    },
-    {
-      "id": "733b9101-f1bc-4aa0-a0ac-4bc8a336a5a7",
-      "name": "Store Rules in Vector DB",
-      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
-      "typeVersion": 1.3,
-      "position": [
-        1440,
-        400
-      ],
-      "parameters": {
-        "mode": "insert",
-        "clearStore": false
-      }
-    },
-    {
-      "id": "7815318a-48f3-4f28-94b5-0121f8b8fde9",
-      "name": "OpenAI Embeddings",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
-      "typeVersion": 1.2,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "text-embedding-3-small"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "966c0c9b-e8b0-45b4-bbe5-d65a505c9cbf",
-      "name": "Load Rule Documents",
-      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-      "typeVersion": 1.1,
-      "position": [
-        100,
-        600
-      ],
-      "parameters": {
-        "dataType": "json",
-        "jsonMode": "expressionData",
-        "jsonData": "={{ $json.text }}",
-        "loader": "textLoader",
-        "textSplittingMode": "custom"
-      }
-    },
-    {
-      "id": "85067eff-aad1-4a3a-8482-2bd0dc85b466",
-      "name": "Split Text",
-      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
-      "typeVersion": 1,
-      "position": [
-        100,
-        750
-      ],
-      "parameters": {
-        "chunkSize": 1000,
-        "chunkOverlap": 200
-      }
-    },
-    {
-      "id": "d88290b7-7065-473a-8090-b5509b48b571",
-      "name": "Eco Rules Assistant",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        1740,
-        400
-      ],
-      "parameters": {
-        "text": "={{ $json.question }}",
-        "hasOutputParser": false,
-        "options": {
-          "systemMessage": "You are a helpful assistant for the Eco gaming community. Your role is to answer questions about community rules and guidelines based on the provided documentation.\n\nWhen answering:\n- Be clear and concise\n- Cite specific rules when relevant\n- If you're not sure about something, say so\n- Be friendly and helpful\n- Focus on the Eco game context\n\nThe community has rules about player interactions, judiciary courts, legal matters, and general conduct."
-        }
-      }
-    },
-    {
-      "id": "2aca54ff-544b-4bde-a0d4-082cdf711354",
-      "name": "GPT-4 Model",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        900
-      ],
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "9d41f4ec-309a-4111-b4ab-528c712eb5cd",
-      "name": "Conversation Memory",
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        1050
-      ],
-      "parameters": {
-        "contextWindowLength": 5
-      }
-    },
-    {
-      "id": "e911ef15-2e12-4893-97f7-bc76ecb679b3",
-      "name": "Send Discord Reply",
-      "type": "n8n-nodes-base.discord",
-      "typeVersion": 2,
-      "position": [
-        2040,
-        400
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "guildId": {
-          "mode": "id",
-          "value": "={{ $json.guildId }}"
-        },
-        "sendTo": "channel",
-        "channelId": {
-          "mode": "id",
-          "value": "={{ $json.channelId }}"
-        },
-        "content": "={{ $json.output }}"
-      },
-      "credentials": {}
-    }
-  ],
-  "connections": {
-    "Discord Webhook": {
-      "main": [
-        [
-          {
-            "node": "Extract Discord Message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Extract Discord Message": {
-      "main": [
-        [
-          {
-            "node": "Fetch Rules Doc 1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fetch Rules Doc 1": {
-      "main": [
-        [
-          {
-            "node": "Fetch Rules Doc 2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fetch Rules Doc 2": {
-      "main": [
-        [
-          {
-            "node": "Prepare Documents",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Prepare Documents": {
-      "main": [
-        [
-          {
-            "node": "Merge Rule Documents",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Merge Rule Documents": {
-      "main": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Store Rules in Vector DB": {
-      "main": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI Embeddings": {
-      "ai_embedding": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "ai_embedding",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Load Rule Documents": {
-      "ai_document": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "ai_document",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Split Text": {
-      "ai_textSplitter": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "ai_textSplitter",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Eco Rules Assistant": {
-      "main": [
-        [
-          {
-            "node": "Send Discord Reply",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GPT-4 Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Conversation Memory": {
-      "ai_memory": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "ai_memory",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Eco Community Rules Discord Bot",
+	"nodes": [
+		{
+			"id": "552e3318-7f05-4391-9ab5-9df73c63849b",
+			"name": "Discord Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [240, 400],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "discord-bot",
+				"responseMode": "onReceived",
+				"options": {}
+			}
+		},
+		{
+			"id": "d9c51585-f191-4235-8cd1-3d50bf66939d",
+			"name": "Extract Discord Message",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract relevant data from Discord webhook\nconst items = $input.all();\nconst output = [];\n\nfor (const item of items) {\n  const data = item.json;\n  \n  // Check if this is a message event\n  if (data.type === 1) {\n    // This is a ping, respond with type 1\n    return [{ json: { type: 1 } }];\n  }\n  \n  // Extract message data\n  const message = data.data || {};\n  const content = message.content || '';\n  const channelId = data.channel_id || message.channel_id;\n  const guildId = data.guild_id || message.guild_id;\n  const author = message.author || data.member?.user || {};\n  \n  // Skip bot messages\n  if (author.bot) {\n    return [];\n  }\n  \n  output.push({\n    json: {\n      question: content,\n      channelId: channelId,\n      guildId: guildId,\n      userId: author.id,\n      username: author.username\n    }\n  });\n}\n\nreturn output;"
+			}
+		},
+		{
+			"id": "08ddffd6-d906-4e45-91ec-00aaf28a94fa",
+			"name": "Fetch Rules Doc 1",
+			"type": "n8n-nodes-base.googleDocs",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"resource": "document",
+				"operation": "get",
+				"documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for first ruleset__>",
+				"simple": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "2990646e-05c5-435c-8417-e3f47f7d543d",
+			"name": "Fetch Rules Doc 2",
+			"type": "n8n-nodes-base.googleDocs",
+			"typeVersion": 2,
+			"position": [840, 500],
+			"parameters": {
+				"resource": "document",
+				"operation": "get",
+				"documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for second ruleset (optional)__>",
+				"simple": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "28231efb-884a-43e7-9865-c21588f1548f",
+			"name": "Prepare Documents",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1140, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Combine all Google Docs content\nconst items = $input.all();\nconst documents = [];\n\nfor (const item of items) {\n  if (item.json.text) {\n    documents.push({\n      json: {\n        text: item.json.text,\n        source: item.json.title || 'Community Rules'\n      }\n    });\n  }\n}\n\nreturn documents;"
+			}
+		},
+		{
+			"id": "2e0115dd-99bf-410e-9d09-af52847d7161",
+			"name": "Merge Rule Documents",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3,
+			"position": [1100, 300]
+		},
+		{
+			"id": "733b9101-f1bc-4aa0-a0ac-4bc8a336a5a7",
+			"name": "Store Rules in Vector DB",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [1440, 400],
+			"parameters": {
+				"mode": "insert",
+				"clearStore": false
+			}
+		},
+		{
+			"id": "7815318a-48f3-4f28-94b5-0121f8b8fde9",
+			"name": "OpenAI Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+			"typeVersion": 1.2,
+			"position": [100, 450],
+			"parameters": {
+				"model": "text-embedding-3-small"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "966c0c9b-e8b0-45b4-bbe5-d65a505c9cbf",
+			"name": "Load Rule Documents",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [100, 600],
+			"parameters": {
+				"dataType": "json",
+				"jsonMode": "expressionData",
+				"jsonData": "={{ $json.text }}",
+				"loader": "textLoader",
+				"textSplittingMode": "custom"
+			}
+		},
+		{
+			"id": "85067eff-aad1-4a3a-8482-2bd0dc85b466",
+			"name": "Split Text",
+			"type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+			"typeVersion": 1,
+			"position": [100, 750],
+			"parameters": {
+				"chunkSize": 1000,
+				"chunkOverlap": 200
+			}
+		},
+		{
+			"id": "d88290b7-7065-473a-8090-b5509b48b571",
+			"name": "Eco Rules Assistant",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1740, 400],
+			"parameters": {
+				"text": "={{ $json.question }}",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are a helpful assistant for the Eco gaming community. Your role is to answer questions about community rules and guidelines based on the provided documentation.\n\nWhen answering:\n- Be clear and concise\n- Cite specific rules when relevant\n- If you're not sure about something, say so\n- Be friendly and helpful\n- Focus on the Eco game context\n\nThe community has rules about player interactions, judiciary courts, legal matters, and general conduct."
+				}
+			}
+		},
+		{
+			"id": "2aca54ff-544b-4bde-a0d4-082cdf711354",
+			"name": "GPT-4 Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 900],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "9d41f4ec-309a-4111-b4ab-528c712eb5cd",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [100, 1050],
+			"parameters": {
+				"contextWindowLength": 5
+			}
+		},
+		{
+			"id": "e911ef15-2e12-4893-97f7-bc76ecb679b3",
+			"name": "Send Discord Reply",
+			"type": "n8n-nodes-base.discord",
+			"typeVersion": 2,
+			"position": [2040, 400],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"guildId": {
+					"mode": "id",
+					"value": "={{ $json.guildId }}"
+				},
+				"sendTo": "channel",
+				"channelId": {
+					"mode": "id",
+					"value": "={{ $json.channelId }}"
+				},
+				"content": "={{ $json.output }}"
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Discord Webhook": {
+			"main": [
+				[
+					{
+						"node": "Extract Discord Message",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Discord Message": {
+			"main": [
+				[
+					{
+						"node": "Fetch Rules Doc 1",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Rules Doc 1": {
+			"main": [
+				[
+					{
+						"node": "Fetch Rules Doc 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Rules Doc 2": {
+			"main": [
+				[
+					{
+						"node": "Prepare Documents",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Documents": {
+			"main": [
+				[
+					{
+						"node": "Merge Rule Documents",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Merge Rule Documents": {
+			"main": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store Rules in Vector DB": {
+			"main": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Load Rule Documents": {
+			"ai_document": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Text": {
+			"ai_textSplitter": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "ai_textSplitter",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Eco Rules Assistant": {
+			"main": [
+				[
+					{
+						"node": "Send Discord Reply",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4 Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

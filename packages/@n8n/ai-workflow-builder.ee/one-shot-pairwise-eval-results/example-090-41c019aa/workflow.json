@@ -1,94 +1,85 @@
 {
-  "name": "Transfer Tableau Data to Google Sheets",
-  "nodes": [
-    {
-      "id": "ebb88b8b-d0f4-4cd2-a0e9-8f53e1fed881",
-      "name": "Start Transfer",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "f8aee358-c2c8-4ae3-bc05-b63c32910807",
-      "name": "Fetch Tableau Data",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "authentication": "genericCredentialType",
-        "method": "GET",
-        "url": "<__PLACEHOLDER_VALUE__Your Tableau URL (e.g., https://your-server/api/3.x/sites/{site-id}/views)__>",
-        "sendHeaders": true,
-        "specifyHeaders": "keypair",
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "X-Tableau-Auth",
-              "value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>"
-            },
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        }
-      },
-      "notes": "Fetches data from Tableau using your PAT for authentication. Replace the URL with your specific Tableau endpoint and add your PAT in the X-Tableau-Auth header."
-    },
-    {
-      "id": "af3ed369-4a52-443a-8af2-8ea2f6f63d3a",
-      "name": "Write to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "url",
-          "value": "<__PLACEHOLDER_VALUE__Your Google Sheets URL (e.g., https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID)__>"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
-        "options": {
-          "valueInputMode": "RAW"
-        }
-      },
-      "credentials": {},
-      "notes": "Appends the Tableau data to your Google Sheet. Make sure to configure Google Sheets OAuth2 credentials and provide the sheet URL and sheet name."
-    }
-  ],
-  "connections": {
-    "Start Transfer": {
-      "main": [
-        [
-          {
-            "node": "Fetch Tableau Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fetch Tableau Data": {
-      "main": [
-        [
-          {
-            "node": "Write to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Transfer Tableau Data to Google Sheets",
+	"nodes": [
+		{
+			"id": "ebb88b8b-d0f4-4cd2-a0e9-8f53e1fed881",
+			"name": "Start Transfer",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "f8aee358-c2c8-4ae3-bc05-b63c32910807",
+			"name": "Fetch Tableau Data",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [540, 300],
+			"parameters": {
+				"authentication": "genericCredentialType",
+				"method": "GET",
+				"url": "<__PLACEHOLDER_VALUE__Your Tableau URL (e.g., https://your-server/api/3.x/sites/{site-id}/views)__>",
+				"sendHeaders": true,
+				"specifyHeaders": "keypair",
+				"headerParameters": {
+					"parameters": [
+						{
+							"name": "X-Tableau-Auth",
+							"value": "<__PLACEHOLDER_VALUE__Your Tableau Personal Access Token__>"
+						},
+						{
+							"name": "Content-Type",
+							"value": "application/json"
+						}
+					]
+				}
+			},
+			"notes": "Fetches data from Tableau using your PAT for authentication. Replace the URL with your specific Tableau endpoint and add your PAT in the X-Tableau-Auth header."
+		},
+		{
+			"id": "af3ed369-4a52-443a-8af2-8ea2f6f63d3a",
+			"name": "Write to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [840, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "url",
+					"value": "<__PLACEHOLDER_VALUE__Your Google Sheets URL (e.g., https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID)__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+				"options": {
+					"valueInputMode": "RAW"
+				}
+			},
+			"credentials": {},
+			"notes": "Appends the Tableau data to your Google Sheet. Make sure to configure Google Sheets OAuth2 credentials and provide the sheet URL and sheet name."
+		}
+	],
+	"connections": {
+		"Start Transfer": {
+			"main": [
+				[
+					{
+						"node": "Fetch Tableau Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Tableau Data": {
+			"main": [
+				[
+					{
+						"node": "Write to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

@@ -1,218 +1,194 @@
 {
-  "name": "CSV to Google Sheets with Rate Limiting",
-  "nodes": [
-    {
-      "id": "e8661279-15ca-4cc5-b5cd-c7bff996c7ce",
-      "name": "Start Processing",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "28064f07-9874-4499-87b4-e539942dc44d",
-      "name": "Read CSV File",
-      "type": "n8n-nodes-base.readWriteFile",
-      "typeVersion": 1.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "operation": "read",
-        "fileSelector": "<__PLACEHOLDER_VALUE__Path to your CSV file (e.g., /data/input.csv)__>",
-        "options": {}
-      }
-    },
-    {
-      "id": "a6e4ef21-b85c-4b15-bab6-331afb09e084",
-      "name": "Parse CSV to JSON",
-      "type": "n8n-nodes-base.extractFromFile",
-      "typeVersion": 1.1,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "operation": "csv",
-        "binaryPropertyName": "data",
-        "options": {
-          "headerRow": true,
-          "delimiter": ","
-        }
-      }
-    },
-    {
-      "id": "edf551bf-828d-4807-9848-62b8b9f195e8",
-      "name": "Process in Batches",
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "batchSize": 100,
-        "options": {}
-      }
-    },
-    {
-      "id": "4d2dce1c-5b1d-4c40-9c05-f049c2d3fd9e",
-      "name": "Summary Report",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Generate a summary of the processing\nconst allItems = $input.all();\n\nconst summary = {\n  totalRecordsProcessed: allItems.length,\n  completedAt: new Date().toISOString(),\n  status: 'success',\n  message: `Successfully processed ${allItems.length} records and uploaded to Google Sheets`\n};\n\nreturn [{ json: summary }];"
-      }
-    },
-    {
-      "id": "e30304d2-24da-4357-ad34-b32a017ebb89",
-      "name": "Transform Data",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        200
-      ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// Transform each row of CSV data\nconst item = $input.item.json;\n\n// Example transformations:\n// 1. Convert field names to camelCase\n// 2. Parse dates\n// 3. Calculate derived fields\n// 4. Clean/validate data\n\nconst transformed = {\n  // Map your CSV columns to desired output format\n  // Example: if CSV has 'First Name', 'Last Name', 'Email'\n  fullName: (item['First Name'] || '') + ' ' + (item['Last Name'] || ''),\n  email: (item['Email'] || '').toLowerCase().trim(),\n  processedDate: new Date().toISOString(),\n  // Add your custom transformations here\n  ...item // Include all original fields\n};\n\nreturn { json: transformed };"
-      }
-    },
-    {
-      "id": "bf72889c-3911-4282-baca-ac26843a9455",
-      "name": "Append to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        1740,
-        200
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Google Sheets document__>"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
-        "options": {
-          "useAppend": true,
-          "valueInputMode": "RAW"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "0d73171f-f6a3-4d0f-988f-cfff619a6419",
-      "name": "Rate Limit Delay",
-      "type": "n8n-nodes-base.wait",
-      "typeVersion": 1.1,
-      "position": [
-        2040,
-        200
-      ],
-      "parameters": {
-        "resume": "timeInterval",
-        "amount": 2,
-        "unit": "seconds"
-      },
-      "notes": "Wait 2 seconds between batches to avoid API rate limits",
-      "notesInFlow": true
-    }
-  ],
-  "connections": {
-    "Start Processing": {
-      "main": [
-        [
-          {
-            "node": "Read CSV File",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Read CSV File": {
-      "main": [
-        [
-          {
-            "node": "Parse CSV to JSON",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Parse CSV to JSON": {
-      "main": [
-        [
-          {
-            "node": "Process in Batches",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Process in Batches": {
-      "main": [
-        [
-          {
-            "node": "Summary Report",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Transform Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Transform Data": {
-      "main": [
-        [
-          {
-            "node": "Append to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Append to Google Sheets": {
-      "main": [
-        [
-          {
-            "node": "Rate Limit Delay",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Rate Limit Delay": {
-      "main": [
-        [
-          {
-            "node": "Process in Batches",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "CSV to Google Sheets with Rate Limiting",
+	"nodes": [
+		{
+			"id": "e8661279-15ca-4cc5-b5cd-c7bff996c7ce",
+			"name": "Start Processing",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "28064f07-9874-4499-87b4-e539942dc44d",
+			"name": "Read CSV File",
+			"type": "n8n-nodes-base.readWriteFile",
+			"typeVersion": 1.1,
+			"position": [540, 300],
+			"parameters": {
+				"operation": "read",
+				"fileSelector": "<__PLACEHOLDER_VALUE__Path to your CSV file (e.g., /data/input.csv)__>",
+				"options": {}
+			}
+		},
+		{
+			"id": "a6e4ef21-b85c-4b15-bab6-331afb09e084",
+			"name": "Parse CSV to JSON",
+			"type": "n8n-nodes-base.extractFromFile",
+			"typeVersion": 1.1,
+			"position": [840, 300],
+			"parameters": {
+				"operation": "csv",
+				"binaryPropertyName": "data",
+				"options": {
+					"headerRow": true,
+					"delimiter": ","
+				}
+			}
+		},
+		{
+			"id": "edf551bf-828d-4807-9848-62b8b9f195e8",
+			"name": "Process in Batches",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [1140, 300],
+			"parameters": {
+				"batchSize": 100,
+				"options": {}
+			}
+		},
+		{
+			"id": "4d2dce1c-5b1d-4c40-9c05-f049c2d3fd9e",
+			"name": "Summary Report",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Generate a summary of the processing\nconst allItems = $input.all();\n\nconst summary = {\n  totalRecordsProcessed: allItems.length,\n  completedAt: new Date().toISOString(),\n  status: 'success',\n  message: `Successfully processed ${allItems.length} records and uploaded to Google Sheets`\n};\n\nreturn [{ json: summary }];"
+			}
+		},
+		{
+			"id": "e30304d2-24da-4357-ad34-b32a017ebb89",
+			"name": "Transform Data",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 200],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Transform each row of CSV data\nconst item = $input.item.json;\n\n// Example transformations:\n// 1. Convert field names to camelCase\n// 2. Parse dates\n// 3. Calculate derived fields\n// 4. Clean/validate data\n\nconst transformed = {\n  // Map your CSV columns to desired output format\n  // Example: if CSV has 'First Name', 'Last Name', 'Email'\n  fullName: (item['First Name'] || '') + ' ' + (item['Last Name'] || ''),\n  email: (item['Email'] || '').toLowerCase().trim(),\n  processedDate: new Date().toISOString(),\n  // Add your custom transformations here\n  ...item // Include all original fields\n};\n\nreturn { json: transformed };"
+			}
+		},
+		{
+			"id": "bf72889c-3911-4282-baca-ac26843a9455",
+			"name": "Append to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1740, 200],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheets document__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+				"options": {
+					"useAppend": true,
+					"valueInputMode": "RAW"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "0d73171f-f6a3-4d0f-988f-cfff619a6419",
+			"name": "Rate Limit Delay",
+			"type": "n8n-nodes-base.wait",
+			"typeVersion": 1.1,
+			"position": [2040, 200],
+			"parameters": {
+				"resume": "timeInterval",
+				"amount": 2,
+				"unit": "seconds"
+			},
+			"notes": "Wait 2 seconds between batches to avoid API rate limits",
+			"notesInFlow": true
+		}
+	],
+	"connections": {
+		"Start Processing": {
+			"main": [
+				[
+					{
+						"node": "Read CSV File",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read CSV File": {
+			"main": [
+				[
+					{
+						"node": "Parse CSV to JSON",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Parse CSV to JSON": {
+			"main": [
+				[
+					{
+						"node": "Process in Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process in Batches": {
+			"main": [
+				[
+					{
+						"node": "Summary Report",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Transform Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Transform Data": {
+			"main": [
+				[
+					{
+						"node": "Append to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Append to Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Rate Limit Delay",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Rate Limit Delay": {
+			"main": [
+				[
+					{
+						"node": "Process in Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

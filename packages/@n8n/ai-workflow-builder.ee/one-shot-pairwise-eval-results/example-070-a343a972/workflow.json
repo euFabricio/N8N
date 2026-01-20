@@ -1,179 +1,158 @@
 {
-  "name": "Automated Ebook Creation Agent",
-  "nodes": [
-    {
-      "id": "16cfd430-d2f2-44c7-a471-3f2534fdadac",
-      "name": "Start Ebook Creation",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "4fd1053d-b85a-4b18-985c-0c09ff0da684",
-      "name": "Ebook Creation Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "text": "You are an expert ebook creator. Your task is to autonomously create a complete, professional ebook.\n\nFollow these steps:\n1. Choose ONE profitable ebook topic that is beginner-friendly and practical (e.g., productivity tips, healthy cooking basics, personal finance for beginners, simple home organization, etc.)\n2. Create a compelling title for the ebook\n3. Write a brief introduction (2-3 paragraphs)\n4. Write 5 short chapters with actionable, practical content. Each chapter should be 3-4 paragraphs.\n5. Write a conclusion (2 paragraphs)\n\nIMPORTANT FORMATTING:\n- Use clear markdown formatting\n- Start with # for the title\n- Use ## for chapter headings\n- Keep language simple and beginner-friendly\n- Make content actionable and practical\n- Each chapter should provide real value\n\nReturn the complete ebook content in one response with proper markdown formatting.",
-        "options": {
-          "systemMessage": "You are a professional ebook writer who creates high-quality, beginner-friendly digital products. You write clearly, concisely, and provide actionable advice."
-        }
-      }
-    },
-    {
-      "id": "59dae742-a3c9-422b-bd78-c5f01e80d9ee",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o",
-        "options": {
-          "temperature": 0.8,
-          "maxTokens": 4000
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "043be526-a2ad-4169-b495-97433d183988",
-      "name": "Extract & Format Ebook",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Extract the ebook content from AI response\nconst aiResponse = $input.first().output;\nconst ebookContent = aiResponse || '';\n\n// Extract title from the content (first # heading)\nconst titleMatch = ebookContent.match(/^#\\s+(.+)$/m);\nconst ebookTitle = titleMatch ? titleMatch[1].trim() : 'Untitled Ebook';\n\n// Clean filename (remove special characters)\nconst cleanFileName = ebookTitle\n  .replace(/[^a-zA-Z0-9\\s-]/g, '')\n  .replace(/\\s+/g, '-')\n  .toLowerCase();\n\n// Add metadata header\nconst formattedContent = `---\nTitle: ${ebookTitle}\nCreated: ${new Date().toISOString().split('T')[0]}\nFormat: Digital Ebook\n---\n\n${ebookContent}\n\n---\n© ${new Date().getFullYear()} - All Rights Reserved\nThis ebook is ready for digital distribution.\n`;\n\nreturn [\n  {\n    json: {\n      title: ebookTitle,\n      fileName: `${cleanFileName}.txt`,\n      content: formattedContent,\n      wordCount: formattedContent.split(/\\s+/).length,\n      createdDate: new Date().toISOString()\n    }\n  }\n];"
-      }
-    },
-    {
-      "id": "ea061914-093f-4bf4-83f0-899d8d57b8cc",
-      "name": "Upload to Google Drive",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "resource": "file",
-        "operation": "createFromText",
-        "content": "={{ $json.content }}",
-        "name": "={{ $json.fileName }}",
-        "driveId": {
-          "mode": "list",
-          "value": "My Drive"
-        },
-        "folderId": {
-          "mode": "list",
-          "value": "root",
-          "cachedResultName": "/ (Root folder)"
-        },
-        "options": {
-          "mimeType": "text/plain"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "e7e212b5-e79c-4fd5-86d7-4997c90810bf",
-      "name": "Success Summary",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Get the uploaded file info\nconst uploadedFile = $input.first();\nconst previousData = $('Extract & Format Ebook').first();\n\nreturn [\n  {\n    json: {\n      status: 'success',\n      message: 'Ebook created and uploaded successfully!',\n      ebookTitle: previousData.json.title,\n      fileName: previousData.json.fileName,\n      wordCount: previousData.json.wordCount,\n      googleDriveFileId: uploadedFile.json.id,\n      googleDriveLink: uploadedFile.json.webViewLink || 'Link not available',\n      createdAt: previousData.json.createdDate,\n      nextSteps: [\n        'Download the file from Google Drive',\n        'Convert to PDF or EPUB format if needed',\n        'Add cover design',\n        'Set up payment/distribution platform',\n        'Market your ebook'\n      ]\n    }\n  }\n];"
-      }
-    },
-    {
-      "id": "4b4d2844-e1d3-43d9-904d-53cbeb59847a",
-      "name": "Sticky Note 4b4d2844",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        240,
-        80
-      ],
-      "parameters": {
-        "content": "## 📚 Automated Ebook Creator\n\n**What this workflow does:**\n1. AI Agent autonomously chooses a profitable topic\n2. Generates complete ebook with title, intro, 5 chapters, conclusion\n3. Formats content professionally with metadata\n4. Uploads to Google Drive with proper filename\n\n**Setup Required:**\n- OpenAI API credentials (GPT-4)\n- Google Drive OAuth2 credentials\n\n**Output:**\nReady-to-sell ebook file in Google Drive",
-        "color": 5,
-        "width": 400,
-        "height": 180
-      }
-    }
-  ],
-  "connections": {
-    "Start Ebook Creation": {
-      "main": [
-        [
-          {
-            "node": "Ebook Creation Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Ebook Creation Agent": {
-      "main": [
-        [
-          {
-            "node": "Extract & Format Ebook",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Ebook Creation Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Extract & Format Ebook": {
-      "main": [
-        [
-          {
-            "node": "Upload to Google Drive",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Upload to Google Drive": {
-      "main": [
-        [
-          {
-            "node": "Success Summary",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Automated Ebook Creation Agent",
+	"nodes": [
+		{
+			"id": "16cfd430-d2f2-44c7-a471-3f2534fdadac",
+			"name": "Start Ebook Creation",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "4fd1053d-b85a-4b18-985c-0c09ff0da684",
+			"name": "Ebook Creation Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "You are an expert ebook creator. Your task is to autonomously create a complete, professional ebook.\n\nFollow these steps:\n1. Choose ONE profitable ebook topic that is beginner-friendly and practical (e.g., productivity tips, healthy cooking basics, personal finance for beginners, simple home organization, etc.)\n2. Create a compelling title for the ebook\n3. Write a brief introduction (2-3 paragraphs)\n4. Write 5 short chapters with actionable, practical content. Each chapter should be 3-4 paragraphs.\n5. Write a conclusion (2 paragraphs)\n\nIMPORTANT FORMATTING:\n- Use clear markdown formatting\n- Start with # for the title\n- Use ## for chapter headings\n- Keep language simple and beginner-friendly\n- Make content actionable and practical\n- Each chapter should provide real value\n\nReturn the complete ebook content in one response with proper markdown formatting.",
+				"options": {
+					"systemMessage": "You are a professional ebook writer who creates high-quality, beginner-friendly digital products. You write clearly, concisely, and provide actionable advice."
+				}
+			}
+		},
+		{
+			"id": "59dae742-a3c9-422b-bd78-c5f01e80d9ee",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.8,
+					"maxTokens": 4000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "043be526-a2ad-4169-b495-97433d183988",
+			"name": "Extract & Format Ebook",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract the ebook content from AI response\nconst aiResponse = $input.first().output;\nconst ebookContent = aiResponse || '';\n\n// Extract title from the content (first # heading)\nconst titleMatch = ebookContent.match(/^#\\s+(.+)$/m);\nconst ebookTitle = titleMatch ? titleMatch[1].trim() : 'Untitled Ebook';\n\n// Clean filename (remove special characters)\nconst cleanFileName = ebookTitle\n  .replace(/[^a-zA-Z0-9\\s-]/g, '')\n  .replace(/\\s+/g, '-')\n  .toLowerCase();\n\n// Add metadata header\nconst formattedContent = `---\nTitle: ${ebookTitle}\nCreated: ${new Date().toISOString().split('T')[0]}\nFormat: Digital Ebook\n---\n\n${ebookContent}\n\n---\n© ${new Date().getFullYear()} - All Rights Reserved\nThis ebook is ready for digital distribution.\n`;\n\nreturn [\n  {\n    json: {\n      title: ebookTitle,\n      fileName: `${cleanFileName}.txt`,\n      content: formattedContent,\n      wordCount: formattedContent.split(/\\s+/).length,\n      createdDate: new Date().toISOString()\n    }\n  }\n];"
+			}
+		},
+		{
+			"id": "ea061914-093f-4bf4-83f0-899d8d57b8cc",
+			"name": "Upload to Google Drive",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [1140, 300],
+			"parameters": {
+				"resource": "file",
+				"operation": "createFromText",
+				"content": "={{ $json.content }}",
+				"name": "={{ $json.fileName }}",
+				"driveId": {
+					"mode": "list",
+					"value": "My Drive"
+				},
+				"folderId": {
+					"mode": "list",
+					"value": "root",
+					"cachedResultName": "/ (Root folder)"
+				},
+				"options": {
+					"mimeType": "text/plain"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "e7e212b5-e79c-4fd5-86d7-4997c90810bf",
+			"name": "Success Summary",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Get the uploaded file info\nconst uploadedFile = $input.first();\nconst previousData = $('Extract & Format Ebook').first();\n\nreturn [\n  {\n    json: {\n      status: 'success',\n      message: 'Ebook created and uploaded successfully!',\n      ebookTitle: previousData.json.title,\n      fileName: previousData.json.fileName,\n      wordCount: previousData.json.wordCount,\n      googleDriveFileId: uploadedFile.json.id,\n      googleDriveLink: uploadedFile.json.webViewLink || 'Link not available',\n      createdAt: previousData.json.createdDate,\n      nextSteps: [\n        'Download the file from Google Drive',\n        'Convert to PDF or EPUB format if needed',\n        'Add cover design',\n        'Set up payment/distribution platform',\n        'Market your ebook'\n      ]\n    }\n  }\n];"
+			}
+		},
+		{
+			"id": "4b4d2844-e1d3-43d9-904d-53cbeb59847a",
+			"name": "Sticky Note 4b4d2844",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [240, 80],
+			"parameters": {
+				"content": "## 📚 Automated Ebook Creator\n\n**What this workflow does:**\n1. AI Agent autonomously chooses a profitable topic\n2. Generates complete ebook with title, intro, 5 chapters, conclusion\n3. Formats content professionally with metadata\n4. Uploads to Google Drive with proper filename\n\n**Setup Required:**\n- OpenAI API credentials (GPT-4)\n- Google Drive OAuth2 credentials\n\n**Output:**\nReady-to-sell ebook file in Google Drive",
+				"color": 5,
+				"width": 400,
+				"height": 180
+			}
+		}
+	],
+	"connections": {
+		"Start Ebook Creation": {
+			"main": [
+				[
+					{
+						"node": "Ebook Creation Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Ebook Creation Agent": {
+			"main": [
+				[
+					{
+						"node": "Extract & Format Ebook",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Ebook Creation Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract & Format Ebook": {
+			"main": [
+				[
+					{
+						"node": "Upload to Google Drive",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to Google Drive": {
+			"main": [
+				[
+					{
+						"node": "Success Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

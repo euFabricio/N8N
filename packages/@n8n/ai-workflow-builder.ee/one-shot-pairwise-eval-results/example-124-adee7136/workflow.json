@@ -1,206 +1,179 @@
 {
-  "name": "AI Chat with Google Sheets",
-  "nodes": [
-    {
-      "id": "188c7629-fc9d-4930-915c-95f5d4647efb",
-      "name": "Chat Interface",
-      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.4,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "mode": "hostedChat",
-        "public": true,
-        "initialMessages": "Hi! 👋\nI can help you analyze and query your Google Sheets data.\nJust ask me anything about your spreadsheet!",
-        "availableInChat": true
-      }
-    },
-    {
-      "id": "f73adfe9-76de-4cde-9a80-97af0f740305",
-      "name": "Google Sheets AI Assistant",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "text": "={{ $json.chatInput }}",
-        "options": {
-          "systemMessage": "You are a helpful assistant that can query and analyze Google Sheets data. When users ask about their spreadsheet, use the Google Sheets Reader tool to fetch the data, then provide clear, insightful answers. You can help with data analysis, finding specific information, summarizing data, and answering questions about the spreadsheet contents."
-        }
-      }
-    },
-    {
-      "id": "0912215e-5b5b-40e8-8df8-e93cafb0dabb",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.7
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "70491eb6-0e09-43f0-b1b0-d730bdc9cde8",
-      "name": "Conversation Memory",
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        600
-      ],
-      "parameters": {
-        "contextWindowLength": 10
-      }
-    },
-    {
-      "id": "27aaa1a9-83c1-4523-ac4d-53e013d14467",
-      "name": "Google Sheets Reader",
-      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
-      "typeVersion": 2.2,
-      "position": [
-        100,
-        750
-      ],
-      "parameters": {
-        "description": "Reads data from a Google Sheet. Use this tool when the user asks questions about spreadsheet data. Input should be the sheet name or range to query.",
-        "source": "database",
-        "workflowId": "<__PLACEHOLDER_VALUE__ID of workflow that reads Google Sheets__>",
-        "workflowInputs": "={{ { \"sheetName\": $fromAI(\"sheetName\", \"The name of the sheet to read\", \"string\"), \"range\": $fromAI(\"range\", \"Optional: specific range like A1:D10\", \"string\", \"\") } }}"
-      }
-    },
-    {
-      "id": "9aabd8ed-91c2-4293-a574-4234b470a207",
-      "name": "Sheets Reader Workflow Start",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        700
-      ]
-    },
-    {
-      "id": "e67a4d40-fd6c-4c3a-bc90-ea729412671c",
-      "name": "Read Google Sheet",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        540,
-        700
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "read",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
-        },
-        "sheetName": "={{ $json.sheetName || \"Sheet1\" }}",
-        "options": {
-          "range": "={{ $json.range || \"\" }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "ba84de28-1990-4991-b8bc-723cda68f970",
-      "name": "Sticky Note ba84de28",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        80,
-        120
-      ],
-      "parameters": {
-        "content": "## 📊 Google Sheets AI Chat\n\n**Main Chat Flow:**\n- Chat interface with conversation memory\n- AI agent powered by OpenAI GPT-4\n- Queries Google Sheets via workflow tool\n\n**Setup Instructions:**\n1. Configure OpenAI credentials\n2. Configure Google Sheets credentials\n3. Create a separate workflow for reading sheets\n4. Copy that workflow's ID to the \"Google Sheets Reader\" tool\n5. Test the chat interface!",
-        "color": 5,
-        "width": 380,
-        "height": 340
-      }
-    },
-    {
-      "id": "eb142d92-bf37-46dd-9927-19f3ca1573a2",
-      "name": "Sticky Note eb142d92",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        80,
-        560
-      ],
-      "parameters": {
-        "content": "## 🔧 Sheets Reader Workflow\n\nThis is a helper workflow that the AI calls as a tool.\n\n**To set up:**\n1. Save this workflow\n2. Create a new workflow with just the \"Sheets Reader Workflow Start\" trigger and \"Read Google Sheet\" node\n3. Copy that workflow's ID\n4. Paste it into the \"Google Sheets Reader\" tool configuration above",
-        "color": 4,
-        "width": 380,
-        "height": 280
-      }
-    }
-  ],
-  "connections": {
-    "Chat Interface": {
-      "main": [
-        [
-          {
-            "node": "Google Sheets AI Assistant",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Google Sheets AI Assistant",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Conversation Memory": {
-      "ai_memory": [
-        [
-          {
-            "node": "Google Sheets AI Assistant",
-            "type": "ai_memory",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Google Sheets Reader": {
-      "ai_tool": [
-        [
-          {
-            "node": "Google Sheets AI Assistant",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Sheets Reader Workflow Start": {
-      "main": [
-        [
-          {
-            "node": "Read Google Sheet",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "AI Chat with Google Sheets",
+	"nodes": [
+		{
+			"id": "188c7629-fc9d-4930-915c-95f5d4647efb",
+			"name": "Chat Interface",
+			"type": "@n8n/n8n-nodes-langchain.chatTrigger",
+			"typeVersion": 1.4,
+			"position": [240, 300],
+			"parameters": {
+				"mode": "hostedChat",
+				"public": true,
+				"initialMessages": "Hi! 👋\nI can help you analyze and query your Google Sheets data.\nJust ask me anything about your spreadsheet!",
+				"availableInChat": true
+			}
+		},
+		{
+			"id": "f73adfe9-76de-4cde-9a80-97af0f740305",
+			"name": "Google Sheets AI Assistant",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "={{ $json.chatInput }}",
+				"options": {
+					"systemMessage": "You are a helpful assistant that can query and analyze Google Sheets data. When users ask about their spreadsheet, use the Google Sheets Reader tool to fetch the data, then provide clear, insightful answers. You can help with data analysis, finding specific information, summarizing data, and answering questions about the spreadsheet contents."
+				}
+			}
+		},
+		{
+			"id": "0912215e-5b5b-40e8-8df8-e93cafb0dabb",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.7
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "70491eb6-0e09-43f0-b1b0-d730bdc9cde8",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [100, 600],
+			"parameters": {
+				"contextWindowLength": 10
+			}
+		},
+		{
+			"id": "27aaa1a9-83c1-4523-ac4d-53e013d14467",
+			"name": "Google Sheets Reader",
+			"type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+			"typeVersion": 2.2,
+			"position": [100, 750],
+			"parameters": {
+				"description": "Reads data from a Google Sheet. Use this tool when the user asks questions about spreadsheet data. Input should be the sheet name or range to query.",
+				"source": "database",
+				"workflowId": "<__PLACEHOLDER_VALUE__ID of workflow that reads Google Sheets__>",
+				"workflowInputs": "={{ { \"sheetName\": $fromAI(\"sheetName\", \"The name of the sheet to read\", \"string\"), \"range\": $fromAI(\"range\", \"Optional: specific range like A1:D10\", \"string\", \"\") } }}"
+			}
+		},
+		{
+			"id": "9aabd8ed-91c2-4293-a574-4234b470a207",
+			"name": "Sheets Reader Workflow Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 700]
+		},
+		{
+			"id": "e67a4d40-fd6c-4c3a-bc90-ea729412671c",
+			"name": "Read Google Sheet",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [540, 700],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
+				},
+				"sheetName": "={{ $json.sheetName || \"Sheet1\" }}",
+				"options": {
+					"range": "={{ $json.range || \"\" }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "ba84de28-1990-4991-b8bc-723cda68f970",
+			"name": "Sticky Note ba84de28",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [80, 120],
+			"parameters": {
+				"content": "## 📊 Google Sheets AI Chat\n\n**Main Chat Flow:**\n- Chat interface with conversation memory\n- AI agent powered by OpenAI GPT-4\n- Queries Google Sheets via workflow tool\n\n**Setup Instructions:**\n1. Configure OpenAI credentials\n2. Configure Google Sheets credentials\n3. Create a separate workflow for reading sheets\n4. Copy that workflow's ID to the \"Google Sheets Reader\" tool\n5. Test the chat interface!",
+				"color": 5,
+				"width": 380,
+				"height": 340
+			}
+		},
+		{
+			"id": "eb142d92-bf37-46dd-9927-19f3ca1573a2",
+			"name": "Sticky Note eb142d92",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [80, 560],
+			"parameters": {
+				"content": "## 🔧 Sheets Reader Workflow\n\nThis is a helper workflow that the AI calls as a tool.\n\n**To set up:**\n1. Save this workflow\n2. Create a new workflow with just the \"Sheets Reader Workflow Start\" trigger and \"Read Google Sheet\" node\n3. Copy that workflow's ID\n4. Paste it into the \"Google Sheets Reader\" tool configuration above",
+				"color": 4,
+				"width": 380,
+				"height": 280
+			}
+		}
+	],
+	"connections": {
+		"Chat Interface": {
+			"main": [
+				[
+					{
+						"node": "Google Sheets AI Assistant",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Google Sheets AI Assistant",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Google Sheets AI Assistant",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Sheets Reader": {
+			"ai_tool": [
+				[
+					{
+						"node": "Google Sheets AI Assistant",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Sheets Reader Workflow Start": {
+			"main": [
+				[
+					{
+						"node": "Read Google Sheet",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

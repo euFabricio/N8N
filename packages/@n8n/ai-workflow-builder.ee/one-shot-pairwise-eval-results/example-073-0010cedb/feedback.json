@@ -1,302 +1,302 @@
 {
-  "index": 73,
-  "status": "fail",
-  "durationMs": 105019,
-  "score": 0.335,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.4166666666666667,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 6,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 8,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this is not the correct pattern for structured output parser usage. The criterion requires referencing specific fields like '$json.output.myfield', which would only be present if a Structured Output Parser was used to define a schema with named fields. Without the parser, the agents return plain text in $json.output, not structured fields.; [Reference output of AI Agent using $json.myfield.] PASS - This is a <dont> criterion. The workflow does NOT reference AI Agent output using '$json.myfield' pattern. The 'Extract Classification' node correctly uses '$json.output.trim()' and 'Send to My Channel' uses '$json.output', avoiding the forbidden pattern of accessing fields directly at the root level."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this criterion requires the use of $json.output.myfield specifically because a Structured Output Parser wraps items in an output object. Since no Structured Output Parser is used in this workflow, the proper structured field referencing pattern ($json.output.myfield) is not being followed as required.; [Reference output of AI Agent using $json.myfield.] This anti-pattern is NOT present in the workflow. The 'Extract Classification' node references '$json.output.trim()' and 'Send to My Channel' references '$json.output', both correctly using the $json.output prefix rather than the forbidden $json.myfield pattern. This is a PASS for the dont criterion."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither uses a Structured Output Parser. Both have 'hasOutputParser' set to false. No outputParserStructured node is present in the workflow.; [Reference output of AI Agent using $json.myfield.] Node 'Extract Classification' (id: 11581701-544d-46dc-992c-cff709be7f8d) references the AI Agent output using '$json.output.trim().toUpperCase()', which correctly uses $json.output. However, node 'Send to My Channel' (id: 437d8c4b-ec13-4695-adfe-9163f589f8b4) references the AI Agent output using '={{ $json.output }}', which also correctly uses $json.output. No instances of $json.myfield pattern (without the output wrapper) were found, so this anti-pattern was avoided and should be a PASS, not a violation. Actually, re-reading: this is a DONT criterion, meaning we should NOT use $json.myfield. Since the workflow does NOT use this pattern, this should be a PASS. Let me reconsider - there are no violations of this anti-pattern."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.67,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0,
-          "kind": "metric",
-          "comment": "[critical] Node Translate to Portuguese (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Node Send to My Channel (n8n-nodes-base.telegram) is missing required input of type main"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.6,
-          "kind": "metric",
-          "comment": "[major] Agent node \"Check if About Portugal\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Translate to Portuguese\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.67
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.4166666666666667,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 6,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 8,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this is not the correct pattern for structured output parser usage. The criterion requires referencing specific fields like '$json.output.myfield', which would only be present if a Structured Output Parser was used to define a schema with named fields. Without the parser, the agents return plain text in $json.output, not structured fields.; [Reference output of AI Agent using $json.myfield.] PASS - This is a <dont> criterion. The workflow does NOT reference AI Agent output using '$json.myfield' pattern. The 'Extract Classification' node correctly uses '$json.output.trim()' and 'Send to My Channel' uses '$json.output', avoiding the forbidden pattern of accessing fields directly at the root level.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.]",
-            "color": "yellow"
-          },
-          {
-            "text": "While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this is not the correct pattern for structured output parser usage. The criterion requires referencing specific fields like '$json.output.myfield', which would only be present if a Structured Output Parser was used to define a schema with named fields. Without the parser, the agents return plain text in $json.output, not structured fields.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference output of AI Agent using $json.myfield.]",
-            "color": "yellow"
-          },
-          {
-            "text": "PASS - This is a <dont> criterion. The workflow does NOT reference AI Agent output using '$json.myfield' pattern. The 'Extract Classification' node correctly uses '$json.output.trim()' and 'Send to My Channel' uses '$json.output', avoiding the forbidden pattern of accessing fields directly at the root level.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this criterion requires the use of $json.output.myfield specifically because a Structured Output Parser wraps items in an output object. Since no Structured Output Parser is used in this workflow, the proper structured field referencing pattern ($json.output.myfield) is not being followed as required.; [Reference output of AI Agent using $json.myfield.] This anti-pattern is NOT present in the workflow. The 'Extract Classification' node references '$json.output.trim()' and 'Send to My Channel' references '$json.output', both correctly using the $json.output prefix rather than the forbidden $json.myfield pattern. This is a PASS for the dont criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.]",
-            "color": "yellow"
-          },
-          {
-            "text": "While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this criterion requires the use of $json.output.myfield specifically because a Structured Output Parser wraps items in an output object. Since no Structured Output Parser is used in this workflow, the proper structured field referencing pattern ($json.output.myfield) is not being followed as required.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference output of AI Agent using $json.myfield.]",
-            "color": "yellow"
-          },
-          {
-            "text": "This anti-pattern is NOT present in the workflow. The 'Extract Classification' node references '$json.output.trim()' and 'Send to My Channel' references '$json.output', both correctly using the $json.output prefix rather than the forbidden $json.myfield pattern. This is a PASS for the dont criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither uses a Structured Output Parser. Both have 'hasOutputParser' set to false. No outputParserStructured node is present in the workflow.; [Reference output of AI Agent using $json.myfield.] Node 'Extract Classification' (id: 11581701-544d-46dc-992c-cff709be7f8d) references the AI Agent output using '$json.output.trim().toUpperCase()', which correctly uses $json.output. However, node 'Send to My Channel' (id: 437d8c4b-ec13-4695-adfe-9163f589f8b4) references the AI Agent output using '={{ $json.output }}', which also correctly uses $json.output. No instances of $json.myfield pattern (without the output wrapper) were found, so this anti-pattern was avoided and should be a PASS, not a violation. Actually, re-reading: this is a DONT criterion, meaning we should NOT use $json.myfield. Since the workflow does NOT use this pattern, this should be a PASS. Let me reconsider - there are no violations of this anti-pattern.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither uses a Structured Output Parser. Both have 'hasOutputParser' set to false. No outputParserStructured node is present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference output of AI Agent using $json.myfield.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Extract Classification' (id: 11581701-544d-46dc-992c-cff709be7f8d) references the AI Agent output using '$json.output.trim().toUpperCase()', which correctly uses $json.output. However, node 'Send to My Channel' (id: 437d8c4b-ec13-4695-adfe-9163f589f8b4) references the AI Agent output using '={{ $json.output }}', which also correctly uses $json.output. No instances of $json.myfield pattern (without the output wrapper) were found, so this anti-pattern was avoided and should be a PASS, not a violation. Actually, re-reading: this is a DONT criterion, meaning we should NOT use $json.myfield. Since the workflow does NOT use this pattern, this should be a PASS. Let me reconsider - there are no violations of this anti-pattern.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.67,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0,
-      "kind": "metric",
-      "comment": "[critical] Node Translate to Portuguese (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Node Send to My Channel (n8n-nodes-base.telegram) is missing required input of type main"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.6,
-      "kind": "metric",
-      "comment": "[major] Agent node \"Check if About Portugal\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Translate to Portuguese\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 73,
+	"status": "fail",
+	"durationMs": 105019,
+	"score": 0.335,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.4166666666666667,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 8,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this is not the correct pattern for structured output parser usage. The criterion requires referencing specific fields like '$json.output.myfield', which would only be present if a Structured Output Parser was used to define a schema with named fields. Without the parser, the agents return plain text in $json.output, not structured fields.; [Reference output of AI Agent using $json.myfield.] PASS - This is a <dont> criterion. The workflow does NOT reference AI Agent output using '$json.myfield' pattern. The 'Extract Classification' node correctly uses '$json.output.trim()' and 'Send to My Channel' uses '$json.output', avoiding the forbidden pattern of accessing fields directly at the root level."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this criterion requires the use of $json.output.myfield specifically because a Structured Output Parser wraps items in an output object. Since no Structured Output Parser is used in this workflow, the proper structured field referencing pattern ($json.output.myfield) is not being followed as required.; [Reference output of AI Agent using $json.myfield.] This anti-pattern is NOT present in the workflow. The 'Extract Classification' node references '$json.output.trim()' and 'Send to My Channel' references '$json.output', both correctly using the $json.output prefix rather than the forbidden $json.myfield pattern. This is a PASS for the dont criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither uses a Structured Output Parser. Both have 'hasOutputParser' set to false. No outputParserStructured node is present in the workflow.; [Reference output of AI Agent using $json.myfield.] Node 'Extract Classification' (id: 11581701-544d-46dc-992c-cff709be7f8d) references the AI Agent output using '$json.output.trim().toUpperCase()', which correctly uses $json.output. However, node 'Send to My Channel' (id: 437d8c4b-ec13-4695-adfe-9163f589f8b4) references the AI Agent output using '={{ $json.output }}', which also correctly uses $json.output. No instances of $json.myfield pattern (without the output wrapper) were found, so this anti-pattern was avoided and should be a PASS, not a violation. Actually, re-reading: this is a DONT criterion, meaning we should NOT use $json.myfield. Since the workflow does NOT use this pattern, this should be a PASS. Let me reconsider - there are no violations of this anti-pattern."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.67,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node Translate to Portuguese (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Node Send to My Channel (n8n-nodes-base.telegram) is missing required input of type main"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.6,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Check if About Portugal\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Translate to Portuguese\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.67
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.4166666666666667,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 8,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this is not the correct pattern for structured output parser usage. The criterion requires referencing specific fields like '$json.output.myfield', which would only be present if a Structured Output Parser was used to define a schema with named fields. Without the parser, the agents return plain text in $json.output, not structured fields.; [Reference output of AI Agent using $json.myfield.] PASS - This is a <dont> criterion. The workflow does NOT reference AI Agent output using '$json.myfield' pattern. The 'Extract Classification' node correctly uses '$json.output.trim()' and 'Send to My Channel' uses '$json.output', avoiding the forbidden pattern of accessing fields directly at the root level.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this is not the correct pattern for structured output parser usage. The criterion requires referencing specific fields like '$json.output.myfield', which would only be present if a Structured Output Parser was used to define a schema with named fields. Without the parser, the agents return plain text in $json.output, not structured fields.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference output of AI Agent using $json.myfield.]",
+						"color": "yellow"
+					},
+					{
+						"text": "PASS - This is a <dont> criterion. The workflow does NOT reference AI Agent output using '$json.myfield' pattern. The 'Extract Classification' node correctly uses '$json.output.trim()' and 'Send to My Channel' uses '$json.output', avoiding the forbidden pattern of accessing fields directly at the root level.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.; [Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.] While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this criterion requires the use of $json.output.myfield specifically because a Structured Output Parser wraps items in an output object. Since no Structured Output Parser is used in this workflow, the proper structured field referencing pattern ($json.output.myfield) is not being followed as required.; [Reference output of AI Agent using $json.myfield.] This anti-pattern is NOT present in the workflow. The 'Extract Classification' node references '$json.output.trim()' and 'Send to My Channel' references '$json.output', both correctly using the $json.output prefix rather than the forbidden $json.myfield pattern. This is a PASS for the dont criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither has a Structured Output Parser connected. Both agents have 'hasOutputParser' set to false. No node of type 'n8n-nodes-langchain.outputParserStructured' exists in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference the output of AI agent (n8n-nodes-langchain.agent) using $json.output.myfield in subsequent nodes because the structured output Parser wraps all items in output object.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the 'Extract Classification' node does reference '$json.output.trim().toUpperCase()' and the 'Send to My Channel' node references '$json.output', this criterion requires the use of $json.output.myfield specifically because a Structured Output Parser wraps items in an output object. Since no Structured Output Parser is used in this workflow, the proper structured field referencing pattern ($json.output.myfield) is not being followed as required.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference output of AI Agent using $json.myfield.]",
+						"color": "yellow"
+					},
+					{
+						"text": "This anti-pattern is NOT present in the workflow. The 'Extract Classification' node references '$json.output.trim()' and 'Send to My Channel' references '$json.output', both correctly using the $json.output prefix rather than the forbidden $json.myfield pattern. This is a PASS for the dont criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.] The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither uses a Structured Output Parser. Both have 'hasOutputParser' set to false. No outputParserStructured node is present in the workflow.; [Reference output of AI Agent using $json.myfield.] Node 'Extract Classification' (id: 11581701-544d-46dc-992c-cff709be7f8d) references the AI Agent output using '$json.output.trim().toUpperCase()', which correctly uses $json.output. However, node 'Send to My Channel' (id: 437d8c4b-ec13-4695-adfe-9163f589f8b4) references the AI Agent output using '={{ $json.output }}', which also correctly uses $json.output. No instances of $json.myfield pattern (without the output wrapper) were found, so this anti-pattern was avoided and should be a PASS, not a violation. Actually, re-reading: this is a DONT criterion, meaning we should NOT use $json.myfield. Since the workflow does NOT use this pattern, this should be a PASS. Let me reconsider - there are no violations of this anti-pattern.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to parse the AI Agent output.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains two AI Agent nodes ('Check if About Portugal' and 'Translate to Portuguese'), but neither uses a Structured Output Parser. Both have 'hasOutputParser' set to false. No outputParserStructured node is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference output of AI Agent using $json.myfield.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Extract Classification' (id: 11581701-544d-46dc-992c-cff709be7f8d) references the AI Agent output using '$json.output.trim().toUpperCase()', which correctly uses $json.output. However, node 'Send to My Channel' (id: 437d8c4b-ec13-4695-adfe-9163f589f8b4) references the AI Agent output using '={{ $json.output }}', which also correctly uses $json.output. No instances of $json.myfield pattern (without the output wrapper) were found, so this anti-pattern was avoided and should be a PASS, not a violation. Actually, re-reading: this is a DONT criterion, meaning we should NOT use $json.myfield. Since the workflow does NOT use this pattern, this should be a PASS. Let me reconsider - there are no violations of this anti-pattern.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.67,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node Translate to Portuguese (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Node Send to My Channel (n8n-nodes-base.telegram) is missing required input of type main"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.6,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Check if About Portugal\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Translate to Portuguese\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

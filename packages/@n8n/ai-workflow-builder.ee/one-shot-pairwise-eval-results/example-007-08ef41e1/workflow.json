@@ -1,322 +1,286 @@
 {
-  "name": "Daily Drone News Twitter Bot",
-  "nodes": [
-    {
-      "id": "7ddc3d43-04c0-4544-af1c-d6309a54744f",
-      "name": "Daily at 9 AM",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        400
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 9,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "672109b7-d49e-4caa-854c-507cbdc4ee53",
-      "name": "Search Drone News",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "text": "Search for the latest 5 drone news articles from today. For each article, return: title, source, URL, and a brief summary (2-3 sentences). Focus on recent developments in drone technology, regulations, commercial applications, or industry news.",
-        "options": {
-          "systemMessage": "You are a news research assistant specializing in drone and UAV technology. Search for the most recent and relevant drone news articles. Return exactly 5 articles with their title, source, URL, and a concise summary."
-        }
-      }
-    },
-    {
-      "id": "a013147a-fa55-4b8c-9363-0a58fba0409f",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "cf1db5de-3493-49c5-8f67-15d8ffaa32ae",
-      "name": "Google Search",
-      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
-      "typeVersion": 1,
-      "position": [
-        100,
-        600
-      ],
-      "credentials": {}
-    },
-    {
-      "id": "d6f91249-49d1-4729-8cbb-16d1ca311169",
-      "name": "Parse Articles",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        840,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Extract articles from AI response\nconst aiResponse = $input.first().output;\n\n// Parse the response to extract article data\n// The AI should return structured data about 5 articles\nconst articles = [];\n\n// Try to parse JSON if the AI returned structured data\ntry {\n  const parsed = JSON.parse(aiResponse);\n  if (Array.isArray(parsed)) {\n    articles.push(...parsed.slice(0, 5));\n  }\n} catch (e) {\n  // If not JSON, try to extract from text\n  const lines = aiResponse.split('\\n');\n  let currentArticle = {};\n  \n  for (const line of lines) {\n    if (line.toLowerCase().includes('title:')) {\n      if (currentArticle.title) {\n        articles.push(currentArticle);\n        currentArticle = {};\n      }\n      currentArticle.title = line.replace(/title:/i, '').trim();\n    } else if (line.toLowerCase().includes('source:')) {\n      currentArticle.source = line.replace(/source:/i, '').trim();\n    } else if (line.toLowerCase().includes('url:')) {\n      currentArticle.url = line.replace(/url:/i, '').trim();\n    } else if (line.toLowerCase().includes('summary:')) {\n      currentArticle.summary = line.replace(/summary:/i, '').trim();\n    }\n  }\n  \n  if (currentArticle.title) {\n    articles.push(currentArticle);\n  }\n}\n\n// Ensure we have exactly 5 articles\nconst finalArticles = articles.slice(0, 5).map((article, index) => ({\n  json: {\n    articleNumber: index + 1,\n    title: article.title || 'Drone News Update',\n    source: article.source || 'News Source',\n    url: article.url || '',\n    summary: article.summary || 'Latest drone industry news',\n    timestamp: new Date().toISOString()\n  }\n}));\n\n// If we don't have 5 articles, create placeholders\nwhile (finalArticles.length < 5) {\n  finalArticles.push({\n    json: {\n      articleNumber: finalArticles.length + 1,\n      title: 'Drone News Update',\n      source: 'Industry News',\n      url: '',\n      summary: 'Latest developments in drone technology',\n      timestamp: new Date().toISOString()\n    }\n  });\n}\n\nreturn finalArticles;"
-      }
-    },
-    {
-      "id": "e804dd5d-9f06-484a-94f7-12c7c039d0db",
-      "name": "Process Each Article",
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        1140,
-        400
-      ],
-      "parameters": {
-        "batchSize": 1,
-        "options": {}
-      }
-    },
-    {
-      "id": "ff07ca14-31ad-40fe-b341-7daccaad5ab1",
-      "name": "Collect All Posts",
-      "type": "n8n-nodes-base.aggregate",
-      "typeVersion": 1,
-      "position": [
-        1440,
-        500
-      ],
-      "parameters": {
-        "aggregate": "aggregateAllItemData",
-        "destinationFieldName": "posts",
-        "include": "allFields"
-      }
-    },
-    {
-      "id": "b01c4a40-71f2-40ff-9c27-eeddd321f0dd",
-      "name": "Create Email Report",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1740,
-        500
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Create HTML email report\nconst posts = $input.first().json.posts || [];\nconst date = new Date().toLocaleDateString('en-US', { \n  weekday: 'long', \n  year: 'numeric', \n  month: 'long', \n  day: 'numeric' \n});\n\nlet html = `\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }\n    h1 { color: #1DA1F2; border-bottom: 3px solid #1DA1F2; padding-bottom: 10px; }\n    h2 { color: #14171A; margin-top: 30px; }\n    .summary { background: #f5f8fa; padding: 15px; border-radius: 8px; margin: 20px 0; }\n    .article { background: white; border: 1px solid #e1e8ed; border-radius: 8px; padding: 20px; margin: 20px 0; }\n    .article-header { color: #1DA1F2; font-size: 18px; font-weight: bold; margin-bottom: 10px; }\n    .tweet-box { background: #f5f8fa; padding: 15px; border-left: 4px solid #1DA1F2; margin: 10px 0; font-style: italic; }\n    .meta { color: #657786; font-size: 14px; margin-top: 10px; }\n    .link { color: #1DA1F2; text-decoration: none; }\n    .link:hover { text-decoration: underline; }\n    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e1e8ed; color: #657786; font-size: 12px; text-align: center; }\n  </style>\n</head>\n<body>\n  <h1>🚁 Daily Drone News Report</h1>\n  \n  <div class=\"summary\">\n    <strong>Date:</strong> ${date}<br>\n    <strong>Total Posts:</strong> ${posts.length}<br>\n    <strong>Status:</strong> ✅ All articles posted successfully\n  </div>\n  \n  <h2>📰 Today's Articles</h2>\n`;\n\nposts.forEach((post, index) => {\n  html += `\n  <div class=\"article\">\n    <div class=\"article-header\">Article #${post.articleNumber}: ${post.title}</div>\n    <div class=\"meta\">Source: ${post.source}</div>\n    \n    <div class=\"tweet-box\">\n      ${post.tweetText.replace(/\\n/g, '<br>')}\n    </div>\n    \n    <div class=\"meta\">\n      <strong>Tweet URL:</strong> <a href=\"${post.tweetUrl}\" class=\"link\">${post.tweetUrl}</a><br>\n      ${post.url ? `<strong>Article URL:</strong> <a href=\"${post.url}\" class=\"link\">${post.url}</a><br>` : ''}\n      <strong>Posted:</strong> ${new Date(post.postedAt).toLocaleTimeString()}\n    </div>\n  </div>\n  `;\n});\n\nhtml += `\n  <div class=\"footer\">\n    <p>This is an automated report from your Daily Drone News Bot</p>\n    <p>Powered by n8n workflow automation</p>\n  </div>\n</body>\n</html>\n`;\n\nreturn [{\n  json: {\n    subject: `Daily Drone News Report - ${date} (${posts.length} articles posted)`,\n    htmlBody: html,\n    totalPosts: posts.length,\n    date: date\n  }\n}];"
-      }
-    },
-    {
-      "id": "ed01cefa-e24b-46f9-bacf-fc1b0b6baf9f",
-      "name": "Send Report to Admin",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.2,
-      "position": [
-        2040,
-        500
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "sendTo": "<__PLACEHOLDER_VALUE__Admin email address (e.g., admin@example.com)__>",
-        "subject": "={{ $json.subject }}",
-        "emailType": "html",
-        "message": "={{ $json.htmlBody }}",
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "729e67b8-0342-46f2-8992-cccc5f5e9d6b",
-      "name": "Format Twitter Post",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// Format article into Twitter post (280 char limit)\nconst article = $input.item.json;\n\n// Create engaging tweet\nconst emoji = ['🚁', '✈️', '🛸', '📡', '🌐'][article.articleNumber - 1];\nlet tweet = `${emoji} ${article.title}\\n\\n`;\n\n// Add summary (truncate if needed)\nconst maxSummaryLength = 200 - tweet.length - (article.url ? article.url.length + 3 : 0);\nlet summary = article.summary;\nif (summary.length > maxSummaryLength) {\n  summary = summary.substring(0, maxSummaryLength - 3) + '...';\n}\n\ntweet += summary;\n\n// Add URL if available\nif (article.url) {\n  tweet += `\\n\\n${article.url}`;\n}\n\n// Ensure under 280 characters\nif (tweet.length > 280) {\n  tweet = tweet.substring(0, 277) + '...';\n}\n\nreturn {\n  json: {\n    ...article,\n    tweetText: tweet\n  }\n};"
-      }
-    },
-    {
-      "id": "22c46adb-e6ca-4717-95d4-56ceda3f5779",
-      "name": "Post to Twitter",
-      "type": "n8n-nodes-base.twitter",
-      "typeVersion": 2,
-      "position": [
-        1740,
-        300
-      ],
-      "parameters": {
-        "resource": "tweet",
-        "operation": "create",
-        "text": "={{ $json.tweetText }}"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "4ae6aa32-ae2f-4767-9efb-e39166a087d0",
-      "name": "Add Tweet ID",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2040,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// Combine article data with tweet result\nconst article = $('Format Twitter Post').item.json;\nconst tweetResult = $input.item.json;\n\nreturn {\n  json: {\n    articleNumber: article.articleNumber,\n    title: article.title,\n    source: article.source,\n    url: article.url,\n    tweetText: article.tweetText,\n    tweetId: tweetResult.id || 'N/A',\n    tweetUrl: tweetResult.id ? `https://twitter.com/i/web/status/${tweetResult.id}` : 'N/A',\n    postedAt: new Date().toISOString()\n  }\n};"
-      }
-    }
-  ],
-  "connections": {
-    "Daily at 9 AM": {
-      "main": [
-        [
-          {
-            "node": "Search Drone News",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Search Drone News": {
-      "main": [
-        [
-          {
-            "node": "Parse Articles",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Search Drone News",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Google Search": {
-      "ai_tool": [
-        [
-          {
-            "node": "Search Drone News",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Parse Articles": {
-      "main": [
-        [
-          {
-            "node": "Process Each Article",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Process Each Article": {
-      "main": [
-        [
-          {
-            "node": "Collect All Posts",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Format Twitter Post",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Collect All Posts": {
-      "main": [
-        [
-          {
-            "node": "Create Email Report",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Create Email Report": {
-      "main": [
-        [
-          {
-            "node": "Send Report to Admin",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Twitter Post": {
-      "main": [
-        [
-          {
-            "node": "Post to Twitter",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Post to Twitter": {
-      "main": [
-        [
-          {
-            "node": "Add Tweet ID",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Add Tweet ID": {
-      "main": [
-        [
-          {
-            "node": "Process Each Article",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Daily Drone News Twitter Bot",
+	"nodes": [
+		{
+			"id": "7ddc3d43-04c0-4544-af1c-d6309a54744f",
+			"name": "Daily at 9 AM",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 400],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "672109b7-d49e-4caa-854c-507cbdc4ee53",
+			"name": "Search Drone News",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 400],
+			"parameters": {
+				"text": "Search for the latest 5 drone news articles from today. For each article, return: title, source, URL, and a brief summary (2-3 sentences). Focus on recent developments in drone technology, regulations, commercial applications, or industry news.",
+				"options": {
+					"systemMessage": "You are a news research assistant specializing in drone and UAV technology. Search for the most recent and relevant drone news articles. Return exactly 5 articles with their title, source, URL, and a concise summary."
+				}
+			}
+		},
+		{
+			"id": "a013147a-fa55-4b8c-9363-0a58fba0409f",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "cf1db5de-3493-49c5-8f67-15d8ffaa32ae",
+			"name": "Google Search",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [100, 600],
+			"credentials": {}
+		},
+		{
+			"id": "d6f91249-49d1-4729-8cbb-16d1ca311169",
+			"name": "Parse Articles",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract articles from AI response\nconst aiResponse = $input.first().output;\n\n// Parse the response to extract article data\n// The AI should return structured data about 5 articles\nconst articles = [];\n\n// Try to parse JSON if the AI returned structured data\ntry {\n  const parsed = JSON.parse(aiResponse);\n  if (Array.isArray(parsed)) {\n    articles.push(...parsed.slice(0, 5));\n  }\n} catch (e) {\n  // If not JSON, try to extract from text\n  const lines = aiResponse.split('\\n');\n  let currentArticle = {};\n  \n  for (const line of lines) {\n    if (line.toLowerCase().includes('title:')) {\n      if (currentArticle.title) {\n        articles.push(currentArticle);\n        currentArticle = {};\n      }\n      currentArticle.title = line.replace(/title:/i, '').trim();\n    } else if (line.toLowerCase().includes('source:')) {\n      currentArticle.source = line.replace(/source:/i, '').trim();\n    } else if (line.toLowerCase().includes('url:')) {\n      currentArticle.url = line.replace(/url:/i, '').trim();\n    } else if (line.toLowerCase().includes('summary:')) {\n      currentArticle.summary = line.replace(/summary:/i, '').trim();\n    }\n  }\n  \n  if (currentArticle.title) {\n    articles.push(currentArticle);\n  }\n}\n\n// Ensure we have exactly 5 articles\nconst finalArticles = articles.slice(0, 5).map((article, index) => ({\n  json: {\n    articleNumber: index + 1,\n    title: article.title || 'Drone News Update',\n    source: article.source || 'News Source',\n    url: article.url || '',\n    summary: article.summary || 'Latest drone industry news',\n    timestamp: new Date().toISOString()\n  }\n}));\n\n// If we don't have 5 articles, create placeholders\nwhile (finalArticles.length < 5) {\n  finalArticles.push({\n    json: {\n      articleNumber: finalArticles.length + 1,\n      title: 'Drone News Update',\n      source: 'Industry News',\n      url: '',\n      summary: 'Latest developments in drone technology',\n      timestamp: new Date().toISOString()\n    }\n  });\n}\n\nreturn finalArticles;"
+			}
+		},
+		{
+			"id": "e804dd5d-9f06-484a-94f7-12c7c039d0db",
+			"name": "Process Each Article",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [1140, 400],
+			"parameters": {
+				"batchSize": 1,
+				"options": {}
+			}
+		},
+		{
+			"id": "ff07ca14-31ad-40fe-b341-7daccaad5ab1",
+			"name": "Collect All Posts",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [1440, 500],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "posts",
+				"include": "allFields"
+			}
+		},
+		{
+			"id": "b01c4a40-71f2-40ff-9c27-eeddd321f0dd",
+			"name": "Create Email Report",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1740, 500],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Create HTML email report\nconst posts = $input.first().json.posts || [];\nconst date = new Date().toLocaleDateString('en-US', { \n  weekday: 'long', \n  year: 'numeric', \n  month: 'long', \n  day: 'numeric' \n});\n\nlet html = `\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }\n    h1 { color: #1DA1F2; border-bottom: 3px solid #1DA1F2; padding-bottom: 10px; }\n    h2 { color: #14171A; margin-top: 30px; }\n    .summary { background: #f5f8fa; padding: 15px; border-radius: 8px; margin: 20px 0; }\n    .article { background: white; border: 1px solid #e1e8ed; border-radius: 8px; padding: 20px; margin: 20px 0; }\n    .article-header { color: #1DA1F2; font-size: 18px; font-weight: bold; margin-bottom: 10px; }\n    .tweet-box { background: #f5f8fa; padding: 15px; border-left: 4px solid #1DA1F2; margin: 10px 0; font-style: italic; }\n    .meta { color: #657786; font-size: 14px; margin-top: 10px; }\n    .link { color: #1DA1F2; text-decoration: none; }\n    .link:hover { text-decoration: underline; }\n    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e1e8ed; color: #657786; font-size: 12px; text-align: center; }\n  </style>\n</head>\n<body>\n  <h1>🚁 Daily Drone News Report</h1>\n  \n  <div class=\"summary\">\n    <strong>Date:</strong> ${date}<br>\n    <strong>Total Posts:</strong> ${posts.length}<br>\n    <strong>Status:</strong> ✅ All articles posted successfully\n  </div>\n  \n  <h2>📰 Today's Articles</h2>\n`;\n\nposts.forEach((post, index) => {\n  html += `\n  <div class=\"article\">\n    <div class=\"article-header\">Article #${post.articleNumber}: ${post.title}</div>\n    <div class=\"meta\">Source: ${post.source}</div>\n    \n    <div class=\"tweet-box\">\n      ${post.tweetText.replace(/\\n/g, '<br>')}\n    </div>\n    \n    <div class=\"meta\">\n      <strong>Tweet URL:</strong> <a href=\"${post.tweetUrl}\" class=\"link\">${post.tweetUrl}</a><br>\n      ${post.url ? `<strong>Article URL:</strong> <a href=\"${post.url}\" class=\"link\">${post.url}</a><br>` : ''}\n      <strong>Posted:</strong> ${new Date(post.postedAt).toLocaleTimeString()}\n    </div>\n  </div>\n  `;\n});\n\nhtml += `\n  <div class=\"footer\">\n    <p>This is an automated report from your Daily Drone News Bot</p>\n    <p>Powered by n8n workflow automation</p>\n  </div>\n</body>\n</html>\n`;\n\nreturn [{\n  json: {\n    subject: `Daily Drone News Report - ${date} (${posts.length} articles posted)`,\n    htmlBody: html,\n    totalPosts: posts.length,\n    date: date\n  }\n}];"
+			}
+		},
+		{
+			"id": "ed01cefa-e24b-46f9-bacf-fc1b0b6baf9f",
+			"name": "Send Report to Admin",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [2040, 500],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "<__PLACEHOLDER_VALUE__Admin email address (e.g., admin@example.com)__>",
+				"subject": "={{ $json.subject }}",
+				"emailType": "html",
+				"message": "={{ $json.htmlBody }}",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "729e67b8-0342-46f2-8992-cccc5f5e9d6b",
+			"name": "Format Twitter Post",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 300],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Format article into Twitter post (280 char limit)\nconst article = $input.item.json;\n\n// Create engaging tweet\nconst emoji = ['🚁', '✈️', '🛸', '📡', '🌐'][article.articleNumber - 1];\nlet tweet = `${emoji} ${article.title}\\n\\n`;\n\n// Add summary (truncate if needed)\nconst maxSummaryLength = 200 - tweet.length - (article.url ? article.url.length + 3 : 0);\nlet summary = article.summary;\nif (summary.length > maxSummaryLength) {\n  summary = summary.substring(0, maxSummaryLength - 3) + '...';\n}\n\ntweet += summary;\n\n// Add URL if available\nif (article.url) {\n  tweet += `\\n\\n${article.url}`;\n}\n\n// Ensure under 280 characters\nif (tweet.length > 280) {\n  tweet = tweet.substring(0, 277) + '...';\n}\n\nreturn {\n  json: {\n    ...article,\n    tweetText: tweet\n  }\n};"
+			}
+		},
+		{
+			"id": "22c46adb-e6ca-4717-95d4-56ceda3f5779",
+			"name": "Post to Twitter",
+			"type": "n8n-nodes-base.twitter",
+			"typeVersion": 2,
+			"position": [1740, 300],
+			"parameters": {
+				"resource": "tweet",
+				"operation": "create",
+				"text": "={{ $json.tweetText }}"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "4ae6aa32-ae2f-4767-9efb-e39166a087d0",
+			"name": "Add Tweet ID",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2040, 300],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Combine article data with tweet result\nconst article = $('Format Twitter Post').item.json;\nconst tweetResult = $input.item.json;\n\nreturn {\n  json: {\n    articleNumber: article.articleNumber,\n    title: article.title,\n    source: article.source,\n    url: article.url,\n    tweetText: article.tweetText,\n    tweetId: tweetResult.id || 'N/A',\n    tweetUrl: tweetResult.id ? `https://twitter.com/i/web/status/${tweetResult.id}` : 'N/A',\n    postedAt: new Date().toISOString()\n  }\n};"
+			}
+		}
+	],
+	"connections": {
+		"Daily at 9 AM": {
+			"main": [
+				[
+					{
+						"node": "Search Drone News",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Drone News": {
+			"main": [
+				[
+					{
+						"node": "Parse Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Search Drone News",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Search": {
+			"ai_tool": [
+				[
+					{
+						"node": "Search Drone News",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Parse Articles": {
+			"main": [
+				[
+					{
+						"node": "Process Each Article",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process Each Article": {
+			"main": [
+				[
+					{
+						"node": "Collect All Posts",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Format Twitter Post",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Collect All Posts": {
+			"main": [
+				[
+					{
+						"node": "Create Email Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Email Report": {
+			"main": [
+				[
+					{
+						"node": "Send Report to Admin",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Twitter Post": {
+			"main": [
+				[
+					{
+						"node": "Post to Twitter",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Post to Twitter": {
+			"main": [
+				[
+					{
+						"node": "Add Tweet ID",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Add Tweet ID": {
+			"main": [
+				[
+					{
+						"node": "Process Each Article",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

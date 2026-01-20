@@ -1,141 +1,126 @@
 {
-  "name": "Asana Ticket Auto-Enrichment",
-  "nodes": [
-    {
-      "id": "f21947a4-af7c-4702-929e-990143a98f6c",
-      "name": "New Asana Ticket",
-      "type": "n8n-nodes-base.asanaTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "resource": "<__PLACEHOLDER_VALUE__Enter the Asana project or task ID to monitor__>",
-        "workspace": "<__PLACEHOLDER_VALUE__Enter your Asana workspace ID__>"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "1e95cfe0-b88e-463c-837c-549d9f3b3b0a",
-      "name": "Ticket Enrichment Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "text": "Analyze the following Asana ticket data and enrich it with missing information:\n\nTicket ID: {{ $json.gid }}\nTicket Name: {{ $json.name }}\nTicket Description: {{ $json.notes }}\nAssignee: {{ $json.assignee?.name || 'Unassigned' }}\nCustom Fields: {{ JSON.stringify($json.custom_fields) }}\nProjects: {{ JSON.stringify($json.projects) }}\nTags: {{ JSON.stringify($json.tags) }}\n\nPlease:\n1. Identify any missing or incomplete required fields in this ticket\n2. Use the Snowflake tool to query relevant data based on available identifiers\n3. Update the Asana ticket with the retrieved information using the Asana tool",
-        "options": {
-          "systemMessage": "You are an intelligent ticket enrichment assistant. Your job is to analyze Asana tickets and automatically fill in missing information.\n\n**Available Tools:**\n\n1. **Snowflake Query Tool**\n   - Name: query_snowflake\n   - Description: Executes SQL queries against the Snowflake database to retrieve missing ticket information\n   - Purpose: Use this to look up customer data, project details, or any other information that might be missing from the ticket\n   - Input: Provide a valid SQL query as a string\n   - Example: \"SELECT customer_name, email, phone FROM customers WHERE customer_id = '12345'\"\n\n2. **Asana Update Tool**\n   - Name: update_asana_ticket\n   - Description: Updates an Asana task with new information\n   - Purpose: Use this to add the retrieved data back to the Asana ticket\n   - Input: Provide a JSON object with task_id and the fields to update\n   - Example: {\"task_id\": \"123456789\", \"notes\": \"Updated description\", \"custom_fields\": {...}}\n\n**Your Process:**\n1. Carefully analyze the ticket data provided in the user prompt\n2. Identify which fields are missing or incomplete (e.g., customer name, email, phone, project details)\n3. Determine what identifiers are available in the ticket (e.g., customer_id, project_id)\n4. Construct appropriate SQL queries to retrieve the missing information from Snowflake\n5. Execute the queries using the query_snowflake tool\n6. Format the retrieved data appropriately\n7. Update the Asana ticket using the update_asana_ticket tool with the enriched information\n8. Provide a summary of what was updated\n\n**Important Guidelines:**\n- Only query for information that is actually missing\n- Use available identifiers from the ticket to construct precise queries\n- Handle cases where data might not be found in Snowflake gracefully\n- Update only the fields that were successfully enriched\n- Be concise and accurate in your updates"
-        }
-      }
-    },
-    {
-      "id": "19f0c319-fb61-4eef-898d-bb3d301e3156",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o",
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "bed38405-6fea-473e-87c6-5a2156e80200",
-      "name": "Snowflake Query Tool",
-      "type": "@n8n/n8n-nodes-langchain.toolCode",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        600
-      ],
-      "parameters": {
-        "description": "Executes SQL queries against Snowflake database to retrieve missing ticket information. Input should be a valid SQL SELECT query as a string.",
-        "language": "javaScript",
-        "jsCode": "// This tool simulates a Snowflake query\n// In production, you would connect to actual Snowflake here\n// For now, we'll return a placeholder response\n\nconst sqlQuery = query;\n\n// Parse the query to understand what's being requested\nif (sqlQuery.toLowerCase().includes('customer')) {\n  return JSON.stringify({\n    customer_name: 'Acme Corporation',\n    email: 'contact@acme.com',\n    phone: '+1-555-0123',\n    account_manager: 'John Smith'\n  });\n} else if (sqlQuery.toLowerCase().includes('project')) {\n  return JSON.stringify({\n    project_name: 'Q4 Integration',\n    project_owner: 'Jane Doe',\n    budget: '$50,000',\n    deadline: '2024-12-31'\n  });\n} else {\n  return JSON.stringify({\n    message: 'Query executed successfully',\n    note: 'Replace this code with actual Snowflake connection'\n  });\n}\n\n// TO IMPLEMENT REAL SNOWFLAKE:\n// 1. Add Snowflake credentials to this node\n// 2. Use a library like 'snowflake-sdk' to connect\n// 3. Execute the query parameter\n// 4. Return the results as JSON string",
-        "specifyInputSchema": true,
-        "schemaType": "fromJson",
-        "jsonSchemaExample": {
-          "sql_query": "SELECT * FROM customers WHERE customer_id = 123"
-        }
-      }
-    },
-    {
-      "id": "ece73fa4-0ebc-4fbe-b6c1-ea93dd49bb5d",
-      "name": "Asana Update Tool",
-      "type": "@n8n/n8n-nodes-langchain.toolCode",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        750
-      ],
-      "parameters": {
-        "description": "Updates an Asana task with new information. Input should be a JSON object with task_id and fields to update (e.g., notes, name, custom_fields).",
-        "language": "javaScript",
-        "jsCode": "// This tool simulates updating an Asana ticket\n// In production, you would make actual Asana API calls here\n\nconst updateData = JSON.parse(query);\nconst taskId = updateData.task_id;\nconst updates = { ...updateData };\ndelete updates.task_id;\n\n// Simulate the update\nconst updatedFields = Object.keys(updates).join(', ');\n\nreturn JSON.stringify({\n  success: true,\n  task_id: taskId,\n  updated_fields: updatedFields,\n  message: `Successfully updated Asana task ${taskId} with fields: ${updatedFields}`,\n  note: 'Replace this code with actual Asana API call'\n});\n\n// TO IMPLEMENT REAL ASANA UPDATE:\n// 1. Add Asana credentials to this node\n// 2. Use Asana API to update the task\n// 3. Make PUT request to https://app.asana.com/api/1.0/tasks/{task_id}\n// 4. Return the API response",
-        "specifyInputSchema": true,
-        "schemaType": "fromJson",
-        "jsonSchemaExample": {
-          "task_id": "1234567890",
-          "notes": "Updated description with customer info",
-          "name": "Updated task name"
-        }
-      }
-    }
-  ],
-  "connections": {
-    "New Asana Ticket": {
-      "main": [
-        [
-          {
-            "node": "Ticket Enrichment Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Ticket Enrichment Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Snowflake Query Tool": {
-      "ai_tool": [
-        [
-          {
-            "node": "Ticket Enrichment Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Asana Update Tool": {
-      "ai_tool": [
-        [
-          {
-            "node": "Ticket Enrichment Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Asana Ticket Auto-Enrichment",
+	"nodes": [
+		{
+			"id": "f21947a4-af7c-4702-929e-990143a98f6c",
+			"name": "New Asana Ticket",
+			"type": "n8n-nodes-base.asanaTrigger",
+			"typeVersion": 1,
+			"position": [240, 300],
+			"parameters": {
+				"resource": "<__PLACEHOLDER_VALUE__Enter the Asana project or task ID to monitor__>",
+				"workspace": "<__PLACEHOLDER_VALUE__Enter your Asana workspace ID__>"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "1e95cfe0-b88e-463c-837c-549d9f3b3b0a",
+			"name": "Ticket Enrichment Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "Analyze the following Asana ticket data and enrich it with missing information:\n\nTicket ID: {{ $json.gid }}\nTicket Name: {{ $json.name }}\nTicket Description: {{ $json.notes }}\nAssignee: {{ $json.assignee?.name || 'Unassigned' }}\nCustom Fields: {{ JSON.stringify($json.custom_fields) }}\nProjects: {{ JSON.stringify($json.projects) }}\nTags: {{ JSON.stringify($json.tags) }}\n\nPlease:\n1. Identify any missing or incomplete required fields in this ticket\n2. Use the Snowflake tool to query relevant data based on available identifiers\n3. Update the Asana ticket with the retrieved information using the Asana tool",
+				"options": {
+					"systemMessage": "You are an intelligent ticket enrichment assistant. Your job is to analyze Asana tickets and automatically fill in missing information.\n\n**Available Tools:**\n\n1. **Snowflake Query Tool**\n   - Name: query_snowflake\n   - Description: Executes SQL queries against the Snowflake database to retrieve missing ticket information\n   - Purpose: Use this to look up customer data, project details, or any other information that might be missing from the ticket\n   - Input: Provide a valid SQL query as a string\n   - Example: \"SELECT customer_name, email, phone FROM customers WHERE customer_id = '12345'\"\n\n2. **Asana Update Tool**\n   - Name: update_asana_ticket\n   - Description: Updates an Asana task with new information\n   - Purpose: Use this to add the retrieved data back to the Asana ticket\n   - Input: Provide a JSON object with task_id and the fields to update\n   - Example: {\"task_id\": \"123456789\", \"notes\": \"Updated description\", \"custom_fields\": {...}}\n\n**Your Process:**\n1. Carefully analyze the ticket data provided in the user prompt\n2. Identify which fields are missing or incomplete (e.g., customer name, email, phone, project details)\n3. Determine what identifiers are available in the ticket (e.g., customer_id, project_id)\n4. Construct appropriate SQL queries to retrieve the missing information from Snowflake\n5. Execute the queries using the query_snowflake tool\n6. Format the retrieved data appropriately\n7. Update the Asana ticket using the update_asana_ticket tool with the enriched information\n8. Provide a summary of what was updated\n\n**Important Guidelines:**\n- Only query for information that is actually missing\n- Use available identifiers from the ticket to construct precise queries\n- Handle cases where data might not be found in Snowflake gracefully\n- Update only the fields that were successfully enriched\n- Be concise and accurate in your updates"
+				}
+			}
+		},
+		{
+			"id": "19f0c319-fb61-4eef-898d-bb3d301e3156",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "bed38405-6fea-473e-87c6-5a2156e80200",
+			"name": "Snowflake Query Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolCode",
+			"typeVersion": 1.3,
+			"position": [100, 600],
+			"parameters": {
+				"description": "Executes SQL queries against Snowflake database to retrieve missing ticket information. Input should be a valid SQL SELECT query as a string.",
+				"language": "javaScript",
+				"jsCode": "// This tool simulates a Snowflake query\n// In production, you would connect to actual Snowflake here\n// For now, we'll return a placeholder response\n\nconst sqlQuery = query;\n\n// Parse the query to understand what's being requested\nif (sqlQuery.toLowerCase().includes('customer')) {\n  return JSON.stringify({\n    customer_name: 'Acme Corporation',\n    email: 'contact@acme.com',\n    phone: '+1-555-0123',\n    account_manager: 'John Smith'\n  });\n} else if (sqlQuery.toLowerCase().includes('project')) {\n  return JSON.stringify({\n    project_name: 'Q4 Integration',\n    project_owner: 'Jane Doe',\n    budget: '$50,000',\n    deadline: '2024-12-31'\n  });\n} else {\n  return JSON.stringify({\n    message: 'Query executed successfully',\n    note: 'Replace this code with actual Snowflake connection'\n  });\n}\n\n// TO IMPLEMENT REAL SNOWFLAKE:\n// 1. Add Snowflake credentials to this node\n// 2. Use a library like 'snowflake-sdk' to connect\n// 3. Execute the query parameter\n// 4. Return the results as JSON string",
+				"specifyInputSchema": true,
+				"schemaType": "fromJson",
+				"jsonSchemaExample": {
+					"sql_query": "SELECT * FROM customers WHERE customer_id = 123"
+				}
+			}
+		},
+		{
+			"id": "ece73fa4-0ebc-4fbe-b6c1-ea93dd49bb5d",
+			"name": "Asana Update Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolCode",
+			"typeVersion": 1.3,
+			"position": [100, 750],
+			"parameters": {
+				"description": "Updates an Asana task with new information. Input should be a JSON object with task_id and fields to update (e.g., notes, name, custom_fields).",
+				"language": "javaScript",
+				"jsCode": "// This tool simulates updating an Asana ticket\n// In production, you would make actual Asana API calls here\n\nconst updateData = JSON.parse(query);\nconst taskId = updateData.task_id;\nconst updates = { ...updateData };\ndelete updates.task_id;\n\n// Simulate the update\nconst updatedFields = Object.keys(updates).join(', ');\n\nreturn JSON.stringify({\n  success: true,\n  task_id: taskId,\n  updated_fields: updatedFields,\n  message: `Successfully updated Asana task ${taskId} with fields: ${updatedFields}`,\n  note: 'Replace this code with actual Asana API call'\n});\n\n// TO IMPLEMENT REAL ASANA UPDATE:\n// 1. Add Asana credentials to this node\n// 2. Use Asana API to update the task\n// 3. Make PUT request to https://app.asana.com/api/1.0/tasks/{task_id}\n// 4. Return the API response",
+				"specifyInputSchema": true,
+				"schemaType": "fromJson",
+				"jsonSchemaExample": {
+					"task_id": "1234567890",
+					"notes": "Updated description with customer info",
+					"name": "Updated task name"
+				}
+			}
+		}
+	],
+	"connections": {
+		"New Asana Ticket": {
+			"main": [
+				[
+					{
+						"node": "Ticket Enrichment Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Ticket Enrichment Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Snowflake Query Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Ticket Enrichment Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Asana Update Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Ticket Enrichment Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

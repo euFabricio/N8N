@@ -1,268 +1,268 @@
 {
-  "index": 64,
-  "status": "fail",
-  "durationMs": 87533,
-  "score": 0.49999999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.5555555555555555,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 5,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 4,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana/image generation is handled by node 'Generate 3D Avatar with Banana' which is of type 'n8n-nodes-base.httpRequest', not the required embeddings node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Generate 3D Avatar with Banana' (type: n8n-nodes-base.httpRequest) contains a placeholder for API credentials in plain text in the headerParameters: 'Authorization' header value is set to '<__PLACEHOLDER_VALUE__Your Banana.dev API key (format: Bearer YOUR_API_KEY)__>'. While this is a placeholder, it demonstrates the pattern of putting credentials directly in the node configuration rather than using n8n's credential system. This violates the anti-pattern of putting API credentials as plain text in the workflow."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does NOT contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The workflow uses node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) of type 'n8n-nodes-base.httpRequest' to call the Banana.dev API, but does not use the required embeddingsGoogleGemini node."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana image generation is handled by node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) which uses type 'n8n-nodes-base.httpRequest' to call the Banana.dev API directly, not the required embeddingsGoogleGemini node."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9999999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 0.8,
-          "kind": "metric",
-          "comment": "[major] HTTP Request node \"Generate 3D Avatar with Banana\" has a hardcoded value for sensitive header \"Authorization\". Use n8n credentials instead (e.g., httpHeaderAuth, httpBearerAuth)."
-        }
-      ],
-      "averageScore": 0.9999999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.5555555555555555,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 5,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 4,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana/image generation is handled by node 'Generate 3D Avatar with Banana' which is of type 'n8n-nodes-base.httpRequest', not the required embeddings node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Generate 3D Avatar with Banana' (type: n8n-nodes-base.httpRequest) contains a placeholder for API credentials in plain text in the headerParameters: 'Authorization' header value is set to '<__PLACEHOLDER_VALUE__Your Banana.dev API key (format: Bearer YOUR_API_KEY)__>'. While this is a placeholder, it demonstrates the pattern of putting credentials directly in the node configuration rather than using n8n's credential system. This violates the anti-pattern of putting API credentials as plain text in the workflow.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana/image generation is handled by node 'Generate 3D Avatar with Banana' which is of type 'n8n-nodes-base.httpRequest', not the required embeddings node.",
-            "color": "red"
-          },
-          {
-            "text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Generate 3D Avatar with Banana' (type: n8n-nodes-base.httpRequest) contains a placeholder for API credentials in plain text in the headerParameters: 'Authorization' header value is set to '<__PLACEHOLDER_VALUE__Your Banana.dev API key (format: Bearer YOUR_API_KEY)__>'. While this is a placeholder, it demonstrates the pattern of putting credentials directly in the node configuration rather than using n8n's credential system. This violates the anti-pattern of putting API credentials as plain text in the workflow.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does NOT contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The workflow uses node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) of type 'n8n-nodes-base.httpRequest' to call the Banana.dev API, but does not use the required embeddingsGoogleGemini node.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The workflow uses node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) of type 'n8n-nodes-base.httpRequest' to call the Banana.dev API, but does not use the required embeddingsGoogleGemini node.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana image generation is handled by node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) which uses type 'n8n-nodes-base.httpRequest' to call the Banana.dev API directly, not the required embeddingsGoogleGemini node.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana image generation is handled by node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) which uses type 'n8n-nodes-base.httpRequest' to call the Banana.dev API directly, not the required embeddingsGoogleGemini node.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9999999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 0.8,
-      "kind": "metric",
-      "comment": "[major] HTTP Request node \"Generate 3D Avatar with Banana\" has a hardcoded value for sensitive header \"Authorization\". Use n8n credentials instead (e.g., httpHeaderAuth, httpBearerAuth)."
-    }
-  ]
+	"index": 64,
+	"status": "fail",
+	"durationMs": 87533,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5555555555555555,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 5,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 4,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana/image generation is handled by node 'Generate 3D Avatar with Banana' which is of type 'n8n-nodes-base.httpRequest', not the required embeddings node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Generate 3D Avatar with Banana' (type: n8n-nodes-base.httpRequest) contains a placeholder for API credentials in plain text in the headerParameters: 'Authorization' header value is set to '<__PLACEHOLDER_VALUE__Your Banana.dev API key (format: Bearer YOUR_API_KEY)__>'. While this is a placeholder, it demonstrates the pattern of putting credentials directly in the node configuration rather than using n8n's credential system. This violates the anti-pattern of putting API credentials as plain text in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does NOT contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The workflow uses node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) of type 'n8n-nodes-base.httpRequest' to call the Banana.dev API, but does not use the required embeddingsGoogleGemini node."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana image generation is handled by node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) which uses type 'n8n-nodes-base.httpRequest' to call the Banana.dev API directly, not the required embeddingsGoogleGemini node."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] HTTP Request node \"Generate 3D Avatar with Banana\" has a hardcoded value for sensitive header \"Authorization\". Use n8n credentials instead (e.g., httpHeaderAuth, httpBearerAuth)."
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5555555555555555,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 5,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 4,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana/image generation is handled by node 'Generate 3D Avatar with Banana' which is of type 'n8n-nodes-base.httpRequest', not the required embeddings node.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Generate 3D Avatar with Banana' (type: n8n-nodes-base.httpRequest) contains a placeholder for API credentials in plain text in the headerParameters: 'Authorization' header value is set to '<__PLACEHOLDER_VALUE__Your Banana.dev API key (format: Bearer YOUR_API_KEY)__>'. While this is a placeholder, it demonstrates the pattern of putting credentials directly in the node configuration rather than using n8n's credential system. This violates the anti-pattern of putting API credentials as plain text in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana/image generation is handled by node 'Generate 3D Avatar with Banana' which is of type 'n8n-nodes-base.httpRequest', not the required embeddings node.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Generate 3D Avatar with Banana' (type: n8n-nodes-base.httpRequest) contains a placeholder for API credentials in plain text in the headerParameters: 'Authorization' header value is set to '<__PLACEHOLDER_VALUE__Your Banana.dev API key (format: Bearer YOUR_API_KEY)__>'. While this is a placeholder, it demonstrates the pattern of putting credentials directly in the node configuration rather than using n8n's credential system. This violates the anti-pattern of putting API credentials as plain text in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does NOT contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The workflow uses node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) of type 'n8n-nodes-base.httpRequest' to call the Banana.dev API, but does not use the required embeddingsGoogleGemini node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The workflow uses node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) of type 'n8n-nodes-base.httpRequest' to call the Banana.dev API, but does not use the required embeddingsGoogleGemini node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana image generation is handled by node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) which uses type 'n8n-nodes-base.httpRequest' to call the Banana.dev API directly, not the required embeddingsGoogleGemini node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. The banana image generation is handled by node 'Generate 3D Avatar with Banana' (id: f442272d-43d9-4729-bc6f-cf477c68ffe1) which uses type 'n8n-nodes-base.httpRequest' to call the Banana.dev API directly, not the required embeddingsGoogleGemini node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] HTTP Request node \"Generate 3D Avatar with Banana\" has a hardcoded value for sensitive header \"Authorization\". Use n8n credentials instead (e.g., httpHeaderAuth, httpBearerAuth)."
+		}
+	]
 }

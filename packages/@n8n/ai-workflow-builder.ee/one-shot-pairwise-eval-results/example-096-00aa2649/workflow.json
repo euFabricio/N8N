@@ -1,440 +1,389 @@
 {
-  "name": "Eco Rules Discord Chatbot",
-  "nodes": [
-    {
-      "id": "42f01a27-b92a-4183-9b2b-13a0ffdb270a",
-      "name": "Manual Start",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ]
-    },
-    {
-      "id": "c5f3548e-b691-4d58-9824-e0ad9b03c32b",
-      "name": "Get Rules Doc 1",
-      "type": "n8n-nodes-base.googleDocs",
-      "typeVersion": 2,
-      "position": [
-        540,
-        200
-      ],
-      "parameters": {
-        "resource": "document",
-        "operation": "get",
-        "documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for first ruleset__>",
-        "simple": true
-      },
-      "credentials": {}
-    },
-    {
-      "id": "ee9999f9-c2e9-4aa6-a5a0-dae6ef8b52a1",
-      "name": "Get Rules Doc 2",
-      "type": "n8n-nodes-base.googleDocs",
-      "typeVersion": 2,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "resource": "document",
-        "operation": "get",
-        "documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for second ruleset (optional)__>",
-        "simple": true
-      },
-      "credentials": {}
-    },
-    {
-      "id": "3447de5b-d9ab-491c-989a-b550fb82cb58",
-      "name": "Combine Rule Documents",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [
-        300,
-        450
-      ]
-    },
-    {
-      "id": "788aa42c-0b56-46c3-b7ae-dec2b01a8724",
-      "name": "Store Rules in Vector DB",
-      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
-      "typeVersion": 1.3,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "mode": "insert",
-        "clearStore": false
-      }
-    },
-    {
-      "id": "89812239-a9a3-45cd-abc1-64c29b4216b5",
-      "name": "OpenAI Embeddings",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
-      "typeVersion": 1.2,
-      "position": [
-        100,
-        750
-      ],
-      "parameters": {
-        "model": "text-embedding-3-small"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "f36a33b0-202f-4249-b69a-d0801a76f2e3",
-      "name": "Load Document Data",
-      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-      "typeVersion": 1.1,
-      "position": [
-        100,
-        900
-      ],
-      "parameters": {
-        "dataType": "json",
-        "jsonMode": "allInputData",
-        "loader": "textLoader",
-        "textSplittingMode": "simple"
-      }
-    },
-    {
-      "id": "240eaa01-55de-4789-b5b9-69cb9088184d",
-      "name": "Test Message Trigger",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        700
-      ]
-    },
-    {
-      "id": "6cd5536d-4d3b-453b-8bc9-80aef70c8eef",
-      "name": "Get Discord Message",
-      "type": "n8n-nodes-base.discord",
-      "typeVersion": 2,
-      "position": [
-        540,
-        700
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "get",
-        "guildId": {
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Your Discord Server ID__>"
-        },
-        "channelId": {
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Your Discord Channel ID for chatbot__>"
-        },
-        "messageId": "<__PLACEHOLDER_VALUE__Message ID to process__>"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "bf9e9526-4769-4a78-a9b7-b134d0e63eec",
-      "name": "Eco Rules Assistant",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        840,
-        700
-      ],
-      "parameters": {
-        "text": "={{ $json.content }}",
-        "hasOutputParser": true,
-        "options": {
-          "systemMessage": "You are a helpful assistant for the Eco gaming community. Your role is to answer questions about community rules and guidelines.\n\nIMPORTANT INSTRUCTIONS:\n- Use the Vector Store tool to search through the community ruleset documents\n- Always base your answers on the information found in the rules documents\n- If you cannot find relevant information in the rules, clearly state that\n- Be friendly and helpful, explaining rules in a clear and understandable way\n- For questions about legal matters (like judiciary courts, lawsuits, etc.), provide accurate information from the rules\n- Keep responses concise but informative\n- Format your response in a Discord-friendly way (avoid overly long messages)\n\nWhen answering:\n1. Search the rules using the Vector Store tool\n2. Provide a clear, direct answer based on what you find\n3. If relevant, cite which section or document the information comes from\n4. If the rules don't cover the topic, suggest the player ask community moderators"
-        }
-      }
-    },
-    {
-      "id": "499e8fce-b408-497d-9a07-280982874fec",
-      "name": "GPT-4 Model",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        1350
-      ],
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "0cbbe02a-7ae4-4d00-829d-aee39b028be6",
-      "name": "Search Eco Rules",
-      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
-      "typeVersion": 1.1,
-      "position": [
-        100,
-        1500
-      ],
-      "parameters": {
-        "description": "Eco community rules, guidelines, and policies including information about judiciary courts, lawsuits, player conduct, and community governance",
-        "topK": 4
-      }
-    },
-    {
-      "id": "bdaa5dca-4da7-4c74-864c-5f897e9f932c",
-      "name": "Format Response",
-      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        1650
-      ],
-      "parameters": {
-        "jsonSchemaExample": {
-          "answer": "The detailed answer to the user question",
-          "confidence": "high",
-          "source": "Rules Document Section"
-        },
-        "autoFix": true
-      }
-    },
-    {
-      "id": "75cc1985-a978-41c5-a1cf-9b2f5edc24ac",
-      "name": "Format Discord Response",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1140,
-        700
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "response1",
-              "name": "content",
-              "value": "={{ $json.output.answer }}",
-              "type": "string"
-            },
-            {
-              "id": "response2",
-              "name": "channelId",
-              "value": "={{ $('Get Discord Message').item.json.channel_id }}",
-              "type": "string"
-            },
-            {
-              "id": "response3",
-              "name": "guildId",
-              "value": "<__PLACEHOLDER_VALUE__Your Discord Server ID__>",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "ee30c939-b93e-4aff-a872-69b269423ccf",
-      "name": "Send Answer to Discord",
-      "type": "n8n-nodes-base.discord",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        700
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "send",
-        "guildId": {
-          "mode": "id",
-          "value": "={{ $json.guildId }}"
-        },
-        "sendTo": "channel",
-        "channelId": {
-          "mode": "id",
-          "value": "={{ $json.channelId }}"
-        },
-        "content": "={{ $json.content }}"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "f2462184-ad6e-41c7-956e-8df95d567750",
-      "name": "Sticky Note f2462184",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        80,
-        100
-      ],
-      "parameters": {
-        "content": "## Setup Instructions\n\n1. **Google Docs**: Add URLs for your 2-4 rule documents\n2. **Vector Store**: Run the top workflow once to load rules into memory\n3. **Discord Bot**: Configure bot token and channel IDs\n4. **Testing**: Use manual trigger to test with sample messages",
-        "color": 4,
-        "width": 400,
-        "height": 200
-      }
-    },
-    {
-      "id": "db62cb37-f5ee-453c-a9a9-7160a47dde3f",
-      "name": "Sticky Note db62cb37",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        80,
-        550
-      ],
-      "parameters": {
-        "content": "## Discord Bot Setup\n\nMake sure your Discord bot has:\n- Read Messages permission\n- Send Messages permission\n- Read Message History permission\n\nInvite the bot to your server and the specific channel.",
-        "color": 6,
-        "width": 350,
-        "height": 180
-      }
-    }
-  ],
-  "connections": {
-    "Manual Start": {
-      "main": [
-        [
-          {
-            "node": "Get Rules Doc 2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Rules Doc 1": {
-      "main": [
-        [
-          {
-            "node": "Combine Rule Documents",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Rules Doc 2": {
-      "main": [
-        [
-          {
-            "node": "Combine Rule Documents",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "Combine Rule Documents": {
-      "main": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI Embeddings": {
-      "ai_embedding": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "ai_embedding",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Load Document Data": {
-      "ai_document": [
-        [
-          {
-            "node": "Store Rules in Vector DB",
-            "type": "ai_document",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Test Message Trigger": {
-      "main": [
-        [
-          {
-            "node": "Get Discord Message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Discord Message": {
-      "main": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Eco Rules Assistant": {
-      "main": [
-        [
-          {
-            "node": "Format Discord Response",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GPT-4 Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Search Eco Rules": {
-      "ai_tool": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Response": {
-      "ai_outputParser": [
-        [
-          {
-            "node": "Eco Rules Assistant",
-            "type": "ai_outputParser",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Discord Response": {
-      "main": [
-        [
-          {
-            "node": "Send Answer to Discord",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Eco Rules Discord Chatbot",
+	"nodes": [
+		{
+			"id": "42f01a27-b92a-4183-9b2b-13a0ffdb270a",
+			"name": "Manual Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "c5f3548e-b691-4d58-9824-e0ad9b03c32b",
+			"name": "Get Rules Doc 1",
+			"type": "n8n-nodes-base.googleDocs",
+			"typeVersion": 2,
+			"position": [540, 200],
+			"parameters": {
+				"resource": "document",
+				"operation": "get",
+				"documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for first ruleset__>",
+				"simple": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "ee9999f9-c2e9-4aa6-a5a0-dae6ef8b52a1",
+			"name": "Get Rules Doc 2",
+			"type": "n8n-nodes-base.googleDocs",
+			"typeVersion": 2,
+			"position": [540, 400],
+			"parameters": {
+				"resource": "document",
+				"operation": "get",
+				"documentURL": "<__PLACEHOLDER_VALUE__Google Doc URL for second ruleset (optional)__>",
+				"simple": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "3447de5b-d9ab-491c-989a-b550fb82cb58",
+			"name": "Combine Rule Documents",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3,
+			"position": [300, 450]
+		},
+		{
+			"id": "788aa42c-0b56-46c3-b7ae-dec2b01a8724",
+			"name": "Store Rules in Vector DB",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [1140, 300],
+			"parameters": {
+				"mode": "insert",
+				"clearStore": false
+			}
+		},
+		{
+			"id": "89812239-a9a3-45cd-abc1-64c29b4216b5",
+			"name": "OpenAI Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+			"typeVersion": 1.2,
+			"position": [100, 750],
+			"parameters": {
+				"model": "text-embedding-3-small"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f36a33b0-202f-4249-b69a-d0801a76f2e3",
+			"name": "Load Document Data",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [100, 900],
+			"parameters": {
+				"dataType": "json",
+				"jsonMode": "allInputData",
+				"loader": "textLoader",
+				"textSplittingMode": "simple"
+			}
+		},
+		{
+			"id": "240eaa01-55de-4789-b5b9-69cb9088184d",
+			"name": "Test Message Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 700]
+		},
+		{
+			"id": "6cd5536d-4d3b-453b-8bc9-80aef70c8eef",
+			"name": "Get Discord Message",
+			"type": "n8n-nodes-base.discord",
+			"typeVersion": 2,
+			"position": [540, 700],
+			"parameters": {
+				"resource": "message",
+				"operation": "get",
+				"guildId": {
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Your Discord Server ID__>"
+				},
+				"channelId": {
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Your Discord Channel ID for chatbot__>"
+				},
+				"messageId": "<__PLACEHOLDER_VALUE__Message ID to process__>"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "bf9e9526-4769-4a78-a9b7-b134d0e63eec",
+			"name": "Eco Rules Assistant",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [840, 700],
+			"parameters": {
+				"text": "={{ $json.content }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a helpful assistant for the Eco gaming community. Your role is to answer questions about community rules and guidelines.\n\nIMPORTANT INSTRUCTIONS:\n- Use the Vector Store tool to search through the community ruleset documents\n- Always base your answers on the information found in the rules documents\n- If you cannot find relevant information in the rules, clearly state that\n- Be friendly and helpful, explaining rules in a clear and understandable way\n- For questions about legal matters (like judiciary courts, lawsuits, etc.), provide accurate information from the rules\n- Keep responses concise but informative\n- Format your response in a Discord-friendly way (avoid overly long messages)\n\nWhen answering:\n1. Search the rules using the Vector Store tool\n2. Provide a clear, direct answer based on what you find\n3. If relevant, cite which section or document the information comes from\n4. If the rules don't cover the topic, suggest the player ask community moderators"
+				}
+			}
+		},
+		{
+			"id": "499e8fce-b408-497d-9a07-280982874fec",
+			"name": "GPT-4 Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 1350],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "0cbbe02a-7ae4-4d00-829d-aee39b028be6",
+			"name": "Search Eco Rules",
+			"type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+			"typeVersion": 1.1,
+			"position": [100, 1500],
+			"parameters": {
+				"description": "Eco community rules, guidelines, and policies including information about judiciary courts, lawsuits, player conduct, and community governance",
+				"topK": 4
+			}
+		},
+		{
+			"id": "bdaa5dca-4da7-4c74-864c-5f897e9f932c",
+			"name": "Format Response",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [100, 1650],
+			"parameters": {
+				"jsonSchemaExample": {
+					"answer": "The detailed answer to the user question",
+					"confidence": "high",
+					"source": "Rules Document Section"
+				},
+				"autoFix": true
+			}
+		},
+		{
+			"id": "75cc1985-a978-41c5-a1cf-9b2f5edc24ac",
+			"name": "Format Discord Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1140, 700],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "response1",
+							"name": "content",
+							"value": "={{ $json.output.answer }}",
+							"type": "string"
+						},
+						{
+							"id": "response2",
+							"name": "channelId",
+							"value": "={{ $('Get Discord Message').item.json.channel_id }}",
+							"type": "string"
+						},
+						{
+							"id": "response3",
+							"name": "guildId",
+							"value": "<__PLACEHOLDER_VALUE__Your Discord Server ID__>",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ee30c939-b93e-4aff-a872-69b269423ccf",
+			"name": "Send Answer to Discord",
+			"type": "n8n-nodes-base.discord",
+			"typeVersion": 2,
+			"position": [1440, 700],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"guildId": {
+					"mode": "id",
+					"value": "={{ $json.guildId }}"
+				},
+				"sendTo": "channel",
+				"channelId": {
+					"mode": "id",
+					"value": "={{ $json.channelId }}"
+				},
+				"content": "={{ $json.content }}"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f2462184-ad6e-41c7-956e-8df95d567750",
+			"name": "Sticky Note f2462184",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [80, 100],
+			"parameters": {
+				"content": "## Setup Instructions\n\n1. **Google Docs**: Add URLs for your 2-4 rule documents\n2. **Vector Store**: Run the top workflow once to load rules into memory\n3. **Discord Bot**: Configure bot token and channel IDs\n4. **Testing**: Use manual trigger to test with sample messages",
+				"color": 4,
+				"width": 400,
+				"height": 200
+			}
+		},
+		{
+			"id": "db62cb37-f5ee-453c-a9a9-7160a47dde3f",
+			"name": "Sticky Note db62cb37",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [80, 550],
+			"parameters": {
+				"content": "## Discord Bot Setup\n\nMake sure your Discord bot has:\n- Read Messages permission\n- Send Messages permission\n- Read Message History permission\n\nInvite the bot to your server and the specific channel.",
+				"color": 6,
+				"width": 350,
+				"height": 180
+			}
+		}
+	],
+	"connections": {
+		"Manual Start": {
+			"main": [
+				[
+					{
+						"node": "Get Rules Doc 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Rules Doc 1": {
+			"main": [
+				[
+					{
+						"node": "Combine Rule Documents",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Rules Doc 2": {
+			"main": [
+				[
+					{
+						"node": "Combine Rule Documents",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Combine Rule Documents": {
+			"main": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Load Document Data": {
+			"ai_document": [
+				[
+					{
+						"node": "Store Rules in Vector DB",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Test Message Trigger": {
+			"main": [
+				[
+					{
+						"node": "Get Discord Message",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Discord Message": {
+			"main": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Eco Rules Assistant": {
+			"main": [
+				[
+					{
+						"node": "Format Discord Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4 Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Eco Rules": {
+			"ai_tool": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Response": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Eco Rules Assistant",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Discord Response": {
+			"main": [
+				[
+					{
+						"node": "Send Answer to Discord",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

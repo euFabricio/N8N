@@ -1,250 +1,223 @@
 {
-  "name": "Investor Research Automation",
-  "nodes": [
-    {
-      "id": "a1a75109-e7f2-4eff-9e8f-69715b56852b",
-      "name": "Start Research",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        400
-      ]
-    },
-    {
-      "id": "b7de8921-8c29-475f-9340-c8a80a4ef8c6",
-      "name": "Generate Batch Numbers",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Generate items for batching - each item represents a batch of 3 investors to research\n// You can adjust the total number of batches here\nconst numberOfBatches = 10; // This will research 30 investors total (10 batches × 3)\nconst items = [];\n\nfor (let i = 1; i <= numberOfBatches; i++) {\n  items.push({\n    json: {\n      batchNumber: i,\n      investorsPerBatch: 3\n    }\n  });\n}\n\nreturn items;"
-      }
-    },
-    {
-      "id": "c40da257-76e9-4c29-b573-805ba53fb6b7",
-      "name": "Process One Batch at a Time",
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        840,
-        400
-      ],
-      "parameters": {
-        "batchSize": 1,
-        "options": {}
-      }
-    },
-    {
-      "id": "02df1466-0189-43fb-92be-27467afac421",
-      "name": "Summary",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2640,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "return [{\n  json: {\n    message: 'Investor research completed!',\n    totalBatchesProcessed: $input.all().length,\n    note: 'Check your Google Sheet for the new investors'\n  }\n}];"
-      }
-    },
-    {
-      "id": "d379af7e-3971-4247-95f9-127b965a4da5",
-      "name": "Read Existing Investors",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        1140,
-        400
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "read",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "",
-          "cachedResultName": ""
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
-        "filtersUI": {},
-        "options": {
-          "rangeDefinition": "specifyRange",
-          "range": "A:H"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "79c2daee-fbce-4177-bce2-cc3f37930067",
-      "name": "Research Investors",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        1440,
-        400
-      ],
-      "parameters": {
-        "text": "You are an expert investor researcher. Your task is to find exactly 3 UNIQUE investors (either VCs or Angel Investors) that are NOT already in our database.\n\nEXISTING INVESTORS TO AVOID (do not research these):\n{{ $json.existingInvestors }}\n\nFor each of the 3 NEW investors, research and provide:\n1. Organization Name (VC firm or Angel investor name)\n2. Address (full address)\n3. Representative Name (one person only per organization)\n4. Type (either \"VC\" or \"Angel\")\n5. Country\n6. Open to Crypto? (Yes/No/Unknown)\n7. Contact Email (of the representative)\n8. Capital/AUM (assets under management or typical investment size)\n\nIMPORTANT RULES:\n- Find exactly 3 investors\n- Each must be a DIFFERENT organization (no duplicates)\n- Only ONE representative per organization\n- Do NOT include any investors already in the existing list\n- Focus on active investors with verifiable information\n- Prioritize investors with public contact information\n\nReturn the results in this exact JSON format:\n{\n  \"investors\": [\n    {\n      \"organizationName\": \"Example VC Fund\",\n      \"address\": \"123 Main St, San Francisco, CA 94105\",\n      \"representativeName\": \"John Doe\",\n      \"type\": \"VC\",\n      \"country\": \"USA\",\n      \"openToCrypto\": \"Yes\",\n      \"contactEmail\": \"john@examplevc.com\",\n      \"capital\": \"$500M AUM\"\n    }\n  ]\n}",
-        "options": {
-          "systemMessage": "You are a thorough researcher. Always verify information from multiple sources and provide accurate, up-to-date data."
-        }
-      }
-    },
-    {
-      "id": "7077c979-16b2-491e-b325-07f327e4da60",
-      "name": "Process & Deduplicate Results",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1740,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Get the AI response\nconst aiResponse = $input.first().output;\nconst existingInvestorsRaw = $('Read Existing Investors').all();\n\n// Parse existing investors to get organization names for deduplication\nconst existingOrgs = new Set(\n  existingInvestorsRaw\n    .filter(item => item.json['Organization Name'])\n    .map(item => item.json['Organization Name'].toLowerCase().trim())\n);\n\n// Parse AI response to extract investor data\nlet newInvestors = [];\ntry {\n  // Try to parse JSON from the AI response\n  const jsonMatch = aiResponse.match(/{[\\s\\S]*\"investors\"[\\s\\S]*}/);\n  if (jsonMatch) {\n    const parsed = JSON.parse(jsonMatch[0]);\n    newInvestors = parsed.investors || [];\n  }\n} catch (error) {\n  console.log('Could not parse JSON, trying alternative format');\n  // If JSON parsing fails, return empty array\n  newInvestors = [];\n}\n\n// Filter out any duplicates and format for Google Sheets\nconst uniqueInvestors = [];\nconst seenInThisBatch = new Set();\n\nfor (const investor of newInvestors) {\n  const orgName = (investor.organizationName || '').toLowerCase().trim();\n  \n  // Skip if already exists in sheet or seen in this batch\n  if (!existingOrgs.has(orgName) && !seenInThisBatch.has(orgName) && orgName) {\n    seenInThisBatch.add(orgName);\n    uniqueInvestors.push({\n      json: {\n        'Organization Name': investor.organizationName || '',\n        'Address': investor.address || '',\n        'Representative Name': investor.representativeName || '',\n        'Type': investor.type || '',\n        'Country': investor.country || '',\n        'Open to Crypto': investor.openToCrypto || '',\n        'Contact Email': investor.contactEmail || '',\n        'Capital': investor.capital || ''\n      }\n    });\n  }\n}\n\nreturn uniqueInvestors.length > 0 ? uniqueInvestors : [{ json: { skip: true } }];"
-      }
-    },
-    {
-      "id": "ccf3b509-d95b-48da-bdb3-7c7ba906c1e9",
-      "name": "Check If Should Append",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2040,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Check if we have valid data to append\nconst items = $input.all();\nif (items.length === 0 || items[0].json.skip) {\n  return [{ json: { shouldSkip: true } }];\n}\nreturn items;"
-      }
-    },
-    {
-      "id": "c863867f-a528-4c33-b420-4cd2a0d95064",
-      "name": "Append New Investors",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        2340,
-        400
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "",
-          "cachedResultName": ""
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
-        "options": {
-          "dataMode": "autoMapInputData"
-        }
-      },
-      "credentials": {}
-    }
-  ],
-  "connections": {
-    "Start Research": {
-      "main": [
-        [
-          {
-            "node": "Generate Batch Numbers",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Generate Batch Numbers": {
-      "main": [
-        [
-          {
-            "node": "Process One Batch at a Time",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Process One Batch at a Time": {
-      "main": [
-        [
-          {
-            "node": "Summary",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Read Existing Investors",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Read Existing Investors": {
-      "main": [
-        [
-          {
-            "node": "Research Investors",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Research Investors": {
-      "main": [
-        [
-          {
-            "node": "Process & Deduplicate Results",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Process & Deduplicate Results": {
-      "main": [
-        [
-          {
-            "node": "Check If Should Append",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Check If Should Append": {
-      "main": [
-        [
-          {
-            "node": "Append New Investors",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Append New Investors": {
-      "main": [
-        [
-          {
-            "node": "Process One Batch at a Time",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Investor Research Automation",
+	"nodes": [
+		{
+			"id": "a1a75109-e7f2-4eff-9e8f-69715b56852b",
+			"name": "Start Research",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 400]
+		},
+		{
+			"id": "b7de8921-8c29-475f-9340-c8a80a4ef8c6",
+			"name": "Generate Batch Numbers",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Generate items for batching - each item represents a batch of 3 investors to research\n// You can adjust the total number of batches here\nconst numberOfBatches = 10; // This will research 30 investors total (10 batches × 3)\nconst items = [];\n\nfor (let i = 1; i <= numberOfBatches; i++) {\n  items.push({\n    json: {\n      batchNumber: i,\n      investorsPerBatch: 3\n    }\n  });\n}\n\nreturn items;"
+			}
+		},
+		{
+			"id": "c40da257-76e9-4c29-b573-805ba53fb6b7",
+			"name": "Process One Batch at a Time",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [840, 400],
+			"parameters": {
+				"batchSize": 1,
+				"options": {}
+			}
+		},
+		{
+			"id": "02df1466-0189-43fb-92be-27467afac421",
+			"name": "Summary",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2640, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "return [{\n  json: {\n    message: 'Investor research completed!',\n    totalBatchesProcessed: $input.all().length,\n    note: 'Check your Google Sheet for the new investors'\n  }\n}];"
+			}
+		},
+		{
+			"id": "d379af7e-3971-4247-95f9-127b965a4da5",
+			"name": "Read Existing Investors",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1140, 400],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "",
+					"cachedResultName": ""
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+				"filtersUI": {},
+				"options": {
+					"rangeDefinition": "specifyRange",
+					"range": "A:H"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "79c2daee-fbce-4177-bce2-cc3f37930067",
+			"name": "Research Investors",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1440, 400],
+			"parameters": {
+				"text": "You are an expert investor researcher. Your task is to find exactly 3 UNIQUE investors (either VCs or Angel Investors) that are NOT already in our database.\n\nEXISTING INVESTORS TO AVOID (do not research these):\n{{ $json.existingInvestors }}\n\nFor each of the 3 NEW investors, research and provide:\n1. Organization Name (VC firm or Angel investor name)\n2. Address (full address)\n3. Representative Name (one person only per organization)\n4. Type (either \"VC\" or \"Angel\")\n5. Country\n6. Open to Crypto? (Yes/No/Unknown)\n7. Contact Email (of the representative)\n8. Capital/AUM (assets under management or typical investment size)\n\nIMPORTANT RULES:\n- Find exactly 3 investors\n- Each must be a DIFFERENT organization (no duplicates)\n- Only ONE representative per organization\n- Do NOT include any investors already in the existing list\n- Focus on active investors with verifiable information\n- Prioritize investors with public contact information\n\nReturn the results in this exact JSON format:\n{\n  \"investors\": [\n    {\n      \"organizationName\": \"Example VC Fund\",\n      \"address\": \"123 Main St, San Francisco, CA 94105\",\n      \"representativeName\": \"John Doe\",\n      \"type\": \"VC\",\n      \"country\": \"USA\",\n      \"openToCrypto\": \"Yes\",\n      \"contactEmail\": \"john@examplevc.com\",\n      \"capital\": \"$500M AUM\"\n    }\n  ]\n}",
+				"options": {
+					"systemMessage": "You are a thorough researcher. Always verify information from multiple sources and provide accurate, up-to-date data."
+				}
+			}
+		},
+		{
+			"id": "7077c979-16b2-491e-b325-07f327e4da60",
+			"name": "Process & Deduplicate Results",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1740, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Get the AI response\nconst aiResponse = $input.first().output;\nconst existingInvestorsRaw = $('Read Existing Investors').all();\n\n// Parse existing investors to get organization names for deduplication\nconst existingOrgs = new Set(\n  existingInvestorsRaw\n    .filter(item => item.json['Organization Name'])\n    .map(item => item.json['Organization Name'].toLowerCase().trim())\n);\n\n// Parse AI response to extract investor data\nlet newInvestors = [];\ntry {\n  // Try to parse JSON from the AI response\n  const jsonMatch = aiResponse.match(/{[\\s\\S]*\"investors\"[\\s\\S]*}/);\n  if (jsonMatch) {\n    const parsed = JSON.parse(jsonMatch[0]);\n    newInvestors = parsed.investors || [];\n  }\n} catch (error) {\n  console.log('Could not parse JSON, trying alternative format');\n  // If JSON parsing fails, return empty array\n  newInvestors = [];\n}\n\n// Filter out any duplicates and format for Google Sheets\nconst uniqueInvestors = [];\nconst seenInThisBatch = new Set();\n\nfor (const investor of newInvestors) {\n  const orgName = (investor.organizationName || '').toLowerCase().trim();\n  \n  // Skip if already exists in sheet or seen in this batch\n  if (!existingOrgs.has(orgName) && !seenInThisBatch.has(orgName) && orgName) {\n    seenInThisBatch.add(orgName);\n    uniqueInvestors.push({\n      json: {\n        'Organization Name': investor.organizationName || '',\n        'Address': investor.address || '',\n        'Representative Name': investor.representativeName || '',\n        'Type': investor.type || '',\n        'Country': investor.country || '',\n        'Open to Crypto': investor.openToCrypto || '',\n        'Contact Email': investor.contactEmail || '',\n        'Capital': investor.capital || ''\n      }\n    });\n  }\n}\n\nreturn uniqueInvestors.length > 0 ? uniqueInvestors : [{ json: { skip: true } }];"
+			}
+		},
+		{
+			"id": "ccf3b509-d95b-48da-bdb3-7c7ba906c1e9",
+			"name": "Check If Should Append",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2040, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Check if we have valid data to append\nconst items = $input.all();\nif (items.length === 0 || items[0].json.skip) {\n  return [{ json: { shouldSkip: true } }];\n}\nreturn items;"
+			}
+		},
+		{
+			"id": "c863867f-a528-4c33-b420-4cd2a0d95064",
+			"name": "Append New Investors",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [2340, 400],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "",
+					"cachedResultName": ""
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+				"options": {
+					"dataMode": "autoMapInputData"
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Start Research": {
+			"main": [
+				[
+					{
+						"node": "Generate Batch Numbers",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Batch Numbers": {
+			"main": [
+				[
+					{
+						"node": "Process One Batch at a Time",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process One Batch at a Time": {
+			"main": [
+				[
+					{
+						"node": "Summary",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Read Existing Investors",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read Existing Investors": {
+			"main": [
+				[
+					{
+						"node": "Research Investors",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Research Investors": {
+			"main": [
+				[
+					{
+						"node": "Process & Deduplicate Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process & Deduplicate Results": {
+			"main": [
+				[
+					{
+						"node": "Check If Should Append",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check If Should Append": {
+			"main": [
+				[
+					{
+						"node": "Append New Investors",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Append New Investors": {
+			"main": [
+				[
+					{
+						"node": "Process One Batch at a Time",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

@@ -1,330 +1,330 @@
 {
-  "index": 49,
-  "status": "fail",
-  "durationMs": 82407,
-  "score": 0.49999999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.3333333333333333,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 6,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 12,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does NOT contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node 'Summarize Messages' (id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a) of type '@n8n/n8n-nodes-langchain.chainSummarization'. While it does use an OpenAI chat model node 'OpenAI GPT-4' (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909) of type '@n8n/n8n-nodes-langchain.lmChatOpenAi', this is connected to the Summarization Chain, not an AI Agent node.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no systemMessage or promptType: define can be configured for it.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore there is no userMessage/text parameter in an AI Agent node that references Slack channel output.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The workflow contains three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') with resource: 'channel' and operation: 'history', and they do filter by timestamp using 'oldest' in filters. However, all three have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement to use returnAll: true."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow uses '@n8n/n8n-nodes-langchain.chainSummarization' (node 'Summarize Messages') instead of 'n8n-nodes-langchain.agent' (AI Agent node). While it does use '@n8n/n8n-nodes-langchain.lmChatOpenAi' (node 'OpenAI GPT-4'), the required AI Agent node is not present.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node instead, which does not have systemMessage or promptType parameters.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, so there is no userMessage/text parameter to reference Slack channel outputs. The chainSummarization node is used instead.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel', operation: 'history', and filter by timestamp using 'oldest' parameter. However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true' as required."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node (type: @n8n/n8n-nodes-langchain.chainSummarization, id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a). While it does use an lmChatOpenAi chat model node (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909), the required AI Agent node is missing.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore systemMessage and promptType: define cannot be configured. The workflow uses a chainSummarization node instead.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node which operates on nodeInputJson, not through a userMessage/text parameter that references Slack channel outputs.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel' and operation: 'history' with timestamp filtering (oldest filter). However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement for returnAll: true."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9999999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9999999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.3333333333333333,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 6,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 12,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does NOT contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node 'Summarize Messages' (id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a) of type '@n8n/n8n-nodes-langchain.chainSummarization'. While it does use an OpenAI chat model node 'OpenAI GPT-4' (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909) of type '@n8n/n8n-nodes-langchain.lmChatOpenAi', this is connected to the Summarization Chain, not an AI Agent node.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no systemMessage or promptType: define can be configured for it.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore there is no userMessage/text parameter in an AI Agent node that references Slack channel output.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The workflow contains three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') with resource: 'channel' and operation: 'history', and they do filter by timestamp using 'oldest' in filters. However, all three have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement to use returnAll: true.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node 'Summarize Messages' (id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a) of type '@n8n/n8n-nodes-langchain.chainSummarization'. While it does use an OpenAI chat model node 'OpenAI GPT-4' (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909) of type '@n8n/n8n-nodes-langchain.lmChatOpenAi', this is connected to the Summarization Chain, not an AI Agent node.",
-            "color": "red"
-          },
-          {
-            "text": "[Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no systemMessage or promptType: define can be configured for it.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore there is no userMessage/text parameter in an AI Agent node that references Slack channel output.",
-            "color": "red"
-          },
-          {
-            "text": "[Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow contains three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') with resource: 'channel' and operation: 'history', and they do filter by timestamp using 'oldest' in filters. However, all three have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement to use returnAll: true.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow uses '@n8n/n8n-nodes-langchain.chainSummarization' (node 'Summarize Messages') instead of 'n8n-nodes-langchain.agent' (AI Agent node). While it does use '@n8n/n8n-nodes-langchain.lmChatOpenAi' (node 'OpenAI GPT-4'), the required AI Agent node is not present.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node instead, which does not have systemMessage or promptType parameters.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, so there is no userMessage/text parameter to reference Slack channel outputs. The chainSummarization node is used instead.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel', operation: 'history', and filter by timestamp using 'oldest' parameter. However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true' as required.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses '@n8n/n8n-nodes-langchain.chainSummarization' (node 'Summarize Messages') instead of 'n8n-nodes-langchain.agent' (AI Agent node). While it does use '@n8n/n8n-nodes-langchain.lmChatOpenAi' (node 'OpenAI GPT-4'), the required AI Agent node is not present.",
-            "color": "red"
-          },
-          {
-            "text": "[Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node instead, which does not have systemMessage or promptType parameters.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, so there is no userMessage/text parameter to reference Slack channel outputs. The chainSummarization node is used instead.",
-            "color": "red"
-          },
-          {
-            "text": "[Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel', operation: 'history', and filter by timestamp using 'oldest' parameter. However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true' as required.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node (type: @n8n/n8n-nodes-langchain.chainSummarization, id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a). While it does use an lmChatOpenAi chat model node (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909), the required AI Agent node is missing.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore systemMessage and promptType: define cannot be configured. The workflow uses a chainSummarization node instead.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node which operates on nodeInputJson, not through a userMessage/text parameter that references Slack channel outputs.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel' and operation: 'history' with timestamp filtering (oldest filter). However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement for returnAll: true.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node (type: @n8n/n8n-nodes-langchain.chainSummarization, id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a). While it does use an lmChatOpenAi chat model node (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909), the required AI Agent node is missing.",
-            "color": "red"
-          },
-          {
-            "text": "[Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore systemMessage and promptType: define cannot be configured. The workflow uses a chainSummarization node instead.",
-            "color": "red"
-          },
-          {
-            "text": "[Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.]",
-            "color": "yellow"
-          },
-          {
-            "text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node which operates on nodeInputJson, not through a userMessage/text parameter that references Slack channel outputs.",
-            "color": "red"
-          },
-          {
-            "text": "[Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel' and operation: 'history' with timestamp filtering (oldest filter). However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement for returnAll: true.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9999999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 49,
+	"status": "fail",
+	"durationMs": 82407,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does NOT contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node 'Summarize Messages' (id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a) of type '@n8n/n8n-nodes-langchain.chainSummarization'. While it does use an OpenAI chat model node 'OpenAI GPT-4' (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909) of type '@n8n/n8n-nodes-langchain.lmChatOpenAi', this is connected to the Summarization Chain, not an AI Agent node.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no systemMessage or promptType: define can be configured for it.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore there is no userMessage/text parameter in an AI Agent node that references Slack channel output.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The workflow contains three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') with resource: 'channel' and operation: 'history', and they do filter by timestamp using 'oldest' in filters. However, all three have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement to use returnAll: true."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow uses '@n8n/n8n-nodes-langchain.chainSummarization' (node 'Summarize Messages') instead of 'n8n-nodes-langchain.agent' (AI Agent node). While it does use '@n8n/n8n-nodes-langchain.lmChatOpenAi' (node 'OpenAI GPT-4'), the required AI Agent node is not present.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node instead, which does not have systemMessage or promptType parameters.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, so there is no userMessage/text parameter to reference Slack channel outputs. The chainSummarization node is used instead.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel', operation: 'history', and filter by timestamp using 'oldest' parameter. However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true' as required."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node (type: @n8n/n8n-nodes-langchain.chainSummarization, id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a). While it does use an lmChatOpenAi chat model node (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909), the required AI Agent node is missing.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore systemMessage and promptType: define cannot be configured. The workflow uses a chainSummarization node instead.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node which operates on nodeInputJson, not through a userMessage/text parameter that references Slack channel outputs.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel' and operation: 'history' with timestamp filtering (oldest filter). However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement for returnAll: true."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does NOT contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node 'Summarize Messages' (id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a) of type '@n8n/n8n-nodes-langchain.chainSummarization'. While it does use an OpenAI chat model node 'OpenAI GPT-4' (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909) of type '@n8n/n8n-nodes-langchain.lmChatOpenAi', this is connected to the Summarization Chain, not an AI Agent node.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no systemMessage or promptType: define can be configured for it.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore there is no userMessage/text parameter in an AI Agent node that references Slack channel output.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The workflow contains three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') with resource: 'channel' and operation: 'history', and they do filter by timestamp using 'oldest' in filters. However, all three have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement to use returnAll: true.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node 'Summarize Messages' (id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a) of type '@n8n/n8n-nodes-langchain.chainSummarization'. While it does use an OpenAI chat model node 'OpenAI GPT-4' (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909) of type '@n8n/n8n-nodes-langchain.lmChatOpenAi', this is connected to the Summarization Chain, not an AI Agent node.",
+						"color": "red"
+					},
+					{
+						"text": "[Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no systemMessage or promptType: define can be configured for it.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore there is no userMessage/text parameter in an AI Agent node that references Slack channel output.",
+						"color": "red"
+					},
+					{
+						"text": "[Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') with resource: 'channel' and operation: 'history', and they do filter by timestamp using 'oldest' in filters. However, all three have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement to use returnAll: true.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow uses '@n8n/n8n-nodes-langchain.chainSummarization' (node 'Summarize Messages') instead of 'n8n-nodes-langchain.agent' (AI Agent node). While it does use '@n8n/n8n-nodes-langchain.lmChatOpenAi' (node 'OpenAI GPT-4'), the required AI Agent node is not present.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node instead, which does not have systemMessage or promptType parameters.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, so there is no userMessage/text parameter to reference Slack channel outputs. The chainSummarization node is used instead.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel', operation: 'history', and filter by timestamp using 'oldest' parameter. However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true' as required.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses '@n8n/n8n-nodes-langchain.chainSummarization' (node 'Summarize Messages') instead of 'n8n-nodes-langchain.agent' (AI Agent node). While it does use '@n8n/n8n-nodes-langchain.lmChatOpenAi' (node 'OpenAI GPT-4'), the required AI Agent node is not present.",
+						"color": "red"
+					},
+					{
+						"text": "[Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node instead, which does not have systemMessage or promptType parameters.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, so there is no userMessage/text parameter to reference Slack channel outputs. The chainSummarization node is used instead.",
+						"color": "red"
+					},
+					{
+						"text": "[Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel', operation: 'history', and filter by timestamp using 'oldest' parameter. However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true' as required.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node (type: @n8n/n8n-nodes-langchain.chainSummarization, id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a). While it does use an lmChatOpenAi chat model node (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909), the required AI Agent node is missing.; [Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore systemMessage and promptType: define cannot be configured. The workflow uses a chainSummarization node instead.; [Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node which operates on nodeInputJson, not through a userMessage/text parameter that references Slack channel outputs.; [Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.] The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel' and operation: 'history' with timestamp filtering (oldest filter). However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement for returnAll: true.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.agent AI Agent node with n8n-nodes-langchain.lmChatOpenAi chat model node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a Summarization Chain node (type: @n8n/n8n-nodes-langchain.chainSummarization, id: 42b0dc15-330c-41a0-a8c5-a20b988fe94a). While it does use an lmChatOpenAi chat model node (id: eb37d6a7-d158-4abb-8f9e-16e7621ce909), the required AI Agent node is missing.",
+						"color": "red"
+					},
+					{
+						"text": "[Define systemMessage for AI Agent node (n8n-nodes-langchain.agent) and use promptType: define.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore systemMessage and promptType: define cannot be configured. The workflow uses a chainSummarization node instead.",
+						"color": "red"
+					},
+					{
+						"text": "[Reference output from the slack channels in the userMessage/text parameter in the n8n-nodes-langchain.agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a chainSummarization node which operates on nodeInputJson, not through a userMessage/text parameter that references Slack channel outputs.",
+						"color": "red"
+					},
+					{
+						"text": "[Use slack node with resource: channel, operation: history, returnAll: true, and filter by timestamp to read all messages from a channel.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The three Slack nodes ('Get Channel 1 Messages', 'Get Channel 2 Messages', 'Get Channel 3 Messages') all have resource: 'channel' and operation: 'history' with timestamp filtering (oldest filter). However, they all have 'returnAll: false' with 'limit: 100' instead of 'returnAll: true'. This violates the requirement for returnAll: true.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

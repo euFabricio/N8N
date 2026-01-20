@@ -1,149 +1,134 @@
 {
-  "name": "Asana Ticket Enrichment from Snowflake",
-  "nodes": [
-    {
-      "id": "eaf8d2a5-b05a-4964-8b82-26afc3cb081d",
-      "name": "New Asana Task",
-      "type": "n8n-nodes-base.asanaTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "resource": "<__PLACEHOLDER_VALUE__Asana Project or Task ID to monitor__>",
-        "workspace": "<__PLACEHOLDER_VALUE__Asana Workspace ID__>"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "f161d51f-9a77-4ae6-94cf-7fa03dcad64b",
-      "name": "Analyze Missing Data",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// Analyze the Asana task to identify missing fields\nconst task = $input.item.json;\n\n// Define required fields to check\nconst requiredFields = ['assignee', 'due_at', 'notes', 'custom_fields'];\nconst missingFields = [];\nconst searchCriteria = {};\n\n// Check which fields are missing or empty\nif (!task.assignee || !task.assignee.gid) {\n  missingFields.push('assignee');\n}\n\nif (!task.due_at) {\n  missingFields.push('due_date');\n}\n\nif (!task.notes || task.notes.trim() === '') {\n  missingFields.push('description');\n}\n\n// Check custom fields\nif (task.custom_fields && task.custom_fields.length > 0) {\n  task.custom_fields.forEach(field => {\n    if (!field.enum_value && !field.number_value && !field.text_value) {\n      missingFields.push(field.name);\n    }\n  });\n}\n\n// Extract task name/ID for Snowflake search\nif (task.name) {\n  searchCriteria.task_name = task.name;\n}\nif (task.gid) {\n  searchCriteria.task_id = task.gid;\n}\n\nreturn {\n  json: {\n    taskId: task.gid,\n    taskName: task.name,\n    missingFields: missingFields,\n    hasMissingData: missingFields.length > 0,\n    searchCriteria: searchCriteria,\n    originalTask: task\n  }\n};"
-      }
-    },
-    {
-      "id": "b67b608e-6f86-4cb0-9fdd-d4d55a3ccb22",
-      "name": "Add Comment to Task",
-      "type": "n8n-nodes-base.asana",
-      "typeVersion": 1,
-      "position": [
-        1940,
-        200
-      ],
-      "parameters": {
-        "resource": "taskComment",
-        "operation": "add",
-        "id": "={{ $json.gid }}",
-        "isTextHtml": false,
-        "text": "✅ Task enriched with data from Snowflake. Missing information has been added automatically."
-      },
-      "credentials": {}
-    },
-    {
-      "id": "9fc787a6-f918-4ce4-98d4-7a27115fc2e4",
-      "name": "Task Complete - No Action Needed",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
-      "position": [
-        1040,
-        400
-      ]
-    },
-    {
-      "id": "c8ae3422-18e1-4444-b09d-86c4fb76f48f",
-      "name": "Check if Data Missing",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        840,
-        300
-      ],
-      "parameters": {
-        "conditions": {
-          "conditions": [
-            {
-              "leftValue": "={{ $json.hasMissingData }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "equals"
-              }
-            }
-          ]
-        }
-      }
-    }
-  ],
-  "connections": {
-    "New Asana Task": {
-      "main": [
-        [
-          {
-            "node": "Analyze Missing Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Analyze Missing Data": {
-      "main": [
-        [
-          {
-            "node": "Check if Data Missing",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Add Comment to Task": {
-      "main": [
-        [
-          {
-            "node": "Prepare Update Data",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Update Asana Task",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Add Comment to Task",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Check if Data Missing": {
-      "main": [
-        [
-          {
-            "node": "Add Comment to Task",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Task Complete - No Action Needed",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Asana Ticket Enrichment from Snowflake",
+	"nodes": [
+		{
+			"id": "eaf8d2a5-b05a-4964-8b82-26afc3cb081d",
+			"name": "New Asana Task",
+			"type": "n8n-nodes-base.asanaTrigger",
+			"typeVersion": 1,
+			"position": [240, 300],
+			"parameters": {
+				"resource": "<__PLACEHOLDER_VALUE__Asana Project or Task ID to monitor__>",
+				"workspace": "<__PLACEHOLDER_VALUE__Asana Workspace ID__>"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f161d51f-9a77-4ae6-94cf-7fa03dcad64b",
+			"name": "Analyze Missing Data",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 300],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Analyze the Asana task to identify missing fields\nconst task = $input.item.json;\n\n// Define required fields to check\nconst requiredFields = ['assignee', 'due_at', 'notes', 'custom_fields'];\nconst missingFields = [];\nconst searchCriteria = {};\n\n// Check which fields are missing or empty\nif (!task.assignee || !task.assignee.gid) {\n  missingFields.push('assignee');\n}\n\nif (!task.due_at) {\n  missingFields.push('due_date');\n}\n\nif (!task.notes || task.notes.trim() === '') {\n  missingFields.push('description');\n}\n\n// Check custom fields\nif (task.custom_fields && task.custom_fields.length > 0) {\n  task.custom_fields.forEach(field => {\n    if (!field.enum_value && !field.number_value && !field.text_value) {\n      missingFields.push(field.name);\n    }\n  });\n}\n\n// Extract task name/ID for Snowflake search\nif (task.name) {\n  searchCriteria.task_name = task.name;\n}\nif (task.gid) {\n  searchCriteria.task_id = task.gid;\n}\n\nreturn {\n  json: {\n    taskId: task.gid,\n    taskName: task.name,\n    missingFields: missingFields,\n    hasMissingData: missingFields.length > 0,\n    searchCriteria: searchCriteria,\n    originalTask: task\n  }\n};"
+			}
+		},
+		{
+			"id": "b67b608e-6f86-4cb0-9fdd-d4d55a3ccb22",
+			"name": "Add Comment to Task",
+			"type": "n8n-nodes-base.asana",
+			"typeVersion": 1,
+			"position": [1940, 200],
+			"parameters": {
+				"resource": "taskComment",
+				"operation": "add",
+				"id": "={{ $json.gid }}",
+				"isTextHtml": false,
+				"text": "✅ Task enriched with data from Snowflake. Missing information has been added automatically."
+			},
+			"credentials": {}
+		},
+		{
+			"id": "9fc787a6-f918-4ce4-98d4-7a27115fc2e4",
+			"name": "Task Complete - No Action Needed",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"position": [1040, 400]
+		},
+		{
+			"id": "c8ae3422-18e1-4444-b09d-86c4fb76f48f",
+			"name": "Check if Data Missing",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [840, 300],
+			"parameters": {
+				"conditions": {
+					"conditions": [
+						{
+							"leftValue": "={{ $json.hasMissingData }}",
+							"rightValue": true,
+							"operator": {
+								"type": "boolean",
+								"operation": "equals"
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"New Asana Task": {
+			"main": [
+				[
+					{
+						"node": "Analyze Missing Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Missing Data": {
+			"main": [
+				[
+					{
+						"node": "Check if Data Missing",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Add Comment to Task": {
+			"main": [
+				[
+					{
+						"node": "Prepare Update Data",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Update Asana Task",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Add Comment to Task",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check if Data Missing": {
+			"main": [
+				[
+					{
+						"node": "Add Comment to Task",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Task Complete - No Action Needed",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

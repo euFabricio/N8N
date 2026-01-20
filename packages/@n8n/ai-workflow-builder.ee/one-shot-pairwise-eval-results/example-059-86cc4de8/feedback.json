@@ -1,262 +1,262 @@
 {
-  "index": 59,
-  "status": "fail",
-  "durationMs": 87430,
-  "score": 0.35500000000000004,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.8000000000000002,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 12,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 3,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.7100000000000001,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0,
-          "kind": "metric",
-          "comment": "[critical] Node Analyze Wound with Gemini (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Failed to resolve connections for node Merge Responses (n8n-nodes-base.merge): Expression did not resolve to an array"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.8,
-          "kind": "metric",
-          "comment": "[major] Agent node \"Analyze Wound with Gemini\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.7100000000000001
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.8000000000000002,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 12,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 3,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.7100000000000001,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0,
-      "kind": "metric",
-      "comment": "[critical] Node Analyze Wound with Gemini (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Failed to resolve connections for node Merge Responses (n8n-nodes-base.merge): Expression did not resolve to an array"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.8,
-      "kind": "metric",
-      "comment": "[major] Agent node \"Analyze Wound with Gemini\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 59,
+	"status": "fail",
+	"durationMs": 87430,
+	"score": 0.35500000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8000000000000002,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.7100000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node Analyze Wound with Gemini (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Failed to resolve connections for node Merge Responses (n8n-nodes-base.merge): Expression did not resolve to an array"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Analyze Wound with Gemini\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.7100000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8000000000000002,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).] The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use Gemini image analysis (n8n-nodes-langchain.googleGemini with resource: image, operation: analyze).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does NOT contain a 'n8n-nodes-langchain.googleGemini' node with resource: image and operation: analyze. Instead, it uses an '@n8n/n8n-nodes-langchain.agent' node named 'Analyze Wound with Gemini', which is a generic AI agent node, not the specific Gemini image analysis node required by the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.7100000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node Analyze Wound with Gemini (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel; [critical] Failed to resolve connections for node Merge Responses (n8n-nodes-base.merge): Expression did not resolve to an array"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Analyze Wound with Gemini\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

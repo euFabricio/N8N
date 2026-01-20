@@ -1,583 +1,529 @@
 {
-  "name": "Company Outreach Automation with RAG",
-  "nodes": [
-    {
-      "id": "8e6072b8-40fa-4c19-b23c-86e86e34885f",
-      "name": "Start Workflow",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        240,
-        400
-      ]
-    },
-    {
-      "id": "8de818bd-7d6e-412b-bac0-646cf3636b3b",
-      "name": "Parse Company List",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        540,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Parse company list from input (URLs or names)\nconst companyInput = $input.first().json.companyList || placeholder('Paste company list here (URLs or names, one per line)');\nconst companies = companyInput.split('\\n').filter(c => c.trim());\n\nreturn companies.map(company => ({\n  json: {\n    company: company.trim(),\n    isUrl: company.includes('http') || company.includes('www.')\n  }\n}));"
-      }
-    },
-    {
-      "id": "9ee9a35f-fcd0-4f9d-aec1-440f0af81121",
-      "name": "Research Company Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        840,
-        400
-      ],
-      "parameters": {
-        "text": "Research the following company and extract comprehensive information including:\n- Company name\n- Industry/sector\n- Main products or services\n- Company size (if available)\n- Contact email (IMPORTANT: find the general contact or sales email)\n- Key decision makers (if available)\n- Recent news or achievements\n- Company description\n\nCompany to research: {{ $json.company }}\n\nProvide the information in a structured format.",
-        "options": {
-          "systemMessage": "You are a professional business researcher. Extract accurate and comprehensive company information. Always try to find contact email addresses from the company website or public sources."
-        }
-      }
-    },
-    {
-      "id": "986487a3-bd47-47ac-9f73-4917b0f8e3af",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        450
-      ],
-      "parameters": {
-        "model": "gpt-4o",
-        "options": {
-          "temperature": 0.7
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "e1151f47-7294-4c8e-9f01-161409acc67f",
-      "name": "Web Scraper Tool",
-      "type": "@n8n/n8n-nodes-langchain.toolCode",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        600
-      ],
-      "parameters": {
-        "description": "Scrapes and extracts information from a company website URL. Returns the text content of the webpage.",
-        "language": "javaScript",
-        "jsCode": "// Simple web scraping using HTTP request\nconst url = query;\nif (!url.startsWith('http')) {\n  return 'Please provide a valid URL starting with http:// or https://';\n}\n\ntry {\n  const response = await fetch(url);\n  const html = await response.text();\n  \n  // Extract text content (simple version)\n  const text = html\n    .replace(/<script[^>]*>.*?<\\/script>/gi, '')\n    .replace(/<style[^>]*>.*?<\\/style>/gi, '')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  \n  return text.substring(0, 5000); // Limit to 5000 chars\n} catch (error) {\n  return 'Error fetching URL: ' + error.message;\n}",
-        "specifyInputSchema": false
-      }
-    },
-    {
-      "id": "201c47bc-d2b8-46c3-9e83-b1b55dae5093",
-      "name": "Structure Company Data",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1140,
-        400
-      ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// Extract structured data from AI response\nconst aiResponse = $input.item.json.output || $input.item.json.text || '';\nconst originalCompany = $input.item.json.company;\n\n// Try to parse structured information\nconst data = {\n  originalInput: originalCompany,\n  companyName: originalCompany,\n  email: '',\n  industry: '',\n  description: '',\n  products: '',\n  size: '',\n  keyPeople: '',\n  recentNews: '',\n  fullResearch: aiResponse,\n  timestamp: new Date().toISOString()\n};\n\n// Simple extraction (you can enhance this)\nconst emailMatch = aiResponse.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/g);\nif (emailMatch && emailMatch.length > 0) {\n  data.email = emailMatch[0];\n}\n\nreturn { json: data };"
-      }
-    },
-    {
-      "id": "e8bad5cf-299e-404a-beb8-4ebe8c48c289",
-      "name": "Store in Pinecone",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
-      "typeVersion": 1.3,
-      "position": [
-        1440,
-        400
-      ],
-      "parameters": {
-        "mode": "insert",
-        "pineconeIndex": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Pinecone index__>"
-        },
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "7501fa00-af11-4652-b9cc-e8fbd82754b5",
-      "name": "OpenAI Embeddings",
-      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
-      "typeVersion": 1.2,
-      "position": [
-        100,
-        750
-      ],
-      "parameters": {
-        "model": "text-embedding-3-small"
-      },
-      "credentials": {}
-    },
-    {
-      "id": "65ebaf18-45d1-45e5-8ba0-7e03a71985c1",
-      "name": "Load Company Data",
-      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
-      "typeVersion": 1.1,
-      "position": [
-        100,
-        900
-      ],
-      "parameters": {
-        "dataType": "json",
-        "jsonMode": "allInputData",
-        "loader": "jsonLoader",
-        "textSplittingMode": "simple"
-      }
-    },
-    {
-      "id": "abd19ef2-5bf9-429f-8201-05dce3a1345d",
-      "name": "Get My Company Info",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
-      "typeVersion": 1.3,
-      "position": [
-        1740,
-        400
-      ],
-      "parameters": {
-        "mode": "load",
-        "pineconeIndex": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Pinecone index__>"
-        },
-        "prompt": "<__PLACEHOLDER_VALUE__Enter your company name to retrieve your company details__>",
-        "topK": 1,
-        "includeDocumentMetadata": true
-      },
-      "credentials": {}
-    },
-    {
-      "id": "ebc3d9d8-0762-4090-9c4d-e9bf39ab64d5",
-      "name": "Email Generation Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        2040,
-        400
-      ],
-      "parameters": {
-        "text": "Generate a personalized outreach email based on the following information:\n\nRecipient Company Information:\n{{ $('Structure Company Data').item.json.fullResearch }}\n\nRecipient Email: {{ $('Structure Company Data').item.json.email }}\n\nYour Company Information (from RAG):\n{{ $json.pageContent }}\n\nEmail Request:\n{{ <__PLACEHOLDER_VALUE__Describe what you want to say in the email (e.g., partnership proposal, product demo, etc.)__> }}\n\nCreate a professional, personalized email that:\n1. Addresses the recipient company specifically\n2. Shows you understand their business\n3. Clearly explains the value proposition from your company\n4. Has a clear call-to-action\n5. Is concise (200-300 words)\n\nReturn ONLY the email content without subject line.",
-        "options": {
-          "systemMessage": "You are an expert email copywriter specializing in B2B outreach. Write compelling, personalized emails that get responses."
-        }
-      }
-    },
-    {
-      "id": "77dca4f3-a2c1-412a-8799-375fbc60057c",
-      "name": "Format for Sheets",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        2340,
-        400
-      ],
-      "parameters": {
-        "mode": "manual",
-        "assignments": {
-          "assignments": [
-            {
-              "id": "company",
-              "name": "Company Name",
-              "value": "={{ $('Structure Company Data').item.json.companyName }}",
-              "type": "string"
-            },
-            {
-              "id": "email",
-              "name": "Email",
-              "value": "={{ $('Structure Company Data').item.json.email }}",
-              "type": "string"
-            },
-            {
-              "id": "industry",
-              "name": "Industry",
-              "value": "={{ $('Structure Company Data').item.json.industry }}",
-              "type": "string"
-            },
-            {
-              "id": "emailDraft",
-              "name": "Email Draft",
-              "value": "={{ $json.output }}",
-              "type": "string"
-            },
-            {
-              "id": "status",
-              "name": "Status",
-              "value": "Pending Approval",
-              "type": "string"
-            },
-            {
-              "id": "timestamp",
-              "name": "Created At",
-              "value": "={{ $now.toISO() }}",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "c62fd2a2-c56c-4d9d-8e12-757db01fda80",
-      "name": "Combine All Emails",
-      "type": "n8n-nodes-base.aggregate",
-      "typeVersion": 1,
-      "position": [
-        2640,
-        400
-      ],
-      "parameters": {
-        "aggregate": "aggregateAllItemData",
-        "destinationFieldName": "emails",
-        "include": "allFields"
-      }
-    },
-    {
-      "id": "19366baf-f257-480a-b0a8-d4617a1226ab",
-      "name": "Export to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        2940,
-        400
-      ],
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
-        },
-        "sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name (e.g., Email Drafts)__>",
-        "options": {
-          "useAppend": true
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "e2a547f5-f23a-4142-b2d3-dfe6e5bd17a2",
-      "name": "Request Approval (Slack)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        3240,
-        400
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "sendAndWait",
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select Slack channel for approval__>"
-        },
-        "message": "📧 *Email Campaign Ready for Approval*\n\n*Total Emails Generated:* {{ $('Combine All Emails').item.json.emails.length }}\n\n*Google Sheet:* {{ $json.spreadsheetUrl || 'Check your Google Sheets' }}\n\nPlease review the email drafts in the Google Sheet and approve to send.",
-        "responseType": "approval",
-        "approvalOptions": {
-          "values": {
-            "approvalType": "double",
-            "approveLabel": "✅ Approve & Send Emails",
-            "buttonApprovalStyle": "primary",
-            "disapproveLabel": "❌ Reject",
-            "buttonDisapprovalStyle": "secondary"
-          }
-        },
-        "options": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "723f6dbd-3b58-49eb-a786-9abf7961b1ca",
-      "name": "Notify Success",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        4440,
-        200
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "post",
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select Slack channel for notifications__>"
-        },
-        "messageType": "text",
-        "text": "✅ *Email Campaign Completed*\n\n*Emails Sent:* {{ $('Prepare Email Sending').all().length }}\n*Status:* All emails sent successfully!",
-        "otherOptions": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "1d9d690b-f8e4-4675-ac6a-31d9a821a5d8",
-      "name": "Notify Rejection",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        3840,
-        600
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "post",
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select Slack channel for notifications__>"
-        },
-        "messageType": "text",
-        "text": "❌ *Email Campaign Rejected*\n\nThe email campaign was not approved. No emails were sent.",
-        "otherOptions": {}
-      },
-      "credentials": {}
-    },
-    {
-      "id": "bc566fd9-08a0-4760-8d32-74789e77ce2a",
-      "name": "Check Approval",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        3540,
-        400
-      ],
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "leftValue": "={{ $json.data.approved }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "equals"
-              }
-            }
-          ]
-        }
-      }
-    }
-  ],
-  "connections": {
-    "Start Workflow": {
-      "main": [
-        [
-          {
-            "node": "Parse Company List",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Parse Company List": {
-      "main": [
-        [
-          {
-            "node": "Research Company Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Research Company Agent": {
-      "main": [
-        [
-          {
-            "node": "Structure Company Data",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Email Generation Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Web Scraper Tool": {
-      "ai_tool": [
-        [
-          {
-            "node": "Research Company Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Structure Company Data": {
-      "main": [
-        [
-          {
-            "node": "Store in Pinecone",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Store in Pinecone": {
-      "main": [
-        [
-          {
-            "node": "Get My Company Info",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI Embeddings": {
-      "ai_embedding": [
-        [
-          {
-            "node": "Get My Company Info",
-            "type": "ai_embedding",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Load Company Data": {
-      "ai_document": [
-        [
-          {
-            "node": "Store in Pinecone",
-            "type": "ai_document",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get My Company Info": {
-      "main": [
-        [
-          {
-            "node": "Email Generation Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Email Generation Agent": {
-      "main": [
-        [
-          {
-            "node": "Format for Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format for Sheets": {
-      "main": [
-        [
-          {
-            "node": "Combine All Emails",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Combine All Emails": {
-      "main": [
-        [
-          {
-            "node": "Export to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Export to Google Sheets": {
-      "main": [
-        [
-          {
-            "node": "Request Approval (Slack)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Request Approval (Slack)": {
-      "main": [
-        [
-          {
-            "node": "Check Approval",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Notify Success": {
-      "main": [
-        [
-          {
-            "node": "Send Emails via Gmail",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Notify Success",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Check Approval": {
-      "main": [
-        [
-          {
-            "node": "Notify Success",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Notify Rejection",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Company Outreach Automation with RAG",
+	"nodes": [
+		{
+			"id": "8e6072b8-40fa-4c19-b23c-86e86e34885f",
+			"name": "Start Workflow",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 400]
+		},
+		{
+			"id": "8de818bd-7d6e-412b-bac0-646cf3636b3b",
+			"name": "Parse Company List",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Parse company list from input (URLs or names)\nconst companyInput = $input.first().json.companyList || placeholder('Paste company list here (URLs or names, one per line)');\nconst companies = companyInput.split('\\n').filter(c => c.trim());\n\nreturn companies.map(company => ({\n  json: {\n    company: company.trim(),\n    isUrl: company.includes('http') || company.includes('www.')\n  }\n}));"
+			}
+		},
+		{
+			"id": "9ee9a35f-fcd0-4f9d-aec1-440f0af81121",
+			"name": "Research Company Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [840, 400],
+			"parameters": {
+				"text": "Research the following company and extract comprehensive information including:\n- Company name\n- Industry/sector\n- Main products or services\n- Company size (if available)\n- Contact email (IMPORTANT: find the general contact or sales email)\n- Key decision makers (if available)\n- Recent news or achievements\n- Company description\n\nCompany to research: {{ $json.company }}\n\nProvide the information in a structured format.",
+				"options": {
+					"systemMessage": "You are a professional business researcher. Extract accurate and comprehensive company information. Always try to find contact email addresses from the company website or public sources."
+				}
+			}
+		},
+		{
+			"id": "986487a3-bd47-47ac-9f73-4917b0f8e3af",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.7
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "e1151f47-7294-4c8e-9f01-161409acc67f",
+			"name": "Web Scraper Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolCode",
+			"typeVersion": 1.3,
+			"position": [100, 600],
+			"parameters": {
+				"description": "Scrapes and extracts information from a company website URL. Returns the text content of the webpage.",
+				"language": "javaScript",
+				"jsCode": "// Simple web scraping using HTTP request\nconst url = query;\nif (!url.startsWith('http')) {\n  return 'Please provide a valid URL starting with http:// or https://';\n}\n\ntry {\n  const response = await fetch(url);\n  const html = await response.text();\n  \n  // Extract text content (simple version)\n  const text = html\n    .replace(/<script[^>]*>.*?<\\/script>/gi, '')\n    .replace(/<style[^>]*>.*?<\\/style>/gi, '')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  \n  return text.substring(0, 5000); // Limit to 5000 chars\n} catch (error) {\n  return 'Error fetching URL: ' + error.message;\n}",
+				"specifyInputSchema": false
+			}
+		},
+		{
+			"id": "201c47bc-d2b8-46c3-9e83-b1b55dae5093",
+			"name": "Structure Company Data",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1140, 400],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Extract structured data from AI response\nconst aiResponse = $input.item.json.output || $input.item.json.text || '';\nconst originalCompany = $input.item.json.company;\n\n// Try to parse structured information\nconst data = {\n  originalInput: originalCompany,\n  companyName: originalCompany,\n  email: '',\n  industry: '',\n  description: '',\n  products: '',\n  size: '',\n  keyPeople: '',\n  recentNews: '',\n  fullResearch: aiResponse,\n  timestamp: new Date().toISOString()\n};\n\n// Simple extraction (you can enhance this)\nconst emailMatch = aiResponse.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/g);\nif (emailMatch && emailMatch.length > 0) {\n  data.email = emailMatch[0];\n}\n\nreturn { json: data };"
+			}
+		},
+		{
+			"id": "e8bad5cf-299e-404a-beb8-4ebe8c48c289",
+			"name": "Store in Pinecone",
+			"type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+			"typeVersion": 1.3,
+			"position": [1440, 400],
+			"parameters": {
+				"mode": "insert",
+				"pineconeIndex": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Pinecone index__>"
+				},
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "7501fa00-af11-4652-b9cc-e8fbd82754b5",
+			"name": "OpenAI Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+			"typeVersion": 1.2,
+			"position": [100, 750],
+			"parameters": {
+				"model": "text-embedding-3-small"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "65ebaf18-45d1-45e5-8ba0-7e03a71985c1",
+			"name": "Load Company Data",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [100, 900],
+			"parameters": {
+				"dataType": "json",
+				"jsonMode": "allInputData",
+				"loader": "jsonLoader",
+				"textSplittingMode": "simple"
+			}
+		},
+		{
+			"id": "abd19ef2-5bf9-429f-8201-05dce3a1345d",
+			"name": "Get My Company Info",
+			"type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+			"typeVersion": 1.3,
+			"position": [1740, 400],
+			"parameters": {
+				"mode": "load",
+				"pineconeIndex": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Pinecone index__>"
+				},
+				"prompt": "<__PLACEHOLDER_VALUE__Enter your company name to retrieve your company details__>",
+				"topK": 1,
+				"includeDocumentMetadata": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "ebc3d9d8-0762-4090-9c4d-e9bf39ab64d5",
+			"name": "Email Generation Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [2040, 400],
+			"parameters": {
+				"text": "Generate a personalized outreach email based on the following information:\n\nRecipient Company Information:\n{{ $('Structure Company Data').item.json.fullResearch }}\n\nRecipient Email: {{ $('Structure Company Data').item.json.email }}\n\nYour Company Information (from RAG):\n{{ $json.pageContent }}\n\nEmail Request:\n{{ <__PLACEHOLDER_VALUE__Describe what you want to say in the email (e.g., partnership proposal, product demo, etc.)__> }}\n\nCreate a professional, personalized email that:\n1. Addresses the recipient company specifically\n2. Shows you understand their business\n3. Clearly explains the value proposition from your company\n4. Has a clear call-to-action\n5. Is concise (200-300 words)\n\nReturn ONLY the email content without subject line.",
+				"options": {
+					"systemMessage": "You are an expert email copywriter specializing in B2B outreach. Write compelling, personalized emails that get responses."
+				}
+			}
+		},
+		{
+			"id": "77dca4f3-a2c1-412a-8799-375fbc60057c",
+			"name": "Format for Sheets",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [2340, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "company",
+							"name": "Company Name",
+							"value": "={{ $('Structure Company Data').item.json.companyName }}",
+							"type": "string"
+						},
+						{
+							"id": "email",
+							"name": "Email",
+							"value": "={{ $('Structure Company Data').item.json.email }}",
+							"type": "string"
+						},
+						{
+							"id": "industry",
+							"name": "Industry",
+							"value": "={{ $('Structure Company Data').item.json.industry }}",
+							"type": "string"
+						},
+						{
+							"id": "emailDraft",
+							"name": "Email Draft",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "status",
+							"name": "Status",
+							"value": "Pending Approval",
+							"type": "string"
+						},
+						{
+							"id": "timestamp",
+							"name": "Created At",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c62fd2a2-c56c-4d9d-8e12-757db01fda80",
+			"name": "Combine All Emails",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [2640, 400],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "emails",
+				"include": "allFields"
+			}
+		},
+		{
+			"id": "19366baf-f257-480a-b0a8-d4617a1226ab",
+			"name": "Export to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [2940, 400],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name (e.g., Email Drafts)__>",
+				"options": {
+					"useAppend": true
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "e2a547f5-f23a-4142-b2d3-dfe6e5bd17a2",
+			"name": "Request Approval (Slack)",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [3240, 400],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendAndWait",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select Slack channel for approval__>"
+				},
+				"message": "📧 *Email Campaign Ready for Approval*\n\n*Total Emails Generated:* {{ $('Combine All Emails').item.json.emails.length }}\n\n*Google Sheet:* {{ $json.spreadsheetUrl || 'Check your Google Sheets' }}\n\nPlease review the email drafts in the Google Sheet and approve to send.",
+				"responseType": "approval",
+				"approvalOptions": {
+					"values": {
+						"approvalType": "double",
+						"approveLabel": "✅ Approve & Send Emails",
+						"buttonApprovalStyle": "primary",
+						"disapproveLabel": "❌ Reject",
+						"buttonDisapprovalStyle": "secondary"
+					}
+				},
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "723f6dbd-3b58-49eb-a786-9abf7961b1ca",
+			"name": "Notify Success",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [4440, 200],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select Slack channel for notifications__>"
+				},
+				"messageType": "text",
+				"text": "✅ *Email Campaign Completed*\n\n*Emails Sent:* {{ $('Prepare Email Sending').all().length }}\n*Status:* All emails sent successfully!",
+				"otherOptions": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "1d9d690b-f8e4-4675-ac6a-31d9a821a5d8",
+			"name": "Notify Rejection",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [3840, 600],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select Slack channel for notifications__>"
+				},
+				"messageType": "text",
+				"text": "❌ *Email Campaign Rejected*\n\nThe email campaign was not approved. No emails were sent.",
+				"otherOptions": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "bc566fd9-08a0-4760-8d32-74789e77ce2a",
+			"name": "Check Approval",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [3540, 400],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"leftValue": "={{ $json.data.approved }}",
+							"rightValue": true,
+							"operator": {
+								"type": "boolean",
+								"operation": "equals"
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"Start Workflow": {
+			"main": [
+				[
+					{
+						"node": "Parse Company List",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Parse Company List": {
+			"main": [
+				[
+					{
+						"node": "Research Company Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Research Company Agent": {
+			"main": [
+				[
+					{
+						"node": "Structure Company Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Email Generation Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Web Scraper Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Research Company Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structure Company Data": {
+			"main": [
+				[
+					{
+						"node": "Store in Pinecone",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store in Pinecone": {
+			"main": [
+				[
+					{
+						"node": "Get My Company Info",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Get My Company Info",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Load Company Data": {
+			"ai_document": [
+				[
+					{
+						"node": "Store in Pinecone",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get My Company Info": {
+			"main": [
+				[
+					{
+						"node": "Email Generation Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Email Generation Agent": {
+			"main": [
+				[
+					{
+						"node": "Format for Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format for Sheets": {
+			"main": [
+				[
+					{
+						"node": "Combine All Emails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Combine All Emails": {
+			"main": [
+				[
+					{
+						"node": "Export to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Export to Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Request Approval (Slack)",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Request Approval (Slack)": {
+			"main": [
+				[
+					{
+						"node": "Check Approval",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Notify Success": {
+			"main": [
+				[
+					{
+						"node": "Send Emails via Gmail",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Notify Success",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Approval": {
+			"main": [
+				[
+					{
+						"node": "Notify Success",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Notify Rejection",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

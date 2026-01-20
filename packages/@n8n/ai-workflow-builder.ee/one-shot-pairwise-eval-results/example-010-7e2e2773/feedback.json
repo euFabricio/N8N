@@ -1,310 +1,310 @@
 {
-  "index": 10,
-  "status": "fail",
-  "durationMs": 111687,
-  "score": 0.41750000000000004,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.5714285714285714,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 12,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 9,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data that includes 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual job ID generation logic visible in the workflow, it cannot be verified whether random Job IDs are being generated on every execution. The workflow does not show evidence of stable Job ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration. Given the absence of any Job ID generation mechanism and the lack of dataTable implementation, this is marked as a violation because the workflow does not demonstrate proper Job ID handling to prevent breaking upsert functionality."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow ends at 'Extract Analysis Results' node without saving job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual implementation of Job_ID generation in the workflow, it cannot be verified whether Job IDs would be random or deterministic at runtime. The workflow does not show evidence of proper Job_ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data.Job_ID set to 'JOB-2024-001', which appears to be a static example. However, there is no evidence in the workflow configuration that Job_ID generation is implemented with a stable, deterministic approach (e.g., based on job URL or company+position hash). Without a dataTable node or explicit Job_ID generation logic visible in the workflow, it cannot be verified that random Job IDs are avoided. The schema example suggests a static format but does not guarantee the AI Agent will generate stable IDs at runtime."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.8350000000000001,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Node Structured JSON Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.8,
-          "kind": "metric",
-          "comment": "[major] Agent node \"AI Job Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.8350000000000001
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.5714285714285714,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 12,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data that includes 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual job ID generation logic visible in the workflow, it cannot be verified whether random Job IDs are being generated on every execution. The workflow does not show evidence of stable Job ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration. Given the absence of any Job ID generation mechanism and the lack of dataTable implementation, this is marked as a violation because the workflow does not demonstrate proper Job ID handling to prevent breaking upsert functionality.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
-            "color": "yellow"
-          },
-          {
-            "text": "No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.",
-            "color": "red"
-          },
-          {
-            "text": "[Use upsert operation when saving job leads to avoid duplication]",
-            "color": "yellow"
-          },
-          {
-            "text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.",
-            "color": "red"
-          },
-          {
-            "text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
-            "color": "yellow"
-          },
-          {
-            "text": "The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data that includes 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual job ID generation logic visible in the workflow, it cannot be verified whether random Job IDs are being generated on every execution. The workflow does not show evidence of stable Job ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration. Given the absence of any Job ID generation mechanism and the lack of dataTable implementation, this is marked as a violation because the workflow does not demonstrate proper Job ID handling to prevent breaking upsert functionality.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow ends at 'Extract Analysis Results' node without saving job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual implementation of Job_ID generation in the workflow, it cannot be verified whether Job IDs would be random or deterministic at runtime. The workflow does not show evidence of proper Job_ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
-            "color": "yellow"
-          },
-          {
-            "text": "No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow ends at 'Extract Analysis Results' node without saving job leads to a data table.",
-            "color": "red"
-          },
-          {
-            "text": "[Use upsert operation when saving job leads to avoid duplication]",
-            "color": "yellow"
-          },
-          {
-            "text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.",
-            "color": "red"
-          },
-          {
-            "text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
-            "color": "yellow"
-          },
-          {
-            "text": "The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual implementation of Job_ID generation in the workflow, it cannot be verified whether Job IDs would be random or deterministic at runtime. The workflow does not show evidence of proper Job_ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data.Job_ID set to 'JOB-2024-001', which appears to be a static example. However, there is no evidence in the workflow configuration that Job_ID generation is implemented with a stable, deterministic approach (e.g., based on job URL or company+position hash). Without a dataTable node or explicit Job_ID generation logic visible in the workflow, it cannot be verified that random Job IDs are avoided. The schema example suggests a static format but does not guarantee the AI Agent will generate stable IDs at runtime.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
-            "color": "yellow"
-          },
-          {
-            "text": "No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.",
-            "color": "red"
-          },
-          {
-            "text": "[Use upsert operation when saving job leads to avoid duplication]",
-            "color": "yellow"
-          },
-          {
-            "text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.",
-            "color": "red"
-          },
-          {
-            "text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
-            "color": "yellow"
-          },
-          {
-            "text": "The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data.Job_ID set to 'JOB-2024-001', which appears to be a static example. However, there is no evidence in the workflow configuration that Job_ID generation is implemented with a stable, deterministic approach (e.g., based on job URL or company+position hash). Without a dataTable node or explicit Job_ID generation logic visible in the workflow, it cannot be verified that random Job IDs are avoided. The schema example suggests a static format but does not guarantee the AI Agent will generate stable IDs at runtime.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.8350000000000001,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Node Structured JSON Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.8,
-      "kind": "metric",
-      "comment": "[major] Agent node \"AI Job Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 10,
+	"status": "fail",
+	"durationMs": 111687,
+	"score": 0.41750000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5714285714285714,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data that includes 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual job ID generation logic visible in the workflow, it cannot be verified whether random Job IDs are being generated on every execution. The workflow does not show evidence of stable Job ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration. Given the absence of any Job ID generation mechanism and the lack of dataTable implementation, this is marked as a violation because the workflow does not demonstrate proper Job ID handling to prevent breaking upsert functionality."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow ends at 'Extract Analysis Results' node without saving job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual implementation of Job_ID generation in the workflow, it cannot be verified whether Job IDs would be random or deterministic at runtime. The workflow does not show evidence of proper Job_ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data.Job_ID set to 'JOB-2024-001', which appears to be a static example. However, there is no evidence in the workflow configuration that Job_ID generation is implemented with a stable, deterministic approach (e.g., based on job URL or company+position hash). Without a dataTable node or explicit Job_ID generation logic visible in the workflow, it cannot be verified that random Job IDs are avoided. The schema example suggests a static format but does not guarantee the AI Agent will generate stable IDs at runtime."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8350000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Structured JSON Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"AI Job Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8350000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5714285714285714,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data that includes 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual job ID generation logic visible in the workflow, it cannot be verified whether random Job IDs are being generated on every execution. The workflow does not show evidence of stable Job ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration. Given the absence of any Job ID generation mechanism and the lack of dataTable implementation, this is marked as a violation because the workflow does not demonstrate proper Job ID handling to prevent breaking upsert functionality.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.",
+						"color": "red"
+					},
+					{
+						"text": "[Use upsert operation when saving job leads to avoid duplication]",
+						"color": "yellow"
+					},
+					{
+						"text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.",
+						"color": "red"
+					},
+					{
+						"text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data that includes 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual job ID generation logic visible in the workflow, it cannot be verified whether random Job IDs are being generated on every execution. The workflow does not show evidence of stable Job ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration. Given the absence of any Job ID generation mechanism and the lack of dataTable implementation, this is marked as a violation because the workflow does not demonstrate proper Job ID handling to prevent breaking upsert functionality.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow ends at 'Extract Analysis Results' node without saving job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual implementation of Job_ID generation in the workflow, it cannot be verified whether Job IDs would be random or deterministic at runtime. The workflow does not show evidence of proper Job_ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow ends at 'Extract Analysis Results' node without saving job leads to a data table.",
+						"color": "red"
+					},
+					{
+						"text": "[Use upsert operation when saving job leads to avoid duplication]",
+						"color": "yellow"
+					},
+					{
+						"text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.",
+						"color": "red"
+					},
+					{
+						"text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with 'Job_ID': 'JOB-2024-001', which appears to be a static example. However, without a dataTable node or actual implementation of Job_ID generation in the workflow, it cannot be verified whether Job IDs would be random or deterministic at runtime. The workflow does not show evidence of proper Job_ID generation that would support upsert functionality, making this criterion not verifiable from the current configuration.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.dataTable to save discovered job leads] No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.; [Use upsert operation when saving job leads to avoid duplication] Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.; [Use random Job IDs changing on every execution as it will break upsert functionality] The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data.Job_ID set to 'JOB-2024-001', which appears to be a static example. However, there is no evidence in the workflow configuration that Job_ID generation is implemented with a stable, deterministic approach (e.g., based on job URL or company+position hash). Without a dataTable node or explicit Job_ID generation logic visible in the workflow, it cannot be verified that random Job IDs are avoided. The schema example suggests a static format but does not guarantee the AI Agent will generate stable IDs at runtime.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.dataTable to save discovered job leads]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-base.dataTable' exists in the workflow. The workflow extracts analysis results but does not save job leads to a data table.",
+						"color": "red"
+					},
+					{
+						"text": "[Use upsert operation when saving job leads to avoid duplication]",
+						"color": "yellow"
+					},
+					{
+						"text": "Since there is no n8n-nodes-base.dataTable node in the workflow, there is no upsert operation configured for saving job leads.",
+						"color": "red"
+					},
+					{
+						"text": "[Use random Job IDs changing on every execution as it will break upsert functionality]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Structured JSON Output node (id: 9ab25dcd-3209-4d93-91f8-1f512c7010a1) contains a jsonSchemaExample with tracking_data.Job_ID set to 'JOB-2024-001', which appears to be a static example. However, there is no evidence in the workflow configuration that Job_ID generation is implemented with a stable, deterministic approach (e.g., based on job URL or company+position hash). Without a dataTable node or explicit Job_ID generation logic visible in the workflow, it cannot be verified that random Job IDs are avoided. The schema example suggests a static format but does not guarantee the AI Agent will generate stable IDs at runtime.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8350000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Structured JSON Output (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"AI Job Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

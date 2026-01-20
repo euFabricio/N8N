@@ -1,292 +1,292 @@
 {
-  "index": 58,
-  "status": "fail",
-  "durationMs": 91395,
-  "score": 0.43749999999999994,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.4166666666666667,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 5,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 7,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has ONE trigger: the 'Receive Lead' webhook node (n8n-nodes-base.webhook). There is no Gmail trigger or any second trigger node present in the workflow. The workflow is missing the required email (Gmail) trigger."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.8749999999999999,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 0.5,
-          "kind": "metric",
-          "comment": "[critical] Node Prepare Meeting Data (n8n-nodes-base.set) is missing required input of type main"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.8749999999999999
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.4166666666666667,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 5,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 7,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Workflow references a brochure URL.]",
-            "color": "yellow"
-          },
-          {
-            "text": "While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.",
-            "color": "red"
-          },
-          {
-            "text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has ONE trigger: the 'Receive Lead' webhook node (n8n-nodes-base.webhook). There is no Gmail trigger or any second trigger node present in the workflow. The workflow is missing the required email (Gmail) trigger.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow only has ONE trigger: the 'Receive Lead' webhook node (n8n-nodes-base.webhook). There is no Gmail trigger or any second trigger node present in the workflow. The workflow is missing the required email (Gmail) trigger.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Workflow references a brochure URL.]",
-            "color": "yellow"
-          },
-          {
-            "text": "While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.",
-            "color": "red"
-          },
-          {
-            "text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.8749999999999999,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 0.5,
-      "kind": "metric",
-      "comment": "[critical] Node Prepare Meeting Data (n8n-nodes-base.set) is missing required input of type main"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 58,
+	"status": "fail",
+	"durationMs": 91395,
+	"score": 0.43749999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.4166666666666667,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 5,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 7,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has ONE trigger: the 'Receive Lead' webhook node (n8n-nodes-base.webhook). There is no Gmail trigger or any second trigger node present in the workflow. The workflow is missing the required email (Gmail) trigger."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8749999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Prepare Meeting Data (n8n-nodes-base.set) is missing required input of type main"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8749999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.4166666666666667,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 5,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 7,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Workflow references a brochure URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has ONE trigger: the 'Receive Lead' webhook node (n8n-nodes-base.webhook). There is no Gmail trigger or any second trigger node present in the workflow. The workflow is missing the required email (Gmail) trigger.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow only has ONE trigger: the 'Receive Lead' webhook node (n8n-nodes-base.webhook). There is no Gmail trigger or any second trigger node present in the workflow. The workflow is missing the required email (Gmail) trigger.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).] The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.; [Workflow references a brochure URL.] While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.; [Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.] The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Workflow has 2 triggers: one for the website form and one for email (Gmail).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow only has 1 trigger node: 'Receive Lead' (n8n-nodes-base.webhook). There is no Gmail trigger or second trigger of any kind present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Workflow references a brochure URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the 'Determine Best Brochure' code node contains brochure URL references, they are all placeholder values (e.g., 'placeholder(\"URL to Enterprise brochure PDF\")') rather than actual URLs. The workflow does not reference any concrete brochure URL.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the Google Calendar tool (n8n-nodes-base.googleCalendarTool) to create meetings.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses 'n8n-nodes-base.googleCalendar' node (node 'Create Calendar Meeting') instead of the required 'n8n-nodes-base.googleCalendarTool' node type. These are different node types.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8749999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Prepare Meeting Data (n8n-nodes-base.set) is missing required input of type main"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }

@@ -1,436 +1,394 @@
 {
-  "name": "Daily Slack Channel Summary",
-  "nodes": [
-    {
-      "id": "f60d662e-8fee-485a-b40e-d0659066409e",
-      "name": "Every Day at 9 AM",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 9,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "42a0d830-ff5d-4ec6-bab1-41e1b8b4d582",
-      "name": "Get Channel 1 Messages",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        540,
-        100
-      ],
-      "parameters": {
-        "resource": "channel",
-        "operation": "history",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select first Slack channel__>"
-        },
-        "returnAll": false,
-        "limit": 100,
-        "filters": {
-          "oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "51dd5099-f35f-41b6-9a51-44af2cc6adae",
-      "name": "Trigger for Channel 2",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 9,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      },
-      "disabled": true
-    },
-    {
-      "id": "725aee32-942d-4ec4-90af-e0bb762c7e53",
-      "name": "Get Channel 2 Messages",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "resource": "channel",
-        "operation": "history",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select second Slack channel__>"
-        },
-        "returnAll": false,
-        "limit": 100,
-        "filters": {
-          "oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "95b9c888-e496-4730-bfa3-98ee451479c3",
-      "name": "Trigger for Channel 3",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        240,
-        500
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 9,
-              "triggerAtMinute": 0
-            }
-          ]
-        }
-      },
-      "disabled": true
-    },
-    {
-      "id": "2cbb75fc-b7b0-44a5-8ceb-aaf6d8beae9c",
-      "name": "Get Channel 3 Messages",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        540,
-        500
-      ],
-      "parameters": {
-        "resource": "channel",
-        "operation": "history",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select third Slack channel__>"
-        },
-        "returnAll": false,
-        "limit": 100,
-        "filters": {
-          "oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "f9e16167-c227-438c-8e38-249a214c7f27",
-      "name": "Channel 1 History",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        540,
-        100
-      ],
-      "parameters": {
-        "resource": "channel",
-        "operation": "history",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select first Slack channel__>"
-        },
-        "returnAll": false,
-        "limit": 100,
-        "filters": {
-          "oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "11104dff-f4a8-474e-b4e0-7a451bf57af1",
-      "name": "Channel 2 History",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "resource": "channel",
-        "operation": "history",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select second Slack channel__>"
-        },
-        "returnAll": false,
-        "limit": 100,
-        "filters": {
-          "oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "c6f72cd4-cb6b-43a1-a10e-81b349d6e981",
-      "name": "Channel 3 History",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        540,
-        500
-      ],
-      "parameters": {
-        "resource": "channel",
-        "operation": "history",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select third Slack channel__>"
-        },
-        "returnAll": false,
-        "limit": 100,
-        "filters": {
-          "oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "3df20186-f7c6-4bad-84d2-2b0c1731f43b",
-      "name": "Combine All Messages",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [
-        500,
-        900
-      ]
-    },
-    {
-      "id": "d4b92170-552c-4bfa-8d5e-2844704e0601",
-      "name": "Format Messages",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1140,
-        300
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// Combine all messages into a single text for summarization\nconst allMessages = $input.all();\nconst formattedText = allMessages\n  .map(item => {\n    const text = item.text || '';\n    const user = item.user || 'Unknown';\n    const timestamp = item.ts ? new Date(parseFloat(item.ts) * 1000).toLocaleString() : '';\n    return `[${timestamp}] ${user}: ${text}`;\n  })\n  .join('\\n\\n');\n\nreturn [{ json: { text: formattedText } }];"
-      }
-    },
-    {
-      "id": "17325cf3-8c39-4ea7-bebe-636d992359cf",
-      "name": "Summarize Messages",
-      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
-      "typeVersion": 2.1,
-      "position": [
-        1440,
-        300
-      ],
-      "parameters": {
-        "operationMode": "nodeInputJson",
-        "chunkingMode": "simple",
-        "chunkSize": 2000,
-        "chunkOverlap": 200
-      }
-    },
-    {
-      "id": "842d71f8-e0d0-4b20-8e49-0669bad293ba",
-      "name": "OpenAI GPT-4",
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        100,
-        1050
-      ],
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.3
-        }
-      },
-      "credentials": {}
-    },
-    {
-      "id": "1f911ce0-9928-48a4-98d4-fea829584c48",
-      "name": "Post Summary to Channel",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.4,
-      "position": [
-        1740,
-        300
-      ],
-      "parameters": {
-        "resource": "message",
-        "operation": "post",
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "list",
-          "value": "<__PLACEHOLDER_VALUE__Select summary destination channel__>"
-        },
-        "messageType": "text",
-        "text": "=📊 *Daily Channel Summary*\n\n{{ $json.response }}"
-      },
-      "credentials": {}
-    }
-  ],
-  "connections": {
-    "Every Day at 9 AM": {
-      "main": [
-        [
-          {
-            "node": "Get Channel 1 Messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Trigger for Channel 2": {
-      "main": [
-        [
-          {
-            "node": "Get Channel 2 Messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Trigger for Channel 3": {
-      "main": [
-        [
-          {
-            "node": "Get Channel 3 Messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Channel 3 Messages": {
-      "main": [
-        [
-          {
-            "node": "Channel 1 History",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Channel 2 History",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Channel 3 History",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Channel 1 History": {
-      "main": [
-        [
-          {
-            "node": "Combine All Messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Channel 2 History": {
-      "main": [
-        [
-          {
-            "node": "Combine All Messages",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "Channel 3 History": {
-      "main": [
-        [
-          {
-            "node": "Combine All Messages",
-            "type": "main",
-            "index": 2
-          }
-        ]
-      ]
-    },
-    "Combine All Messages": {
-      "main": [
-        [
-          {
-            "node": "Format Messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Format Messages": {
-      "main": [
-        [
-          {
-            "node": "Summarize Messages",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Summarize Messages": {
-      "main": [
-        [
-          {
-            "node": "Post Summary to Channel",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI GPT-4": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Summarize Messages",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Daily Slack Channel Summary",
+	"nodes": [
+		{
+			"id": "f60d662e-8fee-485a-b40e-d0659066409e",
+			"name": "Every Day at 9 AM",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 300],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "42a0d830-ff5d-4ec6-bab1-41e1b8b4d582",
+			"name": "Get Channel 1 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [540, 100],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select first Slack channel__>"
+				},
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "51dd5099-f35f-41b6-9a51-44af2cc6adae",
+			"name": "Trigger for Channel 2",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 300],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			},
+			"disabled": true
+		},
+		{
+			"id": "725aee32-942d-4ec4-90af-e0bb762c7e53",
+			"name": "Get Channel 2 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select second Slack channel__>"
+				},
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "95b9c888-e496-4730-bfa3-98ee451479c3",
+			"name": "Trigger for Channel 3",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 500],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			},
+			"disabled": true
+		},
+		{
+			"id": "2cbb75fc-b7b0-44a5-8ceb-aaf6d8beae9c",
+			"name": "Get Channel 3 Messages",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [540, 500],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select third Slack channel__>"
+				},
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f9e16167-c227-438c-8e38-249a214c7f27",
+			"name": "Channel 1 History",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [540, 100],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select first Slack channel__>"
+				},
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "11104dff-f4a8-474e-b4e0-7a451bf57af1",
+			"name": "Channel 2 History",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select second Slack channel__>"
+				},
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "c6f72cd4-cb6b-43a1-a10e-81b349d6e981",
+			"name": "Channel 3 History",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [540, 500],
+			"parameters": {
+				"resource": "channel",
+				"operation": "history",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select third Slack channel__>"
+				},
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"oldest": "={{ Math.floor(Date.now() / 1000) - 86400 }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "3df20186-f7c6-4bad-84d2-2b0c1731f43b",
+			"name": "Combine All Messages",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3,
+			"position": [500, 900]
+		},
+		{
+			"id": "d4b92170-552c-4bfa-8d5e-2844704e0601",
+			"name": "Format Messages",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1140, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Combine all messages into a single text for summarization\nconst allMessages = $input.all();\nconst formattedText = allMessages\n  .map(item => {\n    const text = item.text || '';\n    const user = item.user || 'Unknown';\n    const timestamp = item.ts ? new Date(parseFloat(item.ts) * 1000).toLocaleString() : '';\n    return `[${timestamp}] ${user}: ${text}`;\n  })\n  .join('\\n\\n');\n\nreturn [{ json: { text: formattedText } }];"
+			}
+		},
+		{
+			"id": "17325cf3-8c39-4ea7-bebe-636d992359cf",
+			"name": "Summarize Messages",
+			"type": "@n8n/n8n-nodes-langchain.chainSummarization",
+			"typeVersion": 2.1,
+			"position": [1440, 300],
+			"parameters": {
+				"operationMode": "nodeInputJson",
+				"chunkingMode": "simple",
+				"chunkSize": 2000,
+				"chunkOverlap": 200
+			}
+		},
+		{
+			"id": "842d71f8-e0d0-4b20-8e49-0669bad293ba",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 1050],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "1f911ce0-9928-48a4-98d4-fea829584c48",
+			"name": "Post Summary to Channel",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.4,
+			"position": [1740, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select summary destination channel__>"
+				},
+				"messageType": "text",
+				"text": "=📊 *Daily Channel Summary*\n\n{{ $json.response }}"
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Every Day at 9 AM": {
+			"main": [
+				[
+					{
+						"node": "Get Channel 1 Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Trigger for Channel 2": {
+			"main": [
+				[
+					{
+						"node": "Get Channel 2 Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Trigger for Channel 3": {
+			"main": [
+				[
+					{
+						"node": "Get Channel 3 Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Channel 3 Messages": {
+			"main": [
+				[
+					{
+						"node": "Channel 1 History",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Channel 2 History",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Channel 3 History",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Channel 1 History": {
+			"main": [
+				[
+					{
+						"node": "Combine All Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Channel 2 History": {
+			"main": [
+				[
+					{
+						"node": "Combine All Messages",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		},
+		"Channel 3 History": {
+			"main": [
+				[
+					{
+						"node": "Combine All Messages",
+						"type": "main",
+						"index": 2
+					}
+				]
+			]
+		},
+		"Combine All Messages": {
+			"main": [
+				[
+					{
+						"node": "Format Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Messages": {
+			"main": [
+				[
+					{
+						"node": "Summarize Messages",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Summarize Messages": {
+			"main": [
+				[
+					{
+						"node": "Post Summary to Channel",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Summarize Messages",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

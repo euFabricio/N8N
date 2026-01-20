@@ -1,74 +1,65 @@
 {
-  "name": "Scheduled HTTP Request",
-  "nodes": [
-    {
-      "id": "cebf0552-3aed-4695-bb87-6d8b3c90248b",
-      "name": "Schedule",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.1,
-      "position": [
-        240,
-        300
-      ],
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "hours",
-              "hoursInterval": 1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "345233c7-8c8d-4be6-a121-daae4db36b34",
-      "name": "Extract Responses",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.3,
-      "position": [
-        540,
-        300
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "<__PLACEHOLDER_VALUE__Enter the API endpoint URL__>"
-      }
-    },
-    {
-      "id": "8427ce5b-adb3-4105-a439-7de21e2d02f1",
-      "name": "Process Response",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
-      "position": [
-        840,
-        300
-      ],
-      "notes": "Replace this with your desired action (e.g., save to database, send email, etc.)"
-    }
-  ],
-  "connections": {
-    "Schedule": {
-      "main": [
-        [
-          {
-            "node": "Extract Responses",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Extract Responses": {
-      "main": [
-        [
-          {
-            "node": "Process Response",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"name": "Scheduled HTTP Request",
+	"nodes": [
+		{
+			"id": "cebf0552-3aed-4695-bb87-6d8b3c90248b",
+			"name": "Schedule",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.1,
+			"position": [240, 300],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "hours",
+							"hoursInterval": 1
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "345233c7-8c8d-4be6-a121-daae4db36b34",
+			"name": "Extract Responses",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [540, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "<__PLACEHOLDER_VALUE__Enter the API endpoint URL__>"
+			}
+		},
+		{
+			"id": "8427ce5b-adb3-4105-a439-7de21e2d02f1",
+			"name": "Process Response",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"position": [840, 300],
+			"notes": "Replace this with your desired action (e.g., save to database, send email, etc.)"
+		}
+	],
+	"connections": {
+		"Schedule": {
+			"main": [
+				[
+					{
+						"node": "Extract Responses",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Responses": {
+			"main": [
+				[
+					{
+						"node": "Process Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }

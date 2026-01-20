@@ -1,332 +1,332 @@
 {
-  "index": 45,
-  "status": "fail",
-  "durationMs": 129397,
-  "score": 0.48000000000000004,
-  "evaluators": [
-    {
-      "name": "pairwise",
-      "feedback": [
-        {
-          "key": "pairwise.pairwise_primary",
-          "metric": "pairwise_primary",
-          "score": 0,
-          "kind": "score",
-          "comment": "0/3 judges passed"
-        },
-        {
-          "key": "pairwise.pairwise_diagnostic",
-          "metric": "pairwise_diagnostic",
-          "score": 0.42857142857142855,
-          "kind": "metric"
-        },
-        {
-          "key": "pairwise.pairwise_judges_passed",
-          "metric": "pairwise_judges_passed",
-          "score": 0,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_passes",
-          "metric": "pairwise_total_passes",
-          "score": 9,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.pairwise_total_violations",
-          "metric": "pairwise_total_violations",
-          "score": 12,
-          "kind": "detail"
-        },
-        {
-          "key": "pairwise.judge1",
-          "metric": "judge1",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool node with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no actual Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) present in the workflow, the workflow uses a single Code Tool as a placeholder that attempts to handle both search and create operations. This violates the spirit of the criterion by not having separate GetAll and Create operations as required."
-        },
-        {
-          "key": "pairwise.judge2",
-          "metric": "judge2",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow has node 'Delivery Calendar Agent' (type: @n8n/n8n-nodes-langchain.agent) connected to 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode), which is a Code Tool, not a Google Calendar tool (n8n-nodes-base.googleCalendarTool). There are no Google Calendar tool nodes with GetAll or Create operations present in the workflow.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) in the workflow at all, the criterion is checking for the anti-pattern of using only one operation type. Since the workflow uses a Code Tool instead of proper Google Calendar tools, it fails to implement the required dual-operation pattern, which means it effectively has neither GetAll nor Create operations properly configured. However, this is better classified as a violation of the DO criterion rather than this DONT criterion. Given the workflow doesn't use Google Calendar tool nodes at all, this DONT criterion is not directly applicable - marking as PASS since the specific anti-pattern (using only one operation type) is not present."
-        },
-        {
-          "key": "pairwise.judge3",
-          "metric": "judge3",
-          "score": 0,
-          "kind": "detail",
-          "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes present in the workflow (which violates a <do> criterion), this also means the workflow does not use 'only one' Google Calendar tool operation type - it uses zero. However, the spirit of this anti-pattern is to ensure both operations are available. Since the workflow uses a Code Tool placeholder instead of proper Google Calendar tools, it effectively lacks both GetAll and Create operations as proper tool nodes."
-        }
-      ],
-      "averageScore": 0
-    },
-    {
-      "name": "programmatic",
-      "feedback": [
-        {
-          "key": "programmatic.overall",
-          "metric": "overall",
-          "score": 0.9600000000000001,
-          "kind": "score"
-        },
-        {
-          "key": "programmatic.connections",
-          "metric": "connections",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.nodes",
-          "metric": "nodes",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.trigger",
-          "metric": "trigger",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.agentPrompt",
-          "metric": "agentPrompt",
-          "score": 0.8,
-          "kind": "metric",
-          "comment": "[major] Agent node \"Delivery Calendar Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-        },
-        {
-          "key": "programmatic.tools",
-          "metric": "tools",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.fromAi",
-          "metric": "fromAi",
-          "score": 1,
-          "kind": "metric"
-        },
-        {
-          "key": "programmatic.credentials",
-          "metric": "credentials",
-          "score": 1,
-          "kind": "metric"
-        }
-      ],
-      "averageScore": 0.9600000000000001
-    }
-  ],
-  "allFeedback": [
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_primary",
-      "score": 0,
-      "kind": "score",
-      "comment": "0/3 judges passed"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_diagnostic",
-      "score": 0.42857142857142855,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_judges_passed",
-      "score": 0,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_passes",
-      "score": 9,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "pairwise_total_violations",
-      "score": 12,
-      "kind": "detail"
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge1",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool node with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no actual Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) present in the workflow, the workflow uses a single Code Tool as a placeholder that attempts to handle both search and create operations. This violates the spirit of the criterion by not having separate GetAll and Create operations as required.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
-            "color": "red"
-          },
-          {
-            "text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
-            "color": "red"
-          },
-          {
-            "text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool node with GetAll and Create operations.",
-            "color": "red"
-          },
-          {
-            "text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
-            "color": "yellow"
-          },
-          {
-            "text": "While there are no actual Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) present in the workflow, the workflow uses a single Code Tool as a placeholder that attempts to handle both search and create operations. This violates the spirit of the criterion by not having separate GetAll and Create operations as required.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge2",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow has node 'Delivery Calendar Agent' (type: @n8n/n8n-nodes-langchain.agent) connected to 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode), which is a Code Tool, not a Google Calendar tool (n8n-nodes-base.googleCalendarTool). There are no Google Calendar tool nodes with GetAll or Create operations present in the workflow.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) in the workflow at all, the criterion is checking for the anti-pattern of using only one operation type. Since the workflow uses a Code Tool instead of proper Google Calendar tools, it fails to implement the required dual-operation pattern, which means it effectively has neither GetAll nor Create operations properly configured. However, this is better classified as a violation of the DO criterion rather than this DONT criterion. Given the workflow doesn't use Google Calendar tool nodes at all, this DONT criterion is not directly applicable - marking as PASS since the specific anti-pattern (using only one operation type) is not present.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
-            "color": "red"
-          },
-          {
-            "text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
-            "color": "red"
-          },
-          {
-            "text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The workflow has node 'Delivery Calendar Agent' (type: @n8n/n8n-nodes-langchain.agent) connected to 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode), which is a Code Tool, not a Google Calendar tool (n8n-nodes-base.googleCalendarTool). There are no Google Calendar tool nodes with GetAll or Create operations present in the workflow.",
-            "color": "red"
-          },
-          {
-            "text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
-            "color": "yellow"
-          },
-          {
-            "text": "While there are no Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) in the workflow at all, the criterion is checking for the anti-pattern of using only one operation type. Since the workflow uses a Code Tool instead of proper Google Calendar tools, it fails to implement the required dual-operation pattern, which means it effectively has neither GetAll nor Create operations properly configured. However, this is better classified as a violation of the DO criterion rather than this DONT criterion. Given the workflow doesn't use Google Calendar tool nodes at all, this DONT criterion is not directly applicable - marking as PASS since the specific anti-pattern (using only one operation type) is not present.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "pairwise",
-      "metric": "judge3",
-      "score": 0,
-      "kind": "detail",
-      "comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes present in the workflow (which violates a <do> criterion), this also means the workflow does not use 'only one' Google Calendar tool operation type - it uses zero. However, the spirit of this anti-pattern is to ensure both operations are available. Since the workflow uses a Code Tool placeholder instead of proper Google Calendar tools, it effectively lacks both GetAll and Create operations as proper tool nodes.",
-      "details": {
-        "displayLines": [
-          {
-            "text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
-            "color": "red"
-          },
-          {
-            "text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
-            "color": "yellow"
-          },
-          {
-            "text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
-            "color": "red"
-          },
-          {
-            "text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
-            "color": "yellow"
-          },
-          {
-            "text": "The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool with GetAll and Create operations.",
-            "color": "red"
-          },
-          {
-            "text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
-            "color": "yellow"
-          },
-          {
-            "text": "While there are no Google Calendar tool nodes present in the workflow (which violates a <do> criterion), this also means the workflow does not use 'only one' Google Calendar tool operation type - it uses zero. However, the spirit of this anti-pattern is to ensure both operations are available. Since the workflow uses a Code Tool placeholder instead of proper Google Calendar tools, it effectively lacks both GetAll and Create operations as proper tool nodes.",
-            "color": "red"
-          }
-        ]
-      }
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "overall",
-      "score": 0.9600000000000001,
-      "kind": "score"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "connections",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "nodes",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "trigger",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "agentPrompt",
-      "score": 0.8,
-      "kind": "metric",
-      "comment": "[major] Agent node \"Delivery Calendar Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "tools",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "fromAi",
-      "score": 1,
-      "kind": "metric"
-    },
-    {
-      "evaluator": "programmatic",
-      "metric": "credentials",
-      "score": 1,
-      "kind": "metric"
-    }
-  ]
+	"index": 45,
+	"status": "fail",
+	"durationMs": 129397,
+	"score": 0.48000000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.42857142857142855,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool node with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no actual Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) present in the workflow, the workflow uses a single Code Tool as a placeholder that attempts to handle both search and create operations. This violates the spirit of the criterion by not having separate GetAll and Create operations as required."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow has node 'Delivery Calendar Agent' (type: @n8n/n8n-nodes-langchain.agent) connected to 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode), which is a Code Tool, not a Google Calendar tool (n8n-nodes-base.googleCalendarTool). There are no Google Calendar tool nodes with GetAll or Create operations present in the workflow.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) in the workflow at all, the criterion is checking for the anti-pattern of using only one operation type. Since the workflow uses a Code Tool instead of proper Google Calendar tools, it fails to implement the required dual-operation pattern, which means it effectively has neither GetAll nor Create operations properly configured. However, this is better classified as a violation of the DO criterion rather than this DONT criterion. Given the workflow doesn't use Google Calendar tool nodes at all, this DONT criterion is not directly applicable - marking as PASS since the specific anti-pattern (using only one operation type) is not present."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes present in the workflow (which violates a <do> criterion), this also means the workflow does not use 'only one' Google Calendar tool operation type - it uses zero. However, the spirit of this anti-pattern is to ensure both operations are available. Since the workflow uses a Code Tool placeholder instead of proper Google Calendar tools, it effectively lacks both GetAll and Create operations as proper tool nodes."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9600000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Delivery Calendar Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9600000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.42857142857142855,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool node with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no actual Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) present in the workflow, the workflow uses a single Code Tool as a placeholder that attempts to handle both search and create operations. This violates the spirit of the criterion by not having separate GetAll and Create operations as required.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
+						"color": "red"
+					},
+					{
+						"text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool node with GetAll and Create operations.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "While there are no actual Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) present in the workflow, the workflow uses a single Code Tool as a placeholder that attempts to handle both search and create operations. This violates the spirit of the criterion by not having separate GetAll and Create operations as required.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow has node 'Delivery Calendar Agent' (type: @n8n/n8n-nodes-langchain.agent) connected to 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode), which is a Code Tool, not a Google Calendar tool (n8n-nodes-base.googleCalendarTool). There are no Google Calendar tool nodes with GetAll or Create operations present in the workflow.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) in the workflow at all, the criterion is checking for the anti-pattern of using only one operation type. Since the workflow uses a Code Tool instead of proper Google Calendar tools, it fails to implement the required dual-operation pattern, which means it effectively has neither GetAll nor Create operations properly configured. However, this is better classified as a violation of the DO criterion rather than this DONT criterion. Given the workflow doesn't use Google Calendar tool nodes at all, this DONT criterion is not directly applicable - marking as PASS since the specific anti-pattern (using only one operation type) is not present.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
+						"color": "red"
+					},
+					{
+						"text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow has node 'Delivery Calendar Agent' (type: @n8n/n8n-nodes-langchain.agent) connected to 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode), which is a Code Tool, not a Google Calendar tool (n8n-nodes-base.googleCalendarTool). There are no Google Calendar tool nodes with GetAll or Create operations present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "While there are no Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) in the workflow at all, the criterion is checking for the anti-pattern of using only one operation type. Since the workflow uses a Code Tool instead of proper Google Calendar tools, it fails to implement the required dual-operation pattern, which means it effectively has neither GetAll nor Create operations properly configured. However, this is better classified as a violation of the DO criterion rather than this DONT criterion. Given the workflow doesn't use Google Calendar tool nodes at all, this DONT criterion is not directly applicable - marking as PASS since the specific anti-pattern (using only one operation type) is not present.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool with GetAll and Create operations.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] While there are no Google Calendar tool nodes present in the workflow (which violates a <do> criterion), this also means the workflow does not use 'only one' Google Calendar tool operation type - it uses zero. However, the spirit of this anti-pattern is to ensure both operations are available. Since the workflow uses a Code Tool placeholder instead of proper Google Calendar tools, it effectively lacks both GetAll and Create operations as proper tool nodes.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
+						"color": "red"
+					},
+					{
+						"text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger - Delivery Emails' (type: n8n-nodes-base.gmailTrigger) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node 'Delivery Calendar Agent' does not have any Google Calendar tool nodes (n8n-nodes-base.googleCalendarTool) connected. Instead, it has a Code Tool node 'Google Calendar Tool' (type: @n8n/n8n-nodes-langchain.toolCode) connected, which is a placeholder and not the actual Google Calendar tool with GetAll and Create operations.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "While there are no Google Calendar tool nodes present in the workflow (which violates a <do> criterion), this also means the workflow does not use 'only one' Google Calendar tool operation type - it uses zero. However, the spirit of this anti-pattern is to ensure both operations are available. Since the workflow uses a Code Tool placeholder instead of proper Google Calendar tools, it effectively lacks both GetAll and Create operations as proper tool nodes.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9600000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Delivery Calendar Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
 }
