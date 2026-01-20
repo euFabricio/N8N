@@ -387,7 +387,7 @@ export class OneShotWorkflowCodeAgent {
 				],
 			};
 
-			// Stream workflow update
+			// Stream workflow update (includes source code for evaluation artifacts)
 			debugLog('CHAT', 'Streaming workflow update');
 			yield {
 				messages: [
@@ -395,6 +395,7 @@ export class OneShotWorkflowCodeAgent {
 						role: 'assistant',
 						type: 'workflow-updated',
 						codeSnippet: JSON.stringify(workflow, null, 2),
+						sourceCode: finalResult.workflowCode,
 					} as WorkflowUpdateChunk,
 				],
 			};

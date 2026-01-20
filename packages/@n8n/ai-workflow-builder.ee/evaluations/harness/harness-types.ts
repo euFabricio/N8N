@@ -99,8 +99,8 @@ export interface TestCase {
  * Configuration for an evaluation run.
  */
 export interface RunConfigBase {
-	/** Function to generate workflow from prompt */
-	generateWorkflow: (prompt: string) => Promise<SimpleWorkflow>;
+	/** Function to generate workflow from prompt. May return GenerationResult with source code. */
+	generateWorkflow: (prompt: string) => Promise<SimpleWorkflow | GenerationResult>;
 	/** Evaluators to run on each generated workflow */
 	evaluators: Array<Evaluator<EvaluationContext>>;
 	/** Global context available to all evaluators */
@@ -179,7 +179,33 @@ export interface ExampleResult {
 	/** Time spent running evaluators, when known. */
 	evaluationDurationMs?: number;
 	workflow?: SimpleWorkflow;
+	/** Generated source code (e.g., TypeScript SDK code from one-shot agent) */
+	generatedCode?: string;
 	error?: string;
+}
+
+/**
+ * Result from workflow generation that may include source code.
+ * Used by generators that produce code (e.g., one-shot agent).
+ */
+export interface GenerationResult {
+	workflow: SimpleWorkflow;
+	/** Source code that generated the workflow (e.g., TypeScript SDK code) */
+	generatedCode?: string;
+}
+
+/**
+ * Type guard to check if a generation result includes source code.
+ */
+export function isGenerationResult(
+	value: SimpleWorkflow | GenerationResult,
+): value is GenerationResult {
+	return (
+		typeof value === 'object' &&
+		value !== null &&
+		'workflow' in value &&
+		typeof (value as GenerationResult).workflow === 'object'
+	);
 }
 
 /**

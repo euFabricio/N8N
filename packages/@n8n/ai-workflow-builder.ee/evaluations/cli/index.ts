@@ -31,6 +31,7 @@ import {
 	type TestCase,
 	type Evaluator,
 	type EvaluationContext,
+	type GenerationResult,
 } from '../index';
 import {
 	loadTestCasesFromCsv,
@@ -98,12 +99,13 @@ function createWorkflowGenerator(
  * Create a one-shot workflow generator function.
  * Uses the OneShotWorkflowCodeAgent which generates workflows via TypeScript SDK code
  * and emits workflow JSON directly in the stream.
+ * Returns GenerationResult including the source code for artifact saving.
  */
 function createOneShotWorkflowGenerator(
 	parsedNodeTypes: INodeTypeDescription[],
 	llms: ResolvedStageLLMs,
-): (prompt: string, callbacks?: Callbacks) => Promise<SimpleWorkflow> {
-	return async (prompt: string): Promise<SimpleWorkflow> => {
+): (prompt: string, callbacks?: Callbacks) => Promise<GenerationResult> {
+	return async (prompt: string): Promise<GenerationResult> => {
 		const runId = generateRunId();
 
 		const agent = new OneShotWorkflowCodeAgent({
@@ -119,11 +121,13 @@ function createOneShotWorkflowGenerator(
 		});
 
 		let workflow: SimpleWorkflow | null = null;
+		let generatedCode: string | undefined;
 
 		for await (const output of agent.chat(payload, EVAL_USERS.LANGSMITH)) {
 			for (const message of output.messages) {
 				if (isWorkflowUpdateChunk(message)) {
 					workflow = JSON.parse(message.codeSnippet) as SimpleWorkflow;
+					generatedCode = message.sourceCode;
 				}
 			}
 		}
@@ -132,7 +136,7 @@ function createOneShotWorkflowGenerator(
 			throw new Error('One-shot agent did not produce a workflow');
 		}
 
-		return workflow;
+		return { workflow, generatedCode };
 	};
 }
 
