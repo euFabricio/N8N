@@ -1,5 +1,0 @@
-Build a workflow that runs twice a day to organize your Google Drive files.
-
-Create 10 main folders based on 10 categories that you determine. Categorize all your files into these categories and place them into the corresponding folders.
-
-Ensure that no files remain ungrouped—all files must be organized into folders. Use a Gemini agent to do this.

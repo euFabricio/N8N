@@ -1,1 +1,0 @@
-Every day, get the posts made in the past day on 3 different Slack channels, summarize them using AI and post the summary on a 4th Slack channel

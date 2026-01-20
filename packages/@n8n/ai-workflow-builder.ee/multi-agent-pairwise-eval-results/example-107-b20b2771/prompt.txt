@@ -1,1 +1,0 @@
-you are a n8n expert and you create a workflow for 3d avtar model generator user send user's photo and create a user 3d model using banana model.

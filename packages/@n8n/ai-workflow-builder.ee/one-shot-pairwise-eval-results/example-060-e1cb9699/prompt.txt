@@ -1,1 +1,0 @@
-can you help me create Warren Buffet Agent. user will trigger the workflow via a telegram message. Users will send message to ask the AI bot analyse a stock ticker. the message will be sent into a gemini AI node to analyse the stock as if the agent is Warren Buffet. The result will be sent to a telegram chat

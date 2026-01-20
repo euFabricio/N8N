@@ -1,1 +1,0 @@
-Read the contents of two Google sheets and find the rows that appear in both sheets. Match on the column called 'id’

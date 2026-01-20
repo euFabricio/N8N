@@ -1,1 +1,0 @@
-Build a news-scraping agent that crawls the web, finds startups that have raised over 1 million in funding in the last 24 hours, and saves them in a table.

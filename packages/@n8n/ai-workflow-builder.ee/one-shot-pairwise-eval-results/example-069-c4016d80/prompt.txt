@@ -1,5 +1,0 @@
-Create a workflow. 
-1. Add a Gmail trigger that watches for new emails in my inbox. 
-2. Pass the email subject and email body into a Text Classifier node. 
-3. Then send the classified result to a Code node and log it. 
-Connect all nodes automatically. I am on mobile so do not require any drag and drop.

@@ -1,1 +1,0 @@
-Create an automation that runs on Monday mornings. It reads my Gmail inbox from the weekend, analyzes them with GPT-4o-mini to find action items and priorities, and emails me a structured email using Gmail.

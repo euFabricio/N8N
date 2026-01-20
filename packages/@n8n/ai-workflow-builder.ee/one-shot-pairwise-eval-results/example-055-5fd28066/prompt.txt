@@ -1,1 +1,0 @@
-Create a workflow that runs on a schedule and uses the http node to extract responses from 

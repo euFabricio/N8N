@@ -1,4 +1,0 @@
-
-- Implement robust error handling on all Supabase and Azure OpenAI operations
-- Design for idempotent behavior to handle duplicate requests safely
-- Add appropriate fallback paths for database connection failures and LLM timeouts
