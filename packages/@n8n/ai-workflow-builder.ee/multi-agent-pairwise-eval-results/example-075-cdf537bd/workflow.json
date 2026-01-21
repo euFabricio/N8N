@@ -1,0 +1,92 @@
+{
+	"name": "Form Image Upload to Public URL Converter",
+	"nodes": [
+		{
+			"id": "24e5be61-f952-4797-af6f-1df688d2d39e",
+			"name": "Form Trigger",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"formTitle": "Image Upload",
+				"formDescription": "Upload an image to get a public URL",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Upload Image",
+							"fieldType": "file",
+							"fieldName": "image",
+							"multipleFiles": false,
+							"acceptFileTypes": ".jpg, .jpeg, .png, .gif, .bmp, .webp, .svg",
+							"requiredField": false
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"appendAttribution": false,
+					"respondWithOptions": {
+						"values": {
+							"respondWith": "text",
+							"formSubmittedText": "Your image is being processed..."
+						}
+					}
+				}
+			},
+			"webhookId": "40fe6052-1f05-4767-b49b-e63c150cbde7"
+		},
+		{
+			"id": "f3082406-5797-4efe-9ecb-593e99ccfeb7",
+			"name": "Upload to S3",
+			"type": "n8n-nodes-base.awsS3",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "file",
+				"operation": "upload",
+				"bucketName": "YOUR_BUCKET_NAME",
+				"fileName": "={{ $json.image.fileName }}",
+				"binaryData": true,
+				"binaryPropertyName": "image",
+				"additionalFields": {
+					"acl": "publicRead"
+				}
+			}
+		},
+		{
+			"id": "6c3f70b5-d410-415e-a24b-4b66e277f567",
+			"name": "Return Public URL",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [250, 300],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ { \"success\": true, \"publicUrl\": \"https://\" + $('Upload to S3').item.json.bucket + \".s3.amazonaws.com/\" + $('Upload to S3').item.json.key, \"fileName\": $json.key } }}"
+			}
+		}
+	],
+	"connections": {
+		"Form Trigger": {
+			"main": [
+				[
+					{
+						"node": "Upload to S3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to S3": {
+			"main": [
+				[
+					{
+						"node": "Return Public URL",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

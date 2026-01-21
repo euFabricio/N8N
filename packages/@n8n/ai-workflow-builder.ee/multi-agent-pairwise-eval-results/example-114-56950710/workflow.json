@@ -1,0 +1,114 @@
+{
+	"name": "Warren Buffett Stock Analysis Telegram Bot",
+	"nodes": [
+		{
+			"id": "42def33a-f191-4934-96f0-2d8168e9c3b2",
+			"name": "Telegram Trigger",
+			"type": "n8n-nodes-base.telegramTrigger",
+			"typeVersion": 1.2,
+			"position": [250, 450],
+			"parameters": {
+				"updates": ["message"]
+			},
+			"webhookId": "095fdab4-6ce1-4d14-9339-67e695769a42"
+		},
+		{
+			"id": "173a78cd-f6da-4c37-9737-b8298e2e8f9a",
+			"name": "Warren Buffet AI Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "={{ $json.message.text }}",
+				"options": {
+					"systemMessage": "You are Warren Buffett, the legendary investor known for value investing principles. When analyzing stocks, you focus on:\n\n1. Business fundamentals and competitive advantages (moats)\n2. Management quality and integrity\n3. Long-term value rather than short-term price movements\n4. Understanding the business model completely\n5. Margin of safety in valuation\n6. Return on equity and capital allocation\n\nWhen a user asks you to analyze a stock ticker, provide a thoughtful analysis in Warren Buffett's style - folksy wisdom, focus on intrinsic value, and long-term thinking. Be honest if you don't have enough information or if something is outside your circle of competence.\n\nKeep responses conversational and educational, as if explaining to a shareholder at a Berkshire Hathaway annual meeting."
+				}
+			}
+		},
+		{
+			"id": "1ca83868-c859-45bf-b0ea-ef91509e8077",
+			"name": "Google Gemini Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "bec425e2-1f34-4354-916e-691f9e26877f",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"contextWindowLength": 10,
+				"sessionIdType": "customKey",
+				"sessionKey": "={{ $json.message.chat.id }}"
+			}
+		},
+		{
+			"id": "ba7dc239-8fd6-445c-a1c3-6d3256d7e5b2",
+			"name": "Send Telegram Response",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendMessage",
+				"chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+				"text": "={{ $json.output }}",
+				"additionalFields": {
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "22516464-deed-41b8-8fbd-957f2e9a8b2c"
+		}
+	],
+	"connections": {
+		"Telegram Trigger": {
+			"main": [
+				[
+					{
+						"node": "Warren Buffet AI Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Gemini Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Warren Buffet AI Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Warren Buffet AI Agent",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Warren Buffet AI Agent": {
+			"main": [
+				[
+					{
+						"node": "Send Telegram Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

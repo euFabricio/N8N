@@ -1,0 +1,608 @@
+{
+	"name": "Lead Outreach and Meeting Scheduling Automation",
+	"nodes": [
+		{
+			"id": "d1aecaad-368f-438e-9b5e-a88bbac5f4ea",
+			"name": "Receive Lead from Website",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "lead-submission",
+				"responseMode": "lastNode",
+				"authentication": "none",
+				"responseData": "firstEntryJson",
+				"options": {}
+			},
+			"webhookId": "2c4fb2bb-67af-480c-98af-89d68ab8b658"
+		},
+		{
+			"id": "54d9b6b0-12e3-4219-859a-5aaf50d428a5",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "leadName",
+							"value": "={{ $json.body.name }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "leadEmail",
+							"value": "={{ $json.body.email }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "leadCompany",
+							"value": "={{ $json.body.company }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "leadInterest",
+							"value": "={{ $json.body.interest }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "leadMessage",
+							"value": "={{ $json.body.message }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "submittedAt",
+							"value": "={{ new Date().toISOString() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "93487c58-4260-463f-a1d1-b8ea77584e0e",
+			"name": "Store Lead Data",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.6,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "YOUR_SPREADSHEET_ID"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Leads"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		},
+		{
+			"id": "be85e34a-ca64-4cde-8dec-1a3446197b6a",
+			"name": "Structure Lead Classification",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\"type\":\"object\",\"properties\":{\"brochureType\":{\"type\":\"string\",\"enum\":[\"Product A\",\"Product B\",\"Service\",\"General\"],\"description\":\"The most relevant brochure category for this lead\"},\"reasoning\":{\"type\":\"string\",\"description\":\"Brief explanation for the brochure selection\"},\"priority\":{\"type\":\"string\",\"enum\":[\"High\",\"Medium\",\"Low\"],\"description\":\"Lead priority level\"}},\"required\":[\"brochureType\",\"reasoning\",\"priority\"]}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "d96c2c28-80bf-47a9-bf0b-c1839d762cb4",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o-mini"
+				},
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "75e6c11e-ae8e-4494-9d8a-76e48db455c8",
+			"name": "Analyze Lead and Select Brochure",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": true,
+				"promptType": "define",
+				"text": "=Analyze this lead and classify them:\n\nLead Information:\n- Name: {{ $json.leadName }}\n- Email: {{ $json.leadEmail }}\n- Company: {{ $json.leadCompany }}\n- Interest Area: {{ $json.leadInterest }}\n- Message: {{ $json.leadMessage }}\n\nProvide the brochure type, reasoning, and priority level.",
+				"options": {
+					"systemMessage": "You are a lead qualification specialist. Your task is to analyze incoming lead information and determine the most relevant brochure category to send.\n\nBrochure Categories:\n- Product A: For leads interested in our flagship product, enterprise solutions, or scalability\n- Product B: For leads interested in our secondary product line, SMB solutions, or cost-effective options\n- Service: For leads interested in consulting, implementation services, or support packages\n- General: For general inquiries or when interest area is unclear\n\nYou must also assign a priority level (High/Medium/Low) based on the quality of information provided and potential value of the lead."
+				}
+			}
+		},
+		{
+			"id": "e71c59d5-c16a-47e2-b04d-994e54a4572e",
+			"name": "Route by Brochure Type",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.brochureType }}",
+										"rightValue": "Product A",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Product A"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.brochureType }}",
+										"rightValue": "Product B",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Product B"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.brochureType }}",
+										"rightValue": "Service",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Service"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.brochureType }}",
+										"rightValue": "General",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "General"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "fe38ae05-805f-455a-95c9-bd08d6e650f6",
+			"name": "Prepare Product A Email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSubject",
+							"value": "={{ 'Product A Information for ' + $('Workflow Configuration').item.json.leadCompany }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailBody",
+							"value": "={{ 'Dear ' + $('Workflow Configuration').item.json.leadName + ',\\n\\nThank you for your interest in our Product A solutions. Based on your inquiry, I\\'ve attached our comprehensive Product A brochure that highlights our enterprise capabilities and scalability features.\\n\\nI\\'d love to schedule a brief meeting to discuss how Product A can address your specific needs.\\n\\nBest regards' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "brochureUrl",
+							"value": "https://yourcompany.com/brochures/product-a.pdf",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "recipientEmail",
+							"value": "={{ $('Workflow Configuration').item.json.leadEmail }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "7309f781-74bb-42ce-9065-7f1c52a79aa5",
+			"name": "Prepare Product B Email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSubject",
+							"value": "={{ 'Product B Information for ' + $('Workflow Configuration').item.json.leadCompany }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailBody",
+							"value": "={{ 'Dear ' + $('Workflow Configuration').item.json.leadName + ',\\n\\nThank you for your interest in our Product B solutions. I\\'ve attached our Product B brochure showcasing our cost-effective options perfect for growing businesses.\\n\\nLet\\'s schedule a meeting to explore how Product B can support your goals.\\n\\nBest regards' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "brochureUrl",
+							"value": "https://yourcompany.com/brochures/product-b.pdf",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "recipientEmail",
+							"value": "={{ $('Workflow Configuration').item.json.leadEmail }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "2a083d4e-a034-4a33-9b01-10f5aca64f40",
+			"name": "Prepare Service Email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSubject",
+							"value": "={{ 'Service Solutions for ' + $('Workflow Configuration').item.json.leadCompany }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailBody",
+							"value": "={{ 'Dear ' + $('Workflow Configuration').item.json.leadName + ',\\n\\nThank you for your interest in our professional services. I\\'ve attached our services brochure detailing our consulting, implementation, and support packages.\\n\\nI\\'d be happy to schedule a consultation to discuss your specific service needs.\\n\\nBest regards' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "brochureUrl",
+							"value": "https://yourcompany.com/brochures/services.pdf",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "recipientEmail",
+							"value": "={{ $('Workflow Configuration').item.json.leadEmail }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "b12b8708-54a2-4353-966c-59d5cfa83852",
+			"name": "Prepare General Email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSubject",
+							"value": "={{ 'Welcome to Our Company - ' + $('Workflow Configuration').item.json.leadCompany }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailBody",
+							"value": "={{ 'Dear ' + $('Workflow Configuration').item.json.leadName + ',\\n\\nThank you for reaching out! I\\'ve attached our general company brochure with an overview of all our products and services.\\n\\nLet\\'s schedule a meeting to better understand your needs and find the perfect solution for you.\\n\\nBest regards' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "brochureUrl",
+							"value": "https://yourcompany.com/brochures/general.pdf",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "recipientEmail",
+							"value": "={{ $('Workflow Configuration').item.json.leadEmail }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "f488fe9f-5259-401d-bec5-588c19f616f3",
+			"name": "Send Brochure Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "={{ $json.recipientEmail }}",
+				"subject": "={{ $json.emailSubject }}",
+				"message": "={{ $json.emailBody }}",
+				"options": {
+					"attachmentsUi": {
+						"attachmentsBinary": [
+							{
+								"property": "brochureUrl"
+							}
+						]
+					},
+					"ccList": "YOUR_SALES_EMAIL@company.com"
+				}
+			},
+			"webhookId": "4c0dfaaa-f129-4932-bd00-cc616e784a8d"
+		},
+		{
+			"id": "107af3db-3b40-455b-8ec6-c6a5ba00e458",
+			"name": "Create Meeting Invitation",
+			"type": "n8n-nodes-base.googleCalendar",
+			"typeVersion": 1.3,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "event",
+				"operation": "create",
+				"calendar": {
+					"__rl": true,
+					"mode": "id",
+					"value": "YOUR_CALENDAR_ID"
+				},
+				"start": "={{ new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString() }}",
+				"end": "={{ new Date(Date.now() + 2 * 24 * 60 * 60 * 1000 + 30 * 60 * 1000).toISOString() }}",
+				"useDefaultReminders": true,
+				"additionalFields": {
+					"summary": "={{ 'Meeting with ' + $('Workflow Configuration').item.json.leadName + ' - ' + $('Workflow Configuration').item.json.leadCompany }}",
+					"description": "={{ 'Initial consultation meeting\\n\\nLead Interest: ' + $('Workflow Configuration').item.json.leadInterest + '\\n\\nBrochure Sent: ' + $('Route by Brochure Type').item.json.brochureType }}",
+					"attendees": "={{ $('Workflow Configuration').item.json.leadEmail }}",
+					"sendUpdates": "all"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Receive Lead from Website": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Store Lead Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Store Lead Data": {
+			"main": [
+				[
+					{
+						"node": "Analyze Lead and Select Brochure",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structure Lead Classification": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Analyze Lead and Select Brochure",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze Lead and Select Brochure",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Lead and Select Brochure": {
+			"main": [
+				[
+					{
+						"node": "Route by Brochure Type",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Brochure Type": {
+			"main": [
+				[
+					{
+						"node": "Prepare Product A Email",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Prepare Product B Email",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Prepare Service Email",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Prepare General Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Product A Email": {
+			"main": [
+				[
+					{
+						"node": "Send Brochure Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Product B Email": {
+			"main": [
+				[
+					{
+						"node": "Send Brochure Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Service Email": {
+			"main": [
+				[
+					{
+						"node": "Send Brochure Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare General Email": {
+			"main": [
+				[
+					{
+						"node": "Send Brochure Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Send Brochure Email": {
+			"main": [
+				[
+					{
+						"node": "Create Meeting Invitation",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

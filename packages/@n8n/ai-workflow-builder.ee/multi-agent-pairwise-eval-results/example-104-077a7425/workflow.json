@@ -1,0 +1,280 @@
+{
+	"name": "Daily Drone News Aggregator and Social Media Publisher",
+	"nodes": [
+		{
+			"id": "ca8bfd7a-6ef1-4154-80a4-0a516fa63762",
+			"name": "Daily 9 AM Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "96798b86-8880-4597-9e26-d70aea9670de",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "searchQuery",
+							"value": "latest drone news articles",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "articleCount",
+							"value": 5,
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "3db27603-604c-42c9-b3f2-e97a3f1e7a5d",
+			"name": "Search Drone News",
+			"type": "n8n-nodes-base.perplexity",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "chat",
+				"operation": "complete",
+				"model": "sonar",
+				"messages": {
+					"message": [
+						{
+							"role": "user",
+							"content": "Find and summarize the latest 5 drone news articles. For each article, provide: title, summary (2-3 sentences), source, and URL. Return as a structured list."
+						}
+					]
+				},
+				"simplify": false,
+				"options": {
+					"returnRelatedQuestions": true
+				}
+			}
+		},
+		{
+			"id": "c2d0e3ee-b1e6-47df-9660-341017660454",
+			"name": "Split Articles",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "={{ $json.articles }}",
+				"include": "allOtherFields"
+			}
+		},
+		{
+			"id": "4eda5d65-681b-45c1-9802-413e56281f73",
+			"name": "Format for Twitter",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "tweetText",
+							"value": "={{ '🚁 Drone News: ' + $json.title + '\\n\\n' + $json.summary + '\\n\\n🔗 ' + $json.url }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "articleTitle",
+							"value": "={{ $json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "articleUrl",
+							"value": "={{ $json.url }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "d9a05b61-d258-46cf-88e2-29d0155bf3b2",
+			"name": "Post to Twitter",
+			"type": "n8n-nodes-base.twitter",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "tweet",
+				"operation": "create",
+				"text": "={{ $json.tweetText }}"
+			}
+		},
+		{
+			"id": "8b553a57-b3c3-4ede-be15-2a3ba5e935f3",
+			"name": "Aggregate Articles",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "data",
+				"include": "allFields"
+			}
+		},
+		{
+			"id": "f37a36fb-678f-47f3-979b-f80c8dc7952d",
+			"name": "Format for Email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"includeOtherFields": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "emailSubject",
+							"value": "=Daily Drone News Summary - {{ new Date().toLocaleDateString() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "emailBody",
+							"value": "={{ '<h2>Daily Drone News Summary</h2><p>Here are the latest 5 drone news articles:</p>' + $json.aggregatedData.map((item, index) => '<div style=\"margin: 20px 0; padding: 15px; border-left: 3px solid #1DA1F2;\"><h3>' + (index + 1) + '. ' + item.articleTitle + '</h3><p><strong>Summary:</strong> ' + item.tweetText.replace('🚁 Drone News: ' + item.articleTitle + '\\n\\n', '').replace('\\n\\n🔗 ' + item.articleUrl, '') + '</p><p><a href=\"' + item.articleUrl + '\">Read more →</a></p></div>').join('') + '<hr><p style=\"color: #666; font-size: 12px;\">This is an automated daily summary generated at 9 AM.</p>' }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "94eb4414-8384-413c-85be-8d94f6938a16",
+			"name": "Send Email Summary",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "admin@example.com",
+				"subject": "={{ $json.emailSubject }}",
+				"emailType": "html",
+				"message": "={{ $json.emailBody }}"
+			},
+			"webhookId": "38ec5b29-d6c6-4c1d-8a9d-adafd872a571"
+		}
+	],
+	"connections": {
+		"Daily 9 AM Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Search Drone News",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Drone News": {
+			"main": [
+				[
+					{
+						"node": "Split Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Articles": {
+			"main": [
+				[
+					{
+						"node": "Format for Twitter",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format for Twitter": {
+			"main": [
+				[
+					{
+						"node": "Post to Twitter",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Post to Twitter": {
+			"main": [
+				[
+					{
+						"node": "Aggregate Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Aggregate Articles": {
+			"main": [
+				[
+					{
+						"node": "Format for Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format for Email": {
+			"main": [
+				[
+					{
+						"node": "Send Email Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

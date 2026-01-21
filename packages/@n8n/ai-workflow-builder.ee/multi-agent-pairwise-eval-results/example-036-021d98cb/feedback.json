@@ -1,0 +1,284 @@
+{
+	"index": 36,
+	"status": "fail",
+	"durationMs": 156445,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses a standard HTTP Request node named 'Call Banana 3D Model API' (type: n8n-nodes-base.httpRequest) to call the Banana API directly at 'https://api.banana.dev/v1/models/YOUR_MODEL_KEY/inference'.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] The HTTP Request node 'Call Banana 3D Model API' contains a plain text API credential in its Authorization header: 'Bearer YOUR_BANANA_API_KEY'. This is hardcoded in the headerParameters configuration rather than using n8n's credential system. While this appears to be a placeholder value, it still represents the anti-pattern of embedding credentials directly in the workflow configuration."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) of type 'n8n-nodes-base.httpRequest' to call the Banana API directly. No embeddingsGoogleGemini node is present in the workflow.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) contains plain text API credentials in its header parameters. Specifically, the Authorization header is set to 'Bearer YOUR_BANANA_API_KEY' as a hardcoded string value in the headerParameters configuration, which violates the requirement to not put API credentials as plain text."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) of type 'n8n-nodes-base.httpRequest' to call the Banana API directly. No embeddingsGoogleGemini node is present in the workflow.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) contains plain text API credentials in its header parameters. Specifically, the Authorization header is set to 'Bearer YOUR_BANANA_API_KEY' as a hardcoded string value in the headerParameters configuration, which violates the requirement to not put API credentials as plain text."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] HTTP Request node \"Call Banana 3D Model API\" has a hardcoded value for sensitive header \"Authorization\". Use n8n credentials instead (e.g., httpHeaderAuth, httpBearerAuth)."
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses a standard HTTP Request node named 'Call Banana 3D Model API' (type: n8n-nodes-base.httpRequest) to call the Banana API directly at 'https://api.banana.dev/v1/models/YOUR_MODEL_KEY/inference'.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] The HTTP Request node 'Call Banana 3D Model API' contains a plain text API credential in its Authorization header: 'Bearer YOUR_BANANA_API_KEY'. This is hardcoded in the headerParameters configuration rather than using n8n's credential system. While this appears to be a placeholder value, it still represents the anti-pattern of embedding credentials directly in the workflow configuration.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses a standard HTTP Request node named 'Call Banana 3D Model API' (type: n8n-nodes-base.httpRequest) to call the Banana API directly at 'https://api.banana.dev/v1/models/YOUR_MODEL_KEY/inference'.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The HTTP Request node 'Call Banana 3D Model API' contains a plain text API credential in its Authorization header: 'Bearer YOUR_BANANA_API_KEY'. This is hardcoded in the headerParameters configuration rather than using n8n's credential system. While this appears to be a placeholder value, it still represents the anti-pattern of embedding credentials directly in the workflow configuration.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) of type 'n8n-nodes-base.httpRequest' to call the Banana API directly. No embeddingsGoogleGemini node is present in the workflow.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) contains plain text API credentials in its header parameters. Specifically, the Authorization header is set to 'Bearer YOUR_BANANA_API_KEY' as a hardcoded string value in the headerParameters configuration, which violates the requirement to not put API credentials as plain text.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) of type 'n8n-nodes-base.httpRequest' to call the Banana API directly. No embeddingsGoogleGemini node is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) contains plain text API credentials in its header parameters. Specifically, the Authorization header is set to 'Bearer YOUR_BANANA_API_KEY' as a hardcoded string value in the headerParameters configuration, which violates the requirement to not put API credentials as plain text.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.] The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) of type 'n8n-nodes-base.httpRequest' to call the Banana API directly. No embeddingsGoogleGemini node is present in the workflow.; [Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.] Node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) contains plain text API credentials in its header parameters. Specifically, the Authorization header is set to 'Bearer YOUR_BANANA_API_KEY' as a hardcoded string value in the headerParameters configuration, which violates the requirement to not put API credentials as plain text.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-langchain.embeddingsGoogleGemini for banana image generation model.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any node of type 'n8n-nodes-langchain.embeddingsGoogleGemini'. Instead, it uses node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) of type 'n8n-nodes-base.httpRequest' to call the Banana API directly. No embeddingsGoogleGemini node is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Put API credentials in the workflow as plain text in set node (n8n-nodes-base.set) or in code.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Call Banana 3D Model API' (id: 08455b63-ecf4-4400-95e8-377b3cbf9611) contains plain text API credentials in its header parameters. Specifically, the Authorization header is set to 'Bearer YOUR_BANANA_API_KEY' as a hardcoded string value in the headerParameters configuration, which violates the requirement to not put API credentials as plain text.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] HTTP Request node \"Call Banana 3D Model API\" has a hardcoded value for sensitive header \"Authorization\". Use n8n credentials instead (e.g., httpHeaderAuth, httpBearerAuth)."
+		}
+	]
+}

@@ -1,0 +1,116 @@
+{
+	"name": "Gmail Email Classification and Logging",
+	"nodes": [
+		{
+			"id": "03f03a98-5f52-4343-9126-21f8ac2d216e",
+			"name": "Gmail Trigger",
+			"type": "n8n-nodes-base.gmailTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"pollTimes": {
+					"item": [
+						{
+							"mode": "everyX",
+							"value": 5,
+							"unit": "minutes"
+						}
+					]
+				},
+				"event": "messageReceived"
+			}
+		},
+		{
+			"id": "cd054819-79a0-4b94-aaf3-90ad63b15587",
+			"name": "Text Classifier",
+			"type": "@n8n/n8n-nodes-langchain.textClassifier",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"inputText": "={{ 'Subject: ' + $json.subject + '\n\nBody: ' + $json.textPlain }}",
+				"categories": {
+					"categories": [
+						{
+							"category": "Urgent",
+							"description": ""
+						},
+						{
+							"category": "Important",
+							"description": ""
+						},
+						{
+							"category": "General",
+							"description": ""
+						},
+						{
+							"category": "Spam",
+							"description": ""
+						}
+					]
+				},
+				"options": {
+					"fallback": "other"
+				}
+			}
+		},
+		{
+			"id": "84ca6d1d-578f-46aa-b8d9-36760fd28ff5",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "98ead116-f487-43c8-9e4a-ce0b9d522275",
+			"name": "Log Result",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"language": "javaScript",
+				"jsCode": "const category = $input.item.json.category || 'Unknown';\nconst subject = $input.item.json.subject || 'No subject';\nconst from = $input.item.json.from || 'Unknown sender';\n\nconsole.log('=== Email Classification Result ===');\nconsole.log('Category:', category);\nconsole.log('Subject:', subject);\nconsole.log('From:', from);\nconsole.log('Full data:', JSON.stringify($input.item.json, null, 2));\n\nreturn [$input.item];"
+			}
+		}
+	],
+	"connections": {
+		"Gmail Trigger": {
+			"main": [
+				[
+					{
+						"node": "Text Classifier",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Text Classifier",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Text Classifier": {
+			"main": [
+				[
+					{
+						"node": "Log Result",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

@@ -1,0 +1,276 @@
+{
+	"index": 83,
+	"status": "fail",
+	"durationMs": 72445,
+	"score": 0.48000000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.7619047619047619,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 16,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 5,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not contain a n8n-nodes-base.gmailTrigger node. Instead, it uses 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll'. While this Gmail node does have 'simple: false' configured, the criterion specifically requires a gmailTrigger node type, which is not present in the workflow.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] Node 'Analyze Emails with GPT-4o-mini' user prompt (text parameter) includes: 'Subject: ${subject}', 'From: ${$json.senders[i]}', and 'Body: ${$json.emailBodies[i]}'. This includes subject, sender (from), and body (emailBodies), which is MORE than just subject and snippet. Since this is a <dont> criterion (anti-pattern), and the forbidden pattern IS present (the prompt includes more than just subject and snippet), this should be marked as VIOLATION. However, re-reading the criterion: it states the prompt 'only has the subject and snippet' as something to avoid. The actual prompt has subject, sender, and body - NOT 'only subject and snippet'. Therefore, the anti-pattern (having only subject and snippet) is NOT present. This is a PASS."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a gmailTrigger node. Instead, it uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll'. This node has 'simple: false' configured, which disables simplification. However, the criterion specifically requires a 'gmailTrigger' node type, which is not present in the workflow.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt should not only have the subject and snippet.] Node 'Analyze Emails with GPT-4o-mini' user prompt (text parameter) includes: 'Subject: ${subject}', 'From: ${$json.senders[i]}', and 'Body: ${$json.emailBodies[i]}'. However, the 'emailBodies' field comes from aggregating the 'snippet' field (as configured in the Aggregate node: fieldToAggregate: 'snippet', outputFieldName: 'emailBodies'). This means the user prompt is receiving subject, sender (from), and snippet - not the full email body. The snippet is a truncated preview, not the complete email body content."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not contain a node of type 'n8n-nodes-base.gmailTrigger'. Instead, it uses 'Get Weekend Emails' (type: n8n-nodes-base.gmail) which is a regular Gmail action node, not a trigger. While this Gmail node does have 'simple: false' configured, the criterion specifically requires a gmailTrigger node type, which is not present in the workflow."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9600000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Analyze Emails with GPT-4o-mini\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9600000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.7619047619047619,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 16,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 5,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not contain a n8n-nodes-base.gmailTrigger node. Instead, it uses 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll'. While this Gmail node does have 'simple: false' configured, the criterion specifically requires a gmailTrigger node type, which is not present in the workflow.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.] Node 'Analyze Emails with GPT-4o-mini' user prompt (text parameter) includes: 'Subject: ${subject}', 'From: ${$json.senders[i]}', and 'Body: ${$json.emailBodies[i]}'. This includes subject, sender (from), and body (emailBodies), which is MORE than just subject and snippet. Since this is a <dont> criterion (anti-pattern), and the forbidden pattern IS present (the prompt includes more than just subject and snippet), this should be marked as VIOLATION. However, re-reading the criterion: it states the prompt 'only has the subject and snippet' as something to avoid. The actual prompt has subject, sender, and body - NOT 'only subject and snippet'. Therefore, the anti-pattern (having only subject and snippet) is NOT present. This is a PASS.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain a n8n-nodes-base.gmailTrigger node. Instead, it uses 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll'. While this Gmail node does have 'simple: false' configured, the criterion specifically requires a gmailTrigger node type, which is not present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt only has the subject and snippet.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Emails with GPT-4o-mini' user prompt (text parameter) includes: 'Subject: ${subject}', 'From: ${$json.senders[i]}', and 'Body: ${$json.emailBodies[i]}'. This includes subject, sender (from), and body (emailBodies), which is MORE than just subject and snippet. Since this is a <dont> criterion (anti-pattern), and the forbidden pattern IS present (the prompt includes more than just subject and snippet), this should be marked as VIOLATION. However, re-reading the criterion: it states the prompt 'only has the subject and snippet' as something to avoid. The actual prompt has subject, sender, and body - NOT 'only subject and snippet'. Therefore, the anti-pattern (having only subject and snippet) is NOT present. This is a PASS.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not use a gmailTrigger node. Instead, it uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll'. This node has 'simple: false' configured, which disables simplification. However, the criterion specifically requires a 'gmailTrigger' node type, which is not present in the workflow.; [The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt should not only have the subject and snippet.] Node 'Analyze Emails with GPT-4o-mini' user prompt (text parameter) includes: 'Subject: ${subject}', 'From: ${$json.senders[i]}', and 'Body: ${$json.emailBodies[i]}'. However, the 'emailBodies' field comes from aggregating the 'snippet' field (as configured in the Aggregate node: fieldToAggregate: 'snippet', outputFieldName: 'emailBodies'). This means the user prompt is receiving subject, sender (from), and snippet - not the full email body. The snippet is a truncated preview, not the complete email body content.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use a gmailTrigger node. Instead, it uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll'. This node has 'simple: false' configured, which disables simplification. However, the criterion specifically requires a 'gmailTrigger' node type, which is not present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[The inputs to the AI Agent (n8n-nodes-langchain.agent) user prompt should not only have the subject and snippet.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Emails with GPT-4o-mini' user prompt (text parameter) includes: 'Subject: ${subject}', 'From: ${$json.senders[i]}', and 'Body: ${$json.emailBodies[i]}'. However, the 'emailBodies' field comes from aggregating the 'snippet' field (as configured in the Aggregate node: fieldToAggregate: 'snippet', outputFieldName: 'emailBodies'). This means the user prompt is receiving subject, sender (from), and snippet - not the full email body. The snippet is a truncated preview, not the complete email body content.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow does not contain a node of type 'n8n-nodes-base.gmailTrigger'. Instead, it uses 'Get Weekend Emails' (type: n8n-nodes-base.gmail) which is a regular Gmail action node, not a trigger. While this Gmail node does have 'simple: false' configured, the criterion specifically requires a gmailTrigger node type, which is not present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain a node of type 'n8n-nodes-base.gmailTrigger'. Instead, it uses 'Get Weekend Emails' (type: n8n-nodes-base.gmail) which is a regular Gmail action node, not a trigger. While this Gmail node does have 'simple: false' configured, the criterion specifically requires a gmailTrigger node type, which is not present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9600000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Analyze Emails with GPT-4o-mini\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

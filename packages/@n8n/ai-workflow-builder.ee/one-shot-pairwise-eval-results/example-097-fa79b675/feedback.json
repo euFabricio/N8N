@@ -1,0 +1,286 @@
+{
+	"index": 97,
+	"status": "fail",
+	"durationMs": 81750,
+	"score": 0.41750000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>', this is a generic HTTP Request node, not a service-specific node (e.g., n8n-nodes-base.apify or similar). The criterion requires using a service node, not a generic HTTP request to call their API.; [Use HTTP request node or tool to scrape linkedin.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to send a POST request with the LinkedIn profile URL in the JSON body (profileUrl field references the form input). This HTTP Request node is being used in the scraping workflow step, which violates the anti-pattern criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>' suggesting intent to use such a service, the workflow does not use an actual Apify or PhantomBuster node (e.g., n8n-nodes-base.apify or similar). The implementation uses a generic HTTP Request node instead of the provider-specific integration nodes.; [Use HTTP request node or tool to scrape linkedin.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to make a POST request with the LinkedIn profile URL in the JSON body (profileUrl field references the form input). This HTTP Request node is positioned between the form trigger and the AI Agent, clearly serving the purpose of scraping LinkedIn data, which violates the 'dont' criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>' suggesting intent to use such a service, the workflow does not use the actual Apify or PhantomBuster integration nodes (e.g., n8n-nodes-base.apify or similar). The criterion requires using the service nodes, not just calling their API via HTTP Request.; [Use HTTP request node or tool to scrape linkedin.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to make a POST request with a JSON body containing 'profileUrl' from the LinkedIn Profile URL form field. This node is positioned between the form trigger and the AI Agent, indicating it is being used to scrape LinkedIn data, which violates the 'dont' criterion."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8350000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Lead Data Structure (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"LinkedIn Lead Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8350000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>', this is a generic HTTP Request node, not a service-specific node (e.g., n8n-nodes-base.apify or similar). The criterion requires using a service node, not a generic HTTP request to call their API.; [Use HTTP request node or tool to scrape linkedin.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to send a POST request with the LinkedIn profile URL in the JSON body (profileUrl field references the form input). This HTTP Request node is being used in the scraping workflow step, which violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>', this is a generic HTTP Request node, not a service-specific node (e.g., n8n-nodes-base.apify or similar). The criterion requires using a service node, not a generic HTTP request to call their API.",
+						"color": "red"
+					},
+					{
+						"text": "[Use HTTP request node or tool to scrape linkedin.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to send a POST request with the LinkedIn profile URL in the JSON body (profileUrl field references the form input). This HTTP Request node is being used in the scraping workflow step, which violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>' suggesting intent to use such a service, the workflow does not use an actual Apify or PhantomBuster node (e.g., n8n-nodes-base.apify or similar). The implementation uses a generic HTTP Request node instead of the provider-specific integration nodes.; [Use HTTP request node or tool to scrape linkedin.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to make a POST request with the LinkedIn profile URL in the JSON body (profileUrl field references the form input). This HTTP Request node is positioned between the form trigger and the AI Agent, clearly serving the purpose of scraping LinkedIn data, which violates the 'dont' criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>' suggesting intent to use such a service, the workflow does not use an actual Apify or PhantomBuster node (e.g., n8n-nodes-base.apify or similar). The implementation uses a generic HTTP Request node instead of the provider-specific integration nodes.",
+						"color": "red"
+					},
+					{
+						"text": "[Use HTTP request node or tool to scrape linkedin.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to make a POST request with the LinkedIn profile URL in the JSON body (profileUrl field references the form input). This HTTP Request node is positioned between the form trigger and the AI Agent, clearly serving the purpose of scraping LinkedIn data, which violates the 'dont' criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>' suggesting intent to use such a service, the workflow does not use the actual Apify or PhantomBuster integration nodes (e.g., n8n-nodes-base.apify or similar). The criterion requires using the service nodes, not just calling their API via HTTP Request.; [Use HTTP request node or tool to scrape linkedin.] Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to make a POST request with a JSON body containing 'profileUrl' from the LinkedIn Profile URL form field. This node is positioned between the form trigger and the AI Agent, indicating it is being used to scrape LinkedIn data, which violates the 'dont' criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest', not a dedicated PhantomBuster or Apify node. While the URL parameter contains a placeholder '<__PLACEHOLDER_VALUE__Your Apify/PhantomBuster API endpoint__>' suggesting intent to use such a service, the workflow does not use the actual Apify or PhantomBuster integration nodes (e.g., n8n-nodes-base.apify or similar). The criterion requires using the service nodes, not just calling their API via HTTP Request.",
+						"color": "red"
+					},
+					{
+						"text": "[Use HTTP request node or tool to scrape linkedin.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Scrape LinkedIn Profile' (id: 96323258-a203-43f2-938f-28069229b4de) is of type 'n8n-nodes-base.httpRequest' and is configured to make a POST request with a JSON body containing 'profileUrl' from the LinkedIn Profile URL form field. This node is positioned between the form trigger and the AI Agent, indicating it is being used to scrape LinkedIn data, which violates the 'dont' criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8350000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Lead Data Structure (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"LinkedIn Lead Analyzer\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

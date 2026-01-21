@@ -1,0 +1,258 @@
+{
+	"index": 116,
+	"status": "fail",
+	"durationMs": 354834,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.75,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' in the workflow. The approval mechanism relies on a generic webhook wait node rather than an interactive send-and-wait operation through a communication platform."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' for the approval process. The workflow simply waits for a webhook callback rather than actively sending an approval request and waiting for a response."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' for the approval process. The workflow simply waits for a webhook callback rather than actively sending an approval request and waiting for a response."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.75,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' in the workflow. The approval mechanism relies on a generic webhook wait node rather than an interactive send-and-wait operation through a communication platform.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' in the workflow. The approval mechanism relies on a generic webhook wait node rather than an interactive send-and-wait operation through a communication platform.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' for the approval process. The workflow simply waits for a webhook callback rather than actively sending an approval request and waiting for a response.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' for the approval process. The workflow simply waits for a webhook callback rather than actively sending an approval request and waiting for a response.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.] The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' for the approval process. The workflow simply waits for a webhook callback rather than actively sending an approval request and waiting for a response.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[When approving (wait for approval), use a 'send and wait for response' operation with some node like slack, gmail, outlook using operation: sendAndWait.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a 'Wait for Approval' node (id: 2d89e4e0-96ee-4767-a021-76c02b3a44ad) of type 'n8n-nodes-base.wait' with resume mode set to 'webhook'. This is NOT a 'send and wait for response' operation. There is no Slack, Gmail, or Outlook node configured with operation 'sendAndWait' for the approval process. The workflow simply waits for a webhook callback rather than actively sending an approval request and waiting for a response.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

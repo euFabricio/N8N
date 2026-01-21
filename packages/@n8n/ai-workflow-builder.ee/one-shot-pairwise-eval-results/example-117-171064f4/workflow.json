@@ -1,0 +1,167 @@
+{
+	"name": "Hackmation Feedback Form",
+	"nodes": [
+		{
+			"id": "38278eeb-9df4-4b7a-8514-26583e0eab2d",
+			"name": "Chat Form Trigger",
+			"type": "@n8n/n8n-nodes-langchain.chatTrigger",
+			"typeVersion": 1.4,
+			"position": [240, 300],
+			"parameters": {
+				"mode": "hostedChat",
+				"public": true,
+				"initialMessages": "Welcome to the Hackmation Feedback Form! 👋\n\nLet's get started with a quick question.",
+				"availableInChat": true
+			}
+		},
+		{
+			"id": "90d4f71a-a676-4376-b39b-d963417da7b2",
+			"name": "Fetch Notion Projects",
+			"type": "n8n-nodes-base.notion",
+			"typeVersion": 2.2,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "databasePage",
+				"operation": "getAll",
+				"databaseId": "<__PLACEHOLDER_VALUE__Your Notion Database ID__>",
+				"returnAll": true,
+				"simple": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "5e9e8da4-3e9b-4156-8e0b-335530784d7f",
+			"name": "Extract Project Titles",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract project titles from Notion pages\nconst projects = $input.all().map(item => item.json.name || item.json.title || 'Untitled');\n\n// Store projects list for the agent to use\nreturn [{\n  json: {\n    projects: projects,\n    projectsList: projects.join(', '),\n    chatInput: $('Chat Form Trigger').first().json.chatInput\n  }\n}];"
+			}
+		},
+		{
+			"id": "fd8f84d8-fd56-498d-a2e0-89c657b3f861",
+			"name": "Form Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1140, 300],
+			"parameters": {
+				"text": "={{ $json.chatInput }}",
+				"options": {
+					"systemMessage": "You are a helpful form assistant collecting feedback about a hackmation event.\n\nAvailable projects: {{ $json.projectsList }}\n\nYour job is to guide users through this multi-step form:\n\nSTEP 1: Ask \"Did you take part in the hackmation?\" (yes/no)\n\nIf YES, proceed to STEP 2:\n- Ask: \"How much did you enjoy the hackmation?\" (scale of 1 to 5)\n- Ask: \"Which project did you work on?\" (must be one from the available projects list)\n- Ask: \"To release an MVP of your project, how many days/weeks of how many people's time would be required?\" (free text, example: 1 FE, 1 BE - 2 weeks each)\n\nIf NO, proceed to STEP 3:\n- Ask: \"Which was your favourite hackmation project?\" (must be one from the available projects list)\n\nAfter collecting all required information, respond with EXACTLY this format:\n{\n  \"formComplete\": true,\n  \"participated\": true/false,\n  \"enjoymentRating\": 1-5 (only if participated),\n  \"workedOnProject\": \"project name\" (only if participated),\n  \"mvpEstimate\": \"estimate text\" (only if participated),\n  \"favouriteProject\": \"project name\" (only if didn't participate)\n}\n\nBe conversational and friendly. Ask one question at a time. Validate that project names match the available list."
+				}
+			}
+		},
+		{
+			"id": "6cf59886-381b-4ca6-bf71-e64adddd3202",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 750],
+			"parameters": {
+				"model": "gpt-4",
+				"options": {
+					"temperature": 0.7
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "337d219a-bcb8-4436-b795-d96d9895b41f",
+			"name": "Parse Form Response",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract the agent's response\nconst agentOutput = $input.first().json.output;\n\n// Try to parse JSON from the response\nlet formData;\ntry {\n  // Look for JSON in the response\n  const jsonMatch = agentOutput.match(/{[sS]*}/);\n  if (jsonMatch) {\n    formData = JSON.parse(jsonMatch[0]);\n  } else {\n    // Form not complete yet, return empty to continue conversation\n    return [];\n  }\n} catch (e) {\n  // Not valid JSON yet, continue conversation\n  return [];\n}\n\n// Check if form is complete\nif (!formData.formComplete) {\n  return [];\n}\n\n// Prepare data for Google Sheets\nconst sheetRow = {\n  timestamp: new Date().toISOString(),\n  participated: formData.participated ? 'Yes' : 'No',\n  enjoymentRating: formData.enjoymentRating || 'N/A',\n  workedOnProject: formData.workedOnProject || 'N/A',\n  mvpEstimate: formData.mvpEstimate || 'N/A',\n  favouriteProject: formData.favouriteProject || 'N/A'\n};\n\nreturn [{ json: sheetRow }];"
+			}
+		},
+		{
+			"id": "9cf5ffe7-70fa-4143-aa7b-f65b5a50bfc3",
+			"name": "Write to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1740, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": "<__PLACEHOLDER_VALUE__Your Google Sheets Document ID__>",
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Form Responses)__>",
+				"options": {
+					"useAppend": true
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Chat Form Trigger": {
+			"main": [
+				[
+					{
+						"node": "Fetch Notion Projects",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Notion Projects": {
+			"main": [
+				[
+					{
+						"node": "Extract Project Titles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Project Titles": {
+			"main": [
+				[
+					{
+						"node": "Form Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Form Agent": {
+			"main": [
+				[
+					{
+						"node": "Parse Form Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Form Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Parse Form Response": {
+			"main": [
+				[
+					{
+						"node": "Write to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

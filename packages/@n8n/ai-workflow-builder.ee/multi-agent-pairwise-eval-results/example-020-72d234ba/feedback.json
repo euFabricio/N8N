@@ -1,0 +1,282 @@
+{
+	"index": 20,
+	"status": "fail",
+	"durationMs": 232773,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn profile data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.",
+						"color": "red"
+					},
+					{
+						"text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn profile data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn profile data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.",
+						"color": "red"
+					},
+					{
+						"text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a service like PhantomBuster or Apify to scrap linkedin data.] No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.; [Use an n8n form as a workflow trigger with option to enter linkedin profile URL.] The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a service like PhantomBuster or Apify to scrap linkedin data.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No PhantomBuster or Apify node is present in the workflow. The workflow starts with a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook) that receives LinkedIn data via POST request, but there is no evidence of any scraping service being used to obtain the LinkedIn data.",
+						"color": "red"
+					},
+					{
+						"text": "[Use an n8n form as a workflow trigger with option to enter linkedin profile URL.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow trigger is a webhook node 'Receive LinkedIn Profile' (type: n8n-nodes-base.webhook, id: 51e390f3-fab0-404d-8c96-c8582a5d831a) configured with httpMethod: POST and path: 'linkedin-lead'. There is no n8n form trigger node present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,38 @@
+You are building an n8n AI agent workflow for automated ebook creation.
+
+Goal:
+Create a fully automated ebook creation agent that operates autonomously without human input.
+
+Workflow Requirements:
+
+1. Use an AI Agent (n8n-nodes-langchain.agent) connected to an OpenAI Chat Model (n8n-nodes-langchain.lmChatOpenAi) to autonomously select one profitable ebook topic focused on beginner or practical niches.
+
+2. Connect a Structured Output Parser (n8n-nodes-langchain.outputParserStructured) to the AI Agent to structure the AI's output properly.
+
+3. Generate a complete ebook with the following components:
+   - Title
+   - Introduction
+   - 5 short chapters with actionable content
+   - Conclusion
+   - Written in beginner-friendly English
+
+4. Structure the content clearly and professionally, ensuring chapters use a consistent data structure (such as an array format) that makes concatenation straightforward.
+
+5. Save the complete ebook content as a file.
+
+6. Upload the file to Google Drive using the Google Drive node.
+
+7. Name the file dynamically using the generated ebook title.
+
+8. Format the ebook so it's ready to be sold as a digital product.
+
+Constraints:
+- Do NOT include payment setup
+- Do NOT publish to Amazon
+- Do NOT include any steps that require user input or questions
+- Keep the workflow simple and editable
+- Use OpenAI for all content generation
+- Use Google Drive for file storage
+
+Output:
+Create a working n8n workflow with clear nodes and proper connections between the AI Agent, OpenAI Chat Model, Structured Output Parser, and Google Drive nodes.

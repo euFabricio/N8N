@@ -1,0 +1,284 @@
+{
+	"index": 46,
+	"status": "fail",
+	"durationMs": 65066,
+	"score": 0.48000000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).] No If or Switch nodes are present in the workflow. The workflow contains nodes: chatTrigger, notion, code, agent, lmChatOpenAi, and googleSheets, but no flow logic nodes like 'n8n-nodes-base.if' or 'n8n-nodes-base.switch'.; [The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).] The workflow contains zero form nodes. While there is a 'Form Chat Interface' node (type: @n8n/n8n-nodes-langchain.chatTrigger), this is a chat trigger, not a form node. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).] VIOLATION: The workflow does NOT contain any flow logic nodes. No nodes of type 'n8n-nodes-base.if' or 'n8n-nodes-base.switch' are present in the workflow. The nodes present are: chatTrigger, notion, code (2 instances), agent, lmChatOpenAi, and googleSheets. While the Form Agent node contains conditional logic in its prompt text (asking different questions based on participation), this is implemented within the AI agent's behavior, not through explicit If or Switch nodes.; [The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).] VIOLATION: The workflow does NOT contain 2 or more form nodes. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow. The workflow uses a Chat Trigger node (type: '@n8n/n8n-nodes-langchain.chatTrigger') instead of traditional form nodes. Only 1 trigger node exists in the entire workflow, which does not meet the requirement of 2+ form nodes."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).] No If or Switch nodes are present in the workflow. The workflow contains nodes: chatTrigger, notion, code, agent, lmChatOpenAi, and googleSheets, but no flow logic nodes like 'n8n-nodes-base.if' or 'n8n-nodes-base.switch'.; [The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).] The workflow contains zero form nodes. While there is a 'Form Chat Interface' node (type: @n8n/n8n-nodes-langchain.chatTrigger), this is a chat trigger, not a form node. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9600000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Form Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9600000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).] No If or Switch nodes are present in the workflow. The workflow contains nodes: chatTrigger, notion, code, agent, lmChatOpenAi, and googleSheets, but no flow logic nodes like 'n8n-nodes-base.if' or 'n8n-nodes-base.switch'.; [The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).] The workflow contains zero form nodes. While there is a 'Form Chat Interface' node (type: @n8n/n8n-nodes-langchain.chatTrigger), this is a chat trigger, not a form node. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).]",
+						"color": "yellow"
+					},
+					{
+						"text": "No If or Switch nodes are present in the workflow. The workflow contains nodes: chatTrigger, notion, code, agent, lmChatOpenAi, and googleSheets, but no flow logic nodes like 'n8n-nodes-base.if' or 'n8n-nodes-base.switch'.",
+						"color": "red"
+					},
+					{
+						"text": "[The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains zero form nodes. While there is a 'Form Chat Interface' node (type: @n8n/n8n-nodes-langchain.chatTrigger), this is a chat trigger, not a form node. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).] VIOLATION: The workflow does NOT contain any flow logic nodes. No nodes of type 'n8n-nodes-base.if' or 'n8n-nodes-base.switch' are present in the workflow. The nodes present are: chatTrigger, notion, code (2 instances), agent, lmChatOpenAi, and googleSheets. While the Form Agent node contains conditional logic in its prompt text (asking different questions based on participation), this is implemented within the AI agent's behavior, not through explicit If or Switch nodes.; [The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).] VIOLATION: The workflow does NOT contain 2 or more form nodes. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow. The workflow uses a Chat Trigger node (type: '@n8n/n8n-nodes-langchain.chatTrigger') instead of traditional form nodes. Only 1 trigger node exists in the entire workflow, which does not meet the requirement of 2+ form nodes.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: The workflow does NOT contain any flow logic nodes. No nodes of type 'n8n-nodes-base.if' or 'n8n-nodes-base.switch' are present in the workflow. The nodes present are: chatTrigger, notion, code (2 instances), agent, lmChatOpenAi, and googleSheets. While the Form Agent node contains conditional logic in its prompt text (asking different questions based on participation), this is implemented within the AI agent's behavior, not through explicit If or Switch nodes.",
+						"color": "red"
+					},
+					{
+						"text": "[The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).]",
+						"color": "yellow"
+					},
+					{
+						"text": "VIOLATION: The workflow does NOT contain 2 or more form nodes. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow. The workflow uses a Chat Trigger node (type: '@n8n/n8n-nodes-langchain.chatTrigger') instead of traditional form nodes. Only 1 trigger node exists in the entire workflow, which does not meet the requirement of 2+ form nodes.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).] No If or Switch nodes are present in the workflow. The workflow contains nodes: chatTrigger, notion, code, agent, lmChatOpenAi, and googleSheets, but no flow logic nodes like 'n8n-nodes-base.if' or 'n8n-nodes-base.switch'.; [The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).] The workflow contains zero form nodes. While there is a 'Form Chat Interface' node (type: @n8n/n8n-nodes-langchain.chatTrigger), this is a chat trigger, not a form node. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The workflow has flow logic nodes such as If (n8n-nodes-base.if) or Switch (n8n-nodes-base.switch).]",
+						"color": "yellow"
+					},
+					{
+						"text": "No If or Switch nodes are present in the workflow. The workflow contains nodes: chatTrigger, notion, code, agent, lmChatOpenAi, and googleSheets, but no flow logic nodes like 'n8n-nodes-base.if' or 'n8n-nodes-base.switch'.",
+						"color": "red"
+					},
+					{
+						"text": "[The workflow contains 2+ form nodes, for example, Form (n8n-nodes-base.form) and Form trigger (n8n-nodes-base.formTrigger).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains zero form nodes. While there is a 'Form Chat Interface' node (type: @n8n/n8n-nodes-langchain.chatTrigger), this is a chat trigger, not a form node. No nodes of type 'n8n-nodes-base.form' or 'n8n-nodes-base.formTrigger' are present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9600000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Form Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,461 @@
+{
+	"name": "Eco Gaming Community Discord Rules Chatbot",
+	"nodes": [
+		{
+			"id": "b1c01a94-1c84-492a-bc65-0d72ea4d2d24",
+			"name": "Load Rules Schedule",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 3,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "813948f5-e65b-4d78-b2c7-1f0d661c43a0",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "docIds",
+							"value": "[\"DOC_ID_1\", \"DOC_ID_2\"]",
+							"type": "array"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "8b79bf4d-7568-4e39-8181-32428c38a3f7",
+			"name": "Get Community Rules",
+			"type": "n8n-nodes-base.googleDocs",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "document",
+				"operation": "get",
+				"documentURL": "={{ $json.docIds }}",
+				"simple": true
+			}
+		},
+		{
+			"id": "60d8b55e-e316-4699-bc46-3deb367943be",
+			"name": "OpenAI Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "35b104eb-31c5-46c1-9e52-6872defeb25e",
+			"name": "Text Splitter",
+			"type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"chunkSize": 1000,
+				"chunkOverlap": 200
+			}
+		},
+		{
+			"id": "9abf5292-75c1-4ff2-a9ac-d4782eda4d2f",
+			"name": "Document Loader",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [250, 450],
+			"parameters": {
+				"dataType": "json",
+				"textSplittingMode": "custom"
+			}
+		},
+		{
+			"id": "4430c083-51f7-461f-84a8-1bfc11cf79ef",
+			"name": "Rules Vector Store",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "insert"
+			}
+		},
+		{
+			"id": "c13a1af1-da36-4564-8bb1-6cd26eb3a124",
+			"name": "Discord Trigger",
+			"type": "n8n-nodes-base.discord",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "get",
+				"guildId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__YOUR_DISCORD_SERVER_ID__>"
+				},
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__YOUR_DISCORD_CHANNEL_ID__>"
+				},
+				"messageId": "<__PLACEHOLDER_VALUE__YOUR_DISCORD_MESSAGE_ID__>"
+			},
+			"webhookId": "25708678-f4bf-4d45-b190-ecffed43301c"
+		},
+		{
+			"id": "d52573eb-53bd-40eb-8e81-38930a6fb365",
+			"name": "Extract Message Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "userMessage",
+							"value": "={{ $json.content }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "userId",
+							"value": "={{ $json.author.id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "channelId",
+							"value": "={{ $json.channel_id }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "messageId",
+							"value": "={{ $json.id }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "3b502e6e-ee66-448c-a212-47f314e01fad",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "f56ec058-be39-445a-9c80-e9c434d8e8bf",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "5abdb824-51be-49cc-8bbf-86c57ebee6fd",
+			"name": "Rules Retrieval Tool",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "retrieve-as-tool",
+				"toolDescription": "Search through the Eco gaming community rulesets to find information about rules, policies, and procedures. Use this tool to answer questions about what players can and cannot do, including judiciary courts, player interactions, and community guidelines.",
+				"topK": 5
+			}
+		},
+		{
+			"id": "b2254b10-1ff0-42b4-b3c4-11de56c36796",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "fromJson",
+				"jsonSchemaExample": "{\n\t\"response\": \"The chatbot response message to send to the Discord user\"\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "5a1069cf-ba8c-4150-b2a8-77e097383db2",
+			"name": "Rules Chatbot Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "={{ $('Extract Message Data').item.json.userMessage }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a helpful assistant for the Eco gaming community. Your role is to help players understand the community rules and guidelines.\n\nWhen a player asks a question:\n1. Use the Community Rules Knowledge Base tool to search for relevant information\n2. Provide clear, accurate answers based on the rules\n3. If the rules don't cover a specific situation, acknowledge this and suggest the player contact a moderator\n4. Be friendly and helpful, but always prioritize accuracy\n5. For questions about judiciary courts, player disputes, or legal matters, cite the specific rules that apply\n\nAlways format your response as a structured output with a clear, conversational message for the Discord channel."
+				}
+			}
+		},
+		{
+			"id": "8fc8934c-3b80-4700-acfa-7c6ba9a9f77f",
+			"name": "Format Discord Response",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "channelId",
+							"value": "={{ $('Extract Message Data').item.json.channelId }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "content",
+							"value": "={{ $json.output.response }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "6534e561-e23f-43a6-ac14-21f699f598db",
+			"name": "Send Discord Response",
+			"type": "n8n-nodes-base.discord",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"authentication": "botToken",
+				"guildId": {
+					"__rl": true,
+					"mode": "id",
+					"value": ""
+				},
+				"sendTo": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "={{ $json.channelId }}"
+				},
+				"content": "={{ $json.content }}"
+			},
+			"webhookId": "9bf323b4-acb3-4e98-811d-30d47b3a8134"
+		},
+		{
+			"id": "7ead0f84-f751-40f4-98df-8cede44f7927",
+			"name": "Discord Message Check",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [2042, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "seconds",
+							"secondsInterval": 30
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"Load Rules Schedule": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Community Rules",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Community Rules": {
+			"main": [
+				[
+					{
+						"node": "Rules Vector Store",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Rules Vector Store",
+						"type": "ai_embedding",
+						"index": 0
+					},
+					{
+						"node": "Rules Retrieval Tool",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Text Splitter": {
+			"ai_textSplitter": [
+				[
+					{
+						"node": "Document Loader",
+						"type": "ai_textSplitter",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Document Loader": {
+			"ai_document": [
+				[
+					{
+						"node": "Rules Vector Store",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Discord Trigger": {
+			"main": [
+				[
+					{
+						"node": "Extract Message Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Message Data": {
+			"main": [
+				[
+					{
+						"node": "Rules Chatbot Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Rules Chatbot Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Rules Chatbot Agent",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Rules Retrieval Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Rules Chatbot Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Rules Chatbot Agent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Rules Chatbot Agent": {
+			"main": [
+				[
+					{
+						"node": "Format Discord Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Discord Response": {
+			"main": [
+				[
+					{
+						"node": "Send Discord Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Discord Message Check": {
+			"main": [
+				[
+					{
+						"node": "Discord Trigger",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

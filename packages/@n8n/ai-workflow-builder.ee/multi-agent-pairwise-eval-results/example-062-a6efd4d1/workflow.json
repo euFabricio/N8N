@@ -1,0 +1,295 @@
+{
+	"name": "Daily Drone News Twitter Automation with Email Report",
+	"nodes": [
+		{
+			"id": "65467a3c-dd57-429a-86a3-a9c9f97b6ac1",
+			"name": "Daily 9 AM Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "a916932f-2c4a-40e9-8cac-5e70d735deb0",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "searchQuery",
+							"value": "latest drone news",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "numberOfArticles",
+							"value": 5,
+							"type": "number"
+						},
+						{
+							"id": "id-3",
+							"name": "adminEmail",
+							"value": "admin@example.com",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "1d545871-4130-407b-9b34-592ba2338b73",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "69452123-4fce-4a08-a1f0-e7b95815c00b",
+			"name": "SerpAPI Search Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"options": {
+					"n": 5
+				}
+			}
+		},
+		{
+			"id": "218366c2-c2aa-4c03-80a2-d73aa926d03a",
+			"name": "AI Agent - Drone News",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "={{ 'Search for ' + $('Workflow Configuration').item.json.numberOfArticles + ' latest articles about: ' + $('Workflow Configuration').item.json.searchQuery }}",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a drone news curator and social media manager. Your task is to:\n1. Search for the latest 5 drone news articles using the search tool\n2. For each article, create a concise, engaging Twitter post (under 280 characters)\n3. Include the article title, key insight, and URL in each post\n4. Return your response as a JSON array with this exact structure: [{\"title\": \"article title\", \"post\": \"tweet text\", \"url\": \"article url\"}]\n\nMake the posts informative and engaging for a tech-savvy audience interested in drone technology."
+				}
+			}
+		},
+		{
+			"id": "cdbae061-1b8b-485e-8b96-7012c6c4162d",
+			"name": "Split Posts",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "output",
+				"include": "noOtherFields"
+			}
+		},
+		{
+			"id": "d05b31f4-3bb9-410e-a6e8-1ae96df44e09",
+			"name": "Post to Twitter",
+			"type": "n8n-nodes-base.twitter",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "tweet",
+				"operation": "create",
+				"text": "={{ $json.post }}"
+			}
+		},
+		{
+			"id": "424136a5-d3cd-493c-83d6-c75d88829ca0",
+			"name": "Aggregate Posted Tweets",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "data",
+				"include": "allFields",
+				"options": {}
+			}
+		},
+		{
+			"id": "ba45ea51-bbe5-425f-8ccc-da6c2532154b",
+			"name": "Format Summary Report",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "subject",
+							"value": "Daily Drone News - Twitter Posts Summary",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "reportDate",
+							"value": "={{ new Date().toLocaleDateString() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "totalPosts",
+							"value": "={{ $('Aggregate Posted Tweets').item.json.data.length }}",
+							"type": "number"
+						},
+						{
+							"id": "id-4",
+							"name": "summaryText",
+							"value": "={{ 'Posted ' + $('Aggregate Posted Tweets').item.json.data.length + ' drone news tweets on ' + new Date().toLocaleDateString() + ':\\n\\n' + $('Aggregate Posted Tweets').item.json.data.map((item, i) => (i+1) + '. ' + item.post + '\\n   URL: ' + item.url).join('\\n\\n') }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "1c7822b0-c0d5-47d9-ac08-51c415687053",
+			"name": "Send Summary Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "={{ $('Workflow Configuration').item.json.adminEmail }}",
+				"subject": "={{ $json.subject }}",
+				"emailType": "text",
+				"message": "={{ $json.summaryText }}"
+			},
+			"webhookId": "b2474f4d-78c1-416f-bfce-94a3d7a14a8a"
+		}
+	],
+	"connections": {
+		"Daily 9 AM Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "AI Agent - Drone News",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "AI Agent - Drone News",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SerpAPI Search Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "AI Agent - Drone News",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"AI Agent - Drone News": {
+			"main": [
+				[
+					{
+						"node": "Split Posts",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Posts": {
+			"main": [
+				[
+					{
+						"node": "Post to Twitter",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Post to Twitter": {
+			"main": [
+				[
+					{
+						"node": "Aggregate Posted Tweets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Aggregate Posted Tweets": {
+			"main": [
+				[
+					{
+						"node": "Format Summary Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Summary Report": {
+			"main": [
+				[
+					{
+						"node": "Send Summary Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

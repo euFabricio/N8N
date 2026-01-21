@@ -1,0 +1,120 @@
+{
+	"name": "Zoom Summary to HighLevel Notes",
+	"nodes": [
+		{
+			"id": "b4840ac0-9322-407c-9c1c-49c3b6708c4f",
+			"name": "Zoom Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [240, 300],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "zoom-meeting-summary",
+				"responseMode": "onReceived"
+			}
+		},
+		{
+			"id": "35d89325-5925-4183-8db2-36934d2dcba8",
+			"name": "Process Summary with OpenAI",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "text",
+				"operation": "response",
+				"modelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-4o-mini"
+				},
+				"responses": {
+					"values": [
+						{
+							"type": "text",
+							"role": "system",
+							"content": "You are a helpful assistant that reformats Zoom meeting summaries into clear, concise notes suitable for CRM records. Extract key points, action items, and important details."
+						},
+						{
+							"type": "text",
+							"role": "user",
+							"content": "={{ JSON.stringify($json) }}"
+						}
+					]
+				},
+				"simplify": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "f38fabd0-b557-45cf-8ece-f40cd56bb6df",
+			"name": "Search Contact by Email",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"resource": "contact",
+				"operation": "getAll",
+				"returnAll": false,
+				"limit": 1,
+				"filters": {
+					"email": "<__PLACEHOLDER_VALUE__Participant email from Zoom data - e.g., ={{ $json.payload.object.participant.email }}__>"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "90aad3c7-7e8e-49da-b733-a4f71db453fc",
+			"name": "Create Note on Contact",
+			"type": "n8n-nodes-base.highLevel",
+			"typeVersion": 2,
+			"position": [1140, 300],
+			"parameters": {
+				"resource": "task",
+				"operation": "create",
+				"contactId": "={{ $json.id }}",
+				"title": "Zoom Meeting Summary - {{ $now.format(\"yyyy-MM-dd\") }}",
+				"dueDate": "={{ $now.plus({ days: 7 }).toISO() }}",
+				"completed": false,
+				"additionalFields": {
+					"description": "={{ $node[\"Process Summary with OpenAI\"].json.message.content }}"
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Zoom Webhook": {
+			"main": [
+				[
+					{
+						"node": "Process Summary with OpenAI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Process Summary with OpenAI": {
+			"main": [
+				[
+					{
+						"node": "Search Contact by Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Contact by Email": {
+			"main": [
+				[
+					{
+						"node": "Create Note on Contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

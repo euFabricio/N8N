@@ -1,0 +1,306 @@
+{
+	"index": 35,
+	"status": "fail",
+	"durationMs": 175942,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage set to 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system prompt does not include any displayName/name, description, or purpose of attached tools. In fact, no tools are attached to this AI Agent node (no ai_tool connections exist in the connections object for 'Analyze Ticket').; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' While this mentions analyzing tickets and generating SQL queries, it does NOT explicitly instruct the agent to: (a) analyze the ticket for missing data (implied but not explicit instruction), (b) fetch the data from Snowflake (only mentions generating queries, not executing them), and (c) update the ticket (no mention of updating Asana tickets at all). The system prompt lacks comprehensive instructions for all three required tasks.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has no ai_tool connections in the connections object. The workflow contains 'n8n-nodes-base.snowflake' and 'n8n-nodes-base.asana' nodes, but these are regular action nodes, not tool nodes (n8n-nodes-base.snowflakeTool and n8n-nodes-base.asanaTool). No Snowflake tool or Asana tool nodes are attached to the AI Agent."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage: 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system prompt does not include any information about attached tools, their displayName/name, description, or purpose. No tools are actually attached to the AI Agent via ai_tool connections.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] Node 'Analyze Ticket' systemMessage mentions analyzing tickets and generating SQL queries, but does not explicitly instruct the agent to perform all three tasks: (a) analyze ticket for missing data - partially mentioned, (b) fetch data from Snowflake - not instructed (only mentions generating queries), and (c) updating the ticket - completely absent from the system prompt. The system prompt lacks comprehensive instructions for the complete workflow.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] The AI Agent node 'Analyze Ticket' has no ai_tool connections in the workflow. The connections object shows only ai_languageModel and ai_outputParser connections to the agent. There are no nodes of type 'n8n-nodes-base.snowflakeTool' or 'n8n-nodes-base.asanaTool' in the workflow. Instead, regular 'n8n-nodes-base.snowflake' and 'n8n-nodes-base.asana' nodes are used as separate workflow steps, not as tools attached to the agent."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has system message: 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system message does not include any information about attached tools, their displayName/name, description, or purpose. No tools are actually attached to the AI Agent node via ai_tool connections.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] Node 'Analyze Ticket' system message mentions analyzing tickets and generating SQL queries, but does not explicitly instruct the agent to: (a) analyze the ticket for missing data (implied but not explicit), (b) fetch the data from Snowflake (only mentions generating queries, not executing them), and (c) updating the ticket (no mention of this task at all). The system message lacks comprehensive instructions for all three required tasks.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] The AI Agent node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has no ai_tool connections in the workflow. The workflow uses regular n8n-nodes-base.snowflake and n8n-nodes-base.asana nodes in the main execution flow, but does not use n8n-nodes-base.snowflakeTool or n8n-nodes-base.asanaTool nodes attached to the AI Agent. No tool nodes are present in the workflow at all."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage set to 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system prompt does not include any displayName/name, description, or purpose of attached tools. In fact, no tools are attached to this AI Agent node (no ai_tool connections exist in the connections object for 'Analyze Ticket').; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' While this mentions analyzing tickets and generating SQL queries, it does NOT explicitly instruct the agent to: (a) analyze the ticket for missing data (implied but not explicit instruction), (b) fetch the data from Snowflake (only mentions generating queries, not executing them), and (c) update the ticket (no mention of updating Asana tickets at all). The system prompt lacks comprehensive instructions for all three required tasks.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has no ai_tool connections in the connections object. The workflow contains 'n8n-nodes-base.snowflake' and 'n8n-nodes-base.asana' nodes, but these are regular action nodes, not tool nodes (n8n-nodes-base.snowflakeTool and n8n-nodes-base.asanaTool). No Snowflake tool or Asana tool nodes are attached to the AI Agent.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage set to 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system prompt does not include any displayName/name, description, or purpose of attached tools. In fact, no tools are attached to this AI Agent node (no ai_tool connections exist in the connections object for 'Analyze Ticket').",
+						"color": "red"
+					},
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' While this mentions analyzing tickets and generating SQL queries, it does NOT explicitly instruct the agent to: (a) analyze the ticket for missing data (implied but not explicit instruction), (b) fetch the data from Snowflake (only mentions generating queries, not executing them), and (c) update the ticket (no mention of updating Asana tickets at all). The system prompt lacks comprehensive instructions for all three required tasks.",
+						"color": "red"
+					},
+					{
+						"text": "[Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has no ai_tool connections in the connections object. The workflow contains 'n8n-nodes-base.snowflake' and 'n8n-nodes-base.asana' nodes, but these are regular action nodes, not tool nodes (n8n-nodes-base.snowflakeTool and n8n-nodes-base.asanaTool). No Snowflake tool or Asana tool nodes are attached to the AI Agent.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage: 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system prompt does not include any information about attached tools, their displayName/name, description, or purpose. No tools are actually attached to the AI Agent via ai_tool connections.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] Node 'Analyze Ticket' systemMessage mentions analyzing tickets and generating SQL queries, but does not explicitly instruct the agent to perform all three tasks: (a) analyze ticket for missing data - partially mentioned, (b) fetch data from Snowflake - not instructed (only mentions generating queries), and (c) updating the ticket - completely absent from the system prompt. The system prompt lacks comprehensive instructions for the complete workflow.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] The AI Agent node 'Analyze Ticket' has no ai_tool connections in the workflow. The connections object shows only ai_languageModel and ai_outputParser connections to the agent. There are no nodes of type 'n8n-nodes-base.snowflakeTool' or 'n8n-nodes-base.asanaTool' in the workflow. Instead, regular 'n8n-nodes-base.snowflake' and 'n8n-nodes-base.asana' nodes are used as separate workflow steps, not as tools attached to the agent.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has systemMessage: 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system prompt does not include any information about attached tools, their displayName/name, description, or purpose. No tools are actually attached to the AI Agent via ai_tool connections.",
+						"color": "red"
+					},
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' systemMessage mentions analyzing tickets and generating SQL queries, but does not explicitly instruct the agent to perform all three tasks: (a) analyze ticket for missing data - partially mentioned, (b) fetch data from Snowflake - not instructed (only mentions generating queries), and (c) updating the ticket - completely absent from the system prompt. The system prompt lacks comprehensive instructions for the complete workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node 'Analyze Ticket' has no ai_tool connections in the workflow. The connections object shows only ai_languageModel and ai_outputParser connections to the agent. There are no nodes of type 'n8n-nodes-base.snowflakeTool' or 'n8n-nodes-base.asanaTool' in the workflow. Instead, regular 'n8n-nodes-base.snowflake' and 'n8n-nodes-base.asana' nodes are used as separate workflow steps, not as tools attached to the agent.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has system message: 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system message does not include any information about attached tools, their displayName/name, description, or purpose. No tools are actually attached to the AI Agent node via ai_tool connections.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] Node 'Analyze Ticket' system message mentions analyzing tickets and generating SQL queries, but does not explicitly instruct the agent to: (a) analyze the ticket for missing data (implied but not explicit), (b) fetch the data from Snowflake (only mentions generating queries, not executing them), and (c) updating the ticket (no mention of this task at all). The system message lacks comprehensive instructions for all three required tasks.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] The AI Agent node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has no ai_tool connections in the workflow. The workflow uses regular n8n-nodes-base.snowflake and n8n-nodes-base.asana nodes in the main execution flow, but does not use n8n-nodes-base.snowflakeTool or n8n-nodes-base.asanaTool nodes attached to the AI Agent. No tool nodes are present in the workflow at all.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has system message: 'You are a data analyst assistant that identifies missing information in Asana tickets and generates SQL queries to retrieve that data from Snowflake. Analyze the ticket thoroughly and determine what critical fields are missing or incomplete.' This system message does not include any information about attached tools, their displayName/name, description, or purpose. No tools are actually attached to the AI Agent node via ai_tool connections.",
+						"color": "red"
+					},
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Analyze Ticket' system message mentions analyzing tickets and generating SQL queries, but does not explicitly instruct the agent to: (a) analyze the ticket for missing data (implied but not explicit), (b) fetch the data from Snowflake (only mentions generating queries, not executing them), and (c) updating the ticket (no mention of this task at all). The system message lacks comprehensive instructions for all three required tasks.",
+						"color": "red"
+					},
+					{
+						"text": "[Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node 'Analyze Ticket' (type: @n8n/n8n-nodes-langchain.agent) has no ai_tool connections in the workflow. The workflow uses regular n8n-nodes-base.snowflake and n8n-nodes-base.asana nodes in the main execution flow, but does not use n8n-nodes-base.snowflakeTool or n8n-nodes-base.asanaTool nodes attached to the AI Agent. No tool nodes are present in the workflow at all.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

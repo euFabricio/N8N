@@ -1,0 +1,258 @@
+{
+	"index": 90,
+	"status": "fail",
+	"durationMs": 46474,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without a mode property, indicating it's not using mode: list."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without mode: list. The configuration shows: documentId: {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"} and sheetName: \"<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>\"."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without a mode property, indicating it's not using mode: list."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without a mode property, indicating it's not using mode: list.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without a mode property, indicating it's not using mode: list.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without mode: list. The configuration shows: documentId: {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"} and sheetName: \"<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>\".",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without mode: list. The configuration shows: documentId: {\"__rl\": true, \"mode\": \"url\", \"value\": \"<__PLACEHOLDER_VALUE__...>\"} and sheetName: \"<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>\".",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.] Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without a mode property, indicating it's not using mode: list.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use documentId: mode: list and sheetName: mode: list in the google sheets node to point to a sheet.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Write to Google Sheets' (type: n8n-nodes-base.googleSheets) has documentId.mode set to 'url' instead of 'list', and sheetName is configured as a plain string '<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>' without a mode property, indicating it's not using mode: list.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

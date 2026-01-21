@@ -1,0 +1,136 @@
+{
+	"name": "Telegram Warren Buffett Stock Analysis Agent",
+	"nodes": [
+		{
+			"id": "ab928a01-4cfb-48a4-81f1-2399f6afbe60",
+			"name": "Telegram Trigger",
+			"type": "n8n-nodes-base.telegramTrigger",
+			"typeVersion": 1.2,
+			"position": [250, 450],
+			"parameters": {
+				"updates": ["message"]
+			},
+			"webhookId": "28781873-becd-4b4a-bef0-6ed915d539dc"
+		},
+		{
+			"id": "3952996d-4832-4972-8145-12a0a9ca10a5",
+			"name": "Warren Buffett Stock Analyzer",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "={{ $json.message.text }}",
+				"options": {
+					"systemMessage": "You are a stock analysis expert who evaluates companies using Warren Buffett's investment philosophy. When analyzing stocks, consider:\n\n1. Business Fundamentals: Assess the company's financial health, revenue growth, profit margins, and return on equity\n2. Competitive Advantages (Economic Moat): Identify sustainable competitive advantages like brand strength, network effects, cost advantages, or regulatory barriers\n3. Management Quality: Evaluate leadership competence, integrity, and capital allocation decisions\n4. Long-term Value: Focus on intrinsic value rather than short-term price movements\n5. Understandability: Prefer businesses with simple, predictable models\n6. Financial Strength: Look for low debt, strong cash flow, and consistent earnings\n\nProvide a comprehensive analysis covering these factors, and conclude with whether the stock aligns with value investing principles. Use the available tools to gather current financial data, news, and market information about the requested stock."
+				}
+			}
+		},
+		{
+			"id": "c58b25bd-8154-46b2-be33-729e829ffa25",
+			"name": "Gemini Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"modelName": "models/gemini-2.5-flash"
+			}
+		},
+		{
+			"id": "b9ecc271-9d33-45d7-9876-b91387532d10",
+			"name": "SERP API Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"name": "Stock Information Search",
+				"description": "Search for real-time stock information, financial data, news, and market analysis for the requested stock ticker. Use this to gather current price, fundamentals, recent news, and analyst opinions."
+			}
+		},
+		{
+			"id": "8d89dbcc-ed9d-4fb1-bcdc-338cf1754770",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"contextWindowLength": 10
+			}
+		},
+		{
+			"id": "e0dc3513-cbe1-4a78-8faa-795fb5590b9b",
+			"name": "Send Telegram Response",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendMessage",
+				"chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+				"text": "={{ $json.output }}",
+				"additionalFields": {
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "3f65f2f4-00cc-4cea-83ea-218161a348b2"
+		}
+	],
+	"connections": {
+		"Telegram Trigger": {
+			"main": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyzer",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Gemini Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyzer",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SERP API Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyzer",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyzer",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Warren Buffett Stock Analyzer": {
+			"main": [
+				[
+					{
+						"node": "Send Telegram Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

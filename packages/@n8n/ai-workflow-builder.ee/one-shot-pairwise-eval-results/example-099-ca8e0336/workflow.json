@@ -1,0 +1,497 @@
+{
+	"name": "AI-Powered Google Drive Organizer",
+	"nodes": [
+		{
+			"id": "fc477fc8-6c97-47bf-b6f7-0db7d40cfcfb",
+			"name": "Twice Daily Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 400],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "hours",
+							"hoursInterval": 12,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "57f26a61-949d-41fb-9752-a91461e5c103",
+			"name": "Define Categories",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Define 10 main categories for file organization\nconst categories = [\n  { name: 'Documents', description: 'Word docs, PDFs, text files, presentations' },\n  { name: 'Spreadsheets', description: 'Excel files, CSV, Google Sheets' },\n  { name: 'Images', description: 'Photos, graphics, screenshots, designs' },\n  { name: 'Videos', description: 'Video files, recordings, movies' },\n  { name: 'Audio', description: 'Music, podcasts, audio recordings' },\n  { name: 'Archives', description: 'ZIP, RAR, compressed files' },\n  { name: 'Code', description: 'Source code, scripts, development files' },\n  { name: 'Data', description: 'Databases, JSON, XML, data files' },\n  { name: 'Projects', description: 'Project files, work documents, proposals' },\n  { name: 'Personal', description: 'Personal documents, receipts, forms' }\n];\n\nreturn categories.map(cat => ({ json: cat }));"
+			}
+		},
+		{
+			"id": "04cd2234-051a-4af7-ab18-adf8fb917778",
+			"name": "Create Category Folders",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [840, 400],
+			"parameters": {
+				"resource": "folder",
+				"operation": "create",
+				"name": "={{ $json.name }}",
+				"driveId": {
+					"mode": "list",
+					"value": "My Drive"
+				},
+				"folderId": {
+					"mode": "list",
+					"value": "root",
+					"cachedResultName": "/ (Root folder)"
+				},
+				"options": {}
+			},
+			"credentials": {},
+			"onError": "continueRegularOutput"
+		},
+		{
+			"id": "c2522d7f-14b9-477e-9e22-6351d0980a47",
+			"name": "List All Files",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [1140, 400],
+			"parameters": {
+				"resource": "fileFolder",
+				"operation": "search",
+				"searchMethod": "query",
+				"returnAll": true,
+				"filter": {
+					"whatToSearch": "files",
+					"queryString": "mimeType != 'application/vnd.google-apps.folder' and trashed = false"
+				},
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "845bfb80-7f2c-478d-9a37-161a3540ced4",
+			"name": "Format File Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1440, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "fileId",
+							"name": "fileId",
+							"value": "={{ $json.id }}",
+							"type": "string"
+						},
+						{
+							"id": "fileName",
+							"name": "fileName",
+							"value": "={{ $json.name }}",
+							"type": "string"
+						},
+						{
+							"id": "mimeType",
+							"name": "mimeType",
+							"value": "={{ $json.mimeType }}",
+							"type": "string"
+						},
+						{
+							"id": "fileExtension",
+							"name": "fileExtension",
+							"value": "={{ $json.fileExtension || \"none\" }}",
+							"type": "string"
+						},
+						{
+							"id": "size",
+							"name": "size",
+							"value": "={{ $json.size || 0 }}",
+							"type": "number"
+						},
+						{
+							"id": "modifiedTime",
+							"name": "modifiedTime",
+							"value": "={{ $json.modifiedTime }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "754c6db3-ca5b-44f5-b4aa-c920a78e7241",
+			"name": "Combine Files for AI",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [1740, 400],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "allFiles",
+				"include": "allFields",
+				"options": {}
+			}
+		},
+		{
+			"id": "22a77af7-7490-45cd-aff0-bee7bbfe1180",
+			"name": "AI File Categorizer",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [2040, 400],
+			"parameters": {
+				"text": "You are a file organization expert. Analyze the following files and categorize each one into exactly ONE of these categories:\n\n1. Documents - Word docs, PDFs, text files, presentations\n2. Spreadsheets - Excel files, CSV, Google Sheets\n3. Images - Photos, graphics, screenshots, designs\n4. Videos - Video files, recordings, movies\n5. Audio - Music, podcasts, audio recordings\n6. Archives - ZIP, RAR, compressed files\n7. Code - Source code, scripts, development files\n8. Data - Databases, JSON, XML, data files\n9. Projects - Project files, work documents, proposals\n10. Personal - Personal documents, receipts, forms\n\nFiles to categorize:\n{{ $json.allFiles }}\n\nFor each file, determine the most appropriate category based on:\n- File name and extension\n- MIME type\n- File context and purpose\n\nIMPORTANT: Every file MUST be assigned to exactly one category. No files should be left uncategorized.",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a precise file categorization system. Always return structured data in the exact format specified."
+				}
+			}
+		},
+		{
+			"id": "c1b49984-624a-40f5-b926-24bcb6c26041",
+			"name": "Google Gemini Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 450],
+			"parameters": {
+				"modelName": "models/gemini-2.0-flash-exp",
+				"options": {
+					"temperature": 0.3,
+					"maxOutputTokens": 8192
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "60f60ac8-ec72-4ba0-9615-2be8faa40908",
+			"name": "Structured Output",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [100, 600],
+			"parameters": {
+				"jsonSchemaExample": {
+					"categorizedFiles": [
+						{
+							"fileId": "file123",
+							"fileName": "example.pdf",
+							"category": "Documents"
+						}
+					]
+				},
+				"autoFix": true
+			}
+		},
+		{
+			"id": "229a694f-c8a6-406b-9b33-e6a67d4f52c9",
+			"name": "Extract Categorized Files",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2340, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract the categorized files from AI output\nconst aiOutput = $input.first().json;\nconst categorizedFiles = aiOutput.output?.categorizedFiles || aiOutput.categorizedFiles || [];\n\n// Return each file as a separate item\nreturn categorizedFiles.map(file => ({\n  json: {\n    fileId: file.fileId,\n    fileName: file.fileName,\n    category: file.category\n  }\n}));"
+			}
+		},
+		{
+			"id": "e15a1925-b625-481d-8ab7-89ed10c6b10b",
+			"name": "Group by Category",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [2640, 400],
+			"parameters": {
+				"aggregate": "aggregateIndividualFields",
+				"fieldsToAggregate": {
+					"fieldToAggregate": [
+						{
+							"fieldToAggregate": "fileId",
+							"renameField": false
+						},
+						{
+							"fieldToAggregate": "fileName",
+							"renameField": false
+						},
+						{
+							"fieldToAggregate": "category",
+							"renameField": false
+						}
+					]
+				},
+				"include": "allFields",
+				"options": {}
+			}
+		},
+		{
+			"id": "6c684f1e-68ae-4845-b7cf-7182cddded66",
+			"name": "Prepare for Moving",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2940, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Get the aggregated data\nconst data = $input.first().json;\nconst fileIds = data.fileId || [];\nconst fileNames = data.fileName || [];\nconst categories = data.category || [];\n\n// Create individual items for each file\nconst items = [];\nfor (let i = 0; i < fileIds.length; i++) {\n  items.push({\n    json: {\n      fileId: fileIds[i],\n      fileName: fileNames[i],\n      category: categories[i]\n    }\n  });\n}\n\nreturn items;"
+			}
+		},
+		{
+			"id": "b58c7ca6-f292-4694-bdae-c33450875fab",
+			"name": "Find Category Folder",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [3240, 400],
+			"parameters": {
+				"resource": "fileFolder",
+				"operation": "search",
+				"searchMethod": "name",
+				"queryString": "={{ $json.category }}",
+				"returnAll": false,
+				"limit": 1,
+				"filter": {
+					"whatToSearch": "folders"
+				},
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "ceb90e5b-1ac0-4978-86a3-e8d9d267f10b",
+			"name": "Prepare Move Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [3540, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "fileId",
+							"name": "fileId",
+							"value": "={{ $json.fileId }}",
+							"type": "string"
+						},
+						{
+							"id": "folderId",
+							"name": "folderId",
+							"value": "={{ $json.id }}",
+							"type": "string"
+						},
+						{
+							"id": "category",
+							"name": "category",
+							"value": "={{ $json.category }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "302aa2f5-46cc-4dfd-9173-087bbecec586",
+			"name": "Move File to Category",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [3840, 400],
+			"parameters": {
+				"resource": "file",
+				"operation": "move",
+				"fileId": {
+					"mode": "id",
+					"value": "={{ $json.fileId }}"
+				},
+				"driveId": {
+					"mode": "list",
+					"value": "My Drive"
+				},
+				"folderId": {
+					"mode": "id",
+					"value": "={{ $json.folderId }}"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "a4858610-b924-4f91-b915-148b7b8ffcfc",
+			"name": "Organization Summary",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [4140, 400],
+			"parameters": {
+				"aggregate": "aggregateAllItemData",
+				"destinationFieldName": "organizedFiles",
+				"include": "allFields",
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Twice Daily Trigger": {
+			"main": [
+				[
+					{
+						"node": "Define Categories",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Define Categories": {
+			"main": [
+				[
+					{
+						"node": "Create Category Folders",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Category Folders": {
+			"main": [
+				[
+					{
+						"node": "List All Files",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"List All Files": {
+			"main": [
+				[
+					{
+						"node": "Format File Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format File Data": {
+			"main": [
+				[
+					{
+						"node": "Combine Files for AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Combine Files for AI": {
+			"main": [
+				[
+					{
+						"node": "AI File Categorizer",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"AI File Categorizer": {
+			"main": [
+				[
+					{
+						"node": "Extract Categorized Files",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Gemini Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "AI File Categorizer",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "AI File Categorizer",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Categorized Files": {
+			"main": [
+				[
+					{
+						"node": "Group by Category",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Group by Category": {
+			"main": [
+				[
+					{
+						"node": "Prepare for Moving",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare for Moving": {
+			"main": [
+				[
+					{
+						"node": "Find Category Folder",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Find Category Folder": {
+			"main": [
+				[
+					{
+						"node": "Prepare Move Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Move Data": {
+			"main": [
+				[
+					{
+						"node": "Move File to Category",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Move File to Category": {
+			"main": [
+				[
+					{
+						"node": "Organization Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

@@ -1,0 +1,260 @@
+{
+	"index": 12,
+	"status": "fail",
+	"durationMs": 163131,
+	"score": 0.48000000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8571428571428571,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 18,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type. While the Gmail node does have 'simple' set to false, it is not the gmailTrigger node type specified in the criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type, which is not present in this workflow. Therefore, this requirement cannot be verified or satisfied."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type, which is not present in this workflow. Therefore, this requirement cannot be verified or satisfied."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9600000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Analyze Emails with AI\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9600000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8571428571428571,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 18,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type. While the Gmail node does have 'simple' set to false, it is not the gmailTrigger node type specified in the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type. While the Gmail node does have 'simple' set to false, it is not the gmailTrigger node type specified in the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type, which is not present in this workflow. Therefore, this requirement cannot be verified or satisfied.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type, which is not present in this workflow. Therefore, this requirement cannot be verified or satisfied.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.] The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type, which is not present in this workflow. Therefore, this requirement cannot be verified or satisfied.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have simplify explicitly disabled as the email body is crucial to know.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Gmail node 'Get Weekend Emails' (type: n8n-nodes-base.gmail) with operation 'getAll', not a gmailTrigger node. The criterion specifically requires a gmailTrigger node type, which is not present in this workflow. Therefore, this requirement cannot be verified or satisfied.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9600000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Analyze Emails with AI\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

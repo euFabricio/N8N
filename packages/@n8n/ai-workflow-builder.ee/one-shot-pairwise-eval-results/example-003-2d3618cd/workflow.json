@@ -1,0 +1,166 @@
+{
+	"name": "Daily Weather Email",
+	"nodes": [
+		{
+			"id": "fc51b287-5b48-4e49-a64c-6dc57b8277cf",
+			"name": "Every Morning at 5 AM",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 300],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 5,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "07b3676e-e1d1-4e96-8a08-52c7efcb7d45",
+			"name": "Fetch Weather from OpenWeather",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [540, 300],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "https://api.openweathermap.org/data/2.5/weather",
+				"sendQuery": true,
+				"specifyQuery": "keypair",
+				"queryParameters": {
+					"parameters": [
+						{
+							"name": "q",
+							"value": "<__PLACEHOLDER_VALUE__Your city name (e.g., London, New York)__>"
+						},
+						{
+							"name": "appid",
+							"value": "<__PLACEHOLDER_VALUE__Your OpenWeather API key__>"
+						},
+						{
+							"name": "units",
+							"value": "metric"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "fe4d8b57-83e7-412a-931b-014bb0fcb1e5",
+			"name": "Format Weather Data",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"language": "javaScript",
+				"jsCode": "const weather = $input.first().json;\n\nconst weatherData = {\n  location: weather.name,\n  country: weather.sys.country,\n  temperature: Math.round(weather.main.temp),\n  feelsLike: Math.round(weather.main.feels_like),\n  tempMin: Math.round(weather.main.temp_min),\n  tempMax: Math.round(weather.main.temp_max),\n  humidity: weather.main.humidity,\n  pressure: weather.main.pressure,\n  description: weather.weather[0].description,\n  mainWeather: weather.weather[0].main,\n  windSpeed: Math.round(weather.wind.speed * 3.6), // Convert m/s to km/h\n  windDirection: weather.wind.deg,\n  clouds: weather.clouds.all,\n  visibility: Math.round(weather.visibility / 1000), // Convert to km\n  sunrise: new Date(weather.sys.sunrise * 1000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),\n  sunset: new Date(weather.sys.sunset * 1000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })\n};\n\nreturn [{ json: weatherData }];"
+			}
+		},
+		{
+			"id": "46bb37c6-f5e3-4b81-a561-eb30eba6e026",
+			"name": "Generate Fun Weather Report",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1140, 300],
+			"parameters": {
+				"text": "You are a cheerful weather reporter with a fun personality. Based on the following weather data, write a short, engaging email body that helps someone decide what to wear and plan their day.\n\nWeather Data:\n- Location: {{ $json.location }}, {{ $json.country }}\n- Temperature: {{ $json.temperature }}°C (feels like {{ $json.feelsLike }}°C)\n- Min/Max: {{ $json.tempMin }}°C / {{ $json.tempMax }}°C\n- Conditions: {{ $json.description }}\n- Humidity: {{ $json.humidity }}%\n- Wind: {{ $json.windSpeed }} km/h\n- Clouds: {{ $json.clouds }}%\n- Visibility: {{ $json.visibility }} km\n- Sunrise: {{ $json.sunrise }}\n- Sunset: {{ $json.sunset }}\n\nWrite a fun, personalized weather report that:\n1. Describes how the day will feel\n2. Suggests what to wear (layers, jacket, sunglasses, umbrella, etc.)\n3. Gives tips for planning outdoor activities\n4. Adds personality and humor to make it enjoyable to read\n5. Keeps it concise (3-4 short paragraphs)\n\nFormat it as HTML with proper paragraphs and styling. Make it visually appealing.",
+				"hasOutputParser": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "c15e0e8c-26c1-427b-b3ea-234daf1b5402",
+			"name": "GPT-4o-mini",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.8
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "ed320eb2-35be-41ba-9088-35e890a598f3",
+			"name": "Send Weather Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [1440, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "<__PLACEHOLDER_VALUE__Your email address__>",
+				"subject": "🌤️ Your Daily Weather Report - {{ $now.toFormat(\"MMMM d, yyyy\") }}",
+				"emailType": "html",
+				"message": "={{ $json.output }}",
+				"options": {}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Every Morning at 5 AM": {
+			"main": [
+				[
+					{
+						"node": "Fetch Weather from OpenWeather",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Weather from OpenWeather": {
+			"main": [
+				[
+					{
+						"node": "Format Weather Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Weather Data": {
+			"main": [
+				[
+					{
+						"node": "Generate Fun Weather Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Fun Weather Report": {
+			"main": [
+				[
+					{
+						"node": "Send Weather Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4o-mini": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Generate Fun Weather Report",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

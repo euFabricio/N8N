@@ -1,0 +1,327 @@
+{
+	"name": "Lead Scraping and Automated Email Outreach System",
+	"nodes": [
+		{
+			"id": "76dd2c45-1d87-44c6-965a-3adee33fe034",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "277cf11e-de51-412f-8f6d-a62c1ead9d70",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "searchQuery",
+							"value": "dental clinics decision makers",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "targetIndustry",
+							"value": "Healthcare - Dental",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "location",
+							"value": "United States",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "emailSubject",
+							"value": "Partnership Opportunity with [Company Name]",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "senderName",
+							"value": "Your Name",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "5fd99c3a-d5da-4769-962e-e216327b4b4c",
+			"name": "Scrape Lead Information",
+			"type": "n8n-nodes-base.phantombuster",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "agent",
+				"operation": "getOutput",
+				"agentId": "YOUR_PHANTOMBUSTER_AGENT_ID"
+			}
+		},
+		{
+			"id": "07968237-8098-41ac-9ee8-f94753e36915",
+			"name": "Organize Data for Google Sheets",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "First Name",
+							"value": "={{ $json.firstName || $json.first_name || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "Last Name",
+							"value": "={{ $json.lastName || $json.last_name || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "Title",
+							"value": "={{ $json.title || $json.designation || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "Company Name",
+							"value": "={{ $json.company || $json.companyName || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "Industry",
+							"value": "={{ $json.industry || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "Email",
+							"value": "={{ $json.email || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-7",
+							"name": "Mobile",
+							"value": "={{ $json.mobile || $json.phone || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-8",
+							"name": "Company Size",
+							"value": "={{ $json.companySize || $json.company_size || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-9",
+							"name": "Social Media Links",
+							"value": "={{ $json.socialMedia || $json.social_links || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-10",
+							"name": "LinkedIn URL",
+							"value": "={{ $json.linkedinUrl || $json.linkedin || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-11",
+							"name": "Website URL",
+							"value": "={{ $json.website || $json.websiteUrl || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-12",
+							"name": "Location",
+							"value": "={{ $json.location || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-13",
+							"name": "City",
+							"value": "={{ $json.city || '' }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "a27cf014-072a-4a7e-b161-787066852250",
+			"name": "Save to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "6f49dd7b-ad71-4a72-81ca-5de1b0378fe5",
+			"name": "Prepare Data for Email Outreach",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "recipientEmail",
+							"value": "={{ $json['Email'] }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "recipientName",
+							"value": "={{ $json['First Name'] + ' ' + $json['Last Name'] }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "companyName",
+							"value": "={{ $json['Company Name'] }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "title",
+							"value": "={{ $json['Title'] }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "personalizedGreeting",
+							"value": "={{ 'Hi ' + $json['First Name'] + ',' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "emailBody",
+							"value": "={{ 'I noticed your role as ' + $json['Title'] + ' at ' + $json['Company Name'] + ' and wanted to reach out regarding a potential partnership opportunity that could benefit your practice.' }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "6cf9fd1e-bd79-49d1-a3c0-024739f5fa70",
+			"name": "Send Personalized Emails",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "={{ $json.recipientEmail }}",
+				"subject": "={{ $('Workflow Configuration').item.json.emailSubject.replace('[Company Name]', $json.companyName) }}",
+				"message": "={{ $json.personalizedGreeting + '\\n\\n' + $json.emailBody + '\\n\\nBest regards,\\n' + $('Workflow Configuration').item.json.senderName }}",
+				"emailType": "text"
+			},
+			"webhookId": "faf797b4-e358-4b16-9fbc-a9781fddcd07"
+		}
+	],
+	"connections": {
+		"Manual Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Scrape Lead Information",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Scrape Lead Information": {
+			"main": [
+				[
+					{
+						"node": "Organize Data for Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Organize Data for Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Save to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Save to Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Prepare Data for Email Outreach",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Data for Email Outreach": {
+			"main": [
+				[
+					{
+						"node": "Send Personalized Emails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

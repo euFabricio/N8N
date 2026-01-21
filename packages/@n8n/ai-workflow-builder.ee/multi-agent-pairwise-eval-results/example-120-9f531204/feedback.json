@@ -1,0 +1,230 @@
+{
+	"index": 120,
+	"status": "pass",
+	"durationMs": 111804,
+	"score": 1,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 1,
+					"kind": "score",
+					"comment": "2/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 2,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 2,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 1,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 1,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains two Set nodes ('Workflow Configuration' and 'Transform Data for BigQuery'). The 'Workflow Configuration' node (id: 09d01e69-785e-4512-8c20-cd6c197556f9) sets a 'form_id' value, which is configuration data, not a credential. The 'Transform Data for BigQuery' node (id: fa74dd30-7eed-4369-ad45-de49cb642552) transforms response data fields (response_id, submitted_at, answers), which are also not credentials. The 'Fetch Typeform Responses' HTTP Request node uses 'authentication: genericCredentialType' and 'genericAuthType: httpHeaderAuth', indicating it uses n8n's credential system rather than hardcoded API keys in a Set node. No Set node is used to set credentials or API keys as text strings. This is a PASS - the anti-pattern is NOT present in the workflow."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 1,
+					"kind": "detail"
+				}
+			],
+			"averageScore": 1
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 1,
+			"kind": "score",
+			"comment": "2/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 2,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 2,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 1,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 1,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains two Set nodes ('Workflow Configuration' and 'Transform Data for BigQuery'). The 'Workflow Configuration' node (id: 09d01e69-785e-4512-8c20-cd6c197556f9) sets a 'form_id' value, which is configuration data, not a credential. The 'Transform Data for BigQuery' node (id: fa74dd30-7eed-4369-ad45-de49cb642552) transforms response data fields (response_id, submitted_at, answers), which are also not credentials. The 'Fetch Typeform Responses' HTTP Request node uses 'authentication: genericCredentialType' and 'genericAuthType: httpHeaderAuth', indicating it uses n8n's credential system rather than hardcoded API keys in a Set node. No Set node is used to set credentials or API keys as text strings. This is a PASS - the anti-pattern is NOT present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains two Set nodes ('Workflow Configuration' and 'Transform Data for BigQuery'). The 'Workflow Configuration' node (id: 09d01e69-785e-4512-8c20-cd6c197556f9) sets a 'form_id' value, which is configuration data, not a credential. The 'Transform Data for BigQuery' node (id: fa74dd30-7eed-4369-ad45-de49cb642552) transforms response data fields (response_id, submitted_at, answers), which are also not credentials. The 'Fetch Typeform Responses' HTTP Request node uses 'authentication: genericCredentialType' and 'genericAuthType: httpHeaderAuth', indicating it uses n8n's credential system rather than hardcoded API keys in a Set node. No Set node is used to set credentials or API keys as text strings. This is a PASS - the anti-pattern is NOT present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 1,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

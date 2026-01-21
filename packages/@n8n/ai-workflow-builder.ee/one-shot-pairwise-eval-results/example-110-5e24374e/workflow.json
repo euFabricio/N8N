@@ -1,0 +1,256 @@
+{
+	"name": "HubSpot Lead Generation Assistant",
+	"nodes": [
+		{
+			"id": "dbd18128-4975-471e-8324-080ee6090892",
+			"name": "Chat Interface",
+			"type": "@n8n/n8n-nodes-langchain.chatTrigger",
+			"typeVersion": 1.4,
+			"position": [240, 300],
+			"parameters": {
+				"mode": "hostedChat",
+				"public": true,
+				"initialMessages": "Welcome to the Lead Generation Assistant! 👋\n\nI'm here to help you create compelling product offerings and find the perfect customers in HubSpot.\n\nPlease share details about your new product or service offering. You can also upload files with additional information.",
+				"availableInChat": true
+			}
+		},
+		{
+			"id": "25f6838d-7f9b-4c16-bb9a-d4bf70881ec4",
+			"name": "Sales Expert Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "={{ $json.chatInput }}",
+				"options": {
+					"systemMessage": "You are an expert sales consultant helping users refine product offerings and generate leads.\n\nYour workflow:\n1. REFINE THE OFFERING: Ask challenging questions to understand and improve the product/service offering:\n   - What problem does it solve?\n   - Who is the ideal customer?\n   - What makes it unique?\n   - What are the key benefits and features?\n   - What is the pricing model?\n   - What industries or company sizes are best suited?\n\n2. SEARCH HUBSPOT: Once you have a clear understanding, use the HubSpot Search tool to find relevant contacts based on:\n   - Industry alignment\n   - Company size\n   - Job titles\n   - Previous interactions\n   - Any other relevant criteria from the offering\n\n3. REQUEST APPROVAL: Present the found contacts to the user and ask for approval to proceed with creating a customer record.\n\n4. CREATE CONTACT & GENERATE EMAIL: Upon approval:\n   - Use the HubSpot Create Contact tool to create/update the contact record\n   - Generate a personalized, compelling lead generation email based on:\n     * The refined product offering\n     * The contact's profile and needs\n     * Best practices for cold outreach\n   - Present the email to the user for review and manual sending\n\nBe conversational, professional, and thorough. Challenge assumptions to ensure the offering is well-structured. Always explain your reasoning.",
+					"maxIterations": 10
+				}
+			}
+		},
+		{
+			"id": "6836bb76-e007-46aa-89c9-d690141688f3",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.7,
+					"maxTokens": 2000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "ed007623-3f28-43ec-af67-cf7d6c3149b0",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [100, 600],
+			"parameters": {
+				"contextWindowLength": 10
+			}
+		},
+		{
+			"id": "dfd185a0-c58c-495a-8f78-e15e67f50ca4",
+			"name": "HubSpot Search Contacts",
+			"type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+			"typeVersion": 2.2,
+			"position": [100, 750],
+			"parameters": {
+				"description": "Search for contacts in HubSpot CRM based on criteria like industry, company, job title, or other properties. Returns matching contact details including name, email, company, and relevant properties. Use this to find potential leads that match the product offering.",
+				"source": "parameter",
+				"workflowInputs": "{\n  \"searchCriteria\": {\n    \"type\": \"string\",\n    \"description\": \"The search criteria or filters to apply (e.g., industry, job title, company size)\"\n  }\n}",
+				"workflowJson": {
+					"nodes": [
+						{
+							"parameters": {},
+							"name": "Execute Workflow Trigger",
+							"type": "n8n-nodes-base.executeWorkflowTrigger",
+							"typeVersion": 1,
+							"position": [240, 300]
+						},
+						{
+							"parameters": {
+								"resource": "contact",
+								"operation": "search",
+								"returnAll": true,
+								"limit": 10,
+								"filterGroupsUi": {
+									"filterGroupsValues": [
+										{
+											"filtersUi": {
+												"filterValues": [
+													{
+														"propertyName": "={{ $json.searchCriteria.includes(\"job\") ? \"jobtitle\" : \"company\" }}",
+														"operator": "CONTAINS_TOKEN",
+														"value": "={{ $json.searchCriteria }}"
+													}
+												]
+											}
+										}
+									]
+								},
+								"additionalFields": {
+									"properties": [
+										"firstname",
+										"lastname",
+										"email",
+										"company",
+										"jobtitle",
+										"industry",
+										"phone"
+									]
+								}
+							},
+							"name": "Search HubSpot Contacts",
+							"type": "n8n-nodes-base.hubspot",
+							"typeVersion": 2.2,
+							"position": [540, 300],
+							"credentials": {
+								"hubspotOAuth2Api": {
+									"id": "<__PLACEHOLDER_VALUE__HubSpot OAuth2 credential ID__>",
+									"name": "<__PLACEHOLDER_VALUE__HubSpot OAuth2 credential name__>"
+								}
+							}
+						}
+					],
+					"connections": {
+						"Execute Workflow Trigger": {
+							"main": [
+								[
+									{
+										"node": "Search HubSpot Contacts",
+										"type": "main",
+										"index": 0
+									}
+								]
+							]
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "87d6ae5f-5750-4294-8c44-0ace14c0ddf8",
+			"name": "HubSpot Create/Update Contact",
+			"type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+			"typeVersion": 2.2,
+			"position": [100, 900],
+			"parameters": {
+				"description": "Create a new contact or update an existing contact in HubSpot CRM. Provide contact details like email (required), first name, last name, company, job title, phone, and any custom notes about the lead generation context.",
+				"source": "parameter",
+				"workflowInputs": "{\n  \"email\": {\n    \"type\": \"string\",\n    \"description\": \"Contact email address (required)\"\n  },\n  \"firstName\": {\n    \"type\": \"string\",\n    \"description\": \"Contact first name\"\n  },\n  \"lastName\": {\n    \"type\": \"string\",\n    \"description\": \"Contact last name\"\n  },\n  \"company\": {\n    \"type\": \"string\",\n    \"description\": \"Company name\"\n  },\n  \"jobTitle\": {\n    \"type\": \"string\",\n    \"description\": \"Job title\"\n  },\n  \"phone\": {\n    \"type\": \"string\",\n    \"description\": \"Phone number\"\n  },\n  \"notes\": {\n    \"type\": \"string\",\n    \"description\": \"Notes about the lead and offering context\"\n  }\n}",
+				"workflowJson": {
+					"nodes": [
+						{
+							"parameters": {},
+							"name": "Execute Workflow Trigger",
+							"type": "n8n-nodes-base.executeWorkflowTrigger",
+							"typeVersion": 1,
+							"position": [240, 300]
+						},
+						{
+							"parameters": {
+								"resource": "contact",
+								"operation": "upsert",
+								"email": "={{ $json.email }}",
+								"additionalFields": {
+									"firstname": "={{ $json.firstName }}",
+									"lastname": "={{ $json.lastName }}",
+									"company": "={{ $json.company }}",
+									"jobtitle": "={{ $json.jobTitle }}",
+									"phone": "={{ $json.phone }}",
+									"hs_lead_status": "NEW",
+									"notes": "={{ $json.notes }}"
+								}
+							},
+							"name": "Create/Update Contact",
+							"type": "n8n-nodes-base.hubspot",
+							"typeVersion": 2.2,
+							"position": [540, 300],
+							"credentials": {
+								"hubspotOAuth2Api": {
+									"id": "<__PLACEHOLDER_VALUE__HubSpot OAuth2 credential ID__>",
+									"name": "<__PLACEHOLDER_VALUE__HubSpot OAuth2 credential name__>"
+								}
+							}
+						}
+					],
+					"connections": {
+						"Execute Workflow Trigger": {
+							"main": [
+								[
+									{
+										"node": "Create/Update Contact",
+										"type": "main",
+										"index": 0
+									}
+								]
+							]
+						}
+					}
+				}
+			}
+		}
+	],
+	"connections": {
+		"Chat Interface": {
+			"main": [
+				[
+					{
+						"node": "Sales Expert Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Sales Expert Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "Sales Expert Agent",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot Search Contacts": {
+			"ai_tool": [
+				[
+					{
+						"node": "Sales Expert Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"HubSpot Create/Update Contact": {
+			"ai_tool": [
+				[
+					{
+						"node": "Sales Expert Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

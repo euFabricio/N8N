@@ -1,0 +1,351 @@
+{
+	"name": "Automated Investor Research and Google Sheet Tracker",
+	"nodes": [
+		{
+			"id": "ca7413ec-4b86-4f36-ba3f-5fa41969eb61",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "d63c5fcb-ca26-4b47-954b-a8c8325ee731",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "batchSize",
+							"value": 3,
+							"type": "number"
+						},
+						{
+							"id": "id-2",
+							"name": "searchQuery",
+							"value": "venture capital and angel investors crypto blockchain",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "40cc3d1e-d96e-4a3d-9413-210ff1169c1e",
+			"name": "Read Existing Investors",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "read",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"options": {
+					"dataLocationOnSheet": {
+						"values": {
+							"rangeDefinition": "specifyRangeA1",
+							"range": "A:H"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "b1871608-2d9e-4c2e-879e-297be09ef717",
+			"name": "Research Investors",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=You are an expert researcher specializing in finding venture capital firms and angel investors. Your task is to research and find exactly {{ $json.batchSize || 3 }} UNIQUE investors (either VC firms or Angel Investors) that are open to or actively investing in cryptocurrency and blockchain projects.\n\nIMPORTANT REQUIREMENTS:\n1. Find exactly 3 different organizations (VC firms or Angel Investors)\n2. For each organization, provide ONE representative contact person\n3. Do NOT include any organizations already in this list: {{ $json.existingInvestors || \"none yet\" }}\n4. Focus on investors with a track record in crypto/blockchain investments\n5. Ensure all contact information is current and verified\n\nFor each investor, research and provide:\n- Organization Name: The VC firm or Angel Investor name\n- Address: Full business address\n- Contact Name: ONE representative person from the organization\n- Type: Either \"VC\" or \"Angel Investor\"\n- Country: Country where the organization is based\n- Open to Crypto: \"Yes\" or \"No\" (focus on Yes)\n- Contact Email: Valid email address for the contact person\n- Capital: Amount of capital under management or typical investment size\n\nSearch thoroughly and verify all information before returning results.",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a professional investor research assistant. Always verify information from multiple sources and prioritize accuracy. Focus on finding investors actively interested in cryptocurrency and blockchain technology."
+				}
+			}
+		},
+		{
+			"id": "b297d181-43ff-4786-999b-8198eebafbf0",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "befb7acf-3a5b-451a-ad81-19ecfcf4dbd9",
+			"name": "SerpAPI Search Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "2d4fe9b2-cc38-4d2b-96e2-cf6758285399",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"jsonSchemaExample": "{\n\t\"investors\": [\n\t\t{\n\t\t\t\"organizationName\": \"Example Ventures\",\n\t\t\t\"address\": \"123 Main St, San Francisco, CA 94105, USA\",\n\t\t\t\"contactName\": \"John Smith\",\n\t\t\t\"type\": \"VC\",\n\t\t\t\"country\": \"USA\",\n\t\t\t\"openToCrypto\": \"Yes\",\n\t\t\t\"contactEmail\": \"john@exampleventures.com\",\n\t\t\t\"capital\": \"$500M AUM\"\n\t\t}\n\t]\n}",
+				"autoFix": true
+			}
+		},
+		{
+			"id": "3e33f621-7271-47d6-a6b4-869cd6e9094f",
+			"name": "Split Out Investors",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "investors",
+				"include": "noOtherFields"
+			}
+		},
+		{
+			"id": "3726426a-01f5-45f8-8a96-664578ab183f",
+			"name": "Remove Duplicate Organizations",
+			"type": "n8n-nodes-base.removeDuplicates",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "removeDuplicateInputItems",
+				"compare": "selectedFields",
+				"fieldsToCompare": "organizationName"
+			}
+		},
+		{
+			"id": "5a981807-a96c-4109-9f70-85da186ccb03",
+			"name": "Format for Google Sheets",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "Organization Name",
+							"value": "={{ $json.organizationName }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "Address",
+							"value": "={{ $json.address }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "Contact Name",
+							"value": "={{ $json.contactName }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "Type",
+							"value": "={{ $json.type }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "Country",
+							"value": "={{ $json.country }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "Open to Crypto",
+							"value": "={{ $json.openToCrypto }}",
+							"type": "string"
+						},
+						{
+							"id": "id-7",
+							"name": "Contact Email",
+							"value": "={{ $json.contactEmail }}",
+							"type": "string"
+						},
+						{
+							"id": "id-8",
+							"name": "Capital",
+							"value": "={{ $json.capital }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "e4c63fef-eb6f-4664-af5a-0a930523edb9",
+			"name": "Append to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "appendOrUpdate",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": null,
+					"matchingColumns": ["Organization Name"],
+					"schema": [
+						{
+							"id": "Organization Name",
+							"displayName": "Organization Name",
+							"required": false,
+							"defaultMatch": true,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": true
+						}
+					]
+				},
+				"options": {
+					"useAppend": true
+				}
+			}
+		}
+	],
+	"connections": {
+		"Manual Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Read Existing Investors",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Read Existing Investors": {
+			"main": [
+				[
+					{
+						"node": "Research Investors",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Research Investors",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SerpAPI Search Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Research Investors",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Research Investors",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Research Investors": {
+			"main": [
+				[
+					{
+						"node": "Split Out Investors",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Out Investors": {
+			"main": [
+				[
+					{
+						"node": "Remove Duplicate Organizations",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Remove Duplicate Organizations": {
+			"main": [
+				[
+					{
+						"node": "Format for Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format for Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Append to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

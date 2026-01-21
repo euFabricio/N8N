@@ -1,0 +1,417 @@
+{
+	"name": "Safe Google Maps Business Scraper by Postal Code",
+	"nodes": [
+		{
+			"id": "e374f62e-5010-4965-ac33-84d6d88a7abc",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "9de6477c-cd40-41c1-a83f-7796de728a6c",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "postalCodes",
+							"value": "[\"10001\", \"10002\", \"10003\"]",
+							"type": "array"
+						},
+						{
+							"id": "id-2",
+							"name": "businessType",
+							"value": "restaurants",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "maxResults",
+							"value": 100,
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "b9dec73b-4f58-49a1-847b-0192545b34d8",
+			"name": "Split Postal Codes",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "postalCodes",
+				"include": "allOtherFields"
+			}
+		},
+		{
+			"id": "2ddb190a-7487-4abf-b000-73b07302f963",
+			"name": "Loop Over Postal Codes",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"batchSize": 1,
+				"options": {
+					"reset": true
+				}
+			}
+		},
+		{
+			"id": "99753da0-7b5b-48bb-8000-4e2c2af71f1b",
+			"name": "Launch Google Maps Scraper",
+			"type": "n8n-nodes-base.phantombuster",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "agent",
+				"operation": "launch",
+				"agentId": "<__PLACEHOLDER_VALUE__YOUR_PHANTOMBUSTER_GOOGLE_MAPS_AGENT_ID__>",
+				"resolveData": true,
+				"jsonParameters": false,
+				"additionalFields": {
+					"argumentsUi": {
+						"argumentValues": [
+							{
+								"key": "search",
+								"value": "={{ $json.businessType + ' ' + $json.postalCodes }}"
+							},
+							{
+								"key": "maxResults",
+								"value": "={{ $json.maxResults }}"
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "ab6971d6-d4f4-4a56-bf8e-3150301b9050",
+			"name": "Wait for Scraper",
+			"type": "n8n-nodes-base.wait",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resume": "timeInterval",
+				"amount": 60,
+				"unit": "seconds"
+			},
+			"webhookId": "261ca166-4ebf-4c10-92c2-7d806854304d"
+		},
+		{
+			"id": "ef24265c-1a7b-431f-b76a-b9bff39fe834",
+			"name": "Get Scraper Results",
+			"type": "n8n-nodes-base.phantombuster",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "agent",
+				"operation": "getOutput",
+				"agentId": "={{ $('Launch Google Maps Scraper').item.json.agentId }}",
+				"resolveData": true
+			}
+		},
+		{
+			"id": "0fcaba62-9a4b-4222-bbe2-00c12fae0781",
+			"name": "Split Business Results",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"fieldToSplitOut": "data",
+				"include": "allOtherFields"
+			}
+		},
+		{
+			"id": "6853c0bc-f2c0-4d3e-9188-2d513c44c15a",
+			"name": "Filter Businesses",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $json.name }}",
+							"rightValue": "",
+							"operator": {
+								"type": "any",
+								"operation": "exists",
+								"singleValue": true
+							}
+						},
+						{
+							"id": "id-2",
+							"leftValue": "={{ $json.rating }}",
+							"rightValue": 0,
+							"operator": {
+								"type": "number",
+								"operation": "gte"
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"looseTypeValidation": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "8783d0a0-144c-4155-9c8a-f03acb4113e2",
+			"name": "Format Business Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "Business Name",
+							"value": "={{ $json.name || $json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "Address",
+							"value": "={{ $json.address }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "Phone",
+							"value": "={{ $json.phone || $json.phoneNumber }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "Rating",
+							"value": "={{ $json.rating }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "Reviews",
+							"value": "={{ $json.reviews || $json.reviewCount }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "Website",
+							"value": "={{ $json.website || $json.url }}",
+							"type": "string"
+						},
+						{
+							"id": "id-7",
+							"name": "Postal Code",
+							"value": "={{ $('Loop Over Postal Codes').item.json.postalCodes }}",
+							"type": "string"
+						},
+						{
+							"id": "id-8",
+							"name": "Business Type",
+							"value": "={{ $('Loop Over Postal Codes').item.json.businessType }}",
+							"type": "string"
+						},
+						{
+							"id": "id-9",
+							"name": "Scraped Date",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "bbca764e-0342-4454-8c15-41981e2644c2",
+			"name": "Rate Limit Delay",
+			"type": "n8n-nodes-base.wait",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resume": "timeInterval",
+				"amount": 5,
+				"unit": "seconds"
+			},
+			"webhookId": "ca0ab0e2-299b-4321-a69f-633b22aa5a23"
+		},
+		{
+			"id": "9050a3dc-7971-491c-8019-05afa56a834c",
+			"name": "Save to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__YOUR_GOOGLE_SHEET_ID__>"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Scraped Businesses"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				},
+				"options": {
+					"useAppend": true
+				}
+			}
+		}
+	],
+	"connections": {
+		"Manual Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Split Postal Codes",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Postal Codes": {
+			"main": [
+				[
+					{
+						"node": "Loop Over Postal Codes",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Loop Over Postal Codes": {
+			"main": [
+				[
+					{
+						"node": "Save to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Launch Google Maps Scraper",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Launch Google Maps Scraper": {
+			"main": [
+				[
+					{
+						"node": "Wait for Scraper",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Wait for Scraper": {
+			"main": [
+				[
+					{
+						"node": "Get Scraper Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Scraper Results": {
+			"main": [
+				[
+					{
+						"node": "Split Business Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Split Business Results": {
+			"main": [
+				[
+					{
+						"node": "Filter Businesses",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Filter Businesses": {
+			"main": [
+				[
+					{
+						"node": "Format Business Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Business Data": {
+			"main": [
+				[
+					{
+						"node": "Rate Limit Delay",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Rate Limit Delay": {
+			"main": [
+				[
+					{
+						"node": "Loop Over Postal Codes",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

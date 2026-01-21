@@ -1,0 +1,230 @@
+{
+	"name": "Startup Funding News Scraper and Tracker",
+	"nodes": [
+		{
+			"id": "12ff460c-629a-422e-9e88-0f9a4620d554",
+			"name": "Daily Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 0,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "9802a1b1-6352-4676-9e38-b8d709fa89c7",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "searchQuery",
+							"value": "startups raised funding last 24 hours",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "minFunding",
+							"value": 1000000,
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "301270d5-40fe-432d-b562-25ee048ab4c6",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"startupName\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Name of the startup\"\n\t\t},\n\t\t\"fundingAmount\": {\n\t\t\t\"type\": \"number\",\n\t\t\t\"description\": \"Amount raised in USD\"\n\t\t},\n\t\t\"fundingDate\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Date of funding announcement\"\n\t\t},\n\t\t\"investors\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"List of investors\"\n\t\t},\n\t\t\"industry\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Industry or sector\"\n\t\t},\n\t\t\"location\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Company location\"\n\t\t},\n\t\t\"source\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"News source URL\"\n\t\t}\n\t},\n\t\"required\": [\"startupName\", \"fundingAmount\", \"fundingDate\"]\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "3acc2e57-8b11-4b01-8d61-e381ad64beda",
+			"name": "News Scraping Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": true,
+				"promptType": "define",
+				"text": "={{ $('Workflow Configuration').item.json.searchQuery }}",
+				"options": {
+					"systemMessage": "You are a news research agent specialized in finding startup funding announcements. Search for startups that have raised funding in the last 24 hours. For each startup found, extract: company name, exact funding amount in USD, announcement date, investors involved, industry/sector, location, and source URL. Focus on funding rounds over $1 million. Search multiple sources to ensure comprehensive coverage."
+				}
+			}
+		},
+		{
+			"id": "d291d836-f716-4e52-a5f3-76480a6b65d7",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {}
+			}
+		},
+		{
+			"id": "e524743a-ad7a-426d-a2d6-f7348bfc40a2",
+			"name": "SerpAPI Search Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "1b6ab049-cf65-4976-a738-211a21b61964",
+			"name": "Filter Funding Over 1M",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"id": "condition-1",
+							"leftValue": "={{ $json.output.fundingAmount }}",
+							"rightValue": 1000000,
+							"operator": {
+								"type": "number",
+								"operation": "gte"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "8a85876c-6674-418c-be2f-ce7c2e2cb6b1",
+			"name": "Save to Data Table",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		}
+	],
+	"connections": {
+		"Daily Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SerpAPI Search Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "News Scraping Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"News Scraping Agent": {
+			"main": [
+				[
+					{
+						"node": "Filter Funding Over 1M",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Filter Funding Over 1M": {
+			"main": [
+				[
+					{
+						"node": "Save to Data Table",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

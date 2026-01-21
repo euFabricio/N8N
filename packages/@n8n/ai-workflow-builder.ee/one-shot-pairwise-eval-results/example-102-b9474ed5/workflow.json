@@ -1,0 +1,118 @@
+{
+	"name": "Wound Image Analysis API",
+	"nodes": [
+		{
+			"id": "c08c8c5c-1fe0-4fac-a55e-405547baa292",
+			"name": "Receive Wound Image",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [240, 300],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "wound-analysis",
+				"responseMode": "responseNode"
+			}
+		},
+		{
+			"id": "5d978343-a6c3-4407-9442-143de964e38a",
+			"name": "Return Analysis Results",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [1440, 200],
+			"parameters": {
+				"responseDataSource": "set",
+				"responseBody": {
+					"success": true,
+					"analysis": "={{ $json.message }}",
+					"timestamp": "={{ $now.toISO() }}"
+				}
+			}
+		},
+		{
+			"id": "3c4486f8-b83b-422a-baef-bec780f95251",
+			"name": "Return Error Response",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [1140, 400],
+			"parameters": {
+				"responseDataSource": "set",
+				"responseBody": {
+					"success": false,
+					"error": "Invalid or missing image data",
+					"message": "Please provide a valid wound image in the request body as binary data with the field name \"data\""
+				},
+				"options": {
+					"responseCode": 400
+				}
+			}
+		},
+		{
+			"id": "34cb7bd2-a790-4794-b72f-7272f1b73301",
+			"name": "Check Image Present",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [540, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"leftValue": "={{ $binary.data }}",
+							"rightValue": "",
+							"operator": {
+								"type": "object",
+								"operation": "notEmpty"
+							}
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"Receive Wound Image": {
+			"main": [
+				[
+					{
+						"node": "Check Image Present",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Return Analysis Results": {
+			"main": [
+				[
+					{
+						"node": "Return Analysis Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Image Present": {
+			"main": [
+				[
+					{
+						"node": "Return Analysis Results",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Return Error Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

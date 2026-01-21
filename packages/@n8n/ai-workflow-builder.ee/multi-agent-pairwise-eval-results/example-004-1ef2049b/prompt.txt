@@ -1,0 +1,1 @@
+I want a form submission with image upload to convert to a public URL. The form should use a Form Trigger node with a field specifically named 'upload image' or 'image' to capture the uploaded file. After the image is uploaded through the form, process it to generate and return a public URL that can be accessed.

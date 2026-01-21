@@ -1,0 +1,338 @@
+{
+	"name": "Eco Community Rules Discord Chatbot with Google Docs Integration",
+	"nodes": [
+		{
+			"id": "af9b2e01-b3a4-49c4-985b-4f505bb561ec",
+			"name": "Schedule: Update Rules Daily",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 0,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f96b1487-9c21-46bf-ba9d-73eb612653cc",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "docIds",
+							"value": "[\"DOC_ID_1\", \"DOC_ID_2\", \"DOC_ID_3\", \"DOC_ID_4\"]",
+							"type": "array"
+						},
+						{
+							"id": "id-2",
+							"name": "description",
+							"value": "Configuration for Eco community ruleset documents",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "e1c7b500-ae83-499d-92a6-5e7f0a61b8a9",
+			"name": "Get Google Docs Rules",
+			"type": "n8n-nodes-base.googleDocs",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "document",
+				"operation": "get",
+				"documentURL": "={{ $json.docIds }}",
+				"simple": true
+			}
+		},
+		{
+			"id": "a25010ac-6444-4aba-8873-9a024502b4ec",
+			"name": "Vector Store: Community Rules",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "insert"
+			}
+		},
+		{
+			"id": "15155b05-1dac-4ed9-805c-6abb0259fee3",
+			"name": "Document Loader",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [250, 450],
+			"parameters": {
+				"dataType": "json",
+				"jsonMode": "expressionData",
+				"jsonData": "={{ $json.body.content }}",
+				"textSplittingMode": "custom"
+			}
+		},
+		{
+			"id": "fadf7f37-66d6-48df-9753-3bc0806ce357",
+			"name": "Text Splitter",
+			"type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+			"typeVersion": 1,
+			"position": [250, 450],
+			"parameters": {
+				"chunkSize": 1000,
+				"chunkOverlap": 200
+			}
+		},
+		{
+			"id": "ef913b8c-9f15-4fbc-a745-2c028f9b8b2a",
+			"name": "OpenAI Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+			"typeVersion": 1.2,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "9bbf28f2-6762-46e5-bf0c-66353bcc85a6",
+			"name": "Discord Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [1146, 450],
+			"parameters": {
+				"path": "eco-rules-bot",
+				"httpMethod": "POST",
+				"responseMode": "lastNode",
+				"authentication": "none",
+				"responseData": "firstEntryJson"
+			},
+			"webhookId": "1d46f98a-28ba-448d-823a-4ec64c102f79"
+		},
+		{
+			"id": "427e9442-cde8-4a8c-a852-d534d3e134c3",
+			"name": "Vector Store: Query Rules",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [530, 300],
+			"parameters": {
+				"mode": "retrieve-as-tool",
+				"toolDescription": "Search the Eco community ruleset documents to find information about rules, policies, and procedures. Use this to answer questions about what players can and cannot do, legal procedures, judiciary courts, and community guidelines.",
+				"topK": 5
+			}
+		},
+		{
+			"id": "74cb610e-e718-4329-b6b9-f96287ddbd6b",
+			"name": "AI Agent: Rules Assistant",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [530, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "={{ $json.body.content }}",
+				"options": {
+					"systemMessage": "You are a helpful assistant for the Eco gaming community. Your role is to help players understand the community rules and guidelines. When answering questions, always search the community ruleset documents first using the available tool. Provide clear, accurate answers based on the rules. If a rule is not found in the documents, say so clearly. Be friendly and helpful, and cite specific rules when possible. For legal questions like judiciary court procedures, provide detailed explanations based on the ruleset."
+				}
+			}
+		},
+		{
+			"id": "4302ed34-8831-4e7d-8015-d7fe9eeddec7",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [1146, 450],
+			"parameters": {}
+		},
+		{
+			"id": "f98734ad-1ee7-42eb-a48f-a96121b07ddc",
+			"name": "Conversation Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [1146, 450],
+			"parameters": {
+				"contextWindowLength": 10,
+				"sessionIdType": "customKey",
+				"sessionKey": "={{ $json.body.author.id }}"
+			}
+		},
+		{
+			"id": "8a863c12-4a53-459e-97ed-13e2158afe24",
+			"name": "OpenAI Embeddings Query",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+			"typeVersion": 1.2,
+			"position": [1146, 450],
+			"parameters": {}
+		},
+		{
+			"id": "3e448ebe-ec32-4b7f-8434-45bbbdcf77f6",
+			"name": "Send Discord Response",
+			"type": "n8n-nodes-base.discord",
+			"typeVersion": 2,
+			"position": [530, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"authentication": "botToken",
+				"sendTo": "channel",
+				"guildId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__YOUR_DISCORD_SERVER_ID__>"
+				},
+				"channelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__YOUR_DISCORD_CHANNEL_ID__>"
+				},
+				"content": "={{ $json.output }}",
+				"options": {}
+			},
+			"webhookId": "9764da68-c0f4-47ca-b46a-70573e258400"
+		}
+	],
+	"connections": {
+		"Schedule: Update Rules Daily": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Google Docs Rules",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Google Docs Rules": {
+			"main": [
+				[
+					{
+						"node": "Vector Store: Community Rules",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Text Splitter": {
+			"ai_textSplitter": [
+				[
+					{
+						"node": "Document Loader",
+						"type": "ai_textSplitter",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Document Loader": {
+			"ai_document": [
+				[
+					{
+						"node": "Vector Store: Community Rules",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Vector Store: Community Rules",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Discord Webhook": {
+			"main": [
+				[
+					{
+						"node": "AI Agent: Rules Assistant",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Vector Store: Query Rules": {
+			"ai_tool": [
+				[
+					{
+						"node": "AI Agent: Rules Assistant",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "AI Agent: Rules Assistant",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "AI Agent: Rules Assistant",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Embeddings Query": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Vector Store: Query Rules",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"AI Agent: Rules Assistant": {
+			"main": [
+				[
+					{
+						"node": "Send Discord Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

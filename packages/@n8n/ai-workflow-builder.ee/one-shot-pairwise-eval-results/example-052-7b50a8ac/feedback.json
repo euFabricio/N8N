@@ -1,0 +1,258 @@
+{
+	"index": 52,
+	"status": "fail",
+	"durationMs": 53543,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.5,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"] The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, submitterName references '={{ $json.field0 }}' and fileName references '={{ $json.field1.split(\"/\").pop() }}'. While the form fields have descriptive labels ('Your Name' and 'Upload Image'), the actual field names used in the workflow are the generic 'field0' and 'field1', which violates the anti-pattern criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"] The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, submitterName references '={{ $json.field0 }}' and fileName references '={{ $json.field1.split(\"/\").pop() }}'. The form fields are labeled 'Your Name' and 'Upload Image' but the actual field names used in the workflow are the generic 'field0' and 'field1', which is the anti-pattern this criterion forbids."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"] The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, assignments reference '={{ $json.field0 }}' for submitterName and '={{ $json.field1.split(\"/\").pop() }}' for fileName. While the form has descriptive fieldLabel values ('Your Name' and 'Upload Image'), the actual field names used in the workflow are the generic 'field0' and 'field1', which violates the anti-pattern criterion."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.5,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"] The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, submitterName references '={{ $json.field0 }}' and fileName references '={{ $json.field1.split(\"/\").pop() }}'. While the form fields have descriptive labels ('Your Name' and 'Upload Image'), the actual field names used in the workflow are the generic 'field0' and 'field1', which violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, submitterName references '={{ $json.field0 }}' and fileName references '={{ $json.field1.split(\"/\").pop() }}'. While the form fields have descriptive labels ('Your Name' and 'Upload Image'), the actual field names used in the workflow are the generic 'field0' and 'field1', which violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"] The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, submitterName references '={{ $json.field0 }}' and fileName references '={{ $json.field1.split(\"/\").pop() }}'. The form fields are labeled 'Your Name' and 'Upload Image' but the actual field names used in the workflow are the generic 'field0' and 'field1', which is the anti-pattern this criterion forbids.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, submitterName references '={{ $json.field0 }}' and fileName references '={{ $json.field1.split(\"/\").pop() }}'. The form fields are labeled 'Your Name' and 'Upload Image' but the actual field names used in the workflow are the generic 'field0' and 'field1', which is the anti-pattern this criterion forbids.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"] The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, assignments reference '={{ $json.field0 }}' for submitterName and '={{ $json.field1.split(\"/\").pop() }}' for fileName. While the form has descriptive fieldLabel values ('Your Name' and 'Upload Image'), the actual field names used in the workflow are the generic 'field0' and 'field1', which violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use generic field names like \"field 0\" for form fields in Form trigger node (n8n-nodes-base.formTrigger), instead of specific field names like \"image\"]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Form Trigger node 'Form Submission' uses the default generic field names 'field0' and 'field1' in subsequent nodes. Evidence: In 'Upload to S3' node, the fileName parameter references '={{ $json.field1.split(\"/\").pop() }}' and binaryPropertyName is 'field1'. In 'Format Response' node, assignments reference '={{ $json.field0 }}' for submitterName and '={{ $json.field1.split(\"/\").pop() }}' for fileName. While the form has descriptive fieldLabel values ('Your Name' and 'Upload Image'), the actual field names used in the workflow are the generic 'field0' and 'field1', which violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,260 @@
+{
+	"index": 15,
+	"status": "fail",
+	"durationMs": 304401,
+	"score": 0.375,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8571428571428571,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 18,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.] Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.] Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.] Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.75,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node Input Guardrails (@n8n/n8n-nodes-langchain.guardrails) is missing required input of type ai_languageModel; [critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel; [critical] Node Output Guardrails (@n8n/n8n-nodes-langchain.guardrails) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.75
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8571428571428571,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 18,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.] Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.] Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.] Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Configure webhook trigger node with responseMode: responseNode so the workflow can respond via a Respond to webhook node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Webhook Trigger' (id: 27915502-02d6-489f-9b9d-74925d640e54) has parameter 'responseMode' set to 'lastNode', not 'responseNode'. This violates the requirement to use responseMode: responseNode.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.75,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node Input Guardrails (@n8n/n8n-nodes-langchain.guardrails) is missing required input of type ai_languageModel; [critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel; [critical] Node Output Guardrails (@n8n/n8n-nodes-langchain.guardrails) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

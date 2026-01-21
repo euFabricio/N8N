@@ -1,0 +1,149 @@
+{
+	"name": "Gmail Delivery Tracking to Google Calendar Automation",
+	"nodes": [
+		{
+			"id": "48e5b5f3-6348-4d74-ad29-c872349db668",
+			"name": "Gmail Trigger - Delivery Emails",
+			"type": "n8n-nodes-base.gmailTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"pollTimes": {
+					"item": [
+						{
+							"mode": "everyMinute"
+						}
+					]
+				},
+				"filters": {
+					"sender": "",
+					"q": "delivery OR shipment OR package OR tracking",
+					"readStatus": "unread"
+				},
+				"simple": false
+			}
+		},
+		{
+			"id": "0672d05a-d440-4a3c-b975-a78c01f57026",
+			"name": "AI Agent - Calendar Manager",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "={{ $json.snippet || $json.textPlain || $json.textHtml }}",
+				"options": {
+					"systemMessage": "You are a delivery tracking assistant. Your job is to analyze incoming delivery emails and manage calendar events.\n\nWhen you receive a delivery email:\n1. Extract the delivery date, time, and relevant details from the email content\n2. Use the \"Search Calendar Events\" tool to check if an event for this delivery already exists on the specified date\n3. If no matching event is found, use the \"Create Calendar Event\" tool to add the delivery information to the calendar\n4. If a matching event already exists, inform that the delivery is already tracked in the calendar\n\nBe thorough in extracting delivery details and always verify before creating duplicate events."
+				}
+			}
+		},
+		{
+			"id": "d4112fc2-8abc-4ef0-9c9e-76f3a2a49950",
+			"name": "OpenAI GPT-4o-mini",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o-mini"
+				}
+			}
+		},
+		{
+			"id": "8d47d47d-cb13-4de1-b780-b8681ae51adf",
+			"name": "Search Calendar Events",
+			"type": "n8n-nodes-base.googleCalendarTool",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"descriptionType": "manual",
+				"toolDescription": "Search for existing calendar events by date range to check if a delivery event already exists",
+				"resource": "event",
+				"operation": "getAll"
+			}
+		},
+		{
+			"id": "8ea7ba2b-d04b-414f-bf44-ab5fa88a4ab9",
+			"name": "Create Calendar Event",
+			"type": "n8n-nodes-base.googleCalendarTool",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"descriptionType": "manual",
+				"toolDescription": "Create a new calendar event for a delivery with the specified date, time, and details",
+				"resource": "event",
+				"operation": "create"
+			}
+		},
+		{
+			"id": "cb0dacd5-1983-4a73-8b1e-d9b2349cecb2",
+			"name": "Window Buffer Memory",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"contextWindowLength": 5
+			}
+		}
+	],
+	"connections": {
+		"Gmail Trigger - Delivery Emails": {
+			"main": [
+				[
+					{
+						"node": "AI Agent - Calendar Manager",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4o-mini": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "AI Agent - Calendar Manager",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Calendar Events": {
+			"ai_tool": [
+				[
+					{
+						"node": "AI Agent - Calendar Manager",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Calendar Event": {
+			"ai_tool": [
+				[
+					{
+						"node": "AI Agent - Calendar Manager",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Window Buffer Memory": {
+			"ai_memory": [
+				[
+					{
+						"node": "AI Agent - Calendar Manager",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

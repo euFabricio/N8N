@@ -1,0 +1,792 @@
+{
+	"name": "B2B LinkedIn Lead Extraction and Qualification",
+	"nodes": [
+		{
+			"id": "15d8820b-8aca-4603-b7a1-e3e2d264218e",
+			"name": "Receive LinkedIn Profile URL",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "linkedin-lead-gen",
+				"responseMode": "lastNode",
+				"authentication": "none",
+				"responseData": "firstEntryJson"
+			},
+			"webhookId": "73eb39cb-07fd-4a72-8f76-cf5405d76868"
+		},
+		{
+			"id": "1e98c618-e5be-43e3-83ff-443a14abba7a",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "linkedin_url",
+							"value": "={{ $json.body.linkedin_url || $json.query.linkedin_url || 'https://www.linkedin.com/in/example' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "qualification_criteria",
+							"value": "={{ JSON.stringify({ 'target_titles': ['CEO', 'CTO', 'VP', 'Director', 'Head of', 'Founder'], 'target_industries': ['Technology', 'SaaS', 'Software', 'IT Services'], 'min_company_size': 50 }) }}",
+							"type": "object"
+						},
+						{
+							"id": "id-3",
+							"name": "lead_scoring_rules",
+							"value": "={{ JSON.stringify({ 'hot': 'C-level or VP at target company 50+ employees', 'warm': 'Director/Manager at target company or C-level at smaller company', 'cold': 'Relevant title but outside target criteria', 'disqualified': 'Not in target role or industry' }) }}",
+							"type": "object"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "04b16594-f6dc-4b47-9342-69c55d9e0ac8",
+			"name": "Scrape LinkedIn Profile",
+			"type": "n8n-nodes-base.phantombuster",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "agent",
+				"operation": "launch",
+				"agentId": "YOUR_PHANTOMBUSTER_AGENT_ID",
+				"resolveData": true,
+				"jsonParameters": false,
+				"additionalFields": {
+					"argumentsUi": {
+						"argumentValues": [
+							{
+								"key": "profileUrl",
+								"value": "={{ $('Workflow Configuration').item.json.linkedin_url }}"
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "dfc3fa72-508f-4121-b42c-7ab464a87919",
+			"name": "Normalize Profile Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "full_name",
+							"value": "={{ $json.general?.fullName || $json.fullName || 'Unknown' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "headline",
+							"value": "={{ $json.general?.headline || $json.headline || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "current_company",
+							"value": "={{ $json.jobs?.[0]?.companyName || $json.currentCompany || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "current_title",
+							"value": "={{ $json.jobs?.[0]?.title || $json.currentTitle || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "location",
+							"value": "={{ $json.general?.location || $json.location || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "industry",
+							"value": "={{ $json.general?.industry || $json.industry || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-7",
+							"name": "summary",
+							"value": "={{ $json.general?.summary || $json.summary || '' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-8",
+							"name": "profile_url",
+							"value": "={{ $json.general?.profileUrl || $json.profileUrl || $('Workflow Configuration').item.json.linkedin_url }}",
+							"type": "string"
+						},
+						{
+							"id": "id-9",
+							"name": "experience",
+							"value": "={{ JSON.stringify($json.jobs || []) }}",
+							"type": "array"
+						},
+						{
+							"id": "id-10",
+							"name": "skills",
+							"value": "={{ JSON.stringify($json.skills || []) }}",
+							"type": "array"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "39cbe67d-9b57-4a97-9777-167ff6a0a9c2",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "list",
+					"value": "gpt-5-mini"
+				},
+				"responsesApiEnabled": true,
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		},
+		{
+			"id": "06215a74-5063-49e2-8de2-440bfaeb72a4",
+			"name": "Structured Lead Output",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "={{ { 'type': 'object', 'properties': { 'full_name': { 'type': 'string', 'description': 'Full name of the lead' }, 'current_title': { 'type': 'string', 'description': 'Current job title' }, 'current_company': { 'type': 'string', 'description': 'Current company name' }, 'industry': { 'type': 'string', 'description': 'Industry sector' }, 'location': { 'type': 'string', 'description': 'Geographic location' }, 'estimated_company_size': { 'type': 'string', 'description': 'Estimated company size (e.g., 50-200, 200-1000, 1000+)' }, 'lead_score': { 'type': 'number', 'description': 'Lead score from 0-100' }, 'qualification_status': { 'type': 'string', 'enum': ['hot', 'warm', 'cold', 'disqualified'], 'description': 'Lead qualification category' }, 'reasoning': { 'type': 'string', 'description': 'Explanation for the qualification decision' }, 'key_insights': { 'type': 'string', 'description': 'Notable insights about the lead (recent job changes, relevant experience, etc.)' }, 'recommended_approach': { 'type': 'string', 'description': 'Suggested outreach strategy' } }, 'required': ['full_name', 'current_title', 'current_company', 'qualification_status', 'lead_score', 'reasoning'] } }}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "64d2812b-fb34-4101-b7c6-cc8d4ddc3a88",
+			"name": "Analyze and Qualify Lead",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=**PROFILE DATA:**\n- Full Name: {{ $('Normalize Profile Data').item.json.full_name }}\n- Headline: {{ $('Normalize Profile Data').item.json.headline }}\n- Current Title: {{ $('Normalize Profile Data').item.json.current_title }}\n- Current Company: {{ $('Normalize Profile Data').item.json.current_company }}\n- Location: {{ $('Normalize Profile Data').item.json.location }}\n- Industry: {{ $('Normalize Profile Data').item.json.industry }}\n- Summary: {{ $('Normalize Profile Data').item.json.summary }}\n- Experience: {{ $('Normalize Profile Data').item.json.experience }}\n- Skills: {{ $('Normalize Profile Data').item.json.skills }}\n\n**QUALIFICATION CRITERIA:**\n{{ JSON.stringify($('Workflow Configuration').item.json.qualification_criteria, null, 2) }}\n\n**SCORING RULES:**\n{{ JSON.stringify($('Workflow Configuration').item.json.lead_scoring_rules, null, 2) }}\n\n**INSTRUCTIONS:**\n1. Analyze the profile against the qualification criteria\n2. Assign a lead_score (0-100) based on fit\n3. Classify as: hot, warm, cold, or disqualified\n4. Provide clear reasoning for your decision\n5. Extract key insights (recent promotions, relevant experience, decision-making authority)\n6. Suggest a personalized outreach approach\n\n**SCORING GUIDELINES:**\n- Hot Lead (80-100): C-level/VP at target company with 50+ employees in target industry\n- Warm Lead (60-79): Director/Manager at target company OR C-level at smaller relevant company\n- Cold Lead (40-59): Relevant title but outside ideal criteria (smaller company, adjacent industry)\n- Disqualified (0-39): Not in target role, industry, or decision-making position\n\nProvide structured output with all required fields.",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a B2B Lead Qualification Specialist analyzing LinkedIn profiles.\n\nYour task is to extract, structure, and qualify leads based on the profile data provided."
+				}
+			}
+		},
+		{
+			"id": "5b2bc9ef-2bb3-4184-a762-6df6761f11de",
+			"name": "Route by Qualification Status",
+			"type": "n8n-nodes-base.switch",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "rules",
+				"rules": {
+					"values": [
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.qualification_status }}",
+										"rightValue": "hot",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Hot Lead"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.qualification_status }}",
+										"rightValue": "warm",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Warm Lead"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.qualification_status }}",
+										"rightValue": "cold",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Cold Lead"
+						},
+						{
+							"conditions": {
+								"options": {
+									"caseSensitive": true,
+									"leftValue": "",
+									"typeValidation": "strict"
+								},
+								"conditions": [
+									{
+										"leftValue": "={{ $json.qualification_status }}",
+										"rightValue": "disqualified",
+										"operator": {
+											"type": "string",
+											"operation": "equals"
+										}
+									}
+								],
+								"combinator": "and"
+							},
+							"renameOutput": true,
+							"outputKey": "Disqualified"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "28f60ecb-3474-4c3c-a2b2-de5b113b228a",
+			"name": "Store Hot Leads",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "YOUR_GOOGLE_SHEET_ID"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Hot Leads"
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"full_name": "={{ $json.full_name }}",
+						"current_title": "={{ $json.current_title }}",
+						"current_company": "={{ $json.current_company }}",
+						"industry": "={{ $json.industry }}",
+						"location": "={{ $json.location }}",
+						"estimated_company_size": "={{ $json.estimated_company_size }}",
+						"lead_score": "={{ $json.lead_score }}",
+						"reasoning": "={{ $json.reasoning }}",
+						"key_insights": "={{ $json.key_insights }}",
+						"recommended_approach": "={{ $json.recommended_approach }}",
+						"profile_url": "={{ $('Normalize Profile Data').item.json.profile_url }}",
+						"timestamp": "={{ $now.toISO() }}"
+					}
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "79f01d95-2b68-4db0-81ad-38e163cc75ac",
+			"name": "Store Warm Leads",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "YOUR_GOOGLE_SHEET_ID"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Warm Leads"
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"full_name": "={{ $json.full_name }}",
+						"current_title": "={{ $json.current_title }}",
+						"current_company": "={{ $json.current_company }}",
+						"industry": "={{ $json.industry }}",
+						"location": "={{ $json.location }}",
+						"estimated_company_size": "={{ $json.estimated_company_size }}",
+						"lead_score": "={{ $json.lead_score }}",
+						"reasoning": "={{ $json.reasoning }}",
+						"key_insights": "={{ $json.key_insights }}",
+						"recommended_approach": "={{ $json.recommended_approach }}",
+						"profile_url": "={{ $('Normalize Profile Data').item.json.profile_url }}",
+						"timestamp": "={{ $now.toISO() }}"
+					},
+					"matchingColumns": [
+						"full_name",
+						"current_title",
+						"current_company",
+						"industry",
+						"location",
+						"estimated_company_size",
+						"lead_score",
+						"reasoning",
+						"key_insights",
+						"recommended_approach",
+						"profile_url",
+						"timestamp"
+					],
+					"schema": [
+						{
+							"id": "full_name",
+							"displayName": "full_name",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "current_title",
+							"displayName": "current_title",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "current_company",
+							"displayName": "current_company",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "industry",
+							"displayName": "industry",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "location",
+							"displayName": "location",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "estimated_company_size",
+							"displayName": "estimated_company_size",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "lead_score",
+							"displayName": "lead_score",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "reasoning",
+							"displayName": "reasoning",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "key_insights",
+							"displayName": "key_insights",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "recommended_approach",
+							"displayName": "recommended_approach",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "profile_url",
+							"displayName": "profile_url",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "timestamp",
+							"displayName": "timestamp",
+							"required": false,
+							"defaultMatch": false,
+							"canBeUsedToMatch": true
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "7c347d05-161f-4f1a-ab23-cd5276f2bc5a",
+			"name": "Store Cold Leads",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "YOUR_GOOGLE_SHEET_ID"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Cold Leads"
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"full_name": "={{ $json.full_name }}",
+						"current_title": "={{ $json.current_title }}",
+						"current_company": "={{ $json.current_company }}",
+						"industry": "={{ $json.industry }}",
+						"location": "={{ $json.location }}",
+						"estimated_company_size": "={{ $json.estimated_company_size }}",
+						"lead_score": "={{ $json.lead_score }}",
+						"reasoning": "={{ $json.reasoning }}",
+						"key_insights": "={{ $json.key_insights }}",
+						"recommended_approach": "={{ $json.recommended_approach }}",
+						"profile_url": "={{ $('Normalize Profile Data').item.json.profile_url }}",
+						"timestamp": "={{ $now.toISO() }}"
+					}
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "334edc36-58f2-4817-9687-5b48a5e76f6a",
+			"name": "Log All Leads",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "upsert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "all_leads"
+				},
+				"matchType": "anyCondition",
+				"filters": {
+					"conditions": [
+						{
+							"keyName": "profile_url",
+							"condition": "eq",
+							"keyValue": "={{ $('Normalize Profile Data').item.json.profile_url }}"
+						}
+					]
+				},
+				"columns": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"profile_url": "={{ $('Normalize Profile Data').item.json.profile_url }}",
+						"full_name": "={{ $json.output.full_name }}",
+						"current_title": "={{ $json.output.current_title }}",
+						"current_company": "={{ $json.output.current_company }}",
+						"industry": "={{ $json.output.industry }}",
+						"location": "={{ $json.output.location }}",
+						"estimated_company_size": "={{ $json.output.estimated_company_size }}",
+						"lead_score": "={{ $json.output.lead_score }}",
+						"qualification_status": "={{ $json.output.qualification_status }}",
+						"reasoning": "={{ $json.output.reasoning }}",
+						"key_insights": "={{ $json.output.key_insights }}",
+						"recommended_approach": "={{ $json.output.recommended_approach }}",
+						"processed_at": "={{ $now.toISO() }}"
+					},
+					"matchingColumns": ["profile_url"],
+					"schema": [
+						{
+							"id": "profile_url",
+							"displayName": "profile_url",
+							"required": false,
+							"defaultMatch": true,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": true
+						},
+						{
+							"id": "full_name",
+							"displayName": "full_name",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "current_title",
+							"displayName": "current_title",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "current_company",
+							"displayName": "current_company",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "industry",
+							"displayName": "industry",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "location",
+							"displayName": "location",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "estimated_company_size",
+							"displayName": "estimated_company_size",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "lead_score",
+							"displayName": "lead_score",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "qualification_status",
+							"displayName": "qualification_status",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "reasoning",
+							"displayName": "reasoning",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "key_insights",
+							"displayName": "key_insights",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "recommended_approach",
+							"displayName": "recommended_approach",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						},
+						{
+							"id": "processed_at",
+							"displayName": "processed_at",
+							"required": false,
+							"defaultMatch": false,
+							"display": true,
+							"type": "string",
+							"canBeUsedToMatch": false
+						}
+					]
+				},
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Receive LinkedIn Profile URL": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Scrape LinkedIn Profile",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Scrape LinkedIn Profile": {
+			"main": [
+				[
+					{
+						"node": "Normalize Profile Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Normalize Profile Data": {
+			"main": [
+				[
+					{
+						"node": "Analyze and Qualify Lead",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze and Qualify Lead",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Lead Output": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Analyze and Qualify Lead",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze and Qualify Lead": {
+			"main": [
+				[
+					{
+						"node": "Route by Qualification Status",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Log All Leads",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Qualification Status": {
+			"main": [
+				[
+					{
+						"node": "Store Hot Leads",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Store Warm Leads",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Store Cold Leads",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

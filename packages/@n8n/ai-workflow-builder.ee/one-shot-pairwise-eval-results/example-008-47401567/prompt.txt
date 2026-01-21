@@ -1,0 +1,1 @@
+A Google Maps scraper that won't get our IP banned, to capture all the businesses we specify within a postal code.

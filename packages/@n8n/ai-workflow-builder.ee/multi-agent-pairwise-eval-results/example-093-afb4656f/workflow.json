@@ -1,0 +1,103 @@
+{
+	"name": "Gmail Email Classification and Logging",
+	"nodes": [
+		{
+			"id": "27632b0d-8c70-4071-a7e5-c773cb4cc355",
+			"name": "Gmail Trigger",
+			"type": "n8n-nodes-base.gmailTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"event": "messageReceived"
+			}
+		},
+		{
+			"id": "c54cefc1-35e2-4b17-817d-e87d37d40689",
+			"name": "Text Classifier",
+			"type": "@n8n/n8n-nodes-langchain.textClassifier",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"inputText": "={{ 'Subject: ' + $json.subject + '\\n\\nBody: ' + $json.text }}",
+				"categories": {
+					"categories": [
+						{
+							"category": "Urgent",
+							"description": "Emails requiring immediate attention or action"
+						},
+						{
+							"category": "Important",
+							"description": "Emails that are important but not time-sensitive"
+						},
+						{
+							"category": "General",
+							"description": "Regular emails and general correspondence"
+						}
+					]
+				},
+				"options": {
+					"fallback": "other"
+				}
+			}
+		},
+		{
+			"id": "3cdb21a0-1e20-4940-b576-ca6210189ac0",
+			"name": "Log Result",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"language": "javaScript",
+				"jsCode": "console.log('Email Classification Result:', JSON.stringify($input.all(), null, 2));\nreturn $input.all();"
+			}
+		},
+		{
+			"id": "5c222cfd-5414-406a-8cf6-283c18f93ca4",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1,
+			"position": [474, 450],
+			"parameters": {
+				"options": {
+					"temperature": 0.1
+				}
+			}
+		}
+	],
+	"connections": {
+		"Gmail Trigger": {
+			"main": [
+				[
+					{
+						"node": "Text Classifier",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Text Classifier": {
+			"main": [
+				[
+					{
+						"node": "Log Result",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Text Classifier",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

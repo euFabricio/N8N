@@ -1,0 +1,171 @@
+{
+	"name": "Automated Ebook Creator",
+	"nodes": [
+		{
+			"id": "af795151-3c26-462c-931f-c306cb6947ac",
+			"name": "Start Ebook Creation",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "fbe2087f-48c0-4c7e-961b-04c7b0dddce5",
+			"name": "Ebook Content Generator",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "You are an expert ebook creator. Your task is to autonomously create a complete, professional ebook ready for sale as a digital product.\n\nSTEP 1: Choose ONE profitable ebook topic from these beginner-friendly niches:\n- Personal finance basics (budgeting, saving, debt management)\n- Productivity and time management\n- Healthy eating for beginners\n- Starting a side hustle\n- Digital marketing basics\n- Home organization\n- Stress management and mindfulness\n- Basic fitness and exercise\n\nSTEP 2: Generate a COMPLETE ebook with:\n- A compelling title\n- An engaging introduction (2-3 paragraphs)\n- Exactly 5 short chapters with actionable, practical content (each chapter should be 3-4 paragraphs)\n- A motivating conclusion (2 paragraphs)\n\nIMPORTANT FORMATTING RULES:\n- Write in clear, beginner-friendly English\n- Make content actionable and practical\n- Each chapter must have a clear title and useful tips\n- Keep the tone encouraging and accessible\n- Ensure the ebook is ready to sell as-is\n\nGenerate the complete ebook now. Do not ask questions - make all decisions autonomously.",
+				"hasOutputParser": true
+			}
+		},
+		{
+			"id": "c18a8872-4d78-4c4e-a4aa-df6f4e6277f5",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.8,
+					"maxTokens": 4000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "aaf91d14-4077-4d28-a4f9-4cb2ae31ae59",
+			"name": "Structure Ebook Output",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [100, 600],
+			"parameters": {
+				"jsonSchemaExample": {
+					"title": "The Complete Guide to Personal Finance for Beginners",
+					"introduction": "This is an engaging introduction that hooks the reader and explains what they will learn...",
+					"chapters": [
+						{
+							"chapterNumber": 1,
+							"chapterTitle": "Understanding Your Money Mindset",
+							"content": "This chapter explores the psychology of money and how your beliefs shape your financial decisions..."
+						},
+						{
+							"chapterNumber": 2,
+							"chapterTitle": "Creating Your First Budget",
+							"content": "Learn the simple steps to create a budget that actually works for your lifestyle..."
+						},
+						{
+							"chapterNumber": 3,
+							"chapterTitle": "Building an Emergency Fund",
+							"content": "Discover why an emergency fund is crucial and how to start building yours today..."
+						},
+						{
+							"chapterNumber": 4,
+							"chapterTitle": "Tackling Debt Strategically",
+							"content": "Explore proven strategies for paying down debt and becoming debt-free..."
+						},
+						{
+							"chapterNumber": 5,
+							"chapterTitle": "Starting Your Investment Journey",
+							"content": "Get started with investing basics and learn how to grow your wealth over time..."
+						}
+					],
+					"conclusion": "This conclusion summarizes the key takeaways and motivates readers to take action on their financial journey..."
+				}
+			}
+		},
+		{
+			"id": "a93bc81d-2378-41fb-975b-8561269a0b51",
+			"name": "Format Ebook Content",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract the structured ebook data from the AI agent\nconst ebookData = $input.first().output;\n\n// Build the complete ebook text\nlet ebookText = '';\n\n// Add title\nebookText += ebookData.title.toUpperCase() + '\\n';\nebookText += '='.repeat(ebookData.title.length) + '\\n\\n';\n\n// Add introduction\nebookText += 'INTRODUCTION\\n';\nebookText += '-'.repeat(12) + '\\n\\n';\nebookText += ebookData.introduction + '\\n\\n\\n';\n\n// Add chapters\nfor (const chapter of ebookData.chapters) {\n  ebookText += 'CHAPTER ' + chapter.chapterNumber + ': ' + chapter.chapterTitle.toUpperCase() + '\\n';\n  ebookText += '-'.repeat(50) + '\\n\\n';\n  ebookText += chapter.content + '\\n\\n\\n';\n}\n\n// Add conclusion\nebookText += 'CONCLUSION\\n';\nebookText += '-'.repeat(10) + '\\n\\n';\nebookText += ebookData.conclusion + '\\n\\n';\n\n// Add footer\nebookText += '\\n' + '='.repeat(50) + '\\n';\nebookText += 'Thank you for reading!\\n';\nebookText += '© ' + new Date().getFullYear() + '\\n';\n\n// Return the formatted ebook with title for file naming\nreturn [{\n  json: {\n    title: ebookData.title,\n    content: ebookText,\n    fileName: ebookData.title.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.txt'\n  }\n}];"
+			}
+		},
+		{
+			"id": "c5ba98b6-04f4-41df-86cf-4b25c7b2341b",
+			"name": "Upload to Google Drive",
+			"type": "n8n-nodes-base.googleDrive",
+			"typeVersion": 3,
+			"position": [1140, 300],
+			"parameters": {
+				"resource": "file",
+				"operation": "createFromText",
+				"content": "={{ $json.content }}",
+				"name": "={{ $json.fileName }}",
+				"driveId": {
+					"mode": "list",
+					"value": "My Drive"
+				},
+				"folderId": {
+					"mode": "list",
+					"value": "root",
+					"cachedResultName": "/ (Root folder)"
+				},
+				"options": {}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Start Ebook Creation": {
+			"main": [
+				[
+					{
+						"node": "Ebook Content Generator",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Ebook Content Generator": {
+			"main": [
+				[
+					{
+						"node": "Format Ebook Content",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Ebook Content Generator",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structure Ebook Output": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Ebook Content Generator",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Ebook Content": {
+			"main": [
+				[
+					{
+						"node": "Upload to Google Drive",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

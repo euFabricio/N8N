@@ -1,0 +1,332 @@
+{
+	"index": 8,
+	"status": "fail",
+	"durationMs": 194923,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.42857142857142855,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.; [Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).] The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.; [Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.; [Use n8n-nodes-langchain.lmChatGoogleGemini] The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.; [Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).] The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.; [Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.; [Use n8n-nodes-langchain.lmChatGoogleGemini] The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.; [Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).] The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.; [Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.; [Use n8n-nodes-langchain.lmChatGoogleGemini] The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Workflow has no nodes"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.42857142857142855,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.; [Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).] The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.; [Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.; [Use n8n-nodes-langchain.lmChatGoogleGemini] The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use n8n-nodes-langchain.lmChatGoogleGemini]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.; [Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).] The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.; [Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.; [Use n8n-nodes-langchain.lmChatGoogleGemini] The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use n8n-nodes-langchain.lmChatGoogleGemini]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.; [Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).] The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.; [Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.] The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.; [Use n8n-nodes-langchain.lmChatGoogleGemini] The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no Vector Store Retriever node exists and no connection to a Vector Store can be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the Binary type in the Document Loader (n8n-nodes-langchain.documentDefaultDataLoader).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no Document Loader node exists and the Binary type configuration cannot be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use the AI Agent (n8n-nodes-langchain.agent) with the Vector Store tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, no AI Agent node exists and no Vector Store tool configuration can be verified.",
+						"color": "red"
+					},
+					{
+						"text": "[Use n8n-nodes-langchain.lmChatGoogleGemini]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains no nodes (nodes array is empty). Therefore, the required lmChatGoogleGemini node type is not present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Workflow has no nodes"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

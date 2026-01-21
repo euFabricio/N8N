@@ -1,0 +1,199 @@
+{
+	"name": "Monday Morning Email Action Items and Priorities Summary",
+	"nodes": [
+		{
+			"id": "a95666b0-676b-4853-8b1d-bd96848a7870",
+			"name": "Monday Morning Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "weeks",
+							"weeksInterval": 1,
+							"triggerAtDay": [1],
+							"triggerAtHour": 8,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "5ac7f95b-0b5c-4e45-9337-58bad3484f97",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "weekendStartDate",
+							"value": "={{ $now.minus({ days: $now.weekday === 1 ? 1 : $now.weekday === 0 ? 2 : 0 }).startOf('day').minus({ days: $now.weekday === 1 ? 2 : 0 }).toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "weekendEndDate",
+							"value": "={{ $now.startOf('day').toISO() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "ee765296-4c1e-48a3-9976-4a6841a15e6b",
+			"name": "Get Weekend Emails",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "getAll",
+				"returnAll": false,
+				"limit": 100,
+				"filters": {
+					"labelIds": ["INBOX"],
+					"receivedAfter": "={{ $('Workflow Configuration').item.json.weekendStartDate }}",
+					"receivedBefore": "={{ $('Workflow Configuration').item.json.weekendEndDate }}",
+					"includeSpamTrash": false
+				}
+			},
+			"webhookId": "214a6c05-adfb-41c1-aecf-af6dba88795b"
+		},
+		{
+			"id": "76d92a3f-bb76-4ec3-8122-eed5df9c5d75",
+			"name": "GPT-4o-mini Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o-mini"
+				}
+			}
+		},
+		{
+			"id": "29b8fdb0-1f76-4570-ab17-e526f4424f18",
+			"name": "Structured Output Parser",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"schemaType": "manual",
+				"inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"summary\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Brief overview of weekend emails\"\n\t\t},\n\t\t\"actionItems\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\",\n\t\t\t\t\"properties\": {\n\t\t\t\t\t\"task\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"priority\": {\n\t\t\t\t\t\t\"type\": \"string\",\n\t\t\t\t\t\t\"enum\": [\"High\", \"Medium\", \"Low\"]\n\t\t\t\t\t},\n\t\t\t\t\t\"from\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"subject\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t\"priorities\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\",\n\t\t\t\t\"properties\": {\n\t\t\t\t\t\"item\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t},\n\t\t\t\t\t\"reason\": {\n\t\t\t\t\t\t\"type\": \"string\"\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t},\n\t\"required\": [\"summary\", \"actionItems\", \"priorities\"]\n}",
+				"autoFix": false
+			}
+		},
+		{
+			"id": "99f24e2f-fd00-44c8-b21c-162ea67f1074",
+			"name": "Analyze Emails for Action Items",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "=Analyze the following weekend emails:\n\n{{ $json }}\n\nExtract action items, priorities, and provide a summary.",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are an email analysis assistant. Your task is to analyze weekend emails and extract: 1) A brief summary of overall email activity, 2) Action items that require follow-up with priority levels (High, Medium, or Low), and 3) Top priorities for the week based on the emails. Provide structured analysis to help prioritize the week ahead."
+				}
+			}
+		},
+		{
+			"id": "ce75e88e-24ca-4f03-bd48-bee38cd06f34",
+			"name": "Send Summary Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "me",
+				"subject": "Weekend Email Summary - Action Items & Priorities",
+				"emailType": "html",
+				"message": "=<h1>Weekend Email Summary</h1>\n\n<h2>Overview</h2>\n<p>{{ $json.output.summary }}</p>\n\n<h2>Action Items</h2>\n<ul>\n{{#each $json.output.actionItems}}\n  <li>\n    <strong>{{this.priority}} Priority:</strong> {{this.task}}<br>\n    <em>From: {{this.from}}</em><br>\n    <em>Subject: {{this.subject}}</em>\n  </li>\n{{/each}}\n</ul>\n\n<h2>Top Priorities for the Week</h2>\n<ol>\n{{#each $json.output.priorities}}\n  <li>\n    <strong>{{this.item}}</strong><br>\n    <em>{{this.reason}}</em>\n  </li>\n{{/each}}\n</ol>"
+			},
+			"webhookId": "fd9ce630-0af2-4c8b-b398-c9d15375c509"
+		}
+	],
+	"connections": {
+		"Monday Morning Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Get Weekend Emails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Weekend Emails": {
+			"main": [
+				[
+					{
+						"node": "Analyze Emails for Action Items",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4o-mini Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze Emails for Action Items",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output Parser": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Analyze Emails for Action Items",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Emails for Action Items": {
+			"main": [
+				[
+					{
+						"node": "Send Summary Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}
