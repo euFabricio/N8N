@@ -1,0 +1,260 @@
+{
+	"index": 55,
+	"status": "fail",
+	"durationMs": 256533,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.] The workflow does not contain any Merge node (n8n-nodes-base.merge). Instead, it uses an 'Aggregate News Articles' node (type: n8n-nodes-base.aggregate, ID: f92d3dd5-36c8-4c17-b64f-9df82b21840e) to combine data from three HTTP request nodes. Since no Merge node exists in the workflow, this requirement cannot be verified or satisfied."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.] No Merge node (n8n-nodes-base.merge) is present in the workflow. The workflow uses an 'Aggregate News Articles' node (n8n-nodes-base.aggregate) instead to combine data from the three HTTP request nodes. Since there is no Merge node, this requirement cannot be verified or satisfied."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.] No Merge node (n8n-nodes-base.merge) is present in the workflow. The workflow uses an 'Aggregate News Articles' node (n8n-nodes-base.aggregate) instead to combine data from the three HTTP request nodes. Since the required Merge node configuration is not present, this criterion cannot be satisfied."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Set node \"Workflow Configuration\" has a field named \"newsApiKey\" which appears to be storing credentials. Credentials should be stored securely using n8n's credential system, not in workflow data."
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.] The workflow does not contain any Merge node (n8n-nodes-base.merge). Instead, it uses an 'Aggregate News Articles' node (type: n8n-nodes-base.aggregate, ID: f92d3dd5-36c8-4c17-b64f-9df82b21840e) to combine data from three HTTP request nodes. Since no Merge node exists in the workflow, this requirement cannot be verified or satisfied.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Merge node (n8n-nodes-base.merge). Instead, it uses an 'Aggregate News Articles' node (type: n8n-nodes-base.aggregate, ID: f92d3dd5-36c8-4c17-b64f-9df82b21840e) to combine data from three HTTP request nodes. Since no Merge node exists in the workflow, this requirement cannot be verified or satisfied.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.] No Merge node (n8n-nodes-base.merge) is present in the workflow. The workflow uses an 'Aggregate News Articles' node (n8n-nodes-base.aggregate) instead to combine data from the three HTTP request nodes. Since there is no Merge node, this requirement cannot be verified or satisfied.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No Merge node (n8n-nodes-base.merge) is present in the workflow. The workflow uses an 'Aggregate News Articles' node (n8n-nodes-base.aggregate) instead to combine data from the three HTTP request nodes. Since there is no Merge node, this requirement cannot be verified or satisfied.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.] No Merge node (n8n-nodes-base.merge) is present in the workflow. The workflow uses an 'Aggregate News Articles' node (n8n-nodes-base.aggregate) instead to combine data from the three HTTP request nodes. Since the required Merge node configuration is not present, this criterion cannot be satisfied.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Merge node (n8n-nodes-base.merge) should have as many inputs as the number of input connections by setting a number in parameters: {numberInputs: N}.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No Merge node (n8n-nodes-base.merge) is present in the workflow. The workflow uses an 'Aggregate News Articles' node (n8n-nodes-base.aggregate) instead to combine data from the three HTTP request nodes. Since the required Merge node configuration is not present, this criterion cannot be satisfied.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Set node \"Workflow Configuration\" has a field named \"newsApiKey\" which appears to be storing credentials. Credentials should be stored securely using n8n's credential system, not in workflow data."
+		}
+	]
+}

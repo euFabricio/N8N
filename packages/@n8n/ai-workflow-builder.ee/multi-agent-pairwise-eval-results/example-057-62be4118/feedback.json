@@ -1,0 +1,284 @@
+{
+	"index": 57,
+	"status": "fail",
+	"durationMs": 160949,
+	"score": 0.43749999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.] The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.] The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.] The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8749999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8749999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.] The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.] The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.] The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the \"Simplify\" option explicitly disabled so that the full email body and attachments are available for the workflow to process.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The 'Gmail Trigger' node (id: 8094c67a-761e-4b14-a546-04ad82120e2f, type: n8n-nodes-base.gmailTrigger) does not have the 'Simplify' option explicitly configured in its parameters. The parameters only show 'event' and 'pollTimes', with no 'options' or 'simplify' field present. Without explicit disabling, the requirement is not met.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The 'OpenAI Chat Model' node (id: c550f0ee-8590-420c-a128-00a254f28aab, type: @n8n/n8n-nodes-langchain.lmChatOpenAi) does not have a 'model' parameter configured. The parameters only show 'options' with 'temperature: 0.1'. There is no explicit configuration setting the model to 'gpt-5-mini', so this requirement is not met.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8749999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

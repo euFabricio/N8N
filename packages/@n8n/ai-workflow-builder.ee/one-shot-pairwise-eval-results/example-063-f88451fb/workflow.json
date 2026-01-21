@@ -1,0 +1,382 @@
+{
+	"name": "Regulatory Compliance Sentinel (RAG)",
+	"nodes": [
+		{
+			"id": "385ce0d6-6c41-4f9c-aa75-c0c89b399d34",
+			"name": "Setup: Load Regulations",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 100]
+		},
+		{
+			"id": "85fd8a7d-00d7-4e7a-a358-0927a3514aef",
+			"name": "Prepare Regulatory Documents",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 100],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Simulate regulatory document data (in production, load from files)\nconst regulations = [\n  {\n    title: 'GDPR - General Data Protection Regulation',\n    content: 'Article 5: Personal data shall be processed lawfully, fairly and in a transparent manner. Data must be collected for specified, explicit and legitimate purposes. Storage limitation: kept in a form which permits identification of data subjects for no longer than necessary.',\n    source: 'EU GDPR',\n    category: 'data_protection'\n  },\n  {\n    title: 'GDPR - Data Storage Requirements',\n    content: 'Article 17: Right to erasure (right to be forgotten). Article 25: Data protection by design and by default. Personal data must be encrypted and pseudonymized where possible.',\n    source: 'EU GDPR',\n    category: 'data_storage'\n  },\n  {\n    title: 'Municipal Code - Surveillance Regulations',\n    content: 'Section 42.3: Video surveillance in public spaces requires explicit consent and clear signage. Retention period must not exceed 30 days unless required for legal proceedings. Facial recognition technology is prohibited without special permit.',\n    source: 'Local Municipal Code',\n    category: 'surveillance'\n  },\n  {\n    title: 'Data Breach Notification Law',\n    content: 'Organizations must notify affected individuals within 72 hours of discovering a data breach. Notification must include nature of breach, categories of data affected, and remedial measures taken.',\n    source: 'Local Data Protection Act',\n    category: 'data_breach'\n  },\n  {\n    title: 'Privacy Impact Assessment Requirements',\n    content: 'Any processing of personal data that involves systematic monitoring or large-scale processing of sensitive data requires a Privacy Impact Assessment (PIA) before implementation.',\n    source: 'Privacy Regulation Framework',\n    category: 'privacy_assessment'\n  }\n];\n\nreturn regulations.map(reg => ({ json: reg }));"
+			}
+		},
+		{
+			"id": "1db1fff8-1456-4adc-b718-457de8141300",
+			"name": "Insert into Vector Store",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [840, 100],
+			"parameters": {
+				"mode": "insert",
+				"clearStore": true
+			}
+		},
+		{
+			"id": "01f1f909-6ad1-498c-b3c6-959bacf94af6",
+			"name": "Google Gemini Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 600],
+			"credentials": {}
+		},
+		{
+			"id": "a6010532-6436-4ab5-9eb9-a4a87f1ad2cb",
+			"name": "Load Regulation Text",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [100, 750],
+			"parameters": {
+				"dataType": "json",
+				"jsonMode": "expressionData",
+				"jsonData": "={{ { \"text\": $json.title + \"\\n\\n\" + $json.content, \"metadata\": { \"source\": $json.source, \"category\": $json.category } } }}",
+				"loader": "textLoader",
+				"textSplittingMode": "simple"
+			}
+		},
+		{
+			"id": "90b83fb8-4f88-4bec-813e-5bf1962670d5",
+			"name": "Upload Policy Draft",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 500]
+		},
+		{
+			"id": "d67c4c06-b71b-47c0-910f-c1aa07d836c0",
+			"name": "Sample Policy Draft",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 500],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Simulate uploaded policy draft\nconst policyDraft = {\n  title: 'New Employee Monitoring Policy',\n  content: `\nSection 1: Data Collection\nThe company will collect and store employee location data, browsing history, and email communications for performance monitoring purposes. This data will be retained indefinitely for future reference and analysis.\n\nSection 2: Surveillance Systems\nVideo cameras with facial recognition will be installed in all office areas including break rooms and restrooms to ensure security and productivity. Employees will be notified via company handbook.\n\nSection 3: Data Breach Protocol\nIn the event of a data breach, the IT department will investigate and notify affected parties within 90 days if deemed necessary by management.\n\nSection 4: Third-Party Sharing\nEmployee data may be shared with third-party vendors for analytics purposes without explicit individual consent, as covered under general employment agreement.\n  `,\n  submittedBy: 'HR Department',\n  submittedDate: new Date().toISOString()\n};\n\nreturn [{ json: policyDraft }];"
+			}
+		},
+		{
+			"id": "e11c9031-a862-4058-b713-9958a101e7c2",
+			"name": "Legal Compliance Officer AI",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [840, 500],
+			"parameters": {
+				"text": "={{ $json.content }}",
+				"options": {
+					"systemMessage": "You are a Legal Compliance Officer specializing in data protection and privacy law.\n\nYour task:\n1. Review the provided policy draft against relevant regulations from the vector store\n2. Identify ALL clauses that contradict or violate regulations\n3. For each violation, cite the specific regulation and explain the conflict\n4. Provide specific recommendations to make the policy compliant\n\nFormat your response as:\n\n## COMPLIANCE ANALYSIS REPORT\n\n### VIOLATIONS FOUND:\n[List each violation with regulation citation]\n\n### RECOMMENDATIONS:\n[Specific changes needed]\n\n### RISK LEVEL:\n[High/Medium/Low]\n\nBe thorough and specific. This is a legal compliance review."
+				}
+			}
+		},
+		{
+			"id": "3f678db0-10be-4e30-966c-5fa787232c0c",
+			"name": "Gemini Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 1200],
+			"parameters": {
+				"modelName": "models/gemini-2.0-flash-exp"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "6d797169-aa1b-45e7-bc57-b86d39476201",
+			"name": "Search Regulations",
+			"type": "@n8n/n8n-nodes-langchain.retrieverVectorStore",
+			"typeVersion": 1,
+			"position": [500, 1350],
+			"parameters": {
+				"topK": 5
+			}
+		},
+		{
+			"id": "95c5b7c6-78c6-4031-a8a6-7d0f0fb6e62e",
+			"name": "Regulatory Database",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [300, 1350],
+			"parameters": {
+				"mode": "retrieve"
+			}
+		},
+		{
+			"id": "520f8b05-69b4-4e40-8136-ebfdeb6c58fd",
+			"name": "Gemini Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 1350],
+			"credentials": {}
+		},
+		{
+			"id": "603c81df-0a8b-4ce8-8ac0-c1ff0325eb97",
+			"name": "Format Compliance Report",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1140, 500],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "timestamp",
+							"name": "Timestamp",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "policy_title",
+							"name": "Policy Title",
+							"value": "={{ $('Sample Policy Draft').item.json.title }}",
+							"type": "string"
+						},
+						{
+							"id": "submitted_by",
+							"name": "Submitted By",
+							"value": "={{ $('Sample Policy Draft').item.json.submittedBy }}",
+							"type": "string"
+						},
+						{
+							"id": "compliance_report",
+							"name": "Compliance Report",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "status",
+							"name": "Status",
+							"value": "={{ $json.output.includes(\"VIOLATIONS FOUND\") ? \"Non-Compliant\" : \"Compliant\" }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c119c60a-ae79-4dfc-acbf-b43909b9d63f",
+			"name": "Save to Compliance Log",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1440, 500],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": "Compliance Reports"
+				},
+				"options": {
+					"cellFormat": "USER_ENTERED"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "788b2a0d-2b39-48e9-900e-b62ce5ea0010",
+			"name": "Email Compliance Report",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [1740, 500],
+			"parameters": {
+				"fromEmail": "<__PLACEHOLDER_VALUE__compliance@yourcompany.com__>",
+				"toEmail": "={{ $('Sample Policy Draft').item.json.submittedBy.toLowerCase().replace(\" \", \".\") }}@company.com",
+				"subject": "🔍 Compliance Review: {{ $('Sample Policy Draft').item.json.title }}",
+				"emailFormat": "html",
+				"html": "<h2>Regulatory Compliance Analysis</h2>\n\n<p><strong>Policy:</strong> {{ $('Sample Policy Draft').item.json.title }}</p>\n<p><strong>Submitted By:</strong> {{ $('Sample Policy Draft').item.json.submittedBy }}</p>\n<p><strong>Review Date:</strong> {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</p>\n<p><strong>Status:</strong> <span style=\"color: {{ $json.Status === 'Compliant' ? 'green' : 'red' }}\">{{ $json.Status }}</span></p>\n\n<hr>\n\n<h3>Detailed Analysis:</h3>\n<pre style=\"background: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;\">{{ $json['Compliance Report'] }}</pre>\n\n<hr>\n\n<p><em>This report has been automatically generated by the Regulatory Compliance Sentinel.</em></p>\n<p><em>Full report saved to Google Sheets compliance log.</em></p>",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "99905eaf-6381-4829-8d63-008a78ac835c",
+			"name": "Sticky Note 99905eaf",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [200, -20],
+			"parameters": {
+				"content": "## 📚 PREPARATION PHASE\n\nRun this chain ONCE to load regulatory documents into the vector store.\n\nIn production, replace the Code node with actual PDF file uploads.",
+				"color": 5,
+				"width": 780,
+				"height": 140
+			}
+		},
+		{
+			"id": "ef83dd6a-03a1-49d7-9374-9022b231ed8d",
+			"name": "Sticky Note ef83dd6a",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [200, 380],
+			"parameters": {
+				"content": "## 🔍 COMPLIANCE CHECK WORKFLOW\n\n1. Upload policy draft\n2. AI agent retrieves relevant regulations from vector store\n3. Gemini analyzes draft against regulations\n4. Report saved to Google Sheets\n5. Email sent to submitter",
+				"color": 4,
+				"width": 1680,
+				"height": 140
+			}
+		}
+	],
+	"connections": {
+		"Setup: Load Regulations": {
+			"main": [
+				[
+					{
+						"node": "Prepare Regulatory Documents",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Regulatory Documents": {
+			"main": [
+				[
+					{
+						"node": "Insert into Vector Store",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Gemini Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Insert into Vector Store",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Load Regulation Text": {
+			"ai_document": [
+				[
+					{
+						"node": "Insert into Vector Store",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload Policy Draft": {
+			"main": [
+				[
+					{
+						"node": "Sample Policy Draft",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Sample Policy Draft": {
+			"main": [
+				[
+					{
+						"node": "Legal Compliance Officer AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Legal Compliance Officer AI": {
+			"main": [
+				[
+					{
+						"node": "Format Compliance Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Gemini Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Legal Compliance Officer AI",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Search Regulations": {
+			"ai_retriever": [
+				[
+					{
+						"node": "Legal Compliance Officer AI",
+						"type": "ai_retriever",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Regulatory Database": {
+			"ai_vectorStore": [
+				[
+					{
+						"node": "Search Regulations",
+						"type": "ai_vectorStore",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Gemini Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Regulatory Database",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Compliance Report": {
+			"main": [
+				[
+					{
+						"node": "Save to Compliance Log",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Save to Compliance Log": {
+			"main": [
+				[
+					{
+						"node": "Email Compliance Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

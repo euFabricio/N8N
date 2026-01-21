@@ -1,0 +1,269 @@
+{
+	"name": "Startup Funding News Scraper",
+	"nodes": [
+		{
+			"id": "1d010a6e-99af-4e92-8a8f-84414e650ad0",
+			"name": "Start Scraping",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "4d69f94e-6c80-4b75-9b6f-ff061b5cad48",
+			"name": "Funding News Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "Search for startups that have raised funding in the last 24 hours. For each startup found, extract: company name, funding amount in USD (as a number), funding round type, date announced, brief description, and source URL. Focus on finding recent announcements from the past day.",
+				"hasOutputParser": true,
+				"options": {
+					"systemMessage": "You are a financial news research agent specializing in startup funding announcements. Search for recent funding news and extract structured data about each startup. Convert all funding amounts to USD numbers (e.g., \"$2.5M\" becomes 2500000, \"$1.2B\" becomes 1200000000). Be thorough and search multiple sources to find all recent announcements from the last 24 hours."
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "c7807227-d438-4f51-a8f9-d18a4af94e77",
+			"name": "GPT-4 Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.3,
+					"maxTokens": 4000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "842eecc6-0c42-4ac1-ab48-f6381d06f9ed",
+			"name": "Google Search",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [100, 600],
+			"parameters": {
+				"options": {
+					"location": "United States",
+					"num": 20
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "d0c81a06-185a-40dd-a5bd-cddd786bee44",
+			"name": "Structured Output",
+			"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+			"typeVersion": 1.3,
+			"position": [100, 750],
+			"parameters": {
+				"jsonSchemaExample": {
+					"startups": [
+						{
+							"companyName": "Example Corp",
+							"fundingAmount": 5000000,
+							"fundingRound": "Series A",
+							"dateAnnounced": "2024-01-15",
+							"description": "AI-powered analytics platform",
+							"sourceUrl": "https://techcrunch.com/example"
+						}
+					]
+				},
+				"autoFix": true
+			}
+		},
+		{
+			"id": "c562afb5-bb2d-4ef4-a0a8-61fcc856831a",
+			"name": "Extract Startups Array",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract the startups array from the agent output\nconst agentOutput = $input.first();\n\n// The output parser returns structured data\nconst startups = agentOutput.startups || [];\n\n// Return each startup as a separate item\nreturn startups.map(startup => ({\n  json: {\n    companyName: startup.companyName,\n    fundingAmount: startup.fundingAmount,\n    fundingRound: startup.fundingRound,\n    dateAnnounced: startup.dateAnnounced,\n    description: startup.description,\n    sourceUrl: startup.sourceUrl,\n    scrapedAt: new Date().toISOString()\n  }\n}));"
+			}
+		},
+		{
+			"id": "39475267-af22-4f0a-b7d8-37cd904285a6",
+			"name": "Filter > $1M Funding",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.3,
+			"position": [1140, 300],
+			"parameters": {
+				"conditions": {
+					"conditions": [
+						{
+							"leftValue": "={{ $json.fundingAmount }}",
+							"operator": {
+								"type": "number",
+								"operation": "gt"
+							},
+							"rightValue": 1000000
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "7963be68-f31e-4665-95b7-1fee813b890b",
+			"name": "Save to Data Table",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1.1,
+			"position": [1440, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select or create a data table for storing startup funding data__>"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"matchingColumns": [],
+					"schema": [
+						{
+							"id": "companyName",
+							"displayName": "Company Name",
+							"type": "string",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						},
+						{
+							"id": "fundingAmount",
+							"displayName": "Funding Amount",
+							"type": "number",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						},
+						{
+							"id": "fundingRound",
+							"displayName": "Funding Round",
+							"type": "string",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						},
+						{
+							"id": "dateAnnounced",
+							"displayName": "Date Announced",
+							"type": "string",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						},
+						{
+							"id": "description",
+							"displayName": "Description",
+							"type": "string",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						},
+						{
+							"id": "sourceUrl",
+							"displayName": "Source URL",
+							"type": "string",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						},
+						{
+							"id": "scrapedAt",
+							"displayName": "Scraped At",
+							"type": "string",
+							"required": false,
+							"readOnly": false,
+							"removed": false
+						}
+					]
+				},
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Start Scraping": {
+			"main": [
+				[
+					{
+						"node": "Funding News Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Funding News Agent": {
+			"main": [
+				[
+					{
+						"node": "Extract Startups Array",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4 Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Funding News Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Search": {
+			"ai_tool": [
+				[
+					{
+						"node": "Funding News Agent",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Structured Output": {
+			"ai_outputParser": [
+				[
+					{
+						"node": "Funding News Agent",
+						"type": "ai_outputParser",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Startups Array": {
+			"main": [
+				[
+					{
+						"node": "Filter > $1M Funding",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Filter > $1M Funding": {
+			"main": [
+				[
+					{
+						"node": "Save to Data Table",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

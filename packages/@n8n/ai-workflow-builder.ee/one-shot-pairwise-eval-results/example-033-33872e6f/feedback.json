@@ -1,0 +1,262 @@
+{
+	"index": 33,
+	"status": "fail",
+	"durationMs": 94319,
+	"score": 0.43749999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8571428571428571,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 18,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required Vector Store Retriever node is not present."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' is present in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required retrieverVectorStore node is missing."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' is present in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required retriever node is missing."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8749999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node type @n8n/n8n-nodes-langchain.toolVectorStore not found for node Regulatory Database Tool"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8749999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8571428571428571,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 18,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required Vector Store Retriever node is not present.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required Vector Store Retriever node is not present.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' is present in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required retrieverVectorStore node is missing.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.retrieverVectorStore' is present in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required retrieverVectorStore node is missing.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' is present in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required retriever node is missing.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.retrieverVectorStore' is present in the workflow. Instead, the workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool') which connects directly to the vector store. The required retriever node is missing.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8749999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node type @n8n/n8n-nodes-langchain.toolVectorStore not found for node Regulatory Database Tool"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

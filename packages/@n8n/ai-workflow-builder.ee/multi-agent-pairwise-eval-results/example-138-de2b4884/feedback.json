@@ -1,0 +1,330 @@
+{
+	"index": 138,
+	"status": "fail",
+	"durationMs": 129586,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.42857142857142855,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 9,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. No search filter is configured to search for multiple keywords like delivery, shipment, package, or tracking in the email subject or body.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The connected tool is named 'Google Calendar Tool' but this name is not explicitly mentioned in the system prompt.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has only one Google Calendar Tool connected (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool with operation 'Create' connected to the AI Agent.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow contains only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. There is no search filter configured at all, let alone one with multiple trigger words like delivery, shipment, package, or tracking.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The connected tool is named 'Google Calendar Tool' but this name is not explicitly mentioned in the system prompt.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent has only one Google Calendar Tool connected (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool with operation 'Create' connected to the AI Agent.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow has only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. No search filter is configured to search for multiple trigger words like delivery, shipment, package, or tracking in the email subject.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The system prompt should reference the specific tool node names to match the sub-node's name configuration.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] Only one Google Calendar Tool node exists (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool node with operation 'Create' connected to the AI Agent.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow contains only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.42857142857142855,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 9,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. No search filter is configured to search for multiple keywords like delivery, shipment, package, or tracking in the email subject or body.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The connected tool is named 'Google Calendar Tool' but this name is not explicitly mentioned in the system prompt.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has only one Google Calendar Tool connected (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool with operation 'Create' connected to the AI Agent.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow contains only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. No search filter is configured to search for multiple keywords like delivery, shipment, package, or tracking in the email subject or body.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The connected tool is named 'Google Calendar Tool' but this name is not explicitly mentioned in the system prompt.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has only one Google Calendar Tool connected (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool with operation 'Create' connected to the AI Agent.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. There is no search filter configured at all, let alone one with multiple trigger words like delivery, shipment, package, or tracking.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The connected tool is named 'Google Calendar Tool' but this name is not explicitly mentioned in the system prompt.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The AI Agent has only one Google Calendar Tool connected (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool with operation 'Create' connected to the AI Agent.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow has only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. There is no search filter configured at all, let alone one with multiple trigger words like delivery, shipment, package, or tracking.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The connected tool is named 'Google Calendar Tool' but this name is not explicitly mentioned in the system prompt.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent has only one Google Calendar Tool connected (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool with operation 'Create' connected to the AI Agent.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow has only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. No search filter is configured to search for multiple trigger words like delivery, shipment, package, or tracking in the email subject.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The system prompt should reference the specific tool node names to match the sub-node's name configuration.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] Only one Google Calendar Tool node exists (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool node with operation 'Create' connected to the AI Agent.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow contains only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The Gmail Trigger node (id: f7724148-33dc-41c4-b8a6-baeea18fd85b) has 'filters': {} which is empty. No search filter is configured to search for multiple trigger words like delivery, shipment, package, or tracking in the email subject.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node (id: 518fb687-04b1-44b8-b2b0-e922c3046156) has a systemMessage that references 'search Google Calendar' and 'create a new calendar event' but does not specify the actual tool names. The system prompt should reference the specific tool node names to match the sub-node's name configuration.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "Only one Google Calendar Tool node exists (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. There is no second Google Calendar Tool node with operation 'Create' connected to the AI Agent.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains only one Google Calendar Tool node (id: 7d6060cc-d129-4c87-8ec8-05cf5af7b4a1) with operation 'getAll'. This violates the anti-pattern of using only one operation type instead of both GetAll and Create.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

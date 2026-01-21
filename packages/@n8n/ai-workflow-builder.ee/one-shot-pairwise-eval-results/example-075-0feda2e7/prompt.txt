@@ -1,0 +1,5 @@
+Anytime there is an email in my Gmail inbox which talks about an upcoming delivery, I want to send this email information to an AI agent node connected to OpenAI GPT-4-O mini model and the Google Calendar tool. The AI agent should search the Google Calendar whether information about this delivery at this date and time is already there. If not, add it to the calendar.
+
+For the Gmail trigger, configure the search filter to look for multiple relevant keywords in the subject line: delivery, shipment, package, or tracking. Make sure the Simplify option is disabled on the Gmail node so that the full email body and attachments are available for processing.
+
+For the AI Agent, configure it with two separate Google Calendar tool operations: one tool with the GetAll operation to search for existing calendar events, and another tool with the Create operation to add new events. In the AI Agent's system prompt, refer to the tools by their exact names as configured in the sub-nodes (for example, if you name the GetAll tool 'Search calendar events', use that exact name in the system prompt).

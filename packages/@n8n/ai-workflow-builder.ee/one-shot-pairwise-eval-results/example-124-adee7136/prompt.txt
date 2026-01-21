@@ -1,0 +1,1 @@
+Build me an AI chat interface that connects to my Google Sheets. It should remember our conversation and answer questions about the data in natural language using OpenAI. template

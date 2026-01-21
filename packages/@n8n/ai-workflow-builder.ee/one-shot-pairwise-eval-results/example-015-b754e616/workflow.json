@@ -1,0 +1,95 @@
+{
+	"name": "Typeform to BigQuery Sync",
+	"nodes": [
+		{
+			"id": "522c6604-0efc-4364-bbde-9ef9f03d13de",
+			"name": "Daily Schedule",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 300],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "53004b71-6ad5-492d-86a5-77adaa969d39",
+			"name": "Fetch Typeform Responses",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [540, 300],
+			"parameters": {
+				"authentication": "genericCredentialType",
+				"method": "GET",
+				"url": "<__PLACEHOLDER_VALUE__https://api.typeform.com/forms/{form_id}/responses__>",
+				"sendQuery": false,
+				"sendHeaders": false,
+				"sendBody": false
+			},
+			"credentials": {},
+			"notes": "Configure Typeform credentials with:\n- Name: Authorization\n- Value: Bearer YOUR_TOKEN"
+		},
+		{
+			"id": "5d9acc92-2bfb-43a8-90f8-3bbc870bb1ec",
+			"name": "Insert into BigQuery",
+			"type": "n8n-nodes-base.googleBigQuery",
+			"typeVersion": 2.1,
+			"position": [840, 300],
+			"parameters": {
+				"authentication": "serviceAccount",
+				"resource": "database",
+				"operation": "insert",
+				"projectId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__your-gcp-project-id__>"
+				},
+				"datasetId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__your-dataset-id__>"
+				},
+				"tableId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__your-table-id__>"
+				},
+				"dataMode": "autoMap"
+			},
+			"credentials": {},
+			"notes": "Auto-maps Typeform response fields to BigQuery table columns"
+		}
+	],
+	"connections": {
+		"Daily Schedule": {
+			"main": [
+				[
+					{
+						"node": "Fetch Typeform Responses",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch Typeform Responses": {
+			"main": [
+				[
+					{
+						"node": "Insert into BigQuery",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

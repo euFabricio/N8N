@@ -1,0 +1,86 @@
+{
+	"name": "B2B LinkedIn Lead Generation Agent",
+	"nodes": [
+		{
+			"id": "6e0159d2-c743-4abc-9ce3-3bd97712f25a",
+			"name": "Start Analysis",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 300]
+		},
+		{
+			"id": "58aa2cb8-7bd0-449d-987b-d50922f1061f",
+			"name": "LinkedIn Lead Analyzer",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "={{ $json.linkedinData || $json.profileUrl || \"Please provide LinkedIn profile data or URL\" }}",
+				"options": {
+					"systemMessage": "You are a B2B Lead Generation Agent specialized in analyzing LinkedIn profiles.\n\nYour job is to extract, structure, and qualify leads from LinkedIn profile data.\n\nFollow these instructions strictly:\n\n1. EXTRACT the following information:\n   - Full Name\n   - Current Job Title\n   - Company Name\n   - Industry\n   - Location\n   - Years of Experience (estimate from profile)\n   - Education Background\n   - Key Skills\n   - Contact Information (if available)\n\n2. ANALYZE and QUALIFY the lead:\n   - Decision-Making Authority: Rate as High/Medium/Low based on job title\n   - Company Size: Identify if startup, SMB, mid-market, or enterprise\n   - Engagement Potential: Rate based on activity, connections, and content\n   - Pain Points: Infer potential business challenges from their role and industry\n   - Buying Intent Signals: Look for job changes, company growth, hiring posts\n\n3. SCORE the lead (0-100):\n   - Job Title Relevance: 0-25 points (C-level=25, VP/Director=20, Manager=15, etc.)\n   - Company Fit: 0-25 points (based on industry and size alignment)\n   - Engagement Level: 0-25 points (activity, content sharing, network size)\n   - Timing Signals: 0-25 points (recent job change, company expansion, etc.)\n\n4. PROVIDE RECOMMENDATIONS:\n   - Best outreach approach (email, InMail, connection request)\n   - Personalization angles (shared interests, mutual connections, recent posts)\n   - Suggested messaging tone (formal, casual, technical)\n   - Optimal timing for outreach\n\n5. OUTPUT FORMAT:\n   Return a structured JSON object with all extracted data, qualification scores, and recommendations.\n   Be thorough but concise. If information is missing, mark as \"Not Available\" rather than guessing."
+				}
+			}
+		},
+		{
+			"id": "808b89ea-dc36-473d-8124-12f9faf62bfa",
+			"name": "GPT-4 Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o",
+				"options": {
+					"temperature": 0.3,
+					"maxTokens": 2000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "b08eef14-18d7-4acd-b3a1-224b130904ea",
+			"name": "Structure Lead Data",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Extract and structure the AI agent's response\nconst agentOutput = $input.first().output;\n\n// Try to parse JSON if the agent returned structured data\nlet leadData;\ntry {\n  // Check if output contains JSON\n  const jsonMatch = agentOutput.match(/{[\\s\\S]*\\}/);\n  if (jsonMatch) {\n    leadData = JSON.parse(jsonMatch[0]);\n  } else {\n    // If no JSON, create structure from text\n    leadData = {\n      rawAnalysis: agentOutput,\n      extractedAt: new Date().toISOString()\n    };\n  }\n} catch (error) {\n  leadData = {\n    rawAnalysis: agentOutput,\n    extractedAt: new Date().toISOString(),\n    parseError: error.message\n  };\n}\n\n// Ensure consistent output structure\nconst structuredLead = {\n  // Profile Information\n  profile: {\n    fullName: leadData.fullName || leadData.name || 'Not Available',\n    jobTitle: leadData.jobTitle || leadData.title || 'Not Available',\n    company: leadData.company || leadData.companyName || 'Not Available',\n    industry: leadData.industry || 'Not Available',\n    location: leadData.location || 'Not Available',\n    yearsOfExperience: leadData.yearsOfExperience || leadData.experience || 'Not Available',\n    education: leadData.education || 'Not Available',\n    skills: leadData.skills || [],\n    contactInfo: leadData.contactInfo || {}\n  },\n  \n  // Qualification\n  qualification: {\n    decisionMakingAuthority: leadData.decisionMakingAuthority || 'Not Assessed',\n    companySize: leadData.companySize || 'Unknown',\n    engagementPotential: leadData.engagementPotential || 'Not Assessed',\n    painPoints: leadData.painPoints || [],\n    buyingIntentSignals: leadData.buyingIntentSignals || []\n  },\n  \n  // Lead Score\n  score: {\n    total: leadData.totalScore || leadData.score || 0,\n    breakdown: {\n      jobTitleRelevance: leadData.jobTitleScore || 0,\n      companyFit: leadData.companyFitScore || 0,\n      engagementLevel: leadData.engagementScore || 0,\n      timingSignals: leadData.timingScore || 0\n    }\n  },\n  \n  // Recommendations\n  recommendations: {\n    outreachApproach: leadData.outreachApproach || 'Email',\n    personalizationAngles: leadData.personalizationAngles || [],\n    messagingTone: leadData.messagingTone || 'Professional',\n    optimalTiming: leadData.optimalTiming || 'Business hours'\n  },\n  \n  // Metadata\n  metadata: {\n    analyzedAt: new Date().toISOString(),\n    source: 'LinkedIn',\n    rawAnalysis: leadData.rawAnalysis || agentOutput\n  }\n};\n\nreturn [{ json: structuredLead }];"
+			}
+		}
+	],
+	"connections": {
+		"Start Analysis": {
+			"main": [
+				[
+					{
+						"node": "LinkedIn Lead Analyzer",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"LinkedIn Lead Analyzer": {
+			"main": [
+				[
+					{
+						"node": "Structure Lead Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4 Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "LinkedIn Lead Analyzer",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

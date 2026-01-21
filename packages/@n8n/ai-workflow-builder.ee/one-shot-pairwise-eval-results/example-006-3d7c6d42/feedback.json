@@ -1,0 +1,260 @@
+{
+	"index": 6,
+	"status": "fail",
+	"durationMs": 133840,
+	"score": 0.39999999999999997,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8333333333333334,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 15,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Code node to set the topics.] The workflow contains Code nodes that extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These Code nodes manipulate topic data by extracting individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Code node to set the topics.] The workflow contains three Code nodes that are used to extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These Code nodes manipulate topic data by extracting individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Code node to set the topics.] The workflow contains three Code nodes that are used to extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These nodes manipulate topic data using JavaScript code to extract individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.7999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Story Creation Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Story Creation Agent\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field; [major] Agent node \"Story Creation Agent Afternoon\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Story Creation Agent Afternoon\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field; [major] Agent node \"Story Creation Agent Night\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Story Creation Agent Night\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.7999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8333333333333334,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 15,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Code node to set the topics.] The workflow contains Code nodes that extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These Code nodes manipulate topic data by extracting individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains Code nodes that extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These Code nodes manipulate topic data by extracting individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Code node to set the topics.] The workflow contains three Code nodes that are used to extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These Code nodes manipulate topic data by extracting individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three Code nodes that are used to extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These Code nodes manipulate topic data by extracting individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Code node to set the topics.] The workflow contains three Code nodes that are used to extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These nodes manipulate topic data using JavaScript code to extract individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains three Code nodes that are used to extract/process topics: 'Extract Topic' (id: e33e8b6a-6f83-4bef-8bf1-ae6dbebff2f6, type: n8n-nodes-base.code), 'Extract Topic Afternoon' (id: 2dcf7204-2979-4fc0-8292-4aa2c8f16eac, type: n8n-nodes-base.code), and 'Extract Topic Night' (id: c83d9fc2-ea72-4891-bc2e-c6e5624ef49b, type: n8n-nodes-base.code). These nodes manipulate topic data using JavaScript code to extract individual topics from the topic arrays, which violates the anti-pattern of using Code nodes to set topics.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.7999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Story Creation Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Story Creation Agent\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field; [major] Agent node \"Story Creation Agent Afternoon\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Story Creation Agent Afternoon\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field; [major] Agent node \"Story Creation Agent Night\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Story Creation Agent Night\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

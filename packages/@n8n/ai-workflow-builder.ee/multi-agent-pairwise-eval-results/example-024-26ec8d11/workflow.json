@@ -1,0 +1,167 @@
+{
+	"name": "Form Submission with Image Upload to Public URL Converter",
+	"nodes": [
+		{
+			"id": "7e1d4ad6-3162-4ff2-9fd7-94ad7166abbe",
+			"name": "Form with Image Upload",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"authentication": "none",
+				"formTitle": "Image Upload Form",
+				"formDescription": "Upload an image to get a public URL",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Name",
+							"fieldType": "text",
+							"fieldName": "name",
+							"placeholder": "",
+							"defaultValue": "",
+							"requiredField": false
+						},
+						{
+							"fieldLabel": "Upload Image",
+							"fieldType": "file",
+							"fieldName": "image",
+							"multipleFiles": false,
+							"acceptFileTypes": ".jpg, .jpeg, .png, .gif, .bmp, .webp, .svg",
+							"requiredField": false
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"appendAttribution": false,
+					"buttonLabel": "Submit",
+					"respondWithOptions": {
+						"values": {
+							"respondWith": "text",
+							"formSubmittedText": "Thank you! Your image has been uploaded successfully."
+						}
+					}
+				}
+			},
+			"webhookId": "72ae3dab-56db-4b69-a4e3-ee4d074f6bcc"
+		},
+		{
+			"id": "04083dd3-25cd-493b-bf79-13aa06cbede9",
+			"name": "Upload Image to S3",
+			"type": "n8n-nodes-base.awsS3",
+			"typeVersion": 2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "file",
+				"operation": "upload",
+				"bucketName": "<__PLACEHOLDER_VALUE__BUCKET_NAME__>",
+				"fileName": "={{ $json.image }}",
+				"binaryData": true,
+				"binaryPropertyName": "image",
+				"additionalFields": {
+					"acl": "publicRead"
+				}
+			}
+		},
+		{
+			"id": "e6936294-5ca1-41ee-91c0-6223df5484aa",
+			"name": "Store Form Submission",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.5,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "<__PLACEHOLDER_VALUE__SPREADSHEET_ID__>"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Sheet1"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		},
+		{
+			"id": "2a88e36b-76c4-4dfd-8e74-e4ca6d812d8a",
+			"name": "Format Response Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "name",
+							"value": "={{ $('Form with Image Upload').item.json.name }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "image_filename",
+							"value": "={{ $('Form with Image Upload').item.json.image }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "public_url",
+							"value": "={{ 'https://' + $('Upload Image to S3').item.json.bucket + '.s3.amazonaws.com/' + $('Upload Image to S3').item.json.key }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "submission_date",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Form with Image Upload": {
+			"main": [
+				[
+					{
+						"node": "Upload Image to S3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload Image to S3": {
+			"main": [
+				[
+					{
+						"node": "Format Response Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Response Data": {
+			"main": [
+				[
+					{
+						"node": "Store Form Submission",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

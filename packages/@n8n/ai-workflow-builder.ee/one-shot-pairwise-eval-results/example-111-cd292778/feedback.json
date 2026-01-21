@@ -1,0 +1,354 @@
+{
+	"index": 111,
+	"status": "fail",
+	"durationMs": 74093,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.16666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 15,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is configured with resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] The highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create uses contactId: '={{ $json.id }}' to reference a contact, but does not directly match the contact using email. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the pattern $json.body.myfield to reference incoming webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' instead of the required $json.body.myfield pattern.; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow uses a provider-specific OpenAI node '@n8n/n8n-nodes-langchain.openAi' (id: 35d89325-5925-4183-8db2-36934d2dcba8) instead of the required AI Agent node (n8n-nodes-langchain.agent) with an OpenAI chat model sub-node (n8n-nodes-langchain.lmChatOpenAi) connected to it.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses model 'gpt-4o-mini', not 'gpt-5-mini'."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is configured with resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] The highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create uses contactId: '={{ $json.id }}' from the previous node's output, not email. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll, not in the create operation node itself.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the pattern $json.body.myfield to reference webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' and the 'Search Contact by Email' node uses a placeholder. No instances of $json.body.myfield pattern are found in the workflow.; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow uses a provider-specific OpenAI node '@n8n/n8n-nodes-langchain.openAi' (id: 35d89325-5925-4183-8db2-36934d2dcba8) instead of an AI Agent node (n8n-nodes-langchain.agent). There is no AI Agent node present in the workflow, and no lmChatOpenAi sub-node connected to an agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses modelId: 'gpt-4o-mini', not 'gpt-5-mini'."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is set to resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] The highLevel node with operation: create is 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc), which creates a task using contactId from a previous node. It does not match the contact using email directly. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the pattern $json.body.myfield to reference webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' and the 'Search Contact by Email' node uses a placeholder without the $json.body pattern.; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow uses a provider-specific OpenAI node 'Process Summary with OpenAI' (type: @n8n/n8n-nodes-langchain.openAi) instead of an AI Agent node (n8n-nodes-langchain.agent). There is no AI Agent node present in the workflow, and no lmChatOpenAi sub-node connected to an agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses model 'gpt-4o-mini', not 'gpt-5-mini'."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.16666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 15,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is configured with resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] The highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create uses contactId: '={{ $json.id }}' to reference a contact, but does not directly match the contact using email. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the pattern $json.body.myfield to reference incoming webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' instead of the required $json.body.myfield pattern.; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow uses a provider-specific OpenAI node '@n8n/n8n-nodes-langchain.openAi' (id: 35d89325-5925-4183-8db2-36934d2dcba8) instead of the required AI Agent node (n8n-nodes-langchain.agent) with an OpenAI chat model sub-node (n8n-nodes-langchain.lmChatOpenAi) connected to it.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses model 'gpt-4o-mini', not 'gpt-5-mini'.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is configured with resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create uses contactId: '={{ $json.id }}' to reference a contact, but does not directly match the contact using email. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll.",
+						"color": "red"
+					},
+					{
+						"text": "[Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use the pattern $json.body.myfield to reference incoming webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' instead of the required $json.body.myfield pattern.",
+						"color": "red"
+					},
+					{
+						"text": "[Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a provider-specific OpenAI node '@n8n/n8n-nodes-langchain.openAi' (id: 35d89325-5925-4183-8db2-36934d2dcba8) instead of the required AI Agent node (n8n-nodes-langchain.agent) with an OpenAI chat model sub-node (n8n-nodes-langchain.lmChatOpenAi) connected to it.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+						"color": "yellow"
+					},
+					{
+						"text": "There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses model 'gpt-4o-mini', not 'gpt-5-mini'.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is configured with resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] The highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create uses contactId: '={{ $json.id }}' from the previous node's output, not email. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll, not in the create operation node itself.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the pattern $json.body.myfield to reference webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' and the 'Search Contact by Email' node uses a placeholder. No instances of $json.body.myfield pattern are found in the workflow.; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow uses a provider-specific OpenAI node '@n8n/n8n-nodes-langchain.openAi' (id: 35d89325-5925-4183-8db2-36934d2dcba8) instead of an AI Agent node (n8n-nodes-langchain.agent). There is no AI Agent node present in the workflow, and no lmChatOpenAi sub-node connected to an agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses modelId: 'gpt-4o-mini', not 'gpt-5-mini'.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is configured with resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create uses contactId: '={{ $json.id }}' from the previous node's output, not email. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll, not in the create operation node itself.",
+						"color": "red"
+					},
+					{
+						"text": "[Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use the pattern $json.body.myfield to reference webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' and the 'Search Contact by Email' node uses a placeholder. No instances of $json.body.myfield pattern are found in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a provider-specific OpenAI node '@n8n/n8n-nodes-langchain.openAi' (id: 35d89325-5925-4183-8db2-36934d2dcba8) instead of an AI Agent node (n8n-nodes-langchain.agent). There is no AI Agent node present in the workflow, and no lmChatOpenAi sub-node connected to an agent.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+						"color": "yellow"
+					},
+					{
+						"text": "There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses modelId: 'gpt-4o-mini', not 'gpt-5-mini'.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is set to resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] The highLevel node with operation: create is 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc), which creates a task using contactId from a previous node. It does not match the contact using email directly. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the pattern $json.body.myfield to reference webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' and the 'Search Contact by Email' node uses a placeholder without the $json.body pattern.; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow uses a provider-specific OpenAI node 'Process Summary with OpenAI' (type: @n8n/n8n-nodes-langchain.openAi) instead of an AI Agent node (n8n-nodes-langchain.agent). There is no AI Agent node present in the workflow, and no lmChatOpenAi sub-node connected to an agent.; [The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.] There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses model 'gpt-4o-mini', not 'gpt-5-mini'.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a highLevel node 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc) with operation: create, but it is set to resource: 'task', not 'contact'. The additionalFields contains 'description' field, not 'notes'. This does not match the requirement to create a contact with notes field.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The highLevel node with operation: create is 'Create Note on Contact' (id: 90aad3c7-7e8e-49da-b733-a4f71db453fc), which creates a task using contactId from a previous node. It does not match the contact using email directly. The email matching is done in a separate 'Search Contact by Email' node with operation: getAll.",
+						"color": "red"
+					},
+					{
+						"text": "[Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use the pattern $json.body.myfield to reference webhook fields. The 'Process Summary with OpenAI' node uses '={{ JSON.stringify($json) }}' and the 'Search Contact by Email' node uses a placeholder without the $json.body pattern.",
+						"color": "red"
+					},
+					{
+						"text": "[Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a provider-specific OpenAI node 'Process Summary with OpenAI' (type: @n8n/n8n-nodes-langchain.openAi) instead of an AI Agent node (n8n-nodes-langchain.agent). There is no AI Agent node present in the workflow, and no lmChatOpenAi sub-node connected to an agent.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-langchain.lmChatOpenAi should use gpt-5-mini.]",
+						"color": "yellow"
+					},
+					{
+						"text": "There is no n8n-nodes-langchain.lmChatOpenAi node in the workflow. The OpenAI node present uses model 'gpt-4o-mini', not 'gpt-5-mini'.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

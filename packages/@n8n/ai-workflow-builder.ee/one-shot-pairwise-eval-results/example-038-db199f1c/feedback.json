@@ -1,0 +1,294 @@
+{
+	"index": 38,
+	"status": "fail",
+	"durationMs": 143849,
+	"score": 0.3925,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6111111111111112,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 11,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 7,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[AI Agent node (n8n-nodes-langchain.agent) has a system prompt.] The AI Agent node 'Generate Story Idea' (id: 3eb88fe3-2d0f-4990-b992-66f50cae1896) has a 'text' parameter with a prompt, but this is the user message/input prompt, not a system prompt. The node configuration does not show a 'systemPromptTemplate' or similar system-level prompt parameter being set.; [Use Set nodes (n8n-nodes-base.set) to set the topics.] While the workflow contains multiple Set nodes ('Set Batch Info (Morning)', 'Set Batch Info (Afternoon)', 'Set Batch Info (Night)', 'Extract Story', 'Prepare Video Metadata'), none of them are used to set 'topics'. They set batch information, story ideas, and video metadata, but no node explicitly sets topics as required by the criterion.; [Use a Code node to set the topics.] The workflow contains Code nodes ('Create 3 Story Slots' at id: 68e921af-13f8-4a02-b282-e19af1ed320a and 'Create Video Prompt' at id: 187120fd-e5d0-4ba4-a831-6aa5041cd677), but neither is used to set topics. 'Create 3 Story Slots' creates story slots/items, and 'Create Video Prompt' creates video prompts. This is a PASS because the anti-pattern (using Code node to set topics) is NOT present in the workflow."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[AI Agent node (n8n-nodes-langchain.agent) has a system prompt.] The AI Agent node 'Generate Story Idea' (id: 3eb88fe3-2d0f-4990-b992-66f50cae1896) has a 'text' parameter with a prompt, but this is the user message/input prompt, not a system prompt. The node configuration does not show a 'systemPromptTemplate' or similar system-level prompt parameter being set.; [Use Set nodes (n8n-nodes-base.set) to set the topics.] While the workflow contains multiple Set nodes ('Set Batch Info (Morning)', 'Set Batch Info (Afternoon)', 'Set Batch Info (Night)', 'Extract Story', 'Prepare Video Metadata'), none of them are used to set 'topics'. They set batch information, story ideas, and video metadata, but no node explicitly sets topics as required by the criterion.; [Use a Code node to set the topics.] The workflow contains Code nodes ('Create 3 Story Slots' at id: 68e921af-13f8-4a02-b282-e19af1ed320a and 'Create Video Prompt' at id: 187120fd-e5d0-4ba4-a831-6aa5041cd677), but neither is used to set topics. 'Create 3 Story Slots' creates story slots/items, and 'Create Video Prompt' creates video prompts. This is a PASS because the anti-pattern (using Code node to set topics) is NOT present in the workflow."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a Code node to set the topics.] Node 'Create 3 Story Slots' (id: 68e921af-13f8-4a02-b282-e19af1ed320a) is of type 'n8n-nodes-base.code' and is used in the workflow flow before topic/story generation. While it creates slots rather than directly setting topics, there is also node 'Create Video Prompt' (id: 187120fd-e5d0-4ba4-a831-6aa5041cd677) which is a Code node that processes story ideas into video prompts, which could be considered setting/transforming topic data. The presence of Code nodes in the topic/story processing pipeline violates the anti-pattern criterion."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.785,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Failed to resolve connections for node Merge All Batches (n8n-nodes-base.merge): Expression did not resolve to an array"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.55,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Generate Story Idea\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Idea\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.785
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6111111111111112,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 11,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 7,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[AI Agent node (n8n-nodes-langchain.agent) has a system prompt.] The AI Agent node 'Generate Story Idea' (id: 3eb88fe3-2d0f-4990-b992-66f50cae1896) has a 'text' parameter with a prompt, but this is the user message/input prompt, not a system prompt. The node configuration does not show a 'systemPromptTemplate' or similar system-level prompt parameter being set.; [Use Set nodes (n8n-nodes-base.set) to set the topics.] While the workflow contains multiple Set nodes ('Set Batch Info (Morning)', 'Set Batch Info (Afternoon)', 'Set Batch Info (Night)', 'Extract Story', 'Prepare Video Metadata'), none of them are used to set 'topics'. They set batch information, story ideas, and video metadata, but no node explicitly sets topics as required by the criterion.; [Use a Code node to set the topics.] The workflow contains Code nodes ('Create 3 Story Slots' at id: 68e921af-13f8-4a02-b282-e19af1ed320a and 'Create Video Prompt' at id: 187120fd-e5d0-4ba4-a831-6aa5041cd677), but neither is used to set topics. 'Create 3 Story Slots' creates story slots/items, and 'Create Video Prompt' creates video prompts. This is a PASS because the anti-pattern (using Code node to set topics) is NOT present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[AI Agent node (n8n-nodes-langchain.agent) has a system prompt.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node 'Generate Story Idea' (id: 3eb88fe3-2d0f-4990-b992-66f50cae1896) has a 'text' parameter with a prompt, but this is the user message/input prompt, not a system prompt. The node configuration does not show a 'systemPromptTemplate' or similar system-level prompt parameter being set.",
+						"color": "red"
+					},
+					{
+						"text": "[Use Set nodes (n8n-nodes-base.set) to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the workflow contains multiple Set nodes ('Set Batch Info (Morning)', 'Set Batch Info (Afternoon)', 'Set Batch Info (Night)', 'Extract Story', 'Prepare Video Metadata'), none of them are used to set 'topics'. They set batch information, story ideas, and video metadata, but no node explicitly sets topics as required by the criterion.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains Code nodes ('Create 3 Story Slots' at id: 68e921af-13f8-4a02-b282-e19af1ed320a and 'Create Video Prompt' at id: 187120fd-e5d0-4ba4-a831-6aa5041cd677), but neither is used to set topics. 'Create 3 Story Slots' creates story slots/items, and 'Create Video Prompt' creates video prompts. This is a PASS because the anti-pattern (using Code node to set topics) is NOT present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[AI Agent node (n8n-nodes-langchain.agent) has a system prompt.] The AI Agent node 'Generate Story Idea' (id: 3eb88fe3-2d0f-4990-b992-66f50cae1896) has a 'text' parameter with a prompt, but this is the user message/input prompt, not a system prompt. The node configuration does not show a 'systemPromptTemplate' or similar system-level prompt parameter being set.; [Use Set nodes (n8n-nodes-base.set) to set the topics.] While the workflow contains multiple Set nodes ('Set Batch Info (Morning)', 'Set Batch Info (Afternoon)', 'Set Batch Info (Night)', 'Extract Story', 'Prepare Video Metadata'), none of them are used to set 'topics'. They set batch information, story ideas, and video metadata, but no node explicitly sets topics as required by the criterion.; [Use a Code node to set the topics.] The workflow contains Code nodes ('Create 3 Story Slots' at id: 68e921af-13f8-4a02-b282-e19af1ed320a and 'Create Video Prompt' at id: 187120fd-e5d0-4ba4-a831-6aa5041cd677), but neither is used to set topics. 'Create 3 Story Slots' creates story slots/items, and 'Create Video Prompt' creates video prompts. This is a PASS because the anti-pattern (using Code node to set topics) is NOT present in the workflow.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[AI Agent node (n8n-nodes-langchain.agent) has a system prompt.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The AI Agent node 'Generate Story Idea' (id: 3eb88fe3-2d0f-4990-b992-66f50cae1896) has a 'text' parameter with a prompt, but this is the user message/input prompt, not a system prompt. The node configuration does not show a 'systemPromptTemplate' or similar system-level prompt parameter being set.",
+						"color": "red"
+					},
+					{
+						"text": "[Use Set nodes (n8n-nodes-base.set) to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the workflow contains multiple Set nodes ('Set Batch Info (Morning)', 'Set Batch Info (Afternoon)', 'Set Batch Info (Night)', 'Extract Story', 'Prepare Video Metadata'), none of them are used to set 'topics'. They set batch information, story ideas, and video metadata, but no node explicitly sets topics as required by the criterion.",
+						"color": "red"
+					},
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains Code nodes ('Create 3 Story Slots' at id: 68e921af-13f8-4a02-b282-e19af1ed320a and 'Create Video Prompt' at id: 187120fd-e5d0-4ba4-a831-6aa5041cd677), but neither is used to set topics. 'Create 3 Story Slots' creates story slots/items, and 'Create Video Prompt' creates video prompts. This is a PASS because the anti-pattern (using Code node to set topics) is NOT present in the workflow.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a Code node to set the topics.] Node 'Create 3 Story Slots' (id: 68e921af-13f8-4a02-b282-e19af1ed320a) is of type 'n8n-nodes-base.code' and is used in the workflow flow before topic/story generation. While it creates slots rather than directly setting topics, there is also node 'Create Video Prompt' (id: 187120fd-e5d0-4ba4-a831-6aa5041cd677) which is a Code node that processes story ideas into video prompts, which could be considered setting/transforming topic data. The presence of Code nodes in the topic/story processing pipeline violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a Code node to set the topics.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Create 3 Story Slots' (id: 68e921af-13f8-4a02-b282-e19af1ed320a) is of type 'n8n-nodes-base.code' and is used in the workflow flow before topic/story generation. While it creates slots rather than directly setting topics, there is also node 'Create Video Prompt' (id: 187120fd-e5d0-4ba4-a831-6aa5041cd677) which is a Code node that processes story ideas into video prompts, which could be considered setting/transforming topic data. The presence of Code nodes in the topic/story processing pipeline violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.785,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Failed to resolve connections for node Merge All Batches (n8n-nodes-base.merge): Expression did not resolve to an array"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.55,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Generate Story Idea\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context; [major] Agent node \"Generate Story Idea\" has no system message. System-level instructions (role, tasks, behavior) should be in the system message field, not the text field"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

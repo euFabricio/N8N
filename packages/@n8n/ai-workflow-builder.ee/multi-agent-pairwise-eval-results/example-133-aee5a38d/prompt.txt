@@ -1,0 +1,1 @@
+AI Agent runs daily at scheduled time (e.g., 9 AM). Searches & collects latest 5 drone news articles. Summarizes and formats each into a post. Posts directly to Twitter. Admin receives a summary report via gmail.

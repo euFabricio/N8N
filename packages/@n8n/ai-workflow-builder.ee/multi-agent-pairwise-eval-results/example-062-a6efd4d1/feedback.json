@@ -1,0 +1,282 @@
+{
+	"index": 62,
+	"status": "fail",
+	"durationMs": 184706,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The formatting for Twitter is done by the AI Agent, not by a dedicated Set node. The criterion requires separate Set nodes for BOTH Twitter AND email formatting, but only email has a dedicated Set node."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The AI Agent formats the posts initially, but there is no dedicated Set node between Split Posts and Post to Twitter to independently format items for Twitter as required by the criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The formatting for Twitter is done within the AI Agent's system message, not by a dedicated Set node. The criterion requires separate Set nodes for BOTH Twitter AND email formatting."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The formatting for Twitter is done by the AI Agent, not by a dedicated Set node. The criterion requires separate Set nodes for BOTH Twitter AND email formatting, but only email has a dedicated Set node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The formatting for Twitter is done by the AI Agent, not by a dedicated Set node. The criterion requires separate Set nodes for BOTH Twitter AND email formatting, but only email has a dedicated Set node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The AI Agent formats the posts initially, but there is no dedicated Set node between Split Posts and Post to Twitter to independently format items for Twitter as required by the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The AI Agent formats the posts initially, but there is no dedicated Set node between Split Posts and Post to Twitter to independently format items for Twitter as required by the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.] The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.; [Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).] While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The formatting for Twitter is done within the AI Agent's system message, not by a dedicated Set node. The criterion requires separate Set nodes for BOTH Twitter AND email formatting.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the Perplexity node (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) for news discovery.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain any Perplexity node. Instead, it uses 'SerpAPI Search Tool' (node ID: 69452123-4fce-4a08-a1f0-e7b95815c00b, type: @n8n/n8n-nodes-langchain.toolSerpApi) for news discovery. No node with type 'n8n-nodes-base.perplexity' or 'n8n-nodes-base.perplexityTool' is present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[Format items independently for Twitter versus email, by using separate set nodes (n8n-nodes-base.set).]",
+						"color": "yellow"
+					},
+					{
+						"text": "While the workflow uses 'Format Summary Report' Set node (ba45ea51-bbe5-425f-8ccc-da6c2532154b) for email formatting, there is NO separate Set node for Twitter formatting. The Twitter posts flow directly from 'Split Posts' to 'Post to Twitter' without an intermediate Set node to format the Twitter-specific data. The formatting for Twitter is done within the AI Agent's system message, not by a dedicated Set node. The criterion requires separate Set nodes for BOTH Twitter AND email formatting.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

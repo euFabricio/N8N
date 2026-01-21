@@ -1,0 +1,330 @@
+{
+	"index": 110,
+	"status": "fail",
+	"durationMs": 173844,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.]",
+						"color": "yellow"
+					},
+					{
+						"text": "There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.",
+						"color": "red"
+					},
+					{
+						"text": "[Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).",
+						"color": "red"
+					},
+					{
+						"text": "[Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.]",
+						"color": "yellow"
+					},
+					{
+						"text": "There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.",
+						"color": "red"
+					},
+					{
+						"text": "[Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).",
+						"color": "red"
+					},
+					{
+						"text": "[Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.] No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.; [The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.] There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.; [Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.] The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).; [Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.] The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use a n8n-nodes-base.highLevel highLevel node set to operation: create and set additionalFields and set field as notes to add notes from the input webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No highLevel node with operation 'create' exists in the workflow. The workflow contains a highLevel node named 'Search Contact' (id: 5a967f2e-0afb-450a-b0f4-f7c4b017c8d0) but it is set to operation 'getAll', not 'create'. Notes are being added via an HTTP Request node (id: 193e0991-0a86-4157-a472-4a7d842e6d13) instead of using the highLevel node's create operation with additionalFields.",
+						"color": "red"
+					},
+					{
+						"text": "[The n8n-nodes-base.highLevel highLevel node that is set to operation: create should match the contact using email.]",
+						"color": "yellow"
+					},
+					{
+						"text": "There is no highLevel node set to operation 'create' in the workflow. The only highLevel node present is 'Search Contact' which uses operation 'getAll' with a query filter, not operation 'create'.",
+						"color": "red"
+					},
+					{
+						"text": "[Use $json.body.myfield to reference the incoming fields from n8n-nodes-base.webhook.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use the $json.body.myfield pattern to reference webhook fields. Instead, it uses patterns like $json.payload.object.participant_email, $json.payload.object.host_email, $json.payload.object.topic, and $json.payload.object.summary in the 'Workflow Configuration' node (id: 81bfe63b-5053-4214-b82c-b8aa525600ca).",
+						"color": "red"
+					},
+					{
+						"text": "[Use AI Agent node (n8n-nodes-langchain.agent) with OpenAI chat model (n8n-nodes-langchain.lmChatOpenAi) connected to it.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not contain an AI Agent node (n8n-nodes-langchain.agent). Instead, it uses a chainLlm node named 'Process Zoom Summary' (id: 9b7d978a-b502-4771-8929-8a84db999a46) of type @n8n/n8n-nodes-langchain.chainLlm. While the OpenAI chat model (lmChatOpenAi) is present and connected, it is connected to a chainLlm node, not an agent node.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

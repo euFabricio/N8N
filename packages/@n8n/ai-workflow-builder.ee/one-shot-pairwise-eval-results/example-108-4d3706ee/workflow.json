@@ -1,0 +1,312 @@
+{
+	"name": "Multi-Step Hackmation Form",
+	"nodes": [
+		{
+			"id": "43a7380e-7a6f-4818-9034-66a0d8bfb44d",
+			"name": "Form Step 1: Participation",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [240, 300],
+			"parameters": {
+				"formTitle": "Hackmation Survey - Step 1",
+				"formDescription": "Tell us about your hackmation experience",
+				"options": {
+					"formFields": {
+						"values": [
+							{
+								"fieldLabel": "Did you take part in the hackmation?",
+								"fieldType": "dropdown",
+								"requiredField": true,
+								"fieldOptions": {
+									"values": [
+										{
+											"option": "Yes"
+										},
+										{
+											"option": "No"
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "f82ac645-3474-49cf-ad9f-68ea6d4eb2b4",
+			"name": "Get Projects from Notion",
+			"type": "n8n-nodes-base.notion",
+			"typeVersion": 2.2,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "databasePage",
+				"operation": "getAll",
+				"databaseId": "<__PLACEHOLDER_VALUE__Your Notion Database ID__>",
+				"returnAll": true,
+				"simple": true
+			},
+			"credentials": {}
+		},
+		{
+			"id": "b32068f8-395c-4e4f-9266-ebd6ac502438",
+			"name": "Format Project Options",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"language": "javaScript",
+				"jsCode": "// Get the participation answer from the form trigger\nconst participationAnswer = $input.first().submitted_at ? $('Form Step 1: Participation').json['Did you take part in the hackmation?'] : null;\n\n// Get all Notion pages and extract their titles\nconst notionPages = $input.all();\nconst projectOptions = notionPages\n  .filter(page => page.name) // Filter out items without names\n  .map(page => ({\n    option: page.name\n  }));\n\n// Return the formatted data\nreturn [{\n  json: {\n    participationAnswer: participationAnswer,\n    projectOptions: projectOptions,\n    formData: $('Form Step 1: Participation').json\n  }\n}];"
+			}
+		},
+		{
+			"id": "307beca1-e94c-4ac7-a439-a8f7caa0e34a",
+			"name": "Form Step 2: Participant Details",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [1140, 200],
+			"parameters": {
+				"formTitle": "Hackmation Survey - Step 2",
+				"formDescription": "Tell us about your project experience",
+				"options": {
+					"formFields": {
+						"values": [
+							{
+								"fieldLabel": "How much did you enjoy the hackmation?",
+								"fieldType": "dropdown",
+								"requiredField": true,
+								"fieldOptions": {
+									"values": [
+										{
+											"option": "1 - Not at all"
+										},
+										{
+											"option": "2 - A little"
+										},
+										{
+											"option": "3 - Moderately"
+										},
+										{
+											"option": "4 - Very much"
+										},
+										{
+											"option": "5 - Extremely"
+										}
+									]
+								}
+							},
+							{
+								"fieldLabel": "Which project did you work on?",
+								"fieldType": "dropdown",
+								"requiredField": true,
+								"fieldOptions": {
+									"values": "={{ $json.projectOptions }}"
+								}
+							},
+							{
+								"fieldLabel": "To release an MVP of your project, how many days/weeks of how many people's time would be required?",
+								"fieldType": "textarea",
+								"requiredField": true,
+								"placeholder": "E.g. 1 FE, 1 BE - 2 weeks each"
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "8a6a1756-aaea-4ff1-9896-fc20e723c523",
+			"name": "Form Step 3: Non-Participant",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [1140, 400],
+			"parameters": {
+				"formTitle": "Hackmation Survey - Step 3",
+				"formDescription": "Tell us your favorite project",
+				"options": {
+					"formFields": {
+						"values": [
+							{
+								"fieldLabel": "Which was your favourite hackmation project?",
+								"fieldType": "dropdown",
+								"requiredField": true,
+								"fieldOptions": {
+									"values": "={{ $json.projectOptions }}"
+								}
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "f3a5f8ea-a363-4fff-a587-c49b70f93212",
+			"name": "Check Participation",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [1140, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"leftValue": "={{ $json.participationAnswer }}",
+							"rightValue": "Yes",
+							"operator": {
+								"type": "string",
+								"operation": "equals"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f79090b8-f78b-486d-8725-ebb5680c10c2",
+			"name": "Prepare Data for Sheets",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1440, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "timestamp",
+							"name": "Timestamp",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "participated",
+							"name": "Participated",
+							"value": "={{ $('Format Project Options').item.json.participationAnswer }}",
+							"type": "string"
+						},
+						{
+							"id": "enjoyment",
+							"name": "Enjoyment Rating",
+							"value": "={{ $json['How much did you enjoy the hackmation?'] || \"N/A\" }}",
+							"type": "string"
+						},
+						{
+							"id": "workedOnProject",
+							"name": "Worked On Project",
+							"value": "={{ $json['Which project did you work on?'] || \"N/A\" }}",
+							"type": "string"
+						},
+						{
+							"id": "mvpEstimate",
+							"name": "MVP Time Estimate",
+							"value": "={{ $json['To release an MVP of your project, how many days/weeks of how many people\\'s time would be required?'] || \"N/A\" }}",
+							"type": "string"
+						},
+						{
+							"id": "favoriteProject",
+							"name": "Favorite Project",
+							"value": "={{ $json['Which was your favourite hackmation project?'] || \"N/A\" }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "ecf1fd9f-e8ec-4812-abbc-24956e64f467",
+			"name": "Write to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1740, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "",
+					"cachedResultName": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Sheet name (e.g., Sheet1)__>",
+				"options": {
+					"useAppend": true
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Form Step 1: Participation": {
+			"main": [
+				[
+					{
+						"node": "Get Projects from Notion",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Projects from Notion": {
+			"main": [
+				[
+					{
+						"node": "Format Project Options",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Project Options": {
+			"main": [
+				[
+					{
+						"node": "Check Participation",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Participation": {
+			"main": [
+				[
+					{
+						"node": "Form Step 2: Participant Details",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Prepare Data for Sheets",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Form Step 3: Non-Participant",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Data for Sheets": {
+			"main": [
+				[
+					{
+						"node": "Write to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

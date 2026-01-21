@@ -1,0 +1,401 @@
+{
+	"name": "Daily YouTube Shorts Story Generator with Scheduled Posting",
+	"nodes": [
+		{
+			"id": "2a8b22b2-9ccd-498e-a6db-eb8a843f1676",
+			"name": "Morning Schedule (3 videos)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 8,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "64c906af-d9a4-404c-acc1-dcff33225773",
+			"name": "Afternoon Schedule (3 videos)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 14,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "7570ecf5-7f75-4f14-b769-f12245f1a6ff",
+			"name": "Night Schedule (3 videos)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 20,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f5b31399-9530-4e4f-806c-e4622a1a915e",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "videoCount",
+							"value": 3,
+							"type": "number"
+						},
+						{
+							"id": "id-2",
+							"name": "storyThemes",
+							"value": "[\"mystery\", \"adventure\", \"inspiration\", \"horror\", \"comedy\", \"sci-fi\"]",
+							"type": "array"
+						},
+						{
+							"id": "id-3",
+							"name": "videoDuration",
+							"value": "short",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "ba631b4f-03b7-48dc-83e6-9dc223515910",
+			"name": "Loop Over 3 Videos",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"batchSize": 1,
+				"options": {}
+			}
+		},
+		{
+			"id": "2290e517-6d37-44b1-8b43-a4801644dc41",
+			"name": "Prepare Story Prompt",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "storyPrompt",
+							"value": "={{ 'Create a captivating short story (30-45 seconds when read aloud) suitable for a YouTube Short. The story should be engaging, have a clear beginning and end, and work well as a standalone piece. Theme: ' + $('Workflow Configuration').item.json.storyThemes[Math.floor(Math.random() * $('Workflow Configuration').item.json.storyThemes.length)] + '. Make it dramatic and perfect for visual storytelling.' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "videoIndex",
+							"value": "={{ $('Loop Over 3 Videos').item.json.index }}",
+							"type": "number"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "ca66061b-4b68-4636-a7a8-203eae3e11c8",
+			"name": "Generate Short Story Text",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "text",
+				"operation": "response",
+				"modelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o"
+				},
+				"responses": {
+					"values": [
+						{
+							"type": "text",
+							"role": "user",
+							"content": "={{ $('Prepare Story Prompt').item.json.storyPrompt }}"
+						}
+					]
+				},
+				"simplify": true,
+				"options": {
+					"maxTokens": 300
+				}
+			}
+		},
+		{
+			"id": "4c3140d4-9ff2-4a43-99d9-51669524ae24",
+			"name": "Prepare Video Prompt",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "videoPrompt",
+							"value": "={{ 'Create a visually stunning vertical video (9:16 aspect ratio) for YouTube Shorts based on this story: ' + $('Generate Short Story Text').item.json.text + '. The video should be cinematic, engaging, and optimized for mobile viewing. Duration: 30-45 seconds.' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "storyText",
+							"value": "={{ $('Generate Short Story Text').item.json.text }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "dfa1e332-4a5c-4d06-9319-66caee061038",
+			"name": "Generate Video with Sora",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "video",
+				"operation": "generate",
+				"prompt": "={{ $('Prepare Video Prompt').item.json.videoPrompt }}",
+				"modelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "sora-1.0-turbo"
+				},
+				"seconds": 10,
+				"size": "720x1280"
+			}
+		},
+		{
+			"id": "5008e9b6-d144-4c63-95e3-fca6c32e9367",
+			"name": "Format YouTube Metadata",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "title",
+							"value": "={{ $('Prepare Video Prompt').item.json.storyText.substring(0, 80) + '... #Shorts' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "description",
+							"value": "={{ $('Prepare Video Prompt').item.json.storyText + '\\n\\n#Shorts #ShortStory #AIGenerated #StoryTime' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "tags",
+							"value": "[\"shorts\", \"short story\", \"storytelling\", \"ai generated\", \"story time\", \"viral shorts\"]",
+							"type": "array"
+						},
+						{
+							"id": "id-4",
+							"name": "categoryId",
+							"value": 24,
+							"type": "number"
+						},
+						{
+							"id": "id-5",
+							"name": "privacyStatus",
+							"value": "public",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "0a1bd373-4f87-4a0c-b7d8-709f79d19523",
+			"name": "Upload to YouTube",
+			"type": "n8n-nodes-base.youTube",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "video",
+				"operation": "upload",
+				"title": "={{ $('Format YouTube Metadata').item.json.title }}",
+				"regionCode": "",
+				"categoryId": "={{ $('Format YouTube Metadata').item.json.categoryId }}",
+				"binaryProperty": "data",
+				"options": {
+					"description": "={{ $('Format YouTube Metadata').item.json.description }}",
+					"tags": "={{ $('Format YouTube Metadata').item.json.tags }}",
+					"privacyStatus": "={{ $('Format YouTube Metadata').item.json.privacyStatus }}"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Morning Schedule (3 videos)": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Afternoon Schedule (3 videos)": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Night Schedule (3 videos)": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Loop Over 3 Videos",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Loop Over 3 Videos": {
+			"main": [
+				[],
+				[
+					{
+						"node": "Prepare Story Prompt",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Story Prompt": {
+			"main": [
+				[
+					{
+						"node": "Generate Short Story Text",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Short Story Text": {
+			"main": [
+				[
+					{
+						"node": "Prepare Video Prompt",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Video Prompt": {
+			"main": [
+				[
+					{
+						"node": "Generate Video with Sora",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Video with Sora": {
+			"main": [
+				[
+					{
+						"node": "Format YouTube Metadata",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format YouTube Metadata": {
+			"main": [
+				[
+					{
+						"node": "Upload to YouTube",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to YouTube": {
+			"main": [
+				[
+					{
+						"node": "Loop Over 3 Videos",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

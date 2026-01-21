@@ -1,0 +1,383 @@
+{
+	"name": "Daily YouTube Shorts Story Generator with Scheduled Posting",
+	"nodes": [
+		{
+			"id": "5f515e7c-fb3f-4af7-9b03-6e7f62a58108",
+			"name": "Morning Schedule (3 videos)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 8,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "4db71381-157d-45df-b6cc-df668e509898",
+			"name": "Afternoon Schedule (3 videos)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 14,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "80fdbc7e-187f-471d-a924-055915c622cc",
+			"name": "Night Schedule (3 videos)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 20,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "0d76f8a8-27d9-434a-a970-6c86c5cfeffc",
+			"name": "Create 3 Video Batch",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "videoNumber",
+							"value": "=[1, 2, 3]",
+							"type": "array"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "370cb211-8826-4792-be0e-20cb5058f08b",
+			"name": "Loop Over 3 Videos",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [250, 300],
+			"parameters": {
+				"batchSize": 1,
+				"options": {
+					"reset": true
+				}
+			}
+		},
+		{
+			"id": "ab143ba1-e3c6-4cdf-963b-9805b834a65d",
+			"name": "Generate Story Text",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "text",
+				"operation": "response",
+				"modelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "gpt-4o"
+				},
+				"responses": {
+					"values": [
+						{
+							"type": "text",
+							"role": "user",
+							"content": "Generate a unique, engaging short story suitable for a YouTube Short video (under 60 seconds). The story should be dramatic, emotional, or surprising with a clear beginning, middle, and end. Make it captivating and suitable for visual storytelling."
+						}
+					]
+				},
+				"simplify": true,
+				"options": {
+					"maxTokens": 300
+				}
+			}
+		},
+		{
+			"id": "fd9a7cf8-32dc-40c7-917e-bf793a08e23e",
+			"name": "Prepare Video Prompt",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"duplicateItem": false,
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "videoPrompt",
+							"value": "={{ 'Create a cinematic YouTube Short video (vertical 9:16 format, under 60 seconds) based on this story: ' + $('Generate Story Text').item.json.message.content + '. Make it visually engaging with dramatic scenes and smooth transitions.' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "storyText",
+							"value": "={{ $('Generate Story Text').item.json.message.content }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "c113b49a-7c3b-492c-a91d-44497adcde3c",
+			"name": "Generate Video with Sora",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "video",
+				"operation": "generate",
+				"prompt": "={{ $json.videoPrompt }}",
+				"modelId": {
+					"__rl": true,
+					"mode": "id",
+					"value": "sora-1.0-turbo"
+				},
+				"size": "720x1280",
+				"seconds": 10
+			}
+		},
+		{
+			"id": "38e43ee8-6b27-4d2e-8fbc-9b117efc706a",
+			"name": "Download Video File",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $('Generate Video with Sora').item.json.url }}",
+				"authentication": "none",
+				"sendQuery": false,
+				"sendHeaders": false,
+				"sendBody": false,
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "file",
+							"outputPropertyName": "={{ 'short_story_' + Date.now() + '.mp4' }}"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "d474fc01-388d-451b-88cb-4c8fa39ff9ad",
+			"name": "Format YouTube Metadata",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "title",
+							"value": "={{ 'Short Story #' + $('Loop Over 3 Videos').item.json.batchIndex + ' | ' + $('Prepare Video Prompt').item.json.storyText.substring(0, 50) + '...' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "description",
+							"value": "={{ $('Prepare Video Prompt').item.json.storyText + '\\n\\n#Shorts #ShortStory #StoryTime #YouTubeShorts' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "tags",
+							"value": "={{ ['shorts', 'short story', 'story time', 'storytelling', 'viral shorts'] }}",
+							"type": "array"
+						},
+						{
+							"id": "id-4",
+							"name": "categoryId",
+							"value": "24",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "52c9dc98-66fd-4dbc-a335-68cafadf947e",
+			"name": "Upload to YouTube",
+			"type": "n8n-nodes-base.youTube",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "video",
+				"operation": "upload",
+				"title": "={{ $json.title }}",
+				"regionCode": "",
+				"categoryId": "={{ $json.categoryId }}",
+				"binaryProperty": "data",
+				"options": {
+					"description": "={{ $json.description }}",
+					"privacyStatus": "public",
+					"tags": "={{ $json.tags.join(',') }}",
+					"selfDeclaredMadeForKids": false,
+					"notifySubscribers": true
+				}
+			}
+		}
+	],
+	"connections": {
+		"Morning Schedule (3 videos)": {
+			"main": [
+				[
+					{
+						"node": "Create 3 Video Batch",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Afternoon Schedule (3 videos)": {
+			"main": [
+				[
+					{
+						"node": "Create 3 Video Batch",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Night Schedule (3 videos)": {
+			"main": [
+				[
+					{
+						"node": "Create 3 Video Batch",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create 3 Video Batch": {
+			"main": [
+				[
+					{
+						"node": "Loop Over 3 Videos",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Loop Over 3 Videos": {
+			"main": [
+				[],
+				[
+					{
+						"node": "Generate Story Text",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Story Text": {
+			"main": [
+				[
+					{
+						"node": "Prepare Video Prompt",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Video Prompt": {
+			"main": [
+				[
+					{
+						"node": "Generate Video with Sora",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Video with Sora": {
+			"main": [
+				[
+					{
+						"node": "Download Video File",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Download Video File": {
+			"main": [
+				[
+					{
+						"node": "Format YouTube Metadata",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format YouTube Metadata": {
+			"main": [
+				[
+					{
+						"node": "Upload to YouTube",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload to YouTube": {
+			"main": [
+				[
+					{
+						"node": "Loop Over 3 Videos",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

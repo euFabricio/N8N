@@ -1,0 +1,1 @@
+Create an automation that checks the weather for my location every morning at 5 a.m using OpenWeather. send me a short weather report by email by using my Gmail. Use OpenAI GPT-4o-mini to write a short, fun formatted email body by adding personality when describing the weather and how the day might feel. Include all details relevant to decide on my plans and clothes for the day.

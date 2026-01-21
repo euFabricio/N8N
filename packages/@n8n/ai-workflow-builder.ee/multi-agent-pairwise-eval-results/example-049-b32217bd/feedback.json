@@ -1,0 +1,258 @@
+{
+	"index": 49,
+	"status": "fail",
+	"durationMs": 106074,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID rather than an API key, the pattern of storing configuration values that could include credentials in a Set node as plain text strings represents the anti-pattern described in the criterion. However, upon closer inspection, this specific instance sets a form_id which is not a credential. The 'Fetch Typeform Responses' node (id: 8f1cfeca-8217-4ea0-8c62-34e980d33b45) uses proper authentication via 'authentication': 'genericCredentialType' and 'genericAuthType': 'oAuth2Api', not a hardcoded API key from the Set node. No Set node in this workflow is actually setting a credential (API key, token, password) as a text string - the Set nodes are used for form_id configuration and data transformation only."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID placeholder rather than an API key, the pattern of using a Set node to configure what could be sensitive identifiers (form IDs can be considered credentials in some contexts) is present. However, more critically, this node is setting configuration values as plain text strings that could include credentials, which matches the anti-pattern described in the criterion. The node uses type 'n8n-nodes-base.set' with assignments including a 'form_id' field set to a text string value."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID placeholder rather than an API key, the pattern of using a Set node to configure what could be sensitive identifiers (form IDs can be considered credentials in some contexts) is present. However, more critically, this node is setting configuration values as plain text strings that could include credentials, which matches the anti-pattern described in the criterion. The node uses type 'n8n-nodes-base.set' with assignments including 'form_id' set to 'YOUR_TYPEFORM_FORM_ID' as a string type."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID rather than an API key, the pattern of storing configuration values that could include credentials in a Set node as plain text strings represents the anti-pattern described in the criterion. However, upon closer inspection, this specific instance sets a form_id which is not a credential. The 'Fetch Typeform Responses' node (id: 8f1cfeca-8217-4ea0-8c62-34e980d33b45) uses proper authentication via 'authentication': 'genericCredentialType' and 'genericAuthType': 'oAuth2Api', not a hardcoded API key from the Set node. No Set node in this workflow is actually setting a credential (API key, token, password) as a text string - the Set nodes are used for form_id configuration and data transformation only.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID rather than an API key, the pattern of storing configuration values that could include credentials in a Set node as plain text strings represents the anti-pattern described in the criterion. However, upon closer inspection, this specific instance sets a form_id which is not a credential. The 'Fetch Typeform Responses' node (id: 8f1cfeca-8217-4ea0-8c62-34e980d33b45) uses proper authentication via 'authentication': 'genericCredentialType' and 'genericAuthType': 'oAuth2Api', not a hardcoded API key from the Set node. No Set node in this workflow is actually setting a credential (API key, token, password) as a text string - the Set nodes are used for form_id configuration and data transformation only.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID placeholder rather than an API key, the pattern of using a Set node to configure what could be sensitive identifiers (form IDs can be considered credentials in some contexts) is present. However, more critically, this node is setting configuration values as plain text strings that could include credentials, which matches the anti-pattern described in the criterion. The node uses type 'n8n-nodes-base.set' with assignments including a 'form_id' field set to a text string value.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID placeholder rather than an API key, the pattern of using a Set node to configure what could be sensitive identifiers (form IDs can be considered credentials in some contexts) is present. However, more critically, this node is setting configuration values as plain text strings that could include credentials, which matches the anti-pattern described in the criterion. The node uses type 'n8n-nodes-base.set' with assignments including a 'form_id' field set to a text string value.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.] The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID placeholder rather than an API key, the pattern of using a Set node to configure what could be sensitive identifiers (form IDs can be considered credentials in some contexts) is present. However, more critically, this node is setting configuration values as plain text strings that could include credentials, which matches the anti-pattern described in the criterion. The node uses type 'n8n-nodes-base.set' with assignments including 'form_id' set to 'YOUR_TYPEFORM_FORM_ID' as a string type.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use the set node (n8n-nodes-base.set) to set a credential e.g. API key as a text string.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a Set node named 'Workflow Configuration' (id: 7004efdb-e17c-46b4-839a-9f4e24ec3576) that sets a value 'YOUR_TYPEFORM_FORM_ID' as a string assignment. While this appears to be a form ID placeholder rather than an API key, the pattern of using a Set node to configure what could be sensitive identifiers (form IDs can be considered credentials in some contexts) is present. However, more critically, this node is setting configuration values as plain text strings that could include credentials, which matches the anti-pattern described in the criterion. The node uses type 'n8n-nodes-base.set' with assignments including 'form_id' set to 'YOUR_TYPEFORM_FORM_ID' as a string type.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,127 @@
+{
+	"name": "Wound Image Analysis and Care Recommendation System",
+	"nodes": [
+		{
+			"id": "d4104258-cc3a-44d1-972c-a44bb50c24f7",
+			"name": "Receive Wound Image",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [250, 450],
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "wound-analysis",
+				"responseMode": "responseNode"
+			},
+			"webhookId": "43b85a24-ad06-4451-ab47-a378c97ce0e4"
+		},
+		{
+			"id": "753a19a0-e3d8-44d8-ab46-a3982942e3f4",
+			"name": "Check Image Present",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ Object.keys($binary).length }}",
+							"operator": {
+								"type": "number",
+								"operation": "gt"
+							},
+							"rightValue": "0"
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "77d1da74-62d3-451f-8ac7-ddfdb7711059",
+			"name": "Return Error Response",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [250, 300],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={\n  \"error\": \"Missing or invalid image data\",\n  \"message\": \"Please upload a valid wound image\"\n}",
+				"options": {
+					"responseCode": 400
+				}
+			}
+		},
+		{
+			"id": "ae62f9b8-1e37-41c0-bac7-a4fe67b89e1c",
+			"name": "Analyze Wound Image",
+			"type": "@n8n/n8n-nodes-langchain.googleGemini",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "image",
+				"operation": "analyze",
+				"text": "Analyze this wound image and provide a detailed assessment. Return your analysis in the following JSON structure:\n\n{\n  \"woundType\": \"<specific type of wound identified>\",\n  \"severity\": \"<mild/moderate/severe>\",\n  \"observations\": \"<detailed description of what you observe in the image>\",\n  \"careRecommendations\": [\n    \"<specific care recommendation 1>\",\n    \"<specific care recommendation 2>\",\n    \"<specific care recommendation 3>\"\n  ],\n  \"warningSignsToMonitor\": [\n    \"<warning sign 1>\",\n    \"<warning sign 2>\"\n  ],\n  \"seekMedicalAttention\": \"<yes/no and explanation>\"\n}\n\nProvide clear, actionable wound care recommendations appropriate to the wound type and severity you identify.",
+				"inputType": "binary",
+				"binaryPropertyName": "data"
+			}
+		},
+		{
+			"id": "42ccb514-31e7-46a5-b4ca-0275f27ee172",
+			"name": "Return Analysis Results",
+			"type": "n8n-nodes-base.respondToWebhook",
+			"typeVersion": 1.5,
+			"position": [250, 300],
+			"parameters": {
+				"respondWith": "json",
+				"responseBody": "={{ $json }}"
+			}
+		}
+	],
+	"connections": {
+		"Receive Wound Image": {
+			"main": [
+				[
+					{
+						"node": "Check Image Present",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check Image Present": {
+			"main": [
+				[
+					{
+						"node": "Analyze Wound Image",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Return Error Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Wound Image": {
+			"main": [
+				[
+					{
+						"node": "Return Analysis Results",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

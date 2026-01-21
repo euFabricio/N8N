@@ -1,0 +1,180 @@
+{
+	"name": "Monday Morning Email Summary",
+	"nodes": [
+		{
+			"id": "99e30bef-02bc-4122-a1e5-0f6da7e2fcbf",
+			"name": "Every Monday Morning",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 300],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "weeks",
+							"weeksInterval": 1,
+							"triggerAtDay": [1],
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "ccc91519-95df-4ab9-9a81-852472a5648e",
+			"name": "Get Weekend Emails",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [540, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "getAll",
+				"returnAll": false,
+				"limit": 50,
+				"simple": false,
+				"filters": {
+					"receivedAfter": "={{ $now.minus({ days: 3 }).toISO() }}"
+				},
+				"options": {
+					"includeSpamTrash": false
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "9e24f76c-e73e-47d3-88f6-b15a2daed82a",
+			"name": "Aggregate Email Data",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [840, 300],
+			"parameters": {
+				"aggregate": "aggregateIndividualFields",
+				"fieldsToAggregate": {
+					"fieldToAggregate": [
+						{
+							"fieldToAggregate": "payload.headers.subject",
+							"renameField": true,
+							"outputFieldName": "subjects"
+						},
+						{
+							"fieldToAggregate": "payload.headers.from",
+							"renameField": true,
+							"outputFieldName": "senders"
+						},
+						{
+							"fieldToAggregate": "snippet",
+							"renameField": true,
+							"outputFieldName": "emailBodies"
+						}
+					]
+				},
+				"include": "specifiedFields",
+				"fieldsToInclude": "subjects,senders,emailBodies"
+			}
+		},
+		{
+			"id": "186e884c-f7ed-47fd-a9c1-00cf5885a6d1",
+			"name": "Analyze Emails with GPT-4o-mini",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1140, 300],
+			"parameters": {
+				"text": "={{ \"Please analyze the following emails and provide a structured summary with action items and priorities.\n\nEmails:\n\" + $json.subjects.map((subject, i) => `\n${i+1}. Subject: ${subject}\n   From: ${$json.senders[i]}\n   Body: ${$json.emailBodies[i]}\n`).join(\"\") }}",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are an executive assistant that analyzes emails and creates structured summaries. For each set of emails provided, you should:\n\n1. Create a brief summary of each email based on the subject, sender, and email body\n2. Identify key themes and topics across all emails\n3. Extract actionable items that require follow-up\n4. Prioritize action items as High, Medium, or Low priority\n5. Format your response in a clear, structured manner with sections for:\n   - Executive Summary\n   - Email Summaries (one paragraph per email)\n   - Action Items (with priority levels)\n   - Recommended Next Steps"
+				}
+			}
+		},
+		{
+			"id": "433cd83a-ec89-4d1e-8b1f-3b125a0af416",
+			"name": "GPT-4o-mini",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {
+					"temperature": 0.7,
+					"maxTokens": 2000
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "acb927ca-be70-4cff-be1f-a408ccde515c",
+			"name": "Send Summary Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [1440, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "<__PLACEHOLDER_VALUE__Your email address__>",
+				"subject": "📧 Monday Morning Email Summary - {{ $now.toFormat(\"MMM dd, yyyy\") }}",
+				"emailType": "html",
+				"message": "={{ \"<html><body><h2>Weekly Email Summary</h2><div style=\\\"font-family: Arial, sans-serif; line-height: 1.6;\\\">\" + $json.output.replace(/\\n/g, \"<br>\") + \"</div><hr><p style=\\\"color: #666; font-size: 12px;\\\">Generated automatically by your Monday Morning Email Summary workflow</p></body></html>\" }}",
+				"options": {}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Every Monday Morning": {
+			"main": [
+				[
+					{
+						"node": "Get Weekend Emails",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Weekend Emails": {
+			"main": [
+				[
+					{
+						"node": "Aggregate Email Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Aggregate Email Data": {
+			"main": [
+				[
+					{
+						"node": "Analyze Emails with GPT-4o-mini",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Emails with GPT-4o-mini": {
+			"main": [
+				[
+					{
+						"node": "Send Summary Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"GPT-4o-mini": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze Emails with GPT-4o-mini",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

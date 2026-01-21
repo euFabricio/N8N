@@ -1,0 +1,306 @@
+{
+	"name": "Email Verification and Event Check-In with Self-Registration",
+	"nodes": [
+		{
+			"id": "16ef4dda-8375-49a3-ae62-0b8b303394d4",
+			"name": "Email Entry Form",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"authentication": "none",
+				"formTitle": "Event Check-In",
+				"formDescription": "Please enter your email address to check in",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Email Address",
+							"fieldType": "email",
+							"fieldName": "email",
+							"placeholder": "",
+							"defaultValue": "",
+							"requiredField": true
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "f7a8797a-a3dd-4973-9bbd-7202db85cf81"
+		},
+		{
+			"id": "460fe9ab-a1af-4ed2-95d9-3da523abf92f",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "csvFilePath",
+							"value": "/path/to/attendees.csv",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "userEmail",
+							"value": "={{ $json.email }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"include": "all",
+				"options": {}
+			}
+		},
+		{
+			"id": "23af438c-bde8-41e3-be1d-58938ab43e6c",
+			"name": "Extract CSV Data",
+			"type": "n8n-nodes-base.extractFromFile",
+			"typeVersion": 1.1,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "csv",
+				"binaryPropertyName": "data",
+				"options": {
+					"includeEmptyCells": true
+				}
+			}
+		},
+		{
+			"id": "5cd1ed88-4a9d-4b72-b9b3-06d52f3c6e64",
+			"name": "Find Matching Email",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"combinator": "and",
+					"conditions": [
+						{
+							"leftValue": "={{ $json.email }}",
+							"rightValue": "={{ $('Email Entry Form').item.json.email }}",
+							"operator": {
+								"type": "string",
+								"operation": "equals"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "1d728219-961e-44af-bec7-d01e97cd973e",
+			"name": "Check If Match Found",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $('Find Matching Email').all().length }}",
+							"rightValue": "0",
+							"operator": {
+								"type": "number",
+								"operation": "gt"
+							}
+						}
+					],
+					"combinator": "and"
+				}
+			}
+		},
+		{
+			"id": "b88fd84f-63b5-4fc2-9f15-e97e0dba960d",
+			"name": "Extract QR Code URL",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "qrCodeUrl",
+							"value": "={{ $('Find Matching Email').item.json['QR code'] }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"include": "all",
+				"options": {}
+			}
+		},
+		{
+			"id": "053a5a78-e3c7-4992-9fe5-282429491bd2",
+			"name": "Perform Check-In",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $json.qrCodeUrl }}",
+				"authentication": "none"
+			}
+		},
+		{
+			"id": "3b027542-48cd-4ce8-8069-8f1fd3379a76",
+			"name": "Self-Registration Form",
+			"type": "n8n-nodes-base.form",
+			"typeVersion": 2.5,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "page",
+				"defineForm": "fields",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "First Name",
+							"fieldType": "text",
+							"fieldName": "firstName",
+							"placeholder": "",
+							"defaultValue": "",
+							"requiredField": true
+						},
+						{
+							"fieldLabel": "Last Name",
+							"fieldType": "text",
+							"fieldName": "lastName",
+							"placeholder": "",
+							"defaultValue": "",
+							"requiredField": true
+						}
+					]
+				},
+				"limitWaitTime": false,
+				"options": {
+					"formTitle": "Not on the List",
+					"formDescription": "We could not find your email in our attendee list. Please provide your information to self-register.",
+					"buttonLabel": "Register"
+				}
+			},
+			"webhookId": "d5fadb2f-7a61-471b-901f-d7fb261ddd8c"
+		},
+		{
+			"id": "3b120dcb-d5ad-42a9-a594-7e5d0c3506c3",
+			"name": "Store Self-Registration",
+			"type": "n8n-nodes-base.dataTable",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "row",
+				"operation": "insert",
+				"dataTableId": {
+					"__rl": true,
+					"mode": "name",
+					"value": "Self_Registrations"
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		}
+	],
+	"connections": {
+		"Email Entry Form": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Extract CSV Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract CSV Data": {
+			"main": [
+				[
+					{
+						"node": "Find Matching Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Find Matching Email": {
+			"main": [
+				[
+					{
+						"node": "Check If Match Found",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Check If Match Found": {
+			"main": [
+				[
+					{
+						"node": "Extract QR Code URL",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Self-Registration Form",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract QR Code URL": {
+			"main": [
+				[
+					{
+						"node": "Perform Check-In",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Self-Registration Form": {
+			"main": [
+				[
+					{
+						"node": "Store Self-Registration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

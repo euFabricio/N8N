@@ -1,0 +1,282 @@
+{
+	"index": 66,
+	"status": "fail",
+	"durationMs": 140031,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 12,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook', but the 'Webhook Trigger' node (n8n-nodes-base.webhook) is configured with 'responseMode': 'lastNode' instead of 'responseMode': 'responseNode'.; [The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' and the 'Webhook Trigger' node is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), but the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode' instead of 'responseNode'.; [The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), and the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), but the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode' instead of 'responseNode'.; [The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), and the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 12,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook', but the 'Webhook Trigger' node (n8n-nodes-base.webhook) is configured with 'responseMode': 'lastNode' instead of 'responseMode': 'responseNode'.; [The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' and the 'Webhook Trigger' node is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook', but the 'Webhook Trigger' node (n8n-nodes-base.webhook) is configured with 'responseMode': 'lastNode' instead of 'responseMode': 'responseNode'.",
+						"color": "red"
+					},
+					{
+						"text": "[The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' and the 'Webhook Trigger' node is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), but the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode' instead of 'responseNode'.; [The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), and the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), but the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode' instead of 'responseNode'.",
+						"color": "red"
+					},
+					{
+						"text": "[The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), and the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), but the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode' instead of 'responseNode'.; [The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.] The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), and the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[If the workflow has a n8n-nodes-base.respondToWebhook node, then configure n8n-nodes-base.webhook with responseMode: responseNode.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), but the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode' instead of 'responseNode'.",
+						"color": "red"
+					},
+					{
+						"text": "[The workflow has a n8n-nodes-base.respondToWebhook node and n8n-nodes-base.webhook is configured with responseMode: lastNode.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow contains a 'Return HTML Response' node of type 'n8n-nodes-base.respondToWebhook' (id: 84a6a5f9-9ab7-426e-98ed-3fd7788132d8), and the 'Webhook Trigger' node (id: b7b04cd1-dcd1-4e87-93a4-9d42ec34655b) is configured with 'responseMode': 'lastNode'. This is the exact anti-pattern described in the criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,581 @@
+{
+	"name": "Lead Scraper to Google Sheets & Email",
+	"nodes": [
+		{
+			"id": "94b38ae6-ae7f-4920-ba94-d28b1c2a2e3d",
+			"name": "Start Lead Scraping",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 400]
+		},
+		{
+			"id": "a432297c-acc8-4fa0-9a7e-6d153c10325e",
+			"name": "Sticky Note a432297c",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [180, 80],
+			"parameters": {
+				"content": "## 🎯 Lead Scraping Workflow\n\nThis workflow scrapes business leads (e.g., dental clinics), extracts decision maker info, saves to Google Sheets, and sends personalized emails.\n\n**Data Collected:**\n- First Name, Last Name\n- Title/Designation\n- Company Name\n- Industry\n- Email, Mobile\n- Company Size\n- Social Media Links\n- LinkedIn Profile\n- Website\n- Location/City",
+				"color": 5,
+				"width": 400,
+				"height": 320
+			}
+		},
+		{
+			"id": "453cfad9-e3af-436d-989f-16da1c027e34",
+			"name": "Define Search Criteria",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Define your search criteria for lead scraping\n// You can modify this to search for different business types\n\nconst searchCriteria = [\n  {\n    industry: 'Dental Clinic',\n    location: 'New York',\n    keywords: 'dentist dental clinic'\n  },\n  {\n    industry: 'Dental Clinic',\n    location: 'Los Angeles',\n    keywords: 'dentist dental clinic'\n  },\n  {\n    industry: 'Medical Practice',\n    location: 'Chicago',\n    keywords: 'medical clinic doctor'\n  }\n];\n\nreturn searchCriteria.map(criteria => ({ json: criteria }));"
+			}
+		},
+		{
+			"id": "e4db1648-bc18-48d6-a93d-4043bc245e0a",
+			"name": "Scrape Business Data",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [840, 400],
+			"parameters": {
+				"authentication": "none",
+				"method": "POST",
+				"url": "<__PLACEHOLDER_VALUE__Your scraping API endpoint (e.g., ScrapingBee, Apify, Bright Data, or Google Places API)__>",
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": {
+					"query": "={{ $json.keywords }}",
+					"location": "={{ $json.location }}",
+					"limit": 10
+				},
+				"options": {
+					"timeout": 30000
+				}
+			},
+			"notes": "Replace this with your actual scraping service API.\n\nOptions:\n- Google Places API\n- ScrapingBee\n- Apify\n- Bright Data\n- Custom scraper",
+			"notesInFlow": true
+		},
+		{
+			"id": "1b3c4959-417f-4632-b012-7fe1c31b7766",
+			"name": "Parse & Enrich Lead Data",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1140, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Parse the scraped data and structure it\n// This is a TEMPLATE - customize based on your actual API response\n\nconst allItems = $input.all();\nconst enrichedLeads = [];\n\nfor (const item of allItems) {\n  // Example: Parse response from scraping API\n  // Adjust this based on your actual API response structure\n  const businesses = item.json.results || item.json.data || [];\n  \n  for (const business of businesses) {\n    // Extract and structure the lead data\n    const lead = {\n      // Company Information\n      companyName: business.name || business.business_name || '',\n      industry: business.category || business.industry || 'Dental Clinic',\n      companySize: business.employee_count || business.size || 'Unknown',\n      website: business.website || business.url || '',\n      \n      // Location\n      address: business.address || '',\n      city: business.city || business.location?.city || '',\n      state: business.state || business.location?.state || '',\n      zipCode: business.zip || business.postal_code || '',\n      country: business.country || 'USA',\n      \n      // Contact Information (Decision Maker)\n      firstName: business.owner_first_name || business.contact?.first_name || 'Unknown',\n      lastName: business.owner_last_name || business.contact?.last_name || '',\n      title: business.owner_title || business.contact?.title || 'Owner',\n      email: business.email || business.contact?.email || '',\n      phone: business.phone || business.contact?.phone || '',\n      mobile: business.mobile || business.contact?.mobile || '',\n      \n      // Social Media & Online Presence\n      linkedIn: business.linkedin || business.social?.linkedin || '',\n      facebook: business.facebook || business.social?.facebook || '',\n      twitter: business.twitter || business.social?.twitter || '',\n      instagram: business.instagram || business.social?.instagram || '',\n      \n      // Additional Data\n      rating: business.rating || 0,\n      reviewCount: business.review_count || 0,\n      description: business.description || '',\n      \n      // Metadata\n      scrapedDate: new Date().toISOString(),\n      source: 'Web Scraping',\n      status: 'New Lead'\n    };\n    \n    enrichedLeads.push(lead);\n  }\n}\n\n// Return structured leads\nreturn enrichedLeads.map(lead => ({ json: lead }));"
+			},
+			"notes": "Customize this code based on your scraping API response structure",
+			"notesInFlow": true
+		},
+		{
+			"id": "45258158-8735-44a5-bc29-03e5f324d471",
+			"name": "Find Decision Maker LinkedIn",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1440, 400],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// If LinkedIn URL is missing, construct a search URL\n// You can integrate with LinkedIn API or scraping service here\n\nconst lead = $json;\n\nif (!lead.linkedIn && lead.firstName && lead.lastName && lead.companyName) {\n  // Construct LinkedIn search URL\n  const searchQuery = `${lead.firstName} ${lead.lastName} ${lead.companyName}`;\n  lead.linkedInSearchUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(searchQuery)}`;\n  \n  // You can add API call here to LinkedIn scraping service\n  // Example: PhantomBuster, Apify LinkedIn scrapers, etc.\n}\n\nreturn { json: lead };"
+			}
+		},
+		{
+			"id": "0779c0d3-4636-4461-ac92-f86262bd5b8d",
+			"name": "Save to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [2040, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheet__>"
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": "Leads"
+				},
+				"options": {
+					"columns": {
+						"mappingMode": "autoMapInputData",
+						"value": {},
+						"matchingColumns": [],
+						"schema": [
+							{
+								"id": "firstName",
+								"displayName": "First Name",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "lastName",
+								"displayName": "Last Name",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "title",
+								"displayName": "Title",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "companyName",
+								"displayName": "Company",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "industry",
+								"displayName": "Industry",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "email",
+								"displayName": "Email",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "phone",
+								"displayName": "Phone",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "mobile",
+								"displayName": "Mobile",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "companySize",
+								"displayName": "Company Size",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "website",
+								"displayName": "Website",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "linkedIn",
+								"displayName": "LinkedIn",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "facebook",
+								"displayName": "Facebook",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "twitter",
+								"displayName": "Twitter",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "city",
+								"displayName": "City",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "state",
+								"displayName": "State",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "address",
+								"displayName": "Address",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "status",
+								"displayName": "Status",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							},
+							{
+								"id": "scrapedDate",
+								"displayName": "Scraped Date",
+								"required": false,
+								"defaultMatch": false,
+								"display": true,
+								"type": "string",
+								"readOnly": false,
+								"removed": false
+							}
+						]
+					}
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "4d98716d-97c7-4a29-8e62-b44268686aa0",
+			"name": "Mark as No Email",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [2040, 500],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "status",
+							"name": "status",
+							"value": "No Email Found",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "22a6aba9-c58d-4e01-9b59-b6f2f2f53753",
+			"name": "Has Email?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [1740, 400],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict"
+					},
+					"conditions": [
+						{
+							"leftValue": "={{ $json.email }}",
+							"rightValue": "",
+							"operator": {
+								"type": "string",
+								"operation": "notEquals"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "22d02d16-400e-47be-b2ba-35b3530f9625",
+			"name": "Generate Personalized Email",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [2340, 300],
+			"parameters": {
+				"mode": "runOnceForEachItem",
+				"jsCode": "// Generate personalized email content for each lead\nconst lead = $json;\n\n// Personalization variables\nconst firstName = lead.firstName || 'there';\nconst companyName = lead.companyName || 'your practice';\nconst industry = lead.industry || 'your industry';\nconst city = lead.city || 'your area';\n\n// Email subject\nconst subject = `Helping ${companyName} Grow in ${city}`;\n\n// Email body (HTML)\nconst emailBody = `\n<html>\n<body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333;\">\n  <p>Hi ${firstName},</p>\n  \n  <p>I came across <strong>${companyName}</strong> while researching leading ${industry} businesses in ${city}, and I was impressed by your work.</p>\n  \n  <p>I specialize in helping businesses like yours:</p>\n  <ul>\n    <li>Increase online visibility and attract more customers</li>\n    <li>Streamline operations with automation</li>\n    <li>Improve customer engagement and retention</li>\n  </ul>\n  \n  <p>Would you be open to a quick 15-minute call to discuss how we could help ${companyName} achieve its goals?</p>\n  \n  <p>Best regards,<br>\n  <strong>Your Name</strong><br>\n  Your Company<br>\n  <a href=\"mailto:your.email@company.com\">your.email@company.com</a><br>\n  Phone: (555) 123-4567</p>\n  \n  <hr style=\"border: none; border-top: 1px solid #ddd; margin: 20px 0;\">\n  <p style=\"font-size: 12px; color: #888;\">\n    If you'd prefer not to receive emails like this, please <a href=\"#\">unsubscribe here</a>.\n  </p>\n</body>\n</html>\n`;\n\nreturn {\n  json: {\n    ...lead,\n    emailSubject: subject,\n    emailBody: emailBody,\n    emailTo: lead.email\n  }\n};"
+			},
+			"notes": "Customize the email template to match your offering",
+			"notesInFlow": true
+		},
+		{
+			"id": "24506b03-8b69-4115-beb4-37fe746ddfb4",
+			"name": "Send Emails in Batches",
+			"type": "n8n-nodes-base.splitInBatches",
+			"typeVersion": 3,
+			"position": [2640, 300],
+			"parameters": {
+				"batchSize": 5,
+				"options": {
+					"reset": false
+				}
+			}
+		},
+		{
+			"id": "f33be1a8-7bf8-45e9-950a-8db9ae5db80f",
+			"name": "Summary Report",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [2940, 200],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "totalLeads",
+							"name": "totalLeads",
+							"value": "={{ $input.all().length }}",
+							"type": "number"
+						},
+						{
+							"id": "emailsSent",
+							"name": "emailsSent",
+							"value": "={{ $input.all().filter(item => item.json.emailTo).length }}",
+							"type": "number"
+						},
+						{
+							"id": "completedAt",
+							"name": "completedAt",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "status",
+							"name": "status",
+							"value": "Campaign Completed",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "7e7ef12e-c29c-4b81-946a-d7e467c2ff17",
+			"name": "Send Personalized Email",
+			"type": "n8n-nodes-base.gmail",
+			"typeVersion": 2.2,
+			"position": [2940, 400],
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"sendTo": "={{ $json.emailTo }}",
+				"subject": "={{ $json.emailSubject }}",
+				"emailType": "html",
+				"message": "={{ $json.emailBody }}",
+				"options": {
+					"ccList": "",
+					"bccList": "",
+					"attachments": ""
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "cec8d4af-8712-48ed-8553-2ea1e1116820",
+			"name": "Wait Between Batches",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [3240, 400],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Wait 30 seconds between batches to avoid rate limits\nawait new Promise(resolve => setTimeout(resolve, 30000));\n\nreturn $input.all();"
+			},
+			"notes": "Prevents hitting email sending rate limits"
+		}
+	],
+	"connections": {
+		"Start Lead Scraping": {
+			"main": [
+				[
+					{
+						"node": "Sticky Note a432297c",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Sticky Note a432297c": {
+			"main": [
+				[
+					{
+						"node": "Define Search Criteria",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Define Search Criteria": {
+			"main": [
+				[
+					{
+						"node": "Scrape Business Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Scrape Business Data": {
+			"main": [
+				[
+					{
+						"node": "Parse & Enrich Lead Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Parse & Enrich Lead Data": {
+			"main": [
+				[
+					{
+						"node": "Find Decision Maker LinkedIn",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Find Decision Maker LinkedIn": {
+			"main": [
+				[
+					{
+						"node": "Has Email?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Has Email?": {
+			"main": [
+				[
+					{
+						"node": "Save to Google Sheets",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Generate Personalized Email",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Mark as No Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Personalized Email": {
+			"main": [
+				[
+					{
+						"node": "Send Emails in Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Send Emails in Batches": {
+			"main": [
+				[
+					{
+						"node": "Summary Report",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Send Personalized Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Send Personalized Email": {
+			"main": [
+				[
+					{
+						"node": "Wait Between Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Wait Between Batches": {
+			"main": [
+				[
+					{
+						"node": "Send Emails in Batches",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

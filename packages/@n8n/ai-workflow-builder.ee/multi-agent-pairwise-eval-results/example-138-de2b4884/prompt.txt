@@ -1,0 +1,1 @@
+Anytime there is an email in my inbox (my Gmail inbox) which talks about an upcoming delivery, I want to send this email information to an AI agent node connected to OpenAI GPT-4-O mini model and the Google Calendar tool. The AI agent should search the Google Calendar whether information about this delivery at this date and time is already there. If not, add it to the calendar.

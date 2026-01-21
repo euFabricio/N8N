@@ -1,0 +1,154 @@
+{
+	"name": "Gmail Email Classifier",
+	"nodes": [
+		{
+			"id": "f61adc60-d7d3-4852-b0ff-455f6bc78a80",
+			"name": "Gmail Trigger",
+			"type": "n8n-nodes-base.gmailTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 300],
+			"parameters": {
+				"pollTimes": {
+					"item": [
+						{
+							"mode": "everyMinute"
+						}
+					]
+				},
+				"event": "messageReceived",
+				"simple": false,
+				"filters": {},
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "5e80e714-0089-42e8-8dfe-abc1175859af",
+			"name": "Extract Email Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "subject",
+							"name": "subject",
+							"value": "={{ $json.payload.headers.find(h => h.name === \"Subject\")?.value || \"\" }}",
+							"type": "string"
+						},
+						{
+							"id": "body",
+							"name": "body",
+							"value": "={{ $json.snippet || $json.payload.body?.data || \"\" }}",
+							"type": "string"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "78c43072-c175-4935-9ac2-31028698bef8",
+			"name": "Classify Email",
+			"type": "@n8n/n8n-nodes-langchain.textClassifier",
+			"typeVersion": 1.1,
+			"position": [840, 300],
+			"parameters": {
+				"inputText": "={{ \"Subject: \" + $json.subject + \"\\n\\nBody: \" + $json.body }}",
+				"categories": {
+					"categories": [
+						{
+							"category": "Work",
+							"description": "Work-related emails, business communications"
+						},
+						{
+							"category": "Personal",
+							"description": "Personal emails from friends and family"
+						},
+						{
+							"category": "Promotional",
+							"description": "Marketing emails, newsletters, advertisements"
+						},
+						{
+							"category": "Spam",
+							"description": "Unwanted or suspicious emails"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "3d7b33f8-b7f8-4abc-8d45-61b56df5cd5b",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4o-mini",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "2f24d6bc-8422-4290-901e-de526ceee922",
+			"name": "Log Classification",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [1140, 300],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"language": "javaScript",
+				"jsCode": "// Log the classification results\nconst items = $input.all();\n\nfor (const item of items) {\n  console.log('Email Classification Result:');\n  console.log('Category:', item.category);\n  console.log('Full data:', JSON.stringify(item, null, 2));\n}\n\n// Return the items unchanged\nreturn items.map(item => ({ json: item }));"
+			}
+		}
+	],
+	"connections": {
+		"Gmail Trigger": {
+			"main": [
+				[
+					{
+						"node": "Extract Email Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Email Data": {
+			"main": [
+				[
+					{
+						"node": "Classify Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Classify Email": {
+			"main": [
+				[
+					{
+						"node": "Log Classification",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Classify Email",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

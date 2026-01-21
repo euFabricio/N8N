@@ -1,0 +1,826 @@
+{
+	"name": "YouTube Shorts Daily Automation",
+	"nodes": [
+		{
+			"id": "c7c10df8-6c05-468b-82e6-665c2eff5b98",
+			"name": "Morning Schedule (9 AM)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 200],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 9,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "5fc54e6d-9605-467d-96a2-8fa2064434f9",
+			"name": "Set Morning Batch",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 200],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "batchName",
+							"value": "morning",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoCount",
+							"value": 3,
+							"type": "number"
+						},
+						{
+							"id": "3",
+							"name": "batchTime",
+							"value": "9am",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "028f4712-8c6b-4073-b986-7e8c1f19ac40",
+			"name": "Create Video Items",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 200],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Create 3 items for 3 videos\nconst items = [];\nfor (let i = 1; i <= 3; i++) {\n  items.push({\n    json: {\n      videoNumber: i,\n      batchName: $input.first().json.batchName,\n      batchTime: $input.first().json.batchTime\n    }\n  });\n}\nreturn items;"
+			}
+		},
+		{
+			"id": "8e38aac1-90f5-4716-859d-59d15cd0688d",
+			"name": "Generate Story Script",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1140, 200],
+			"parameters": {
+				"text": "Create a compelling 60-second short story script for YouTube Shorts. The story should be engaging, have a clear beginning, middle, and end. Include visual descriptions for each scene. Make it unique and creative. Story number: {{ $json.videoNumber }}",
+				"options": {
+					"systemMessage": "You are a creative storyteller specializing in short-form video content. Create engaging, visual stories perfect for YouTube Shorts format (under 60 seconds)."
+				}
+			}
+		},
+		{
+			"id": "c1d38d4e-6503-4c82-8e61-5d85a6cce081",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 750],
+			"parameters": {
+				"model": "gpt-4",
+				"options": {
+					"temperature": 0.9
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "e259c9cf-9931-443e-b0eb-74ba304c2188",
+			"name": "Format Story Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1440, 200],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "storyScript",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoTitle",
+							"value": "={{ \"Short Story #\" + $json.videoNumber + \" - \" + $json.batchTime }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "videoNumber",
+							"value": "={{ $json.videoNumber }}",
+							"type": "number"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c73404ac-a3fd-4f59-b013-c4a78013aa12",
+			"name": "Generate Video with Sora API",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [1740, 200],
+			"parameters": {
+				"authentication": "none",
+				"method": "POST",
+				"url": "<__PLACEHOLDER_VALUE__Your Sora API endpoint URL__>",
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": {
+					"prompt": "={{ $json.storyScript }}",
+					"duration": 60,
+					"format": "vertical",
+					"resolution": "1080x1920"
+				},
+				"options": {
+					"timeout": 300000
+				}
+			}
+		},
+		{
+			"id": "54e8a623-5412-4de1-9605-76ac2504750e",
+			"name": "Download Video File",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [2040, 200],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "={{ $json.video_url }}",
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "file"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "43579e75-6a6e-47ac-a458-70bebd9b1a21",
+			"name": "Upload to YouTube",
+			"type": "n8n-nodes-base.youTube",
+			"typeVersion": 1,
+			"position": [2340, 200],
+			"parameters": {
+				"resource": "video",
+				"operation": "upload",
+				"title": "={{ $json.videoTitle }}",
+				"regionCode": "US",
+				"categoryId": "24",
+				"binaryProperty": "data",
+				"options": {
+					"description": "={{ $json.storyScript }}",
+					"privacyStatus": "public",
+					"tags": ["shorts", "story", "ai", "short story"]
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "8974e5e8-1804-429e-92f3-966dd968fd03",
+			"name": "Afternoon Schedule (2 PM)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 600],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 14,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "f70f0db3-849f-4b6c-80fd-f96ea193940b",
+			"name": "Set Afternoon Batch",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 600],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "batchName",
+							"value": "afternoon",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoCount",
+							"value": 3,
+							"type": "number"
+						},
+						{
+							"id": "3",
+							"name": "batchTime",
+							"value": "2pm",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2b9da46e-7c0e-4e5f-950f-758af710cae0",
+			"name": "Create Video Items 2",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 600],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Create 3 items for 3 videos\nconst items = [];\nfor (let i = 4; i <= 6; i++) {\n  items.push({\n    json: {\n      videoNumber: i,\n      batchName: $input.first().json.batchName,\n      batchTime: $input.first().json.batchTime\n    }\n  });\n}\nreturn items;"
+			}
+		},
+		{
+			"id": "c10e4d5c-3d64-4ccd-a429-a4a9433a1840",
+			"name": "Generate Story Script 2",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1140, 600],
+			"parameters": {
+				"text": "Create a compelling 60-second short story script for YouTube Shorts. The story should be engaging, have a clear beginning, middle, and end. Include visual descriptions for each scene. Make it unique and creative. Story number: {{ $json.videoNumber }}",
+				"options": {
+					"systemMessage": "You are a creative storyteller specializing in short-form video content. Create engaging, visual stories perfect for YouTube Shorts format (under 60 seconds)."
+				}
+			}
+		},
+		{
+			"id": "1826399d-60a5-4aa9-bd7a-f4bbbc6b56c2",
+			"name": "OpenAI GPT-4 2",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 1950],
+			"parameters": {
+				"model": "gpt-4",
+				"options": {
+					"temperature": 0.9
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "16b17709-1329-4dfb-a5cb-93b8fad89205",
+			"name": "Format Story Data 2",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1440, 600],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "storyScript",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoTitle",
+							"value": "={{ \"Short Story #\" + $json.videoNumber + \" - \" + $json.batchTime }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "videoNumber",
+							"value": "={{ $json.videoNumber }}",
+							"type": "number"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c7d1f457-d968-4ce1-bc96-2a5bba60bac7",
+			"name": "Generate Video with Sora API 2",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [1740, 600],
+			"parameters": {
+				"authentication": "none",
+				"method": "POST",
+				"url": "<__PLACEHOLDER_VALUE__Your Sora API endpoint URL__>",
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": {
+					"prompt": "={{ $json.storyScript }}",
+					"duration": 60,
+					"format": "vertical",
+					"resolution": "1080x1920"
+				},
+				"options": {
+					"timeout": 300000
+				}
+			}
+		},
+		{
+			"id": "fece7d29-c9bc-4ef3-81a6-cd2d5a3cf340",
+			"name": "Download Video File 2",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [2040, 600],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "={{ $json.video_url }}",
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "file"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "b90eb079-a9c3-40f1-b62c-54ad124e302d",
+			"name": "Upload to YouTube 2",
+			"type": "n8n-nodes-base.youTube",
+			"typeVersion": 1,
+			"position": [2340, 600],
+			"parameters": {
+				"resource": "video",
+				"operation": "upload",
+				"title": "={{ $json.videoTitle }}",
+				"regionCode": "US",
+				"categoryId": "24",
+				"binaryProperty": "data",
+				"options": {
+					"description": "={{ $json.storyScript }}",
+					"privacyStatus": "public",
+					"tags": ["shorts", "story", "ai", "short story"]
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "999c09ed-2207-46a6-bc6c-a8d99e3e1764",
+			"name": "Night Schedule (8 PM)",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [240, 1000],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 20,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c64fac3f-1882-458f-950e-254b55a475ec",
+			"name": "Set Night Batch",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 1000],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "batchName",
+							"value": "night",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoCount",
+							"value": 3,
+							"type": "number"
+						},
+						{
+							"id": "3",
+							"name": "batchTime",
+							"value": "8pm",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c134a863-1bad-4c5c-bf8e-adfbb7a81a5d",
+			"name": "Create Video Items 3",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [840, 1000],
+			"parameters": {
+				"mode": "runOnceForAllItems",
+				"jsCode": "// Create 3 items for 3 videos\nconst items = [];\nfor (let i = 7; i <= 9; i++) {\n  items.push({\n    json: {\n      videoNumber: i,\n      batchName: $input.first().json.batchName,\n      batchTime: $input.first().json.batchTime\n    }\n  });\n}\nreturn items;"
+			}
+		},
+		{
+			"id": "56d95ab5-1e4d-4fc5-8a5b-4cc48bb7dee0",
+			"name": "Generate Story Script 3",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [1140, 1000],
+			"parameters": {
+				"text": "Create a compelling 60-second short story script for YouTube Shorts. The story should be engaging, have a clear beginning, middle, and end. Include visual descriptions for each scene. Make it unique and creative. Story number: {{ $json.videoNumber }}",
+				"options": {
+					"systemMessage": "You are a creative storyteller specializing in short-form video content. Create engaging, visual stories perfect for YouTube Shorts format (under 60 seconds)."
+				}
+			}
+		},
+		{
+			"id": "94848e15-09e5-40e7-a1e7-ae9e6a993ef2",
+			"name": "OpenAI GPT-4 3",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 3150],
+			"parameters": {
+				"model": "gpt-4",
+				"options": {
+					"temperature": 0.9
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "400241fa-81ba-4cb3-82f8-90576616bf74",
+			"name": "Format Story Data 3",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1440, 1000],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "storyScript",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "videoTitle",
+							"value": "={{ \"Short Story #\" + $json.videoNumber + \" - \" + $json.batchTime }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "videoNumber",
+							"value": "={{ $json.videoNumber }}",
+							"type": "number"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "3784f980-abce-4573-942f-324cb520df0c",
+			"name": "Generate Video with Sora API 3",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [1740, 1000],
+			"parameters": {
+				"authentication": "none",
+				"method": "POST",
+				"url": "<__PLACEHOLDER_VALUE__Your Sora API endpoint URL__>",
+				"sendBody": true,
+				"contentType": "json",
+				"specifyBody": "json",
+				"jsonBody": {
+					"prompt": "={{ $json.storyScript }}",
+					"duration": 60,
+					"format": "vertical",
+					"resolution": "1080x1920"
+				},
+				"options": {
+					"timeout": 300000
+				}
+			}
+		},
+		{
+			"id": "b3d37e0f-66c8-400b-87a0-eb8004901609",
+			"name": "Download Video File 3",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [2040, 1000],
+			"parameters": {
+				"authentication": "none",
+				"method": "GET",
+				"url": "={{ $json.video_url }}",
+				"options": {
+					"response": {
+						"response": {
+							"responseFormat": "file"
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "ec6919fa-ebb9-4a69-bd38-c174c13f0344",
+			"name": "Upload to YouTube 3",
+			"type": "n8n-nodes-base.youTube",
+			"typeVersion": 1,
+			"position": [2340, 1000],
+			"parameters": {
+				"resource": "video",
+				"operation": "upload",
+				"title": "={{ $json.videoTitle }}",
+				"regionCode": "US",
+				"categoryId": "24",
+				"binaryProperty": "data",
+				"options": {
+					"description": "={{ $json.storyScript }}",
+					"privacyStatus": "public",
+					"tags": ["shorts", "story", "ai", "short story"]
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Morning Schedule (9 AM)": {
+			"main": [
+				[
+					{
+						"node": "Set Morning Batch",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Set Morning Batch": {
+			"main": [
+				[
+					{
+						"node": "Create Video Items",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Video Items": {
+			"main": [
+				[
+					{
+						"node": "Generate Story Script",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Story Script": {
+			"main": [
+				[
+					{
+						"node": "Format Story Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Generate Story Script",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Story Data": {
+			"main": [
+				[
+					{
+						"node": "Generate Video with Sora API",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Video with Sora API": {
+			"main": [
+				[
+					{
+						"node": "Download Video File",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Download Video File": {
+			"main": [
+				[
+					{
+						"node": "Upload to YouTube",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Afternoon Schedule (2 PM)": {
+			"main": [
+				[
+					{
+						"node": "Set Afternoon Batch",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Set Afternoon Batch": {
+			"main": [
+				[
+					{
+						"node": "Create Video Items 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Video Items 2": {
+			"main": [
+				[
+					{
+						"node": "Generate Story Script 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Story Script 2": {
+			"main": [
+				[
+					{
+						"node": "Format Story Data 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4 2": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Generate Story Script 2",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Story Data 2": {
+			"main": [
+				[
+					{
+						"node": "Generate Video with Sora API 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Video with Sora API 2": {
+			"main": [
+				[
+					{
+						"node": "Download Video File 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Download Video File 2": {
+			"main": [
+				[
+					{
+						"node": "Upload to YouTube 2",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Night Schedule (8 PM)": {
+			"main": [
+				[
+					{
+						"node": "Set Night Batch",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Set Night Batch": {
+			"main": [
+				[
+					{
+						"node": "Create Video Items 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Video Items 3": {
+			"main": [
+				[
+					{
+						"node": "Generate Story Script 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Story Script 3": {
+			"main": [
+				[
+					{
+						"node": "Format Story Data 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4 3": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Generate Story Script 3",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Story Data 3": {
+			"main": [
+				[
+					{
+						"node": "Generate Video with Sora API 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate Video with Sora API 3": {
+			"main": [
+				[
+					{
+						"node": "Download Video File 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Download Video File 3": {
+			"main": [
+				[
+					{
+						"node": "Upload to YouTube 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

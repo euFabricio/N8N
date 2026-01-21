@@ -1,0 +1,299 @@
+{
+	"name": "Lead Outreach & Meeting Scheduler",
+	"nodes": [
+		{
+			"id": "a8077fa2-972f-42c4-88e2-2e157769e481",
+			"name": "Receive Lead",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2.1,
+			"position": [240, 400],
+			"parameters": {
+				"path": "new-lead",
+				"httpMethod": "POST",
+				"responseMode": "onReceived"
+			}
+		},
+		{
+			"id": "4a6d3b12-830b-4fc6-a359-b59866102ce4",
+			"name": "Extract Lead Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "leadName",
+							"value": "={{ $json.body.name }}",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "leadEmail",
+							"value": "={{ $json.body.email }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "leadCompany",
+							"value": "={{ $json.body.company }}",
+							"type": "string"
+						},
+						{
+							"id": "4",
+							"name": "leadInterest",
+							"value": "={{ $json.body.interest }}",
+							"type": "string"
+						},
+						{
+							"id": "5",
+							"name": "leadMessage",
+							"value": "={{ $json.body.message }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "c1a02e05-ed80-4dad-8cdb-39de5dfa4bcd",
+			"name": "Analyze Lead & Select Brochure",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [840, 400],
+			"parameters": {
+				"text": "Based on the lead information provided, analyze their interest area and company details to determine which brochure would be most relevant. Return ONLY the brochure category as one word: \"enterprise\", \"startup\", \"ecommerce\", or \"general\". Lead Interest: {{ $json.leadInterest }}. Company: {{ $json.leadCompany }}. Message: {{ $json.leadMessage }}",
+				"options": {
+					"systemMessage": "You are a sales assistant that categorizes leads. Analyze the lead's interest, company size, and message to determine the best brochure category. Return only one of these exact words: enterprise, startup, ecommerce, or general."
+				}
+			}
+		},
+		{
+			"id": "58bf0f86-921b-4465-b85b-b714ad2b7a8e",
+			"name": "OpenAI GPT-4",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [100, 450],
+			"parameters": {
+				"model": "gpt-4",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "a19479e8-7b23-4801-a69b-1d1697c452b8",
+			"name": "Map Brochure URLs",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1140, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "brochureCategory",
+							"value": "={{ $json.output.toLowerCase().trim() }}",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "brochureUrl",
+							"value": "={{ $json.output.toLowerCase().trim() === \"enterprise\" ? \"https://yourcompany.com/brochures/enterprise.pdf\" : $json.output.toLowerCase().trim() === \"startup\" ? \"https://yourcompany.com/brochures/startup.pdf\" : $json.output.toLowerCase().trim() === \"ecommerce\" ? \"https://yourcompany.com/brochures/ecommerce.pdf\" : \"https://yourcompany.com/brochures/general.pdf\" }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "leadName",
+							"value": "={{ $('Extract Lead Data').item.json.leadName }}",
+							"type": "string"
+						},
+						{
+							"id": "4",
+							"name": "leadEmail",
+							"value": "={{ $('Extract Lead Data').item.json.leadEmail }}",
+							"type": "string"
+						},
+						{
+							"id": "5",
+							"name": "leadCompany",
+							"value": "={{ $('Extract Lead Data').item.json.leadCompany }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "2e5e00d0-b6d8-4938-ba84-b96bf5bed463",
+			"name": "Send Brochure Email",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [1440, 400],
+			"parameters": {
+				"fromEmail": "<__PLACEHOLDER_VALUE__Your company email (e.g., sales@yourcompany.com)__>",
+				"toEmail": "={{ $json.leadEmail }}",
+				"subject": "Thank you for your interest, {{ $json.leadName }}!",
+				"emailFormat": "html",
+				"html": "<p>Hi {{ $json.leadName }},</p><p>Thank you for reaching out to us! We're excited to learn more about {{ $json.leadCompany }} and how we can help.</p><p>Based on your interest, we've prepared a tailored brochure for you. You can download it here:</p><p><a href=\"{{ $json.brochureUrl }}\">Download Your Brochure</a></p><p>I'd love to schedule a meeting to discuss your needs in more detail. Please check your calendar for a meeting invitation.</p><p>Looking forward to connecting!</p><p>Best regards,<br>Your Sales Team</p>",
+				"options": {
+					"allowUnauthorizedCerts": false
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "14a7b880-646f-4d5d-a051-40af174a7fa6",
+			"name": "Create Meeting",
+			"type": "n8n-nodes-base.googleCalendar",
+			"typeVersion": 1.3,
+			"position": [1740, 400],
+			"parameters": {
+				"resource": "event",
+				"operation": "create",
+				"calendar": {
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Your Google Calendar ID__>"
+				},
+				"useDefaultReminders": true,
+				"additionalFields": {
+					"start": "={{ $now.plus(2, \"days\").set({ hour: 14, minute: 0 }).toISO() }}",
+					"end": "={{ $now.plus(2, \"days\").set({ hour: 15, minute: 0 }).toISO() }}",
+					"summary": "Discovery Call - {{ $('Map Brochure URLs').item.json.leadCompany }}",
+					"description": "Initial discovery call with {{ $('Map Brochure URLs').item.json.leadName }} from {{ $('Map Brochure URLs').item.json.leadCompany }}",
+					"attendees": "{{ $('Map Brochure URLs').item.json.leadEmail }}",
+					"sendUpdates": "all",
+					"conferenceDataVersion": 1
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "4d5233d1-db1e-4ca2-86b1-6d95ac72ba7b",
+			"name": "Summary",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [2040, 400],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "1",
+							"name": "status",
+							"value": "success",
+							"type": "string"
+						},
+						{
+							"id": "2",
+							"name": "leadName",
+							"value": "={{ $('Map Brochure URLs').item.json.leadName }}",
+							"type": "string"
+						},
+						{
+							"id": "3",
+							"name": "brochureSent",
+							"value": "={{ $('Map Brochure URLs').item.json.brochureCategory }}",
+							"type": "string"
+						},
+						{
+							"id": "4",
+							"name": "meetingScheduled",
+							"value": "={{ $json.htmlLink }}",
+							"type": "string"
+						},
+						{
+							"id": "5",
+							"name": "message",
+							"value": "Lead processed successfully. Brochure sent and meeting scheduled.",
+							"type": "string"
+						}
+					]
+				}
+			}
+		}
+	],
+	"connections": {
+		"Receive Lead": {
+			"main": [
+				[
+					{
+						"node": "Extract Lead Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Extract Lead Data": {
+			"main": [
+				[
+					{
+						"node": "Analyze Lead & Select Brochure",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Analyze Lead & Select Brochure": {
+			"main": [
+				[
+					{
+						"node": "Map Brochure URLs",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI GPT-4": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Analyze Lead & Select Brochure",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Map Brochure URLs": {
+			"main": [
+				[
+					{
+						"node": "Send Brochure Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Send Brochure Email": {
+			"main": [
+				[
+					{
+						"node": "Create Meeting",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create Meeting": {
+			"main": [
+				[
+					{
+						"node": "Summary",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

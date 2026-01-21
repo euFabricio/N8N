@@ -1,0 +1,419 @@
+{
+	"name": "Regulatory Compliance Sentinel RAG",
+	"nodes": [
+		{
+			"id": "4bf41db3-ff9a-4ecf-93c6-689d2c6f6d32",
+			"name": "Sticky Note 4bf41db3",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [200, 80],
+			"parameters": {
+				"content": "## Preparation Phase (One-time Setup)\n\nThis section loads regulatory documents (GDPR, municipal codes) into the vector store.\nRun this once to populate the knowledge base.",
+				"color": 5,
+				"width": 600,
+				"height": 120
+			}
+		},
+		{
+			"id": "46ad93f0-1351-4c9f-894c-196efa43f680",
+			"name": "Setup: Load Regulations",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 280]
+		},
+		{
+			"id": "5d456ea2-4ffd-4840-a9d9-6bc48f580ad2",
+			"name": "Prepare PDF Data",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 280],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "pdf1",
+							"name": "data",
+							"value": "<__PLACEHOLDER_VALUE__Upload regulatory PDF files (GDPR, municipal codes, etc.) as binary data__>",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "9c1ad740-26ae-4239-b1b3-cddb85700730",
+			"name": "Insert Regulations into Vector Store",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [840, 280],
+			"parameters": {
+				"mode": "insert",
+				"clearStore": false
+			}
+		},
+		{
+			"id": "a8a3a551-e711-4e1d-bb8c-50e75cce9efd",
+			"name": "Google Gemini Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 750],
+			"parameters": {
+				"modelName": "models/text-embedding-004"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "5ea4cb9e-a9f7-4396-baaf-0eb299d5e2db",
+			"name": "PDF Document Loader",
+			"type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+			"typeVersion": 1.1,
+			"position": [100, 900],
+			"parameters": {
+				"dataType": "binary",
+				"binaryMode": "allInputData",
+				"loader": "pdfLoader",
+				"binaryDataKey": "data",
+				"textSplittingMode": "simple"
+			}
+		},
+		{
+			"id": "500d2dd4-27ad-48d6-8154-333819d9e6c7",
+			"name": "Sticky Note 500d2dd4",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [200, 480],
+			"parameters": {
+				"content": "## Main Workflow: Compliance Review\n\nUpload policy drafts to check against regulatory database.\nThe AI agent will identify contradictions and generate a compliance report.",
+				"color": 4,
+				"width": 600,
+				"height": 120
+			}
+		},
+		{
+			"id": "f18eaf58-cfeb-4a8b-bc7f-a4030068ecab",
+			"name": "Upload Policy Draft",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [240, 680]
+		},
+		{
+			"id": "dadfc465-18ad-468d-bba7-9be814a819e9",
+			"name": "Prepare Policy Draft",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [540, 680],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "draft",
+							"name": "policyDraft",
+							"value": "<__PLACEHOLDER_VALUE__Enter the policy draft text or upload as file__>",
+							"type": "string"
+						},
+						{
+							"id": "keywords",
+							"name": "searchKeywords",
+							"value": "data storage, surveillance, privacy, personal data, consent",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "a9bde3a1-d847-4de4-afdc-3aa25153fb2d",
+			"name": "Legal Compliance Officer AI",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [840, 680],
+			"parameters": {
+				"text": "={{ $json.policyDraft }}",
+				"options": {
+					"systemMessage": "You are a Legal Compliance Officer with expertise in regulatory compliance. Review the user's policy draft against the provided regulatory context (GDPR, municipal codes, and other relevant laws). Identify any clauses that contradict or violate the regulations. For each issue found, specify: 1) The problematic clause from the draft, 2) The specific regulation it violates, 3) The nature of the contradiction, 4) Recommended corrective action. Be thorough and precise in your analysis."
+				}
+			}
+		},
+		{
+			"id": "8f1eb36d-46fa-4176-b002-15ddf8e79e34",
+			"name": "Gemini Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 1500],
+			"parameters": {
+				"modelName": "models/gemini-2.5-flash",
+				"options": {
+					"temperature": 0.3
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "9bb2e5c2-067b-49f6-8fe4-b7517eab2a2d",
+			"name": "Regulatory Database Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+			"typeVersion": 1.1,
+			"position": [500, 1650],
+			"parameters": {
+				"description": "regulatory laws and compliance requirements including GDPR, data protection laws, surveillance regulations, and municipal codes. Use this to find relevant legal requirements when reviewing policy drafts.",
+				"topK": 8
+			}
+		},
+		{
+			"id": "9aa2de94-0e59-471e-8bef-0678d3cc642d",
+			"name": "Regulatory Vector Store",
+			"type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+			"typeVersion": 1.3,
+			"position": [300, 1650],
+			"parameters": {
+				"mode": "retrieve"
+			}
+		},
+		{
+			"id": "92582a84-c8d9-4aa6-8c92-e547fc49c474",
+			"name": "Gemini Embeddings",
+			"type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 1650],
+			"parameters": {
+				"modelName": "models/text-embedding-004"
+			},
+			"credentials": {}
+		},
+		{
+			"id": "1f6b04f9-21ed-4685-bff1-ee7ac61ef42c",
+			"name": "Format Compliance Report",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [1140, 680],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "report",
+							"name": "complianceReport",
+							"value": "={{ $json.output }}",
+							"type": "string"
+						},
+						{
+							"id": "timestamp",
+							"name": "reviewDate",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						},
+						{
+							"id": "status",
+							"name": "status",
+							"value": "={{ $json.output.toLowerCase().includes(\"no violations\") || $json.output.toLowerCase().includes(\"compliant\") ? \"COMPLIANT\" : \"NON-COMPLIANT\" }}",
+							"type": "string"
+						},
+						{
+							"id": "summary",
+							"name": "summary",
+							"value": "=Compliance Review completed on {{ $now.toFormat(\"yyyy-MM-dd HH:mm\") }}",
+							"type": "string"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "6dc9a1e4-067f-43a1-9d01-f5fcda77530f",
+			"name": "Save to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [1440, 680],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": "<__PLACEHOLDER_VALUE__Select your Google Sheets document for compliance tracking__>"
+				},
+				"sheetName": "<__PLACEHOLDER_VALUE__Enter sheet name (e.g., \"Compliance Reports\")__>",
+				"options": {
+					"cellFormat": "USER_ENTERED"
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "b591e902-8c1b-40ba-9a03-ae0e9bb39cf8",
+			"name": "Send Compliance Report Email",
+			"type": "n8n-nodes-base.emailSend",
+			"typeVersion": 2.1,
+			"position": [1740, 680],
+			"parameters": {
+				"fromEmail": "<__PLACEHOLDER_VALUE__sender@company.com__>",
+				"toEmail": "<__PLACEHOLDER_VALUE__compliance-team@company.com__>",
+				"subject": "=Compliance Review Report - {{ $json.status }} - {{ $now.toFormat(\"yyyy-MM-dd\") }}",
+				"emailFormat": "html",
+				"html": "=<h2>Regulatory Compliance Review Report</h2>\n<p><strong>Review Date:</strong> {{ $json.reviewDate }}</p>\n<p><strong>Status:</strong> <span style=\"color: {{ $json.status === \"COMPLIANT\" ? \"green\" : \"red\" }}\">{{ $json.status }}</span></p>\n<hr>\n<h3>Detailed Analysis:</h3>\n<pre>{{ $json.complianceReport }}</pre>\n<hr>\n<p><em>This report has been automatically generated by the Regulatory Compliance Sentinel system.</em></p>",
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "e71dd448-f4f8-4f9b-9869-1e999acb3acf",
+			"name": "Sticky Note e71dd448",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [200, 900],
+			"parameters": {
+				"content": "💡 **How to Use:**\n\n1. First, run the \"Setup\" trigger to load regulatory PDFs\n2. Then use \"Upload Policy Draft\" to check new policies\n3. Reports are saved to Google Sheets and emailed",
+				"color": 2,
+				"width": 400,
+				"height": 160
+			}
+		}
+	],
+	"connections": {
+		"Setup: Load Regulations": {
+			"main": [
+				[
+					{
+						"node": "Prepare PDF Data",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare PDF Data": {
+			"main": [
+				[
+					{
+						"node": "Insert Regulations into Vector Store",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Gemini Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Insert Regulations into Vector Store",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"PDF Document Loader": {
+			"ai_document": [
+				[
+					{
+						"node": "Insert Regulations into Vector Store",
+						"type": "ai_document",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Upload Policy Draft": {
+			"main": [
+				[
+					{
+						"node": "Prepare Policy Draft",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Policy Draft": {
+			"main": [
+				[
+					{
+						"node": "Legal Compliance Officer AI",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Legal Compliance Officer AI": {
+			"main": [
+				[
+					{
+						"node": "Format Compliance Report",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Gemini Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Legal Compliance Officer AI",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Regulatory Database Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Legal Compliance Officer AI",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Regulatory Vector Store": {
+			"ai_vectorStore": [
+				[
+					{
+						"node": "Regulatory Database Tool",
+						"type": "ai_vectorStore",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Gemini Embeddings": {
+			"ai_embedding": [
+				[
+					{
+						"node": "Regulatory Vector Store",
+						"type": "ai_embedding",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Compliance Report": {
+			"main": [
+				[
+					{
+						"node": "Save to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Save to Google Sheets": {
+			"main": [
+				[
+					{
+						"node": "Send Compliance Report Email",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

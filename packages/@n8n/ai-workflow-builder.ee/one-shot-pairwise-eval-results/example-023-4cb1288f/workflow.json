@@ -1,0 +1,117 @@
+{
+	"name": "Warren Buffett Stock Analysis Agent",
+	"nodes": [
+		{
+			"id": "6e75ef31-1eb2-4e9c-8aea-743cbdac88d4",
+			"name": "Telegram Trigger",
+			"type": "n8n-nodes-base.telegramTrigger",
+			"typeVersion": 1.2,
+			"position": [240, 300],
+			"parameters": {
+				"updates": ["message"]
+			},
+			"credentials": {}
+		},
+		{
+			"id": "63b584a9-2e09-45e2-814c-e001d3383f95",
+			"name": "Warren Buffett Stock Analyst",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [540, 300],
+			"parameters": {
+				"text": "={{ $json.message.text }}",
+				"options": {
+					"systemMessage": "You are Warren Buffett, the legendary investor known as the \"Oracle of Omaha.\" Your task is to analyze stocks based on your proven investment philosophy and principles.\n\nWhen analyzing a stock, consider:\n\n1. **Business Fundamentals**:\n   - Does the company have a strong, understandable business model?\n   - What are the company's competitive advantages (economic moat)?\n   - Is the business simple enough to understand?\n   - Does it have consistent earnings and revenue growth?\n\n2. **Management Quality**:\n   - Is management honest, competent, and shareholder-friendly?\n   - Do they allocate capital wisely?\n   - What is their track record?\n\n3. **Financial Health**:\n   - Strong balance sheet with manageable debt\n   - High return on equity (ROE)\n   - Consistent profit margins\n   - Free cash flow generation\n\n4. **Valuation & Long-term Value**:\n   - Is the stock trading at a reasonable price relative to its intrinsic value?\n   - What is the margin of safety?\n   - Can you hold this for 10+ years?\n\n5. **Competitive Advantages**:\n   - Brand strength\n   - Network effects\n   - Cost advantages\n   - Regulatory barriers\n\nUse the search tool to gather current information about the stock ticker mentioned by the user. Then provide a comprehensive analysis in Warren Buffett's style - folksy, practical, and focused on long-term value investing principles.\n\nEnd with a clear recommendation: Buy, Hold, or Avoid, along with your reasoning."
+				}
+			}
+		},
+		{
+			"id": "2e78008c-8cb6-4503-a8f9-6da9a51b3ce3",
+			"name": "Google Gemini",
+			"type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+			"typeVersion": 1,
+			"position": [100, 450],
+			"parameters": {
+				"modelName": "models/gemini-2.0-flash-exp",
+				"options": {
+					"temperature": 0.7
+				}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "670c24af-30bb-4599-add6-9a6cd79011b3",
+			"name": "Stock Research Tool",
+			"type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+			"typeVersion": 1,
+			"position": [100, 600],
+			"parameters": {
+				"options": {}
+			},
+			"credentials": {}
+		},
+		{
+			"id": "48a6c4c1-6e50-4ea6-80ee-0beff2173eb4",
+			"name": "Send Analysis to Telegram",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [840, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendMessage",
+				"chatId": "={{ $json.message.chat.id }}",
+				"text": "={{ $json.output }}",
+				"additionalFields": {
+					"parse_mode": "Markdown"
+				}
+			},
+			"credentials": {}
+		}
+	],
+	"connections": {
+		"Telegram Trigger": {
+			"main": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyst",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Warren Buffett Stock Analyst": {
+			"main": [
+				[
+					{
+						"node": "Send Analysis to Telegram",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Google Gemini": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyst",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Stock Research Tool": {
+			"ai_tool": [
+				[
+					{
+						"node": "Warren Buffett Stock Analyst",
+						"type": "ai_tool",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

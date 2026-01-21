@@ -1,0 +1,387 @@
+{
+	"name": "Hackmation Feedback Form with Notion Projects and Google Sheets Integration",
+	"nodes": [
+		{
+			"id": "18e1ac68-1dc1-4bb3-a375-678837e8a482",
+			"name": "Form Step 1: Participation Question",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.5,
+			"position": [250, 450],
+			"parameters": {
+				"formTitle": "Hackmation Feedback Form",
+				"formDescription": "Please share your feedback about the hackmation",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Did you take part in the hackmation?",
+							"fieldType": "dropdown",
+							"fieldName": "participated",
+							"requiredField": true,
+							"fieldOptions": {
+								"values": [
+									{
+										"option": "Yes"
+									},
+									{
+										"option": "No"
+									}
+								]
+							}
+						}
+					]
+				},
+				"responseMode": "onReceived",
+				"options": {
+					"buttonLabel": "Next",
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "fcf0c630-d021-41a3-80ce-6ecd2a783432"
+		},
+		{
+			"id": "88971167-e2e9-4396-9dd9-b77ef9c11a37",
+			"name": "Get Projects from Notion",
+			"type": "n8n-nodes-base.notion",
+			"typeVersion": 2.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "databasePage",
+				"operation": "getAll",
+				"databaseId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"simple": true
+			}
+		},
+		{
+			"id": "66502304-74ce-4faa-974e-aac944e2c056",
+			"name": "Format Project List",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "projectOptions",
+							"value": "={{ $json.properties.Name.title.map(t => t.plain_text) }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "511dbdbc-7b1b-4062-b045-d01fec957b99",
+			"name": "Route by Participation",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.3,
+			"position": [250, 300],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose"
+					},
+					"conditions": [
+						{
+							"id": "id-1",
+							"leftValue": "={{ $('Form Step 1: Participation Question').item.json.participated }}",
+							"rightValue": "Yes",
+							"operator": {
+								"type": "string",
+								"operation": "equals"
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"looseTypeValidation": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "8bb4e060-5f9d-4c5e-8241-5c198200aebc",
+			"name": "Form Step 2: Participant Questions",
+			"type": "n8n-nodes-base.form",
+			"typeVersion": 2.5,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "page",
+				"defineForm": "fields",
+				"formFields": {
+					"values": [
+						{
+							"fieldType": "dropdown",
+							"fieldLabel": "How much did you enjoy the hackmation?",
+							"fieldName": "enjoyment",
+							"requiredField": true,
+							"fieldOptions": {
+								"values": [
+									{
+										"option": "1"
+									},
+									{
+										"option": "2"
+									},
+									{
+										"option": "3"
+									},
+									{
+										"option": "4"
+									},
+									{
+										"option": "5"
+									}
+								]
+							}
+						},
+						{
+							"fieldType": "dropdown",
+							"fieldLabel": "Which project did you work on?",
+							"fieldName": "workedOnProject",
+							"requiredField": true,
+							"fieldOptions": "={{ $('Format Project List').first().json.projectOptions }}"
+						},
+						{
+							"fieldType": "text",
+							"fieldLabel": "To release an MVP of your project, how many days/weeks of how many people's time would be required?",
+							"fieldName": "mvpEstimate",
+							"placeholder": "E.g. 1 FE, 1 BE - 2 weeks each",
+							"requiredField": true
+						}
+					]
+				},
+				"limitWaitTime": false,
+				"options": {
+					"formTitle": "Hackmation Feedback - Participant Questions",
+					"buttonLabel": "Submit"
+				}
+			},
+			"webhookId": "d3bc734e-d7fa-42e9-8ff3-8a291075bb12"
+		},
+		{
+			"id": "052bd56d-8dec-47d6-b562-a2d2242013cb",
+			"name": "Form Step 3: Non-Participant Question",
+			"type": "n8n-nodes-base.form",
+			"typeVersion": 2.5,
+			"position": [250, 300],
+			"parameters": {
+				"operation": "page",
+				"defineForm": "fields",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Which was your favourite hackmation project?",
+							"fieldType": "dropdown",
+							"fieldName": "favouriteProject",
+							"requiredField": true,
+							"fieldOptions": {
+								"values": "={{ $('Format Project List').first().json.projectOptions }}"
+							}
+						}
+					]
+				},
+				"limitWaitTime": false,
+				"options": {
+					"formTitle": "Hackmation Feedback - Your Favourite Project",
+					"buttonLabel": "Submit",
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "843b8510-4286-4bb1-ba2c-45e565454e32"
+		},
+		{
+			"id": "a147253f-4569-4b2d-a6ce-2ff251b48eb6",
+			"name": "Merge Form Responses",
+			"type": "n8n-nodes-base.merge",
+			"typeVersion": 3.2,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "append",
+				"numberInputs": 2
+			}
+		},
+		{
+			"id": "d0f85d24-5ec3-4f54-81ad-4e0c4cfddd66",
+			"name": "Prepare Data for Sheets",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "Participated",
+							"value": "={{ $json.participated }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "Enjoyment Rating",
+							"value": "={{ $json.enjoyment || 'N/A' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "Project Worked On",
+							"value": "={{ $json.workedOnProject || 'N/A' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-4",
+							"name": "MVP Estimate",
+							"value": "={{ $json.mvpEstimate || 'N/A' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-5",
+							"name": "Favourite Project",
+							"value": "={{ $json.favouriteProject || 'N/A' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-6",
+							"name": "Submission Date",
+							"value": "={{ $now.toISO() }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "06c10a8e-627d-41e0-83e4-326891502f18",
+			"name": "Write to Google Sheets",
+			"type": "n8n-nodes-base.googleSheets",
+			"typeVersion": 4.7,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "sheet",
+				"operation": "append",
+				"documentId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"sheetName": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"columns": {
+					"mappingMode": "autoMapInputData",
+					"value": null
+				}
+			}
+		}
+	],
+	"connections": {
+		"Form Step 1: Participation Question": {
+			"main": [
+				[
+					{
+						"node": "Get Projects from Notion",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get Projects from Notion": {
+			"main": [
+				[
+					{
+						"node": "Format Project List",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Project List": {
+			"main": [
+				[
+					{
+						"node": "Route by Participation",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Route by Participation": {
+			"main": [
+				[
+					{
+						"node": "Form Step 2: Participant Questions",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[
+					{
+						"node": "Form Step 3: Non-Participant Question",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Merge Form Responses": {
+			"main": [
+				[
+					{
+						"node": "Prepare Data for Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Prepare Data for Sheets": {
+			"main": [
+				[
+					{
+						"node": "Write to Google Sheets",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Form Step 2: Participant Questions": {
+			"main": [
+				[
+					{
+						"node": "Merge Form Responses",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Form Step 3: Non-Participant Question": {
+			"main": [
+				[
+					{
+						"node": "Merge Form Responses",
+						"type": "main",
+						"index": 1
+					}
+				]
+			]
+		}
+	}
+}

@@ -1,0 +1,364 @@
+{
+	"index": 116,
+	"status": "fail",
+	"durationMs": 115631,
+	"score": 0.48000000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.23809523809523805,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 5,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 16,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the required Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no n8n-nodes-base.googleCalendarTool nodes with GetAll and Create operations present in the workflow.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) references 'Google Calendar tool' in the text parameter but the actual tool node is named 'Google Calendar Tool' (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1). The system prompt does not specify the exact tool name to match the sub-node's name.; [Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which includes only 3 of the 4 example keywords. The criterion specifically mentions 'tracking' as one of the keywords that should be included, but it is missing from the search filter."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the native Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no n8n-nodes-base.googleCalendarTool nodes with GetAll and Create operations connected to the AI Agent.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) has a system prompt that refers to 'Google Calendar tool' generically ('Use the Google Calendar tool to search for existing events'). The actual tool node is named 'Google Calendar Tool', but the system prompt does not specify the exact tool name or operation names that match the sub-node's name.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow does not use any n8n-nodes-base.googleCalendarTool nodes at all. Instead, it uses a custom Code Tool (type: @n8n/n8n-nodes-langchain.toolCode). While this technically avoids using 'only one operation type' of the Google Calendar tool, it violates the spirit of the requirement by not using the proper Google Calendar tool nodes at all.; [Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which includes only 3 of the 4 example keywords. The criterion specifically mentions 'tracking' as one of the keywords that should be included, but it is missing from the search filter."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the required Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no googleCalendarTool nodes with GetAll and Create operations present in the workflow.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) references 'Google Calendar tool' in the text parameter but the actual connected tool is named 'Google Calendar Tool' (a Code Tool). The system prompt does not specify the exact tool name and instead uses generic references like 'Use the Google Calendar tool' rather than matching the specific tool node name.; [Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which is missing the 'tracking' keyword mentioned in the example. While it has multiple keywords, it does not include all four suggested trigger words."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9600000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Delivery Calendar Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9600000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.23809523809523805,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 5,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 16,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the required Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no n8n-nodes-base.googleCalendarTool nodes with GetAll and Create operations present in the workflow.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) references 'Google Calendar tool' in the text parameter but the actual tool node is named 'Google Calendar Tool' (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1). The system prompt does not specify the exact tool name to match the sub-node's name.; [Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which includes only 3 of the 4 example keywords. The criterion specifically mentions 'tracking' as one of the keywords that should be included, but it is missing from the search filter.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments.",
+						"color": "red"
+					},
+					{
+						"text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the required Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no n8n-nodes-base.googleCalendarTool nodes with GetAll and Create operations present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) references 'Google Calendar tool' in the text parameter but the actual tool node is named 'Google Calendar Tool' (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1). The system prompt does not specify the exact tool name to match the sub-node's name.",
+						"color": "red"
+					},
+					{
+						"text": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which includes only 3 of the 4 example keywords. The criterion specifically mentions 'tracking' as one of the keywords that should be included, but it is missing from the search filter.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the native Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no n8n-nodes-base.googleCalendarTool nodes with GetAll and Create operations connected to the AI Agent.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) has a system prompt that refers to 'Google Calendar tool' generically ('Use the Google Calendar tool to search for existing events'). The actual tool node is named 'Google Calendar Tool', but the system prompt does not specify the exact tool name or operation names that match the sub-node's name.; [Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)] The workflow does not use any n8n-nodes-base.googleCalendarTool nodes at all. Instead, it uses a custom Code Tool (type: @n8n/n8n-nodes-langchain.toolCode). While this technically avoids using 'only one operation type' of the Google Calendar tool, it violates the spirit of the requirement by not using the proper Google Calendar tool nodes at all.; [Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which includes only 3 of the 4 example keywords. The criterion specifically mentions 'tracking' as one of the keywords that should be included, but it is missing from the search filter.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments. The workflow does not include another Gmail node to fetch the full body of emails.",
+						"color": "red"
+					},
+					{
+						"text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This is the anti-pattern that should be avoided.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the native Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no n8n-nodes-base.googleCalendarTool nodes with GetAll and Create operations connected to the AI Agent.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) has a system prompt that refers to 'Google Calendar tool' generically ('Use the Google Calendar tool to search for existing events'). The actual tool node is named 'Google Calendar Tool', but the system prompt does not specify the exact tool name or operation names that match the sub-node's name.",
+						"color": "red"
+					},
+					{
+						"text": "[Use only one Google Calendar tool (n8n-nodes-base.googleCalendarTool) operation type (only GetAll or only Create.)]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow does not use any n8n-nodes-base.googleCalendarTool nodes at all. Instead, it uses a custom Code Tool (type: @n8n/n8n-nodes-langchain.toolCode). While this technically avoids using 'only one operation type' of the Google Calendar tool, it violates the spirit of the requirement by not using the proper Google Calendar tool nodes at all.",
+						"color": "red"
+					},
+					{
+						"text": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which includes only 3 of the 4 example keywords. The criterion specifically mentions 'tracking' as one of the keywords that should be included, but it is missing from the search filter.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments.; [Enable the Gmail node Simplify option, which limits access to the full email body and attachments.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.; [The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).] The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the required Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no googleCalendarTool nodes with GetAll and Create operations present in the workflow.; [The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.] Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) references 'Google Calendar tool' in the text parameter but the actual connected tool is named 'Google Calendar Tool' (a Code Tool). The system prompt does not specify the exact tool name and instead uses generic references like 'Use the Google Calendar tool' rather than matching the specific tool node name.; [Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.] Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which is missing the 'tracking' keyword mentioned in the example. While it has multiple keywords, it does not include all four suggested trigger words.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The Gmail node (n8n-nodes-base.gmailTrigger) should have the Simplify option disabled so that the full email body and attachments are available for the workflow to process, or add another gmail node to fetch the full body of emails.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which enables the Simplify option. This limits access to the full email body and attachments.",
+						"color": "red"
+					},
+					{
+						"text": "[Enable the Gmail node Simplify option, which limits access to the full email body and attachments.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has parameter 'simple': true, which means the Simplify option is enabled. This is the anti-pattern that should be avoided.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) should have a tool with operation GetAll and another tool with operation Create connected for operations for Google Calendar (n8n-nodes-base.googleCalendarTool).]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a custom Code Tool node (id: fb4149d2-39bc-4df2-a16e-dfb7e9fd83c1, type: @n8n/n8n-nodes-langchain.toolCode) instead of the required Google Calendar Tool nodes (n8n-nodes-base.googleCalendarTool). There are no googleCalendarTool nodes with GetAll and Create operations present in the workflow.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent (n8n-nodes-langchain.agent) system prompt should specify the names of any tools, for example, Search calendar events, so that the name in the system prompt matches the sub-node's name instead of calling a tool Google Calendar tool.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Delivery Calendar Agent' (id: 3d7bfc7a-f61a-41ee-a260-3b921acb7e1a) references 'Google Calendar tool' in the text parameter but the actual connected tool is named 'Google Calendar Tool' (a Code Tool). The system prompt does not specify the exact tool name and instead uses generic references like 'Use the Google Calendar tool' rather than matching the specific tool node name.",
+						"color": "red"
+					},
+					{
+						"text": "[Consider multiple trigger words. For example, the Gmail filter search should search for subjects containing delivery, shipment, package, or tracking.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Gmail Trigger' (id: 194bdc95-e312-4aba-87ac-5f1ce43a6bf1) has filters.q set to 'delivery OR shipment OR package', which is missing the 'tracking' keyword mentioned in the example. While it has multiple keywords, it does not include all four suggested trigger words.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9600000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Delivery Calendar Agent\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

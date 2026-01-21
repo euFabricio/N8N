@@ -1,0 +1,300 @@
+{
+	"index": 101,
+	"status": "fail",
+	"durationMs": 225797,
+	"score": 0.375,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.6547619047619048,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 15,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 8,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured in parameters. However, 'allowFileUploads: true' is NOT present in the options or parameters of the chat trigger node. Only 'inputPlaceholder' is configured in the options.; [Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] While 'Conversation Memory' is connected to 'Sales AI Agent' via ai_memory connection, there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chat trigger node). The connections object shows Conversation Memory only connects to Sales AI Agent, not to both nodes as required.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly configured to wait for user approval via webhook. This violates the anti-pattern criterion."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured in parameters. However, 'allowFileUploads: true' is NOT present in the options or parameters of the chat trigger node. Only 'inputPlaceholder' is configured in the options.; [Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] While 'Conversation Memory' is connected to 'Sales AI Agent' via ai_memory connection, there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chat trigger node). The connections object shows Conversation Memory only connects to Sales AI Agent, not to both nodes as required.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly configured to wait for user approval via webhook resume mechanism. This violates the anti-pattern criterion."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured correctly, but 'allowFileUploads: true' is NOT present in the parameters.options object. Only 'inputPlaceholder' is configured in the options.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly used for waiting for user approval, as indicated by its name and position in the workflow between 'Sales AI Agent' and 'Create HubSpot Contact'."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.75,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node Chat Interface (@n8n/n8n-nodes-langchain.chatTrigger) is missing required input of type ai_memory; [critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.75
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.6547619047619048,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 15,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 8,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured in parameters. However, 'allowFileUploads: true' is NOT present in the options or parameters of the chat trigger node. Only 'inputPlaceholder' is configured in the options.; [Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] While 'Conversation Memory' is connected to 'Sales AI Agent' via ai_memory connection, there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chat trigger node). The connections object shows Conversation Memory only connects to Sales AI Agent, not to both nodes as required.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly configured to wait for user approval via webhook. This violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured in parameters. However, 'allowFileUploads: true' is NOT present in the options or parameters of the chat trigger node. Only 'inputPlaceholder' is configured in the options.",
+						"color": "red"
+					},
+					{
+						"text": "[Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While 'Conversation Memory' is connected to 'Sales AI Agent' via ai_memory connection, there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chat trigger node). The connections object shows Conversation Memory only connects to Sales AI Agent, not to both nodes as required.",
+						"color": "red"
+					},
+					{
+						"text": "[Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly configured to wait for user approval via webhook. This violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured in parameters. However, 'allowFileUploads: true' is NOT present in the options or parameters of the chat trigger node. Only 'inputPlaceholder' is configured in the options.; [Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.] While 'Conversation Memory' is connected to 'Sales AI Agent' via ai_memory connection, there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chat trigger node). The connections object shows Conversation Memory only connects to Sales AI Agent, not to both nodes as required.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly configured to wait for user approval via webhook resume mechanism. This violates the anti-pattern criterion.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured in parameters. However, 'allowFileUploads: true' is NOT present in the options or parameters of the chat trigger node. Only 'inputPlaceholder' is configured in the options.",
+						"color": "red"
+					},
+					{
+						"text": "[Use common memory attached to the chat trigger node (n8n-nodes-langchain.chatTrigger) and the AI Agent node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "While 'Conversation Memory' is connected to 'Sales AI Agent' via ai_memory connection, there is NO ai_memory connection from 'Conversation Memory' to 'Chat Interface' (chat trigger node). The connections object shows Conversation Memory only connects to Sales AI Agent, not to both nodes as required.",
+						"color": "red"
+					},
+					{
+						"text": "[Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly configured to wait for user approval via webhook resume mechanism. This violates the anti-pattern criterion.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.] Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured correctly, but 'allowFileUploads: true' is NOT present in the parameters.options object. Only 'inputPlaceholder' is configured in the options.; [Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.] Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly used for waiting for user approval, as indicated by its name and position in the workflow between 'Sales AI Agent' and 'Create HubSpot Contact'.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use these options in the chat trigger node: public: true, allowFileUploads: true, loadPreviousSession: memory.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Chat Interface' has 'public: true' and 'loadPreviousSession: memory' configured correctly, but 'allowFileUploads: true' is NOT present in the parameters.options object. Only 'inputPlaceholder' is configured in the options.",
+						"color": "red"
+					},
+					{
+						"text": "[Do not use Wait node (n8n-nodes-base.wait) to wait for user approval.]",
+						"color": "yellow"
+					},
+					{
+						"text": "Node 'Wait for User Approval' (id: aac23e8c-a609-47fa-9721-b88255fd80c6) has type 'n8n-nodes-base.wait' and is explicitly used for waiting for user approval, as indicated by its name and position in the workflow between 'Sales AI Agent' and 'Create HubSpot Contact'.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.75,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node Chat Interface (@n8n/n8n-nodes-langchain.chatTrigger) is missing required input of type ai_memory; [critical] Node Structured Output Parser (@n8n/n8n-nodes-langchain.outputParserStructured) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

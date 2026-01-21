@@ -1,0 +1,459 @@
+{
+	"name": "Daily AI News Digest with Telegram Delivery and Chat",
+	"nodes": [
+		{
+			"id": "9f88aa91-c308-4ef1-8b2f-1640752ca813",
+			"name": "Daily 8 AM Trigger",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "days",
+							"daysInterval": 1,
+							"triggerAtHour": 8,
+							"triggerAtMinute": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "89aff9f8-3423-46b1-b5ec-5532ab5ecaa9",
+			"name": "Workflow Configuration",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "newsSource1",
+							"value": "https://newsapi.org/v2/everything?q=artificial+intelligence&sortBy=publishedAt&apiKey=YOUR_API_KEY",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "newsSource2",
+							"value": "https://api.thenewsapi.com/v1/news/all?api_token=YOUR_API_KEY&search=AI&language=en",
+							"type": "string"
+						},
+						{
+							"id": "id-3",
+							"name": "newsSource3",
+							"value": "https://newsdata.io/api/1/news?apikey=YOUR_API_KEY&q=artificial%20intelligence&language=en",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "29daab72-3e9a-4092-8f14-41d52d1f3137",
+			"name": "Fetch AI News Source 1",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $('Workflow Configuration').item.json.newsSource1 }}",
+				"authentication": "none",
+				"options": {
+					"allowUnauthorizedCerts": true,
+					"response": {
+						"response": {
+							"fullResponse": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "4fc8533e-2ba0-4905-840c-136fe4ca474c",
+			"name": "Fetch AI News Source 2",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $('Workflow Configuration').item.json.newsSource2 }}",
+				"authentication": "none",
+				"options": {
+					"allowUnauthorizedCerts": true,
+					"response": {
+						"response": {
+							"fullResponse": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "9e875acd-82cb-4e2a-a394-9de18e4b84f5",
+			"name": "Fetch AI News Source 3",
+			"type": "n8n-nodes-base.httpRequest",
+			"typeVersion": 4.3,
+			"position": [250, 300],
+			"parameters": {
+				"method": "GET",
+				"url": "={{ $('Workflow Configuration').item.json.newsSource3 }}",
+				"authentication": "none",
+				"options": {
+					"allowUnauthorizedCerts": true,
+					"response": {
+						"response": {
+							"fullResponse": true
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "54501588-f68d-4e1b-a3eb-3f8bde10247a",
+			"name": "Aggregate News Articles",
+			"type": "n8n-nodes-base.aggregate",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"aggregate": "aggregateAllItemData"
+			}
+		},
+		{
+			"id": "075cb9f1-5065-4979-9f68-8990efd502b4",
+			"name": "Limit to Top 5 Stories",
+			"type": "n8n-nodes-base.limit",
+			"typeVersion": 1,
+			"position": [250, 300],
+			"parameters": {
+				"maxItems": 5,
+				"keep": "firstItems"
+			}
+		},
+		{
+			"id": "1e47a6f8-03f1-4329-a426-6a7e96213752",
+			"name": "News Summarizer Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"promptType": "define",
+				"text": "={{ 'Here are the top 5 AI news articles to summarize:\\n\\n' + JSON.stringify($input.all(), null, 2) }}",
+				"hasOutputParser": false,
+				"options": {
+					"systemMessage": "You are an AI news summarizer. Analyze the top 5 AI news articles provided and create a concise, engaging summary for each story. Include the article title, key points, and why it matters. Format the output as a numbered list with each story clearly separated. Also, based on the overall theme of the news, suggest a brief description for an AI-generated image that would be relevant to today's AI news."
+				}
+			}
+		},
+		{
+			"id": "444053b2-0136-45a4-9653-50240fc900ed",
+			"name": "OpenAI Chat Model",
+			"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {}
+		},
+		{
+			"id": "c9f7f74b-c1ef-4f53-b394-ded404f525b6",
+			"name": "Conversation Memory (40 messages)",
+			"type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+			"typeVersion": 1.3,
+			"position": [250, 450],
+			"parameters": {
+				"contextWindowLength": 40
+			}
+		},
+		{
+			"id": "fde871c5-6141-4f9c-8531-71f134f7c042",
+			"name": "Generate AI Image",
+			"type": "@n8n/n8n-nodes-langchain.openAi",
+			"typeVersion": 2.1,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "image",
+				"operation": "generate",
+				"prompt": "={{ $json.output || 'A futuristic AI-themed illustration representing today\\'s artificial intelligence news and developments' }}",
+				"model": "dall-e-3",
+				"options": {
+					"size": "1024x1024",
+					"dalleQuality": "standard"
+				}
+			}
+		},
+		{
+			"id": "9819bae9-f1b7-4c94-9fc6-4bbd9e4ae5a9",
+			"name": "Format Telegram Message",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [250, 300],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "id-1",
+							"name": "caption",
+							"value": "={{ '🤖 *Daily AI News Digest*\\n\\n' + $('News Summarizer Agent').item.json.output + '\\n\\n_Generated at ' + new Date().toLocaleString() + '_' }}",
+							"type": "string"
+						},
+						{
+							"id": "id-2",
+							"name": "imageUrl",
+							"value": "={{ $('Generate AI Image').item.json.data[0].url }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": false,
+				"options": {}
+			}
+		},
+		{
+			"id": "485b5854-6afa-403c-8005-b4e99f441f75",
+			"name": "Send Telegram Photo with News",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendPhoto",
+				"chatId": "YOUR_TELEGRAM_CHAT_ID",
+				"binaryData": false,
+				"file": "={{ $json.imageUrl }}",
+				"replyMarkup": "none",
+				"additionalFields": {
+					"caption": "={{ $json.caption }}",
+					"parse_mode": "Markdown",
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "68c5ed6a-2ea7-423a-b97e-c8d1565efe07"
+		},
+		{
+			"id": "26e929e3-822f-44e5-b7c6-344680a837fe",
+			"name": "Telegram Chat Trigger",
+			"type": "n8n-nodes-base.telegramTrigger",
+			"typeVersion": 1.2,
+			"position": [250, 450],
+			"parameters": {
+				"updates": ["message"]
+			},
+			"webhookId": "c16d3b6f-ef3d-4c45-84c8-86802820b5a5"
+		},
+		{
+			"id": "75a31782-2210-4b8e-8481-7ae95446b560",
+			"name": "Chatbot Agent",
+			"type": "@n8n/n8n-nodes-langchain.agent",
+			"typeVersion": 3.1,
+			"position": [250, 300],
+			"parameters": {
+				"hasOutputParser": false,
+				"promptType": "define",
+				"text": "={{ $json.message.text }}",
+				"options": {
+					"systemMessage": "You are a helpful AI news assistant. You have access to the latest AI news that was gathered this morning. Answer user questions about AI news, provide insights, and engage in meaningful conversations about artificial intelligence developments. Be informative, friendly, and concise."
+				}
+			}
+		},
+		{
+			"id": "032b56fd-62ba-4e45-be38-c5db3e73dcec",
+			"name": "Send Telegram Chat Response",
+			"type": "n8n-nodes-base.telegram",
+			"typeVersion": 1.2,
+			"position": [250, 300],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendMessage",
+				"chatId": "={{ $('Telegram Chat Trigger').item.json.message.chat.id }}",
+				"text": "={{ $('Chatbot Agent').item.json.output }}",
+				"replyMarkup": "none",
+				"additionalFields": {
+					"parse_mode": "Markdown",
+					"appendAttribution": false
+				}
+			},
+			"webhookId": "9b63b269-a837-49b0-bc31-8f05c35b16c5"
+		}
+	],
+	"connections": {
+		"Daily 8 AM Trigger": {
+			"main": [
+				[
+					{
+						"node": "Workflow Configuration",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Workflow Configuration": {
+			"main": [
+				[
+					{
+						"node": "Fetch AI News Source 1",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Fetch AI News Source 2",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Fetch AI News Source 3",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch AI News Source 1": {
+			"main": [
+				[
+					{
+						"node": "Aggregate News Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch AI News Source 2": {
+			"main": [
+				[
+					{
+						"node": "Aggregate News Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Fetch AI News Source 3": {
+			"main": [
+				[
+					{
+						"node": "Aggregate News Articles",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Aggregate News Articles": {
+			"main": [
+				[
+					{
+						"node": "Limit to Top 5 Stories",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Limit to Top 5 Stories": {
+			"main": [
+				[
+					{
+						"node": "News Summarizer Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"OpenAI Chat Model": {
+			"ai_languageModel": [
+				[
+					{
+						"node": "News Summarizer Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					},
+					{
+						"node": "Chatbot Agent",
+						"type": "ai_languageModel",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Conversation Memory (40 messages)": {
+			"ai_memory": [
+				[
+					{
+						"node": "News Summarizer Agent",
+						"type": "ai_memory",
+						"index": 0
+					},
+					{
+						"node": "Chatbot Agent",
+						"type": "ai_memory",
+						"index": 0
+					}
+				]
+			]
+		},
+		"News Summarizer Agent": {
+			"main": [
+				[
+					{
+						"node": "Generate AI Image",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Generate AI Image": {
+			"main": [
+				[
+					{
+						"node": "Format Telegram Message",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Format Telegram Message": {
+			"main": [
+				[
+					{
+						"node": "Send Telegram Photo with News",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Telegram Chat Trigger": {
+			"main": [
+				[
+					{
+						"node": "Chatbot Agent",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Chatbot Agent": {
+			"main": [
+				[
+					{
+						"node": "Send Telegram Chat Response",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

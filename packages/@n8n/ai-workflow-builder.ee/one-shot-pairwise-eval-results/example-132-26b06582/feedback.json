@@ -1,0 +1,354 @@
+{
+	"index": 132,
+	"status": "fail",
+	"durationMs": 66399,
+	"score": 0.49999999999999994,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.16666666666666666,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 15,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.; [AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt can reference previous node outputs.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.; [The AI Agent system prompt is not defined or empty.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, meaning the system prompt is not defined."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.; [AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt can reference previous node outputs.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.; [The AI Agent system prompt is not defined or empty.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, meaning the system prompt is not defined."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.; [AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt configuration is present.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.; [The AI Agent system prompt is not defined or empty.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore the system prompt is not defined."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.9999999999999999,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.9999999999999999
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.16666666666666666,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 15,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.; [AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt can reference previous node outputs.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.; [The AI Agent system prompt is not defined or empty.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, meaning the system prompt is not defined.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.",
+						"color": "red"
+					},
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.",
+						"color": "red"
+					},
+					{
+						"text": "[AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt can reference previous node outputs.",
+						"color": "red"
+					},
+					{
+						"text": "[Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent system prompt is not defined or empty.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, meaning the system prompt is not defined.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.; [AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt can reference previous node outputs.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.; [The AI Agent system prompt is not defined or empty.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, meaning the system prompt is not defined.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.",
+						"color": "red"
+					},
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.",
+						"color": "red"
+					},
+					{
+						"text": "[AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt can reference previous node outputs.",
+						"color": "red"
+					},
+					{
+						"text": "[Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent system prompt is not defined or empty.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, meaning the system prompt is not defined.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.; [The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.; [AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt configuration is present.; [Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.] No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.; [The AI Agent system prompt is not defined or empty.] No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore the system prompt is not defined.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include the displayName / name, description, and purpose of the attached tools.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow. The workflow uses a Code node ('Analyze Missing Data') instead of an AI Agent to analyze tickets.",
+						"color": "red"
+					},
+					{
+						"text": "[The system prompt of the AI Agent (n8n-nodes-langchain.agent) should include instructions to perform the tasks: a. analyze the ticket for missing data and b. fetch the data from snowflake and c. updating the ticket.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no system prompt is present to include these instructions.",
+						"color": "red"
+					},
+					{
+						"text": "[AI Agent (n8n-nodes-langchain.agent) user prompt should reference the outputs from the previous nodes e.g. the trigger node.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore no user prompt configuration is present.",
+						"color": "red"
+					},
+					{
+						"text": "[Attach Snowflake tool (n8n-nodes-base.snowflakeTool) and Asana tool (n8n-nodes-base.asanaTool) to the AI Agent.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node exists in the workflow, and neither a Snowflake tool (n8n-nodes-base.snowflakeTool) nor an Asana tool (n8n-nodes-base.asanaTool) are present. The workflow uses a regular Asana node (n8n-nodes-base.asana) instead of the tool variant.",
+						"color": "red"
+					},
+					{
+						"text": "[The AI Agent system prompt is not defined or empty.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No AI Agent node (n8n-nodes-langchain.agent) exists in the workflow, therefore the system prompt is not defined.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.9999999999999999,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

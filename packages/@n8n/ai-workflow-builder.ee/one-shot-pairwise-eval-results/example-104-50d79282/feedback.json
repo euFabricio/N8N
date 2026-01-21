@@ -1,0 +1,262 @@
+{
+	"index": 104,
+	"status": "fail",
+	"durationMs": 103664,
+	"score": 0.375,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.8571428571428571,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 18,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the vector store but is not the required retriever node type."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the vector store but is a different node type than the required retriever."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the Vector Store but is a different node type than the required retriever."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.75,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0,
+					"kind": "metric",
+					"comment": "[critical] Node Insert Regulations into Vector Store (@n8n/n8n-nodes-langchain.vectorStoreInMemory) received unsupported connection type ai_textSplitter; [critical] Node PDF Document Loader (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter; [critical] Node type @n8n/n8n-nodes-langchain.toolVectorStore not found for node Regulatory Database Tool"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.75
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.8571428571428571,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 18,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the vector store but is not the required retriever node type.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the vector store but is not the required retriever node type.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the vector store but is a different node type than the required retriever.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the vector store but is a different node type than the required retriever.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.] No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the Vector Store but is a different node type than the required retriever.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Connect the Vector Store Retriever (n8n-nodes-langchain.retrieverVectorStore) to the Vector Store.]",
+						"color": "yellow"
+					},
+					{
+						"text": "No node of type 'n8n-nodes-langchain.retrieverVectorStore' exists in the workflow. The workflow uses '@n8n/n8n-nodes-langchain.toolVectorStore' (node 'Regulatory Database Tool', id: dd41bd35-27e5-4522-86d0-5922c26950cc) instead, which is connected to the Vector Store but is a different node type than the required retriever.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.75,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0,
+			"kind": "metric",
+			"comment": "[critical] Node Insert Regulations into Vector Store (@n8n/n8n-nodes-langchain.vectorStoreInMemory) received unsupported connection type ai_textSplitter; [critical] Node PDF Document Loader (@n8n/n8n-nodes-langchain.documentDefaultDataLoader) is missing required input of type ai_textSplitter; [critical] Node type @n8n/n8n-nodes-langchain.toolVectorStore not found for node Regulatory Database Tool"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Workflow can only have 1 Manual Trigger node(s), but found 2"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}

@@ -1,0 +1,286 @@
+{
+	"index": 113,
+	"status": "fail",
+	"durationMs": 123274,
+	"score": 0.41750000000000004,
+	"evaluators": [
+		{
+			"name": "pairwise",
+			"feedback": [
+				{
+					"key": "pairwise.pairwise_primary",
+					"metric": "pairwise_primary",
+					"score": 0,
+					"kind": "score",
+					"comment": "0/3 judges passed"
+				},
+				{
+					"key": "pairwise.pairwise_diagnostic",
+					"metric": "pairwise_diagnostic",
+					"score": 0.3333333333333333,
+					"kind": "metric"
+				},
+				{
+					"key": "pairwise.pairwise_judges_passed",
+					"metric": "pairwise_judges_passed",
+					"score": 0,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_passes",
+					"metric": "pairwise_total_passes",
+					"score": 3,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.pairwise_total_violations",
+					"metric": "pairwise_total_violations",
+					"score": 6,
+					"kind": "detail"
+				},
+				{
+					"key": "pairwise.judge1",
+					"metric": "judge1",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code explicitly filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.; [Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.] The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow JSON does not contain any nodes with these types, which are required for finding investors, VC, or angel investors."
+				},
+				{
+					"key": "pairwise.judge2",
+					"metric": "judge2",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code manually filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.; [Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.] The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow does not contain any of these required node types for finding investors, VC, or angel investors."
+				},
+				{
+					"key": "pairwise.judge3",
+					"metric": "judge3",
+					"score": 0,
+					"kind": "detail",
+					"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code explicitly filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.; [Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.] The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow does not contain any nodes with these types in the nodes array."
+				}
+			],
+			"averageScore": 0
+		},
+		{
+			"name": "programmatic",
+			"feedback": [
+				{
+					"key": "programmatic.overall",
+					"metric": "overall",
+					"score": 0.8350000000000001,
+					"kind": "score"
+				},
+				{
+					"key": "programmatic.connections",
+					"metric": "connections",
+					"score": 0.5,
+					"kind": "metric",
+					"comment": "[critical] Node Research Investors (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel"
+				},
+				{
+					"key": "programmatic.nodes",
+					"metric": "nodes",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.trigger",
+					"metric": "trigger",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.agentPrompt",
+					"metric": "agentPrompt",
+					"score": 0.8,
+					"kind": "metric",
+					"comment": "[major] Agent node \"Research Investors\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+				},
+				{
+					"key": "programmatic.tools",
+					"metric": "tools",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.fromAi",
+					"metric": "fromAi",
+					"score": 1,
+					"kind": "metric"
+				},
+				{
+					"key": "programmatic.credentials",
+					"metric": "credentials",
+					"score": 1,
+					"kind": "metric"
+				}
+			],
+			"averageScore": 0.8350000000000001
+		}
+	],
+	"allFeedback": [
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_primary",
+			"score": 0,
+			"kind": "score",
+			"comment": "0/3 judges passed"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_diagnostic",
+			"score": 0.3333333333333333,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_judges_passed",
+			"score": 0,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_passes",
+			"score": 3,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "pairwise_total_violations",
+			"score": 6,
+			"kind": "detail"
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge1",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code explicitly filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.; [Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.] The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow JSON does not contain any nodes with these types, which are required for finding investors, VC, or angel investors.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code explicitly filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.",
+						"color": "red"
+					},
+					{
+						"text": "[Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow JSON does not contain any nodes with these types, which are required for finding investors, VC, or angel investors.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge2",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code manually filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.; [Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.] The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow does not contain any of these required node types for finding investors, VC, or angel investors.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code manually filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.",
+						"color": "red"
+					},
+					{
+						"text": "[Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow does not contain any of these required node types for finding investors, VC, or angel investors.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "pairwise",
+			"metric": "judge3",
+			"score": 0,
+			"kind": "detail",
+			"comment": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.] The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code explicitly filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.; [Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.] The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow does not contain any nodes with these types in the nodes array.",
+			"details": {
+				"displayLines": [
+					{
+						"text": "[Use n8n-nodes-base.removeDuplicates (Remove Duplicates node) instead of code node (n8n-nodes-base.code) to remove duplicates.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses a Code node named 'Process & Deduplicate Results' (id: 7077c979-16b2-491e-b325-07f327e4da60, type: n8n-nodes-base.code) to perform deduplication. The code explicitly filters duplicates using Set data structures and comparison logic (lines checking 'existingOrgs.has(orgName) && !seenInThisBatch.has(orgName)'). This violates the requirement to use the Remove Duplicates node (n8n-nodes-base.removeDuplicates) instead of a code node for removing duplicates.",
+						"color": "red"
+					},
+					{
+						"text": "[Use SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) to find investors, VC, or angel investors.]",
+						"color": "yellow"
+					},
+					{
+						"text": "The workflow uses an AI Agent node (id: 79c2daee-fbce-4177-bce2-cc3f37930067, type: @n8n/n8n-nodes-langchain.agent) to research investors, but there is no evidence of SerpAPI (n8n-nodes-langchain.toolSerpApi or n8n-nodes-serpapi.serpApi) or Perplexity (n8n-nodes-base.perplexity or n8n-nodes-base.perplexityTool) nodes being used in the workflow. The workflow does not contain any nodes with these types in the nodes array.",
+						"color": "red"
+					}
+				]
+			}
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "overall",
+			"score": 0.8350000000000001,
+			"kind": "score"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "connections",
+			"score": 0.5,
+			"kind": "metric",
+			"comment": "[critical] Node Research Investors (@n8n/n8n-nodes-langchain.agent) is missing required input of type ai_languageModel"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "nodes",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "trigger",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "agentPrompt",
+			"score": 0.8,
+			"kind": "metric",
+			"comment": "[major] Agent node \"Research Investors\" has no expression in its prompt field. This likely means it failed to use chatInput or dynamic context"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "tools",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "fromAi",
+			"score": 1,
+			"kind": "metric"
+		},
+		{
+			"evaluator": "programmatic",
+			"metric": "credentials",
+			"score": 1,
+			"kind": "metric"
+		}
+	]
+}
