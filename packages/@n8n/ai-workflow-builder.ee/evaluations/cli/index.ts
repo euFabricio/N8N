@@ -111,10 +111,15 @@ function createWorkflowGenerator(
  * Uses the OneShotWorkflowCodeAgent which generates workflows via TypeScript SDK code
  * and emits workflow JSON directly in the stream.
  * Returns GenerationResult including the source code for artifact saving.
+ *
+ * @param timeoutMs - Optional timeout in milliseconds. When provided, the agent will be
+ *                    aborted if it exceeds this duration. This ensures the generator
+ *                    actually stops instead of continuing to run after timeout rejection.
  */
 function createOneShotWorkflowGenerator(
 	parsedNodeTypes: INodeTypeDescription[],
 	llms: ResolvedStageLLMs,
+	timeoutMs?: number,
 ): (prompt: string, callbacks?: Callbacks) => Promise<GenerationResult> {
 	return async (prompt: string): Promise<GenerationResult> => {
 		const runId = generateRunId();
@@ -135,18 +140,40 @@ function createOneShotWorkflowGenerator(
 		let generatedCode: string | undefined;
 		let tokenUsage: TokenUsage | undefined;
 
-		for await (const output of agent.chat(payload, EVAL_USERS.LANGSMITH)) {
-			for (const message of output.messages) {
-				if (isWorkflowUpdateChunk(message)) {
-					workflow = JSON.parse(message.codeSnippet) as SimpleWorkflow;
-					generatedCode = message.sourceCode;
-					if (message.tokenUsage) {
-						tokenUsage = {
-							inputTokens: message.tokenUsage.inputTokens,
-							outputTokens: message.tokenUsage.outputTokens,
-						};
+		// Create an AbortController to properly cancel the agent on timeout or error.
+		// Without this, the agent continues running even after Promise.race rejects,
+		// causing the full timeout duration to elapse before the error surfaces.
+		const abortController = new AbortController();
+		let timeoutId: NodeJS.Timeout | undefined;
+
+		if (timeoutMs !== undefined && timeoutMs > 0) {
+			timeoutId = setTimeout(() => {
+				abortController.abort(new Error(`One-shot agent timed out after ${timeoutMs}ms`));
+			}, timeoutMs);
+		}
+
+		try {
+			for await (const output of agent.chat(
+				payload,
+				EVAL_USERS.LANGSMITH,
+				abortController.signal,
+			)) {
+				for (const message of output.messages) {
+					if (isWorkflowUpdateChunk(message)) {
+						workflow = JSON.parse(message.codeSnippet) as SimpleWorkflow;
+						generatedCode = message.sourceCode;
+						if (message.tokenUsage) {
+							tokenUsage = {
+								inputTokens: message.tokenUsage.inputTokens,
+								outputTokens: message.tokenUsage.outputTokens,
+							};
+						}
 					}
 				}
+			}
+		} finally {
+			if (timeoutId !== undefined) {
+				clearTimeout(timeoutId);
 			}
 		}
 
@@ -233,7 +260,7 @@ export async function runV2Evaluation(): Promise<void> {
 	// Create workflow generator based on agent type
 	const generateWorkflow =
 		args.agent === AGENT_TYPES.ONE_SHOT
-			? createOneShotWorkflowGenerator(env.parsedNodeTypes, env.llms)
+			? createOneShotWorkflowGenerator(env.parsedNodeTypes, env.llms, args.timeoutMs)
 			: createWorkflowGenerator(env.parsedNodeTypes, env.llms, args.featureFlags);
 
 	// Create evaluators based on mode (using judge LLM for evaluation)
